@@ -53,10 +53,10 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 - [x] `tools/preflight_check.sh` exit `0` (`0` `words.hk` leaks, all tests passing)
 - [x] Emulator QA verified (`API 37`, `16 KB` page size, Airplane Mode, `360dp` + `1.5x` font scale, Night Market & Paper Tea themes)
 - [ ] Enable **Play App Signing** in Google Play Console and upload `app-release.aab` to **Internal Testing**
-- [ ] Host `docs/PRIVACY_POLICY.md` at a public HTTPS URL and paste into Play Console
+- [x] Host `docs/privacy-policy.html` at a public HTTPS URL (`https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`) and paste into Play Console
 - [x] Export Play Store visual assets (generated via `tools/build_store_assets.py` into `docs/play_store/`):
   - [x] App icon: `docs/play_store/icon_512x512.png` (`512×512` RGB PNG)
   - [x] Feature graphic: `docs/play_store/feature_graphic_1024x500.png` (`1024×500` RGB PNG)
   - [x] 8 framed phone screenshots (`1080×1920` `9:16` RGB PNGs) in `docs/play_store/screenshots/`
-- [ ] Add public repository / `dictionary.db` download URL to `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance before public rollout
+- [x] Add public repository / `dictionary.db` build-script URL (`https://github.com/bamboogardenca-svg/jadepass`) to `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance
 - [ ] *(Recommended before public launch)* Record & encode the 32 native `.ogg` clips via `tools/build_audio/RECORDING_SHEET.md` and `tools/build_audio/encode_audio_pack.ps1`, then rebuild `app-release.aab`
