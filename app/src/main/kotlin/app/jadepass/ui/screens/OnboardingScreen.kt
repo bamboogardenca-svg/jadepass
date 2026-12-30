@@ -329,7 +329,7 @@ fun SpeedChip(slow: Boolean, onClick: () -> Unit) {
             .background(colors.surface)
             .border(1.dp, if (slow) colors.jade else colors.border, RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
-            .heightIn(min = 38.dp)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center
     ) {

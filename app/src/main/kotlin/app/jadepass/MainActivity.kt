@@ -1,5 +1,8 @@
 package app.jadepass
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -36,13 +40,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -51,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -59,6 +67,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.jadepass.data.SeedContent
 import app.jadepass.data.StoryContent
 import app.jadepass.ui.components.AaReadingSettingsSheet
+import app.jadepass.ui.components.JadePassLogoBadge
 import app.jadepass.ui.components.PassSettingsSheet
 import app.jadepass.ui.components.WordGlossSheet
 import app.jadepass.ui.screens.CompanionPassScreen
@@ -108,9 +117,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun JadePassApp(vm: JadePassViewModel) {
     val state by vm.uiState.collectAsStateWithLifecycle()
-    var route by remember { mutableStateOf(Route.ONBOARD_PICK) }
-    var activeStoryId by remember { mutableStateOf(StoryContent.stories.first().storyId) }
-    var initialRouteResolved by remember { mutableStateOf(false) }
+    var route by rememberSaveable { mutableStateOf(Route.ONBOARD_PICK) }
+    var activeStoryId by rememberSaveable { mutableStateOf(StoryContent.stories.first().storyId) }
+    var initialRouteResolved by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Skip onboarding automatically for returning users once DataStore loads
@@ -163,12 +172,24 @@ private fun JadePassApp(vm: JadePassViewModel) {
 
     JadePassTheme(themeMode = state.display.themeMode, toneMode = state.display.toneMode) {
         val colors = LocalJadePassColors.current
+        val view = LocalView.current
+        SideEffect {
+            val activity = view.context.findActivity()
+            if (activity != null) {
+                val controller = WindowCompat.getInsetsController(activity.window, view)
+                controller.isAppearanceLightStatusBars = !colors.isDark
+                controller.isAppearanceLightNavigationBars = !colors.isDark
+            }
+        }
         if (!initialRouteResolved) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(colors.bg)
-            )
+                    .background(colors.bg),
+                contentAlignment = Alignment.Center
+            ) {
+                JadePassLogoBadge(backgroundColor = colors.jade)
+            }
             return@JadePassTheme
         }
 
@@ -495,7 +516,10 @@ private fun NavTabItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Box {
+        Box(
+            modifier = Modifier.size(28.dp),
+            contentAlignment = Alignment.Center
+        ) {
             androidx.compose.runtime.CompositionLocalProvider(
                 androidx.compose.material3.LocalContentColor provides tint
             ) {
@@ -527,4 +551,10 @@ private fun NavTabItem(
             overflow = TextOverflow.Ellipsis
         )
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
