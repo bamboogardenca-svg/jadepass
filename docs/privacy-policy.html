@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — JadePass (玉通)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --border: #ddd5c6;
+      --text: #1b1e23;
+      --muted: #585f6b;
+      --jade: #1b6b55;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161b;
+        --surface: #1c1f26;
+        --border: #303542;
+        --text: #ece8e1;
+        --muted: #9ba2b0;
+        --jade: #3cb592;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 28px 0 10px; font-size: 18px; color: var(--jade); }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg);
+      font-size: 0.9em;
+    }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — JadePass (玉通)</h1>
+    <p class="meta">
+      <strong>Effective Date:</strong> December 30, 2026 ·
+      <strong>Package:</strong> <code>app.jadepass</code> ·
+      <strong>Version:</strong> <code>1.0.0-rc1</code>
+    </p>
+    <p>JadePass (玉通) is designed to be <strong>100% offline</strong> with <strong>zero data collection</strong>.</p>
+
+    <h2>1. Data We Collect</h2>
+    <p><strong>None.</strong> JadePass does not require an account, does not collect personal information, does not include analytics or crash-reporting SDKs, does not display advertisements, and does not transmit data to any server.</p>
+
+    <h2>2. Permissions</h2>
+    <p>JadePass <code>1.0.0-rc1</code> requests <strong>no runtime or network permissions</strong> in <code>AndroidManifest.xml</code> (no <code>INTERNET</code>, no <code>ACCESS_NETWORK_STATE</code>, no <code>RECORD_AUDIO</code>, no contacts, and no location permissions).</p>
+    <ul>
+      <li>Installed system Text-to-Speech engines are discovered strictly via Android's <code>&lt;queries&gt;</code> declaration for <code>android.intent.action.TTS_SERVICE</code>.</li>
+      <li>Share Card image export uses Android's zero-permission <code>FileProvider</code> and system share sheet only when you tap <strong>Share Card (PNG)</strong>.</li>
+      <li>Tone Duel in <code>1.0.0-rc1</code> uses interactive on-screen touch tracing (no microphone recording or audio upload).</li>
+    </ul>
+
+    <h2>3. Local Storage &amp; Backups</h2>
+    <ul>
+      <li><strong>App Data (<code>user_data.db</code> &amp; DataStore preferences):</strong> Your study progress, FSRS-6 review schedules, saved words, Passport Stamps, and display preferences are stored <strong>exclusively on your device</strong>.</li>
+      <li><strong>Android Auto Backup:</strong> If enabled in your device's Android settings, Android's encrypted Auto Backup and device-to-device transfer include only <code>user_data.db</code> and <code>datastore/</code>. The bundled read-only <code>dictionary.db</code> is excluded.</li>
+      <li><strong>Manual JSON Backup:</strong> When you choose <strong>Export JSON</strong> or <strong>Import JSON</strong>, files are read or written through Android's Storage Access Framework (SAF) solely to the location you pick.</li>
+    </ul>
+
+    <h2>4. Bundled Third-Party Data &amp; Open-Source Components</h2>
+    <ul>
+      <li><strong><code>dictionary.db</code>:</strong> Built offline from <strong>CC-CEDICT</strong> (MDBG, CC BY-SA 4.0), <strong>CC-Canto</strong> and <strong>CC-CEDICT Canto Readings</strong> (CC BY-SA 3.0), and JadePass editorial overrides (CC BY 4.0). <code>words.hk</code> (Non-Commercial) and <code>espeak-ng</code> are strictly excluded.</li>
+      <li><strong>No external network calls</strong> are made by the dictionary or learning modules.</li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>Because JadePass collects no personal information whatsoever, it does not knowingly collect data from children or adults.</p>
+
+    <h2>6. Changes &amp; Contact</h2>
+    <p>If a future optional feature (such as opt-in social sync) introduces any data transmission, this policy and the Google Play Data Safety declaration will be updated before release.</p>
+    <p><strong>Developer Contact:</strong> <a href="mailto:bamboogarden.ca@gmail.com">bamboogarden.ca@gmail.com</a></p>
+  </main>
+</body>
+</html>

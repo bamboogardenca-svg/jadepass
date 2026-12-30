@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Python dictionary pipeline tests
+        run: python3 -m unittest discover -s tools/build_dicts -v
+
+      - name: Audio pack manifest check
+        run: python3 tools/build_audio/check_audio_pack.py
+
+      - name: Build dictionary.db & enforce zero words.hk gate
+        run: |
+          python3 tools/build_dicts/fetch_and_build.py
+          python3 - <<'PY'
+          import sqlite3
+          conn = sqlite3.connect("app/src/main/assets/databases/dictionary.db")
+          count = conn.execute("SELECT COUNT(*) FROM entries").fetchone()[0]
+          fts = conn.execute("SELECT COUNT(*) FROM entries_fts").fetchone()[0]
+          leak = conn.execute(
+              "SELECT COUNT(*) FROM entries WHERE lower(source || ' ' || license || ' ' || editorial_note || ' ' || english) LIKE '%words.hk%'"
+          ).fetchone()[0]
+          conn.close()
+          assert count > 0 and count == fts, f"Row mismatch: entries={count}, fts={fts}"
+          assert leak == 0, f"words.hk leakage detected: {leak}"
+          print(f"OK: dictionary.db has {count} entries ({fts} FTS rows, 0 words.hk leaks)")
+          PY
+
+      - name: JVM & Android unit tests
+        run: ./gradlew --no-daemon :core-srs:test :core-dsp:test :feature-social:test :app:testDebugUnitTest
