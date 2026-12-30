@@ -1,7 +1,8 @@
-<#
+﻿<#
 .SYNOPSIS
     Batch-encode WAV/M4A/FLAC/MP3 recordings matching tools/build_audio/audio_manifest.json
-    into mono Ogg/Opus clips (48 kHz, 28 kbps, -16 LUFS) inside app/src/main/assets/audio/.
+    into mono Ogg/Opus clips (48 kHz, 48 kbps VBR, speaker-level ITU-R BS.1770 -16 to -18 LUFS / -1 dBTP,
+    NEVER per-clip LUFS on short entering-tone clips) inside app/src/main/assets/audio/.
 
 .EXAMPLE
     .\tools\build_audio\encode_audio_pack.ps1 -InputDir "D:\Recordings\JadePass"
@@ -78,10 +79,9 @@ foreach ($clip in $Manifest.clips) {
         continue
     }
 
-    Write-Host "Encoding $outFileName from $(Split-Path $srcPath -Leaf) ..."
+    Write-Host "Encoding $outFileName from $(Split-Path $srcPath -Leaf) (raw 48 kbps VBR Opus — run speaker-level BS.1770 LUFS gain in voxcpm2_factory_run.ipynb Cell 5, NEVER per-clip loudnorm!) ..."
     & ffmpeg -y -hide_banner -loglevel error -i $srcPath `
-        -af "loudnorm=I=-16:TP=-1.5:LRA=11" `
-        -ac 1 -ar 48000 -c:a libopus -b:a 28k -vbr on `
+        -ac 1 -ar 48000 -c:a libopus -b:a 48k -vbr on `
         $dstPath
 
     if ($LASTEXITCODE -ne 0) {

@@ -211,7 +211,7 @@ fun OnboardingOrderScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    if (isMando) "Stop 01 · Taipei / Shanghai Café" else "Stop 01 · HK Cha Chaan Teng",
+                    if (isMando) "Stop 01 · Mandarin Café" else "Stop 01 · HK Cha Chaan Teng",
                     color = colors.amber,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium

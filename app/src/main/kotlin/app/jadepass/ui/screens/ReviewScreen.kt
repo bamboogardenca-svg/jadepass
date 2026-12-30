@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,7 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.jadepass.data.SeedContent
+import app.jadepass.data.ContentRegistry
 import app.jadepass.data.StudyTrack
 import app.jadepass.srs.FsrsRating
 import app.jadepass.ui.components.AudioWaveIcon
@@ -61,11 +62,13 @@ fun ReviewScreen(
     state: JadePassUiState,
     onToggleSlow: () -> Unit,
     onOpenAa: () -> Unit,
-    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
-    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
+    onPlayAudio: (id: String, text: String, langTag: String, clipId: String?) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String, clipId: String?) -> Unit = onPlayAudio,
     onFlip: () -> Unit,
     onToggleBridge: () -> Unit,
     onGrade: (FsrsRating) -> Unit,
+    onSetLineFilter: (String?) -> Unit = {},
+    onGrantExtraNewCards: (Int) -> Unit = {},
     onStartPracticeAhead: () -> Unit,
     onReset: () -> Unit,
     onBackHome: () -> Unit
@@ -73,6 +76,7 @@ fun ReviewScreen(
     val colors = LocalJadePassColors.current
     val useMando = state.primaryTrack == StudyTrack.MANDO
     val cards = state.sessionCards()
+    val activeLines = ContentRegistry.activeLines
 
     if (cards.isEmpty() || state.reviewDone) {
         val caughtUpOnly = cards.isEmpty() && !state.reviewDone
@@ -119,7 +123,28 @@ fun ReviewScreen(
                     StatTile("Easy", state.reviewCounts[FsrsRating.EASY] ?: 0, colors.text, Modifier.weight(1f))
                 }
             }
-            Spacer(Modifier.height(22.dp))
+            if (state.newCardsWaitingToday > 0) {
+                Spacer(Modifier.height(14.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colors.amberSoft)
+                        .border(1.dp, colors.amber, RoundedCornerShape(14.dp))
+                        .clickable { onGrantExtraNewCards(5) }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "Study ${minOf(5, state.newCardsWaitingToday)} more new (${state.newCardsWaitingToday} waiting)",
+                        color = colors.amber,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+            Spacer(Modifier.height(20.dp))
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -129,7 +154,7 @@ fun ReviewScreen(
                     .heightIn(min = 50.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Back to Line 1", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("Back to Home", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(10.dp))
             Box(
@@ -139,11 +164,11 @@ fun ReviewScreen(
                     .background(colors.surface)
                     .border(1.dp, colors.border, RoundedCornerShape(16.dp))
                     .clickable(onClick = if (caughtUpOnly || state.dueCardKeys.isEmpty()) onStartPracticeAhead else onReset)
-                    .heightIn(min = 46.dp),
+                    .heightIn(min = 48.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice all ${SeedContent.reviewCards.size} cards"
+                    if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice unlocked (${state.unlockedReviewCount})"
                     else "Review ${state.dueCardKeys.size} due card${if (state.dueCardKeys.size == 1) "" else "s"}",
                     color = colors.text,
                     fontSize = 13.sp,
@@ -159,6 +184,7 @@ fun ReviewScreen(
     val side = if (useMando) card.mando else card.canto
     val nuance = if (useMando) card.nuanceMando else card.nuanceCanto
     val bridgeText = if (useMando) card.bridgeToCanto else card.bridgeToMando
+    val bridgeLang = if (useMando) card.canto.langTag else card.mando.langTag
     val progress = safeIndex.toFloat() / cards.size.toFloat()
     val preview = state.currentPreview
     val fontScale = LocalDensity.current.fontScale
@@ -170,10 +196,11 @@ fun ReviewScreen(
     val haptics = LocalHapticFeedback.current
     var hapticFired by remember(safeIndex) { mutableStateOf(false) }
     val isRevPlaying = state.playingId == "rev"
+    val isBridgePlaying = state.playingId == "rev_bridge"
 
-    LaunchedEffect(card.cardKey, state.primaryTrack, state.display.quietMode) {
-        if (!state.display.quietMode) {
-            onPlayAudio("rev", side.ttsText, side.langTag)
+    LaunchedEffect(card.cardKey, state.primaryTrack, state.display.autoPlayAudio, state.display.quietMode) {
+        if (state.display.autoPlayAudio && !state.display.quietMode) {
+            onPlayAudio("rev", side.ttsText, side.langTag, side.clipId)
         }
     }
 
@@ -189,212 +216,281 @@ fun ReviewScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    Text(
-                        when (state.primaryTrack) {
-                            StudyTrack.MANDO -> "Mandarin Deck"
-                            StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
-                            StudyTrack.CANTO -> "Cantonese Deck"
-                        },
-                        color = colors.text,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    if (state.practiceAhead) {
-                        Text("Practice Ahead", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.surface)
-                            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                            .clickable(onClick = onOpenAa)
-                            .semantics { contentDescription = "Reading display settings" },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("Aa", color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(colors.surface2)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(progress)
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(colors.jade)
-                    )
-                }
-                Text("${safeIndex + 1}/${cards.size}", color = colors.muted, fontSize = 12.sp)
-            }
-        }
-
-        // Swipeable recall card
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 18.dp)) {
-            val borderColor = when {
-                dragX > swipeHintPx -> colors.jade
-                dragX < -swipeHintPx -> colors.coral
-                isRevPlaying -> colors.jade
-                else -> colors.border
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .graphicsLayer {
-                        translationX = animatedDragX
-                        rotationZ = (animatedDragX * 0.025f).coerceIn(-8f, 8f)
-                    }
-                    .systemGestureExclusion()
-                    .pointerInput(safeIndex, state.reviewFlipped) {
-                        if (!state.reviewFlipped) return@pointerInput
-                        detectHorizontalDragGestures(
-                            onDragEnd = {
-                                when {
-                                    dragX > swipeCommitPx -> onGrade(FsrsRating.GOOD)
-                                    dragX < -swipeCommitPx -> onGrade(FsrsRating.AGAIN)
-                                }
-                                dragX = 0f
-                                hapticFired = false
-                            },
-                            onDragCancel = {
-                                dragX = 0f
-                                hapticFired = false
-                            },
-                            onHorizontalDrag = { _, delta ->
-                                dragX = (dragX + delta).coerceIn(-swipeCommitPx * 1.6f, swipeCommitPx * 1.6f)
-                                val crossed = kotlin.math.abs(dragX) >= swipeCommitPx
-                                if (crossed && !hapticFired) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    hapticFired = true
-                                } else if (!crossed) {
-                                    hapticFired = false
-                                }
-                            }
-                        )
-                    }
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(colors.surface)
-                    .border(if (isRevPlaying) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(24.dp))
-                    .clickable(
-                        enabled = !state.reviewFlipped,
-                        onClickLabel = "Reveal answer",
-                        onClick = onFlip
-                    )
-                    .padding(22.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp)
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        card.tag,
-                        color = colors.amber,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(colors.amberSoft)
-                            .padding(horizontal = 10.dp, vertical = 3.dp)
-                    )
-                    Row(
-                        modifier = Modifier
-                            .clickable { onPlayAudio("rev", side.ttsText, side.langTag) }
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AudioWaveIcon(isPlaying = state.playingId == "rev", color = colors.jade)
-                        Text("Audio", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Text(
+                            when (state.primaryTrack) {
+                                StudyTrack.MANDO -> "Mandarin Deck"
+                                StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
+                                StudyTrack.CANTO -> "Cantonese Deck"
+                            },
+                            color = colors.text,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        if (state.practiceAhead) {
+                            Text("Practice Ahead", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.surface)
+                                .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                                .clickable(onClick = onOpenAa)
+                                .semantics { contentDescription = "Reading display settings" },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("Aa", color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
                     }
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .combinedClickable(
-                            onClickLabel = "Play audio",
-                            onLongClickLabel = "Play slowly",
-                            onLongClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onPlaySlow("rev", side.ttsText, side.langTag)
-                            },
-                            onClick = { onPlayAudio("rev", side.ttsText, side.langTag) }
-                        )
-                        .padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    RubySentenceFlow(groups = side.groups, display = state.display, hanziFontSize = 28.sp, centered = true)
-                }
-
-                if (state.reviewFlipped) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        HorizontalDivider(color = colors.border)
-                        Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
-                        Text(
-                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Mandarin +",
-                            color = colors.jade,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.clickable(onClick = onToggleBridge).padding(vertical = 4.dp)
-                        )
-                        if (state.reviewBridgePeek) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(colors.surface2)
-                                    .padding(10.dp)
-                            ) {
-                                Text(bridgeText, color = colors.text, fontSize = 12.sp)
+                // Dynamic city filter chips (shown when multiple active lines exist)
+                if (activeLines.size > 1) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        ReviewFilterChip("Due (all)", state.reviewLineFilter == null) { onSetLineFilter(null) }
+                        activeLines.forEach { line ->
+                            ReviewFilterChip(line.cityShort, state.reviewLineFilter == line.lineId) {
+                                onSetLineFilter(line.lineId)
                             }
                         }
                     }
-                } else {
+                }
+
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
+                            .weight(1f)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(999.dp))
                             .background(colors.surface2)
-                            .border(1.dp, colors.border, RoundedCornerShape(14.dp))
-                            .clickable(onClick = onFlip)
-                            .heightIn(min = 46.dp),
-                        contentAlignment = Alignment.Center
                     ) {
-                        Text("Tap to reveal", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(progress)
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(colors.jade)
+                        )
                     }
+                    Text("${safeIndex + 1}/${cards.size}", color = colors.muted, fontSize = 12.sp)
                 }
             }
 
-            Text(
-                if (state.reviewFlipped) "Swipe left (Again) or right (Good)" else "Recall tone & meaning first",
-                color = colors.muted,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+            // Swipeable recall card (kept inset 20dp + 4dp from screen edges so Android back gesture works cleanly)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 18.dp)) {
+                val borderColor = when {
+                    dragX > swipeHintPx -> colors.jade
+                    dragX < -swipeHintPx -> colors.coral
+                    isRevPlaying -> colors.jade
+                    else -> colors.border
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp)
+                        .graphicsLayer {
+                            translationX = animatedDragX
+                            rotationZ = (animatedDragX * 0.025f).coerceIn(-8f, 8f)
+                        }
+                        .systemGestureExclusion()
+                        .pointerInput(safeIndex, state.reviewFlipped) {
+                            if (!state.reviewFlipped) return@pointerInput
+                            detectHorizontalDragGestures(
+                                onDragEnd = {
+                                    when {
+                                        dragX > swipeCommitPx -> onGrade(FsrsRating.GOOD)
+                                        dragX < -swipeCommitPx -> onGrade(FsrsRating.AGAIN)
+                                    }
+                                    dragX = 0f
+                                    hapticFired = false
+                                },
+                                onDragCancel = {
+                                    dragX = 0f
+                                    hapticFired = false
+                                },
+                                onHorizontalDrag = { _, delta ->
+                                    dragX = (dragX + delta).coerceIn(-swipeCommitPx * 1.6f, swipeCommitPx * 1.6f)
+                                    val crossed = kotlin.math.abs(dragX) >= swipeCommitPx
+                                    if (crossed && !hapticFired) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        hapticFired = true
+                                    } else if (!crossed) {
+                                        hapticFired = false
+                                    }
+                                }
+                            )
+                        }
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(colors.surface)
+                        .border(if (isRevPlaying) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(24.dp))
+                        .clickable(
+                            enabled = !state.reviewFlipped,
+                            onClickLabel = "Reveal answer",
+                            onClick = onFlip
+                        )
+                        .padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                card.tag,
+                                color = colors.amber,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(colors.amberSoft)
+                                    .padding(horizontal = 10.dp, vertical = 3.dp)
+                            )
+                            card.regionalBadge?.let { badge ->
+                                Text(
+                                    badge,
+                                    color = colors.jade,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(colors.jadeSoft)
+                                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .combinedClickable(
+                                    onClickLabel = "Play audio",
+                                    onLongClickLabel = "Play slowly",
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onPlaySlow("rev", side.ttsText, side.langTag, side.clipId)
+                                    },
+                                    onClick = { onPlayAudio("rev", side.ttsText, side.langTag, side.clipId) }
+                                )
+                                .padding(horizontal = 8.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            AudioWaveIcon(isPlaying = isRevPlaying, color = colors.jade)
+                            Text("Audio", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
 
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .combinedClickable(
+                                onClickLabel = "Play audio",
+                                onLongClickLabel = "Play slowly",
+                                onLongClick = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onPlaySlow("rev", side.ttsText, side.langTag, side.clipId)
+                                },
+                                onClick = { onPlayAudio("rev", side.ttsText, side.langTag, side.clipId) }
+                            )
+                            .padding(vertical = 12.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        RubySentenceFlow(groups = side.groups, display = state.display, hanziFontSize = 28.sp, centered = true)
+                    }
+
+                    if (state.reviewFlipped) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            HorizontalDivider(color = colors.border)
+                            Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
+                            Text(
+                                if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Mandarin +",
+                                color = colors.jade,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .clickable(onClick = onToggleBridge)
+                                    .heightIn(min = 48.dp)
+                                    .padding(vertical = 10.dp)
+                            )
+                            if (state.reviewBridgePeek) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(if (isBridgePlaying) colors.amberSoft else colors.surface2)
+                                        .combinedClickable(
+                                            onClickLabel = "Play bridge audio",
+                                            onLongClickLabel = "Play bridge slowly",
+                                            onLongClick = {
+                                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                onPlaySlow("rev_bridge", bridgeText, bridgeLang, null)
+                                            },
+                                            onClick = { onPlayAudio("rev_bridge", bridgeText, bridgeLang, null) }
+                                        )
+                                        .padding(10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(bridgeText, color = colors.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                                    AudioWaveIcon(isPlaying = isBridgePlaying, color = colors.amber)
+                                }
+                            }
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(colors.surface2)
+                                    .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                                    .clickable(onClick = onFlip)
+                                    .heightIn(min = 48.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("Tap to reveal", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                            Text(
+                                "Tap word = replay · Hold = 0.75×",
+                                color = colors.muted.copy(alpha = 0.85f),
+                                fontSize = 11.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+                }
+
+                Text(
+                    if (state.reviewFlipped) "Swipe left (Again) or right (Good)" else "Recall tone & meaning first",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
 
         Spacer(Modifier.height(10.dp))
@@ -424,6 +520,28 @@ fun ReviewScreen(
         } else {
             Spacer(Modifier.height(54.dp))
         }
+    }
+}
+
+@Composable
+private fun ReviewFilterChip(label: String, active: Boolean, onClick: () -> Unit) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (active) colors.jade else colors.surface)
+            .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
+            .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label,
+            color = if (active) colors.inkOnAccent else colors.muted,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }
 

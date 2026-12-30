@@ -1,0 +1,58 @@
+# JadePass (`玉通`) — Google Play Compliance & QA Record
+
+> Tracks locked policy decisions, AAB size budget, cold-start checks, AI-content declaration review, and per-clip mixed-engine provenance QA.
+
+---
+
+## 1. Release Metadata & Policy Declarations
+
+| Field | Locked Decision | Status |
+| :--- | :--- | :--- |
+| **Package ID** | `app.jadepass` | Locked |
+| **Privacy Policy URL** | `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html` | Hosted on GitHub Pages |
+| **Data Safety Form** | Zero data collected, zero data shared, 100% offline local storage | Ready for Play Console |
+| **Target Age Group** | **13+** (single locked choice — NOT child-directed; store copy & screenshots audited) | Locked |
+| **Google Play AI Declaration** | Not triggered by static pre-rendered offline assets (no dynamic runtime generation). Re-verify current questionnaire wording at submission and log below! | Verify at submission |
+| **In-App AI Attribution** | `SettingsAttributionSheet.kt`: *"Pronunciation audio synthesized with VoxCPM2, Apache-2.0"* + dynamic `clipCount` | Implemented ✅ |
+| **Base Module Size Budget** | `~47.71 MiB` (`dictionary.db` `39.62 MiB` compressed / `82.95 MiB` raw, `libsqliteJni.so` `3.20 MiB` across 4 ABIs / `~0.80 MiB` per device, code/Media3/32 clips `~4.89 MiB`) vs **500 MB** Play base download limit (~10% used) | Verified ✅ |
+
+### AI-Content Questionnaire Review Log
+| Date | Reviewer | Play Console Questionnaire Version | Static Pre-Rendered Field Present? | Outcome / Action |
+| :--- | :--- | :--- | :--- | :--- |
+| *TBD at Wave 9 submission* | `bamboogarden` | *record version/date* | *Yes / No* | *Log response* |
+
+---
+
+## 2. Architecture & Runtime Safety Checks
+
+- **Room `user_data.db` version:** Locked at **`version = 1`** (no destructive migrations).
+- **Offline dictionary extraction (`DictionaryRepository.kt`):**
+  - Runs strictly on **`Dispatchers.IO`** (verified — zero main-thread ANR risk during `82.95 MiB` first-launch copy).
+  - Writes to `noBackupFilesDir/dictionary.db.tmp`, deletes `.tmp` on any failure, atomically renames to `dictionary.db`.
+- **Media3 Opus decoder (`AudioPlayer.kt`):**
+  - Uses AndroidX Media3 `ExoPlayer` (`OggExtractor` + platform Opus decoder) — supports `.ogg` Opus down to **API 21+** (does NOT rely on `MediaPlayer`/`SoundPool` which require API 29+).
+- **Excluded / Quarantined Sources:**
+  - `words.hk`, `espeak-ng`, `edge-tts`, `seed-tts` free-tier outputs, and self-hosted `fishaudio/s2-pro` research weights are **strictly excluded**.
+  - Approved Plan B fallbacks (commercial terms verified): **Azure Neural TTS** (`zh-HK` / `zh-TW` / `zh-CN`), **Fish Audio paid API** (NOT self-hosted weights or free tier), and **consented human recordings**.
+
+---
+
+## 3. Canonical Audio DSP Spec (v2 Locked)
+
+- **Format:** Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR
+- **Onset-safe trim:** Check `0–15 ms` for impulse/DC transient only (**never blind `60 ms` cut**), threshold `-48 dB` with `25 ms` pre-onset collar, `8 ms` cosine fade-in, `140 ms` post-pad
+- **Speaker-level loudness:** Concatenate all clips from one speaker → measure integrated loudness per **ITU-R BS.1770** → apply **one uniform static gain offset** targeting **`-16` to `-18 LUFS`** (`-17 LUFS` default) → cap at **`-1 dBTP`**. **NEVER measure LUFS per clip** (0.4 s entering-tone clips cannot be validly measured with BS.1770's 400 ms blocks).
+
+---
+
+## 4. Per-Clip Mixed-Engine QA Log
+
+| Pack / Line | Engine & Version | Anchor / Voice | QA Listener | Date | Result / Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `line_hk` (32 clips, v1.1) | `openbmb/VoxCPM2 @ 7936080b41163874f38610f46f438e2c0757f9fd` | `A1`, `A2`, `M1`, `M2` | User (native) | 2026-12-30 | **PASS** (spliced `yue_ep02_t2` + trimmed `A1` + sliced `l0_*`) |
+| `line_01_gaps` (15 clips) | *Pending Colab T4* | `A1`, `A2`, `M1`, `M2` | *TBD* | *TBD* | Pending GPU run |
+| `line_02_gz` Gate 0 (3 clips) | *Pending Colab T4* | `G1_uncle_bo` | *TBD* | *TBD* | Must pass `-t/-k`, `搭檯 toi2`, `平 peng4` before scaling |
+| `line_02_gz` (20 clips) | *Pending Gate 0* | `G1_uncle_bo`, `M1` | *TBD* | *TBD* | Pending Gate 0 pass |
+| `line_03_bj` (20 clips) | *Pending Wave 8 Colab* | `B1_auntie_zhang`, `A1` | *TBD* | *TBD* | Check mild *erhua* + `八一二四 → yāo` + half-third `我扫你` |
+| `line_04_tw` (20 clips) | *Pending Wave 8 Colab / Plan B* | `T1_xiao_lin` (or Azure `zh-TW`), `A1` | *TBD* | *TBD* | Highest dialect risk; verify `垃圾/法國/星期/微糖/載具` |
+| `line_05_slang` (20 clips) | *Pending Wave 9 Colab* | `A1`, `M1` | *TBD* | *TBD* | Smoke-test `yyds`; `666/886/1%` expanded |

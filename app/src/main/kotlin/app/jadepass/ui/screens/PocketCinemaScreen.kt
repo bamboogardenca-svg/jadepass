@@ -1,8 +1,10 @@
 package app.jadepass.ui.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,34 +27,43 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.jadepass.data.ContentRegistry
+import app.jadepass.data.PlaybackEndedEvent
 import app.jadepass.data.PocketStory
-import app.jadepass.data.StoryContent
 import app.jadepass.data.StoryLevel
 import app.jadepass.data.StudyTrack
 import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.components.RubySentenceFlow
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
+import kotlinx.coroutines.flow.SharedFlow
 
 /**
  * Pocket Cinema Shelf (inside main bottom nav):
- * - Level filter (All | L1 | L2 | L3)
+ * - Level filter (All | L1 | L2 | L3) + City filter (when multiple lines are active)
  * - Entry card to X-Ray Character Lab
  * - Teen/adult-friendly pre-segmented graded micro-stories
  */
@@ -64,13 +75,15 @@ fun PocketCinemaShelfScreen(
     onOpenXRayLab: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val allStories = ContentRegistry.activeStories
+    val activeLines = ContentRegistry.activeLines
     var levelFilter by rememberSaveable { mutableStateOf(StoryLevel.ALL) }
-    val filtered = if (levelFilter == StoryLevel.ALL) {
-        StoryContent.stories
-    } else {
-        StoryContent.stories.filter { it.level == levelFilter }
+    var cityFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    val filtered = allStories.filter { story ->
+        (levelFilter == StoryLevel.ALL || story.level == levelFilter) &&
+            (cityFilter == null || story.lineId == cityFilter)
     }
-    val completedStories = StoryContent.stories.count { it.storyId in state.completedEpisodeIds }
+    val completedStories = allStories.count { it.storyId in state.completedEpisodeIds }
 
     Column(
         modifier = Modifier
@@ -87,7 +100,7 @@ fun PocketCinemaShelfScreen(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Pocket Cinema", color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "$completedStories of ${StoryContent.stories.size} stories read · tap any word",
+                    "$completedStories of ${allStories.size} stories read · tap any word",
                     color = colors.muted,
                     fontSize = 12.sp
                 )
@@ -140,7 +153,7 @@ fun PocketCinemaShelfScreen(
             Text("Open →", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
 
-        // Level filter chips
+        // Level + City filter chips (48dp touch height)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -155,7 +168,8 @@ fun PocketCinemaShelfScreen(
                         .background(if (active) colors.jade else colors.surface)
                         .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
                         .clickable { levelFilter = lvl }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -164,6 +178,28 @@ fun PocketCinemaShelfScreen(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
+                }
+            }
+            if (activeLines.size > 1) {
+                activeLines.forEach { line ->
+                    val active = cityFilter == line.lineId
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (active) colors.amber else colors.surface)
+                            .border(1.dp, if (active) colors.amber else colors.border, RoundedCornerShape(999.dp))
+                            .clickable { cityFilter = if (active) null else line.lineId }
+                            .heightIn(min = 48.dp)
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            line.cityShort,
+                            color = if (active) colors.inkOnAccent else colors.muted,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
@@ -215,6 +251,16 @@ private fun StoryShelfCard(
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 )
                 Text(
+                    story.cityTag,
+                    color = colors.amber,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(colors.amberSoft)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+                Text(
                     story.genre,
                     color = colors.muted,
                     fontSize = 11.sp,
@@ -242,29 +288,65 @@ private fun StoryShelfCard(
 
 /**
  * Full-screen Pocket Cinema Reader:
- * - 0.75× / 1.0× / 1.25× synced sentence playback
- * - Tap-to-gloss word bottom sheets (dictionary.db + SeedContent X-Ray)
- * - Optional English translation toggle for clean immersion
- * - Bottom non-destructive Canto | Mando | Bridge peek lens
+ * - Combined sticky two-row dock (Play All queue + Canto | Mando | Bridge Switchboard, 48dp each)
+ * - Token-guarded PlaybackEndedEvent auto-advancement so manual taps never double-advance Play All
+ * - Tap paragraph = play at selected speed; hold paragraph = 0.75× slow replay
+ * - Tap word = gloss sheet (dictionary.db + SeedContent X-Ray)
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun StoryReaderScreen(
     story: PocketStory,
     state: JadePassUiState,
+    playbackEndedEvents: SharedFlow<PlaybackEndedEvent>,
     onBack: () -> Unit,
     onOpenAa: () -> Unit,
     onWordTap: (String) -> Unit,
-    onPlayAudio: (id: String, text: String, langTag: String, speed: Float) -> Unit,
+    onPlayAudio: (id: String, text: String, langTag: String, speed: Float, clipId: String?) -> Long,
+    onStopAudio: () -> Unit = {},
     onSetPeekLens: (StudyTrack) -> Unit,
     onMarkComplete: (String) -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val haptics = LocalHapticFeedback.current
     val isMandoLens = state.peekLens == StudyTrack.MANDO
     val isBridgeLens = state.peekLens == StudyTrack.BRIDGE
     val isDone = story.storyId in state.completedEpisodeIds
 
+    val mandoLangTag = if (story.lineId == "line_tw") "zh-TW" else "zh-CN"
     var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
     var showEnglish by rememberSaveable { mutableStateOf(true) }
+    var playAllActive by remember(story.storyId) { mutableStateOf(false) }
+    var playAllIndex by remember(story.storyId) { mutableIntStateOf(0) }
+    var activeQueueToken by remember(story.storyId) { mutableLongStateOf(0L) }
+
+    val latestIsMando by rememberUpdatedState(isMandoLens)
+    val latestSpeed by rememberUpdatedState(speed)
+    val latestStory by rememberUpdatedState(story)
+    val latestOnPlayAudio by rememberUpdatedState(onPlayAudio)
+
+    fun playParagraphAt(idx: Int): Long {
+        val para = latestStory.paragraphs[idx]
+        val ttsText = if (latestIsMando) para.mandoTts else para.cantoTts
+        val langTag = if (latestIsMando) mandoLangTag else "zh-HK"
+        val clipId = if (latestIsMando) para.mandoClipId else para.cantoClipId
+        return latestOnPlayAudio(para.paragraphId, ttsText, langTag, latestSpeed, clipId)
+    }
+
+    LaunchedEffect(playbackEndedEvents, story.storyId) {
+        playbackEndedEvents.collect { ev ->
+            if (!playAllActive || ev.token != activeQueueToken) return@collect
+            val nextIdx = playAllIndex + 1
+            if (nextIdx < latestStory.paragraphs.size) {
+                playAllIndex = nextIdx
+                activeQueueToken = playParagraphAt(nextIdx)
+            } else {
+                playAllActive = false
+                playAllIndex = 0
+                activeQueueToken = 0L
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -285,7 +367,11 @@ fun StoryReaderScreen(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable(onClick = onBack)
+                    .clickable {
+                        playAllActive = false
+                        activeQueueToken = 0L
+                        onBack()
+                    }
                     .semantics { contentDescription = "Back" },
                 contentAlignment = Alignment.Center
             ) {
@@ -298,14 +384,19 @@ fun StoryReaderScreen(
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis
                 )
-                Text("${story.level.label} · ${story.setting}", color = colors.muted, fontSize = 11.sp)
+                Text(
+                    if (story.setting.contains(story.cityTag)) "${story.level.label} · ${story.setting}"
+                    else "${story.level.label} · ${story.cityTag} · ${story.setting}",
+                    color = colors.muted,
+                    fontSize = 11.sp
+                )
             }
             // 0.75x / 1.0x / 1.25x speed cycle chip
             Box(
                 modifier = Modifier
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(if (speed != 1.0f) colors.amberSoft else colors.surface)
                     .border(1.dp, if (speed != 1.0f) colors.amber else colors.border, RoundedCornerShape(10.dp))
@@ -354,24 +445,30 @@ fun StoryReaderScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(story.titleZh, color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                Text(
-                    if (showEnglish) "Hide EN" else "Show EN",
-                    color = colors.muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
+                Box(
                     modifier = Modifier
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(colors.surface)
                         .border(1.dp, colors.border, RoundedCornerShape(8.dp))
                         .clickable { showEnglish = !showEnglish }
-                        .padding(horizontal = 12.dp, vertical = 10.dp)
-                )
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (showEnglish) "Hide EN" else "Show EN",
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
 
-            story.paragraphs.forEach { para ->
+            story.paragraphs.forEachIndexed { idx, para ->
                 val groups = if (isMandoLens) para.mandoGroups else para.cantoGroups
                 val ttsText = if (isMandoLens) para.mandoTts else para.cantoTts
-                val langTag = if (isMandoLens) "zh-CN" else "zh-HK"
+                val langTag = if (isMandoLens) mandoLangTag else "zh-HK"
+                val clipId = if (isMandoLens) para.mandoClipId else para.cantoClipId
                 val isPlaying = state.playingId == para.paragraphId
 
                 Column(
@@ -379,7 +476,23 @@ fun StoryReaderScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(20.dp))
                         .background(colors.surface)
-                        .border(1.dp, if (isPlaying) colors.jade else colors.border, RoundedCornerShape(20.dp))
+                        .border(if (isPlaying) 1.5.dp else 1.dp, if (isPlaying) colors.jade else colors.border, RoundedCornerShape(20.dp))
+                        .combinedClickable(
+                            onClickLabel = "Play paragraph",
+                            onLongClickLabel = "Play paragraph slowly",
+                            onLongClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                playAllActive = false
+                                activeQueueToken = 0L
+                                onPlayAudio(para.paragraphId, ttsText, langTag, 0.75f, clipId)
+                            },
+                            onClick = {
+                                playAllActive = false
+                                activeQueueToken = 0L
+                                playAllIndex = idx
+                                onPlayAudio(para.paragraphId, ttsText, langTag, speed, clipId)
+                            }
+                        )
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -395,15 +508,11 @@ fun StoryReaderScreen(
                             fontWeight = FontWeight.Medium
                         )
                         Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { onPlayAudio(para.paragraphId, ttsText, langTag, speed) }
-                                .padding(horizontal = 6.dp, vertical = 3.dp),
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             AudioWaveIcon(isPlaying = isPlaying, color = colors.jade)
-                            Text("Listen", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(if (isPlaying) "Playing" else "Listen", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
 
@@ -419,20 +528,20 @@ fun StoryReaderScreen(
                         HorizontalDivider(color = colors.border)
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        playAllActive = false
+                                        activeQueueToken = 0L
+                                        onPlayAudio("${para.paragraphId}_b", para.mandoTts, mandoLangTag, speed, para.mandoClipId)
+                                    }
+                                    .heightIn(min = 48.dp)
+                                    .padding(vertical = 8.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(para.mandoTts, color = colors.amber, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                                Text(
-                                    "Mando ▸",
-                                    color = colors.amber,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.clickable {
-                                        onPlayAudio("${para.paragraphId}_b", para.mandoTts, "zh-CN", speed)
-                                    }
-                                )
+                                Text(para.mandoTts, color = colors.amber, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                                Text("Mando ▸", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                             }
                             Text(para.bridgeNote, color = colors.muted, fontSize = 12.sp)
                         }
@@ -452,6 +561,8 @@ fun StoryReaderScreen(
                     .background(if (isDone) colors.jadeSoft else colors.jade)
                     .border(1.dp, colors.jade, RoundedCornerShape(16.dp))
                     .clickable {
+                        playAllActive = false
+                        activeQueueToken = 0L
                         onMarkComplete(story.storyId)
                         onBack()
                     }
@@ -468,7 +579,7 @@ fun StoryReaderScreen(
             Spacer(Modifier.height(6.dp))
         }
 
-        // Bottom thumb-zone non-destructive Switchboard
+        // Combined sticky two-row dock: Play All bar + non-destructive Switchboard (48dp each)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -477,6 +588,42 @@ fun StoryReaderScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             HorizontalDivider(color = colors.border)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (playAllActive) colors.jade else colors.surface)
+                    .border(1.dp, if (playAllActive) colors.jade else colors.border, RoundedCornerShape(14.dp))
+                    .clickable {
+                        if (playAllActive) {
+                            playAllActive = false
+                            activeQueueToken = 0L
+                            onStopAudio()
+                        } else if (story.paragraphs.isNotEmpty()) {
+                            playAllActive = true
+                            playAllIndex = 0
+                            activeQueueToken = playParagraphAt(0)
+                        }
+                    }
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 14.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AudioWaveIcon(
+                    isPlaying = playAllActive,
+                    color = if (playAllActive) colors.inkOnAccent else colors.jade
+                )
+                Spacer(Modifier.size(8.dp))
+                Text(
+                    if (playAllActive) "Stop · Playing ${playAllIndex + 1} of ${story.paragraphs.size}"
+                    else "Play All (${story.paragraphs.size} lines · ${if (speed == 1.0f) "1.0×" else "${speed}×"})",
+                    color = if (playAllActive) colors.inkOnAccent else colors.text,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -494,8 +641,12 @@ fun StoryReaderScreen(
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (active) activeColor else Color.Transparent)
-                            .clickable { onSetPeekLens(lens) }
-                            .heightIn(min = 40.dp),
+                            .clickable {
+                                playAllActive = false
+                                activeQueueToken = 0L
+                                onSetPeekLens(lens)
+                            }
+                            .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(

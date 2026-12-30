@@ -67,6 +67,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.jadepass.data.ContentRegistry
 import app.jadepass.data.SeedContent
 import app.jadepass.data.StoryContent
 import app.jadepass.ui.components.AaReadingSettingsSheet
@@ -121,7 +122,7 @@ class MainActivity : ComponentActivity() {
 private fun JadePassApp(vm: JadePassViewModel) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var route by rememberSaveable { mutableStateOf(Route.ONBOARD_PICK) }
-    var activeStoryId by rememberSaveable { mutableStateOf(StoryContent.stories.first().storyId) }
+    var activeStoryId by rememberSaveable { mutableStateOf(ContentRegistry.activeStories.first().storyId) }
     var initialRouteResolved by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -237,8 +238,17 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
                     onOpenAa = { vm.setAaSheetOpen(true) },
                     onWordTap = { uid -> vm.openWordSheet(uid) },
-                    onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
-                    onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
+                    onPlayAudio = { id, text, lang, clipId, speakerId ->
+                        vm.playSpeech(id, text, lang, clipId = clipId, speakerId = speakerId)
+                    },
+                    onPlaySlow = { id, text, lang, clipId, speakerId ->
+                        vm.playSpeech(id, text, lang, speedOverride = 0.75f, clipId = clipId, speakerId = speakerId)
+                    },
+                    onMaybeAutoPlayIncomingTurn = { turnKey, id, text, lang, clipId, speakerId ->
+                        vm.maybeAutoPlayIncomingTurn(turnKey, id, text, lang, clipId, speakerId)
+                    },
+                    onDictLongPress = { vm.markDictLongPressUsed() },
+                    onSlowLongPress = { vm.markSlowLongPressUsed() },
                     onChooseReply = { id -> vm.chooseChatReply(id) },
                     onResetChat = { vm.resetChat() },
                     onSetPeekLens = { lens -> vm.setPeekLens(lens) },
@@ -253,20 +263,22 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     }
                 )
                 Route.READER -> {
-                    val story = StoryContent.stories.firstOrNull { it.storyId == activeStoryId }
-                        ?: StoryContent.stories.first()
+                    val story = ContentRegistry.activeStories.firstOrNull { it.storyId == activeStoryId }
+                        ?: ContentRegistry.activeStories.first()
                     StoryReaderScreen(
                         story = story,
                         state = state,
+                        playbackEndedEvents = vm.playbackEndedEvents,
                         onBack = {
                             vm.stopAudio()
                             route = Route.CINEMA
                         },
                         onOpenAa = { vm.setAaSheetOpen(true) },
                         onWordTap = { uid -> vm.openWordSheet(uid) },
-                        onPlayAudio = { id, text, lang, spd ->
-                            vm.playSpeech(id, text, lang, speedOverride = spd)
+                        onPlayAudio = { id, text, lang, spd, clipId ->
+                            vm.playSpeech(id, text, lang, speedOverride = spd, clipId = clipId)
                         },
+                        onStopAudio = { vm.stopAudio() },
                         onSetPeekLens = { lens -> vm.setPeekLens(lens) },
                         onMarkComplete = { sid -> vm.markStoryDone(sid) }
                     )
@@ -348,6 +360,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                                     vm.openEpisode(episodeId)
                                     route = Route.LESSON
                                 },
+                                onSelectLine = { lineId -> vm.selectCityLine(lineId) },
                                 onLockedTap = { msg -> vm.showToast(msg) }
                             )
                             Route.CINEMA -> PocketCinemaShelfScreen(
@@ -375,11 +388,13 @@ private fun JadePassApp(vm: JadePassViewModel) {
                                 state = state,
                                 onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
                                 onOpenAa = { vm.setAaSheetOpen(true) },
-                                onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
-                                onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
+                                onPlayAudio = { id, text, lang, clipId -> vm.playSpeech(id, text, lang, clipId = clipId) },
+                                onPlaySlow = { id, text, lang, clipId -> vm.playSpeech(id, text, lang, speedOverride = 0.75f, clipId = clipId) },
                                 onFlip = { vm.flipReviewCard() },
                                 onToggleBridge = { vm.toggleReviewBridgePeek() },
                                 onGrade = { rating -> vm.gradeReviewCard(rating) },
+                                onSetLineFilter = { lineId -> vm.setReviewLineFilter(lineId) },
+                                onGrantExtraNewCards = { n -> vm.grantExtraNewCards(n) },
                                 onStartPracticeAhead = { vm.startPracticeAhead() },
                                 onReset = { vm.resetReviewSession() },
                                 onBackHome = { route = Route.HOME }
@@ -388,8 +403,8 @@ private fun JadePassApp(vm: JadePassViewModel) {
                                 state = state,
                                 onPageChanged = { idx -> vm.setShareIndex(idx) },
                                 onSetCardDark = { dark -> vm.setShareDark(dark) },
-                                onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
-                                onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
+                                onPlayAudio = { id, text, lang, clipId -> vm.playSpeech(id, text, lang, clipId = clipId) },
+                                onPlaySlow = { id, text, lang, clipId -> vm.playSpeech(id, text, lang, speedOverride = 0.75f, clipId = clipId) },
                                 onExportBitmap = { bmp -> vm.exportShareCard(bmp) }
                             )
                             else -> Unit
@@ -437,6 +452,8 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     stamps = state.stamps(),
                     savedCount = state.savedWordUids.size,
                     dictMeta = state.dictMeta,
+                    clipCount = state.totalClipCount,
+                    completedEpisodeIds = state.completedEpisodeIds,
                     onOpenCompanion = {
                         vm.stopAudio()
                         vm.setPassSheetOpen(false)

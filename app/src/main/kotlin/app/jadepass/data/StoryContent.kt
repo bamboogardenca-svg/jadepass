@@ -171,14 +171,14 @@ object StoryContent {
                     ),
                     cantoTts = "條船過海嗰陣，收到兩個訊息。",
                     mandoGroups = listOf(
-                        WordGroup(syllables = listOf(RubySyllable("這", "這", "这", "zhè", "zhè", AcousticTone.FALL), RubySyllable("艘", citationReading = "sōu", tone = AcousticTone.HIGH), RubySyllable("船", citationReading = "chuán", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("這", "這", "这", "zhè", "zhè", AcousticTone.FALL), RubySyllable("班", citationReading = "bān", tone = AcousticTone.HIGH), RubySyllable("船", citationReading = "chuán", tone = AcousticTone.RISE))),
                         WordGroup(syllables = listOf(RubySyllable("過", "過", "过", "guò", "guò", AcousticTone.FALL), RubySyllable("海", citationReading = "hǎi", tone = AcousticTone.LOW), RubySyllable("時", "時", "时", "shí", "shí", AcousticTone.RISE)), trailingPunctuation = "，"),
                         WordGroup(syllables = listOf(RubySyllable("收", citationReading = "shōu", tone = AcousticTone.HIGH), RubySyllable("到", citationReading = "dào", tone = AcousticTone.FALL))),
                         WordGroup(syllables = listOf(RubySyllable("兩", "兩", "两", "liǎng", "liǎng", AcousticTone.LOW), RubySyllable("條", "條", "条", "tiáo", "tiáo", AcousticTone.RISE), RubySyllable("消", citationReading = "xiāo", tone = AcousticTone.HIGH), RubySyllable("息", citationReading = "xī", surfaceReading = "xi", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "。")
                     ),
-                    mandoTts = "这艘船过海时，收到两条消息。",
+                    mandoTts = "这班船过海时，收到两条消息。",
                     english = "As the ferry crossed the harbour, two messages arrived.",
-                    bridgeNote = "嗰陣 (go2 zan6) ↔ ...时 · 條船 ↔ 这艘船 · 訊息 ↔ 消息"
+                    bridgeNote = "嗰陣 (go2 zan6) ↔ ...时 · 條船 ↔ 这班船 · 訊息 ↔ 消息"
                 ),
                 StoryParagraph(
                     paragraphId = "lf_2",

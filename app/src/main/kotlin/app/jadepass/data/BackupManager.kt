@@ -36,6 +36,16 @@ object BackupManager {
                 put("exportedAtUtcMillis", System.currentTimeMillis())
                 put("primaryTrack", prefs.primaryTrack.name)
                 put("hasOnboarded", prefs.hasOnboarded)
+                put("companionName", prefs.companionName)
+                put("equippedAccessoryId", prefs.equippedAccessoryId)
+                put("equippedSkinId", prefs.equippedSkinId)
+                put("hideRankings", prefs.hideRankings)
+                put("activeLineId", prefs.activeLineId)
+                put("hasUsedDictLongPress", prefs.hasUsedDictLongPress)
+                put("hasUsedSlowLongPress", prefs.hasUsedSlowLongPress)
+                put("newCardQuotaDate", prefs.newCardQuotaDate)
+                put("newCardsStudiedToday", prefs.newCardsStudiedToday)
+                put("extraNewCardsGranted", prefs.extraNewCardsGranted)
                 put("display", JSONObject().apply {
                     put("themeMode", prefs.display.themeMode.name)
                     put("rubyMode", prefs.display.rubyMode.name)
@@ -43,6 +53,7 @@ object BackupManager {
                     put("script", prefs.display.script.name)
                     put("slowAudio", prefs.display.slowAudio)
                     put("quietMode", prefs.display.quietMode)
+                    put("autoPlayAudio", prefs.display.autoPlayAudio)
                 })
                 put("fsrsCards", JSONArray().apply {
                     cards.forEach { c ->
@@ -200,6 +211,21 @@ object BackupManager {
             if (root.optBoolean("hasOnboarded", false)) {
                 prefsStore.setHasOnboarded(true)
             }
+            root.optString("companionName", "").takeIf { it.isNotBlank() }?.let { prefsStore.setCompanion(it) }
+            root.optString("equippedAccessoryId", "").takeIf { it.isNotBlank() }?.let { prefsStore.setAccessoryId(it) }
+            root.optString("equippedSkinId", "").takeIf { it.isNotBlank() }?.let { prefsStore.setSkinId(it) }
+            if (root.has("hideRankings")) prefsStore.setHideRankings(root.optBoolean("hideRankings", false))
+            root.optString("activeLineId", "").takeIf { it.isNotBlank() }?.let { prefsStore.setActiveLineId(it) }
+            if (root.optBoolean("hasUsedDictLongPress", false)) prefsStore.markDictLongPressUsed()
+            if (root.optBoolean("hasUsedSlowLongPress", false)) prefsStore.markSlowLongPressUsed()
+            val quotaDate = root.optString("newCardQuotaDate", "")
+            if (quotaDate.isNotBlank()) {
+                prefsStore.setNewCardQuota(
+                    dateIso = quotaDate,
+                    studiedToday = root.optInt("newCardsStudiedToday", 0),
+                    extraGranted = root.optInt("extraNewCardsGranted", 0)
+                )
+            }
             val displayObj = root.optJSONObject("display")
             if (displayObj != null) {
                 prefsStore.updateDisplay { current ->
@@ -209,7 +235,8 @@ object BackupManager {
                         toneMode = runCatching { ToneDisplayMode.valueOf(displayObj.optString("toneMode", "")) }.getOrDefault(current.toneMode),
                         script = runCatching { ScriptProfile.valueOf(displayObj.optString("script", "")) }.getOrDefault(current.script),
                         slowAudio = displayObj.optBoolean("slowAudio", current.slowAudio),
-                        quietMode = displayObj.optBoolean("quietMode", current.quietMode)
+                        quietMode = displayObj.optBoolean("quietMode", current.quietMode),
+                        autoPlayAudio = displayObj.optBoolean("autoPlayAudio", current.autoPlayAudio)
                     )
                 }
             }

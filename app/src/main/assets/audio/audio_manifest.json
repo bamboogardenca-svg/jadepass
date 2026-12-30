@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "format": "ogg/opus mono 24-32kbps -16 LUFS",
+  "format": "ogg/opus mono 48 kHz 48 kbps VBR, speaker-level ITU-R BS.1770 -16 to -18 LUFS / -1 dBTP cap",
   "assets_dir": "app/src/main/assets/audio",
   "clips": [
     {"id": "ep01_tea_yue", "file": "yue_ep01_tea.ogg", "lang": "zh-HK", "text": "凍檸茶，唔該"},

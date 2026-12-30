@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.jadepass.data.ContentRegistry
 import app.jadepass.data.StoryContent
 import app.jadepass.data.StudyTrack
 import app.jadepass.social.CompanionType
@@ -75,10 +76,10 @@ fun CompanionPassScreen(
     val colors = LocalJadePassColors.current
     val socialRepo = remember { LocalOnlySocialBoardRepository() }
 
-    val episodesDone = listOf("ep_01", "ep_02", "ep_03", "ep_04", "ep_05").count {
+    val episodesDone = ContentRegistry.activeEpisodeIds.count {
         (it == "ep_01" && state.hasOnboarded) || it in state.completedEpisodeIds
     }
-    val storiesDone = StoryContent.stories.count { it.storyId in state.completedEpisodeIds }
+    val storiesDone = ContentRegistry.activeStories.count { it.storyId in state.completedEpisodeIds }
     val goodReviewsToday = (state.reviewCounts[FsrsRating.GOOD] ?: 0) + (state.reviewCounts[FsrsRating.EASY] ?: 0)
     val snapshot = MasterySnapshot(
         completedEpisodes = episodesDone,

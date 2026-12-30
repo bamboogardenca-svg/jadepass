@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "excluded_sources": [
+    "words.hk",
+    "espeak-ng",
+    "edge-tts",
+    "seed-tts",
+    "fish-audio-s2-open-weights"
+  ],
+  "allowed_plan_b_engines": [
+    "openbmb/VoxCPM2",
+    "azure-neural-tts",
+    "fish-audio-paid-api",
+    "consented-human-recording"
+  ],
+  "stage_direction_patterns": [
+    "\\([^)]{1,30}(?:laugh|sigh|whisper|pause|smile|tone|voice|笑|叹|停顿)[^)]{0,20}\\)",
+    "\\[[^\\]]+\\]",
+    "<[^>]+>"
+  ],
+  "require_normalize_false_when_pinyin_braces": true,
+  "exact_synth_overrides": [
+    {
+      "pattern": "八一二四",
+      "required_replacement": "{ba1}{yao1}{er4}{si4}",
+      "required_normalize": false,
+      "note": "Room/phone number 1 must be spoken yāo in Beijing Mandarin lesson ep_12."
+    }
+  ],
+  "tw_reading_overrides": [
+    { "term": "垃圾", "override": "{le4}{se4}", "note": "Taiwan Guoyu lèsè (not Mainland lājī)" },
+    { "term": "法國", "override": "{fa4}{guo2}", "note": "Taiwan Guoyu fàguó (not Mainland fǎguó)" },
+    { "term": "法国", "override": "{fa4}{guo2}", "note": "Taiwan Guoyu fàguó (not Mainland fǎguó)" },
+    { "term": "星期", "override": "{xing1}{qi2}", "note": "Taiwan Guoyu xīngqí (not Mainland xīngqī)" },
+    { "term": "微糖", "override": "{wei2}{tang2}", "note": "Taiwan Guoyu wéitáng (not Mainland wēitáng)" },
+    { "term": "載具", "override": "{zai4}{ju4}", "note": "Guard against zǎi on Taiwan e-receipt carrier" },
+    { "term": "载具", "override": "{zai4}{ju4}", "note": "Guard against zǎi on Taiwan e-receipt carrier" }
+  ],
+  "slang_expansions": [
+    { "term": "666", "replacement": "六六六", "note": "Speak as digits, not six hundred sixty-six" },
+    { "term": "886", "replacement": "八八六", "note": "Internet slang bye-bye" },
+    { "term": "88", "replacement": "八八", "note": "Internet slang bye-bye (avoid reading bashiba)" },
+    { "term": "1%", "replacement": "百分之一", "note": "Avoid normalize ambiguity" },
+    { "term": "yyds", "warn_only": true, "note": "Smoke-test English letter pronunciation or replace with 永远的神 / 歪歪滴艾斯" }
+  ],
+  "cantonese_homograph_warnings": [
+    { "term": "正", "note": "Verify zeng3 (awesome) vs zing3 (correct/proper)." },
+    { "term": "平", "note": "Verify peng4 (cheap) vs ping4 (flat/peaceful)." },
+    { "term": "廟街", "note": "Add comma pause immediately before 廟街 (miu6 gaai1)." },
+    { "term": "搭檯", "note": "Verify colloquial changed tone toi2 (not toi4)." },
+    { "term": "一碟", "note": "Clause-final carrier then slice dip2." }
+  ]
+}

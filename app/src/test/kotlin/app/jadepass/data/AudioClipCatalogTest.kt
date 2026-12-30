@@ -37,4 +37,31 @@ class AudioClipCatalogTest {
         assertNull(catalog.resolveAssetPath("zh-HK", "bad"))
         assertNull(catalog.resolveAssetPath("zh-HK", "wrongext"))
     }
+
+    @Test
+    fun separatesTaiwanMandarinBucketAndRespectsThreeTierPrecedence() {
+        val entries = listOf(
+            AudioClipEntry(clipId = "legacy_hello", langTag = "zh-CN", text = "你好", fileName = "cn_legacy.ogg"),
+            AudioClipEntry(clipId = "bj_hello", langTag = "zh-CN", text = "你好", fileName = "bj_host.ogg", speakerId = "B1_auntie_zhang"),
+            AudioClipEntry(clipId = "tw_hello", langTag = "zh-TW", text = "你好", fileName = "tw_host.ogg", speakerId = "T1_xiao_lin"),
+            AudioClipEntry(clipId = "tw_override", langTag = "zh-TW", text = "土豆", fileName = "tw_tudou.ogg", speakerId = "T1_xiao_lin"),
+            AudioClipEntry(clipId = "cn_tudou", langTag = "zh-CN", text = "土豆", fileName = "cn_tudou.ogg", speakerId = "B1_auntie_zhang")
+        )
+        val files = setOf("cn_legacy.ogg", "bj_host.ogg", "tw_host.ogg", "tw_tudou.ogg", "cn_tudou.ogg")
+        val catalog = AudioClipCatalog(entries, files)
+
+        // Bucket classification checks
+        assertEquals("yue", AudioLocale.strictBucket("zh-HK"))
+        assertEquals("cmn-tw", AudioLocale.strictBucket("zh-TW"))
+        assertEquals("cmn-tw", AudioLocale.strictBucket("zh-Hant-TW"))
+        assertEquals("cmn", AudioLocale.strictBucket("zh-CN"))
+
+        // Tier 1: exact clipId beats speakerId & legacy text
+        assertEquals("audio/tw_tudou.ogg", catalog.resolveAssetPath("zh-CN", "土豆", clipId = "tw_override"))
+        // Tier 2: (bucket, speakerId, text) prevents regional host collision
+        assertEquals("audio/bj_host.ogg", catalog.resolveAssetPath("zh-CN", "你好", speakerId = "B1_auntie_zhang"))
+        assertEquals("audio/tw_host.ogg", catalog.resolveAssetPath("zh-TW", "你好", speakerId = "T1_xiao_lin"))
+        // Tier 3: legacy (bucket, text) fallback
+        assertEquals("audio/cn_legacy.ogg", catalog.resolveAssetPath("zh-CN", "你好"))
+    }
 }

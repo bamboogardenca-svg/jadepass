@@ -3,6 +3,7 @@ package app.jadepass.data
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -17,7 +18,13 @@ data class StoredPrefs(
     val companionName: String = "TRAM_CAT",
     val equippedAccessoryId: String = "acc_tea",
     val equippedSkinId: String = "skin_jade",
-    val hideRankings: Boolean = false
+    val hideRankings: Boolean = false,
+    val activeLineId: String = "line_hk",
+    val hasUsedDictLongPress: Boolean = false,
+    val hasUsedSlowLongPress: Boolean = false,
+    val newCardQuotaDate: String = "",
+    val newCardsStudiedToday: Int = 0,
+    val extraNewCardsGranted: Int = 0
 )
 
 class PrefsStore(private val context: Context) {
@@ -29,11 +36,18 @@ class PrefsStore(private val context: Context) {
         val SCRIPT_PROFILE = stringPreferencesKey("script_profile")
         val SLOW_AUDIO = booleanPreferencesKey("slow_audio")
         val QUIET_MODE = booleanPreferencesKey("quiet_mode")
+        val AUTO_PLAY_AUDIO = booleanPreferencesKey("auto_play_audio")
         val HAS_ONBOARDED = booleanPreferencesKey("has_onboarded")
         val COMPANION_NAME = stringPreferencesKey("companion_name")
         val ACCESSORY_ID = stringPreferencesKey("equipped_accessory_id")
         val SKIN_ID = stringPreferencesKey("equipped_skin_id")
         val HIDE_RANKINGS = booleanPreferencesKey("hide_rankings")
+        val ACTIVE_LINE_ID = stringPreferencesKey("active_line_id")
+        val USED_DICT_LONG_PRESS = booleanPreferencesKey("used_dict_long_press")
+        val USED_SLOW_LONG_PRESS = booleanPreferencesKey("used_slow_long_press")
+        val NEW_CARD_QUOTA_DATE = stringPreferencesKey("new_card_quota_date")
+        val NEW_CARDS_STUDIED_TODAY = intPreferencesKey("new_cards_studied_today")
+        val EXTRA_NEW_CARDS_GRANTED = intPreferencesKey("extra_new_cards_granted")
     }
 
     val prefsFlow: Flow<StoredPrefs> = context.jadePassPrefs.data.map { p ->
@@ -45,13 +59,20 @@ class PrefsStore(private val context: Context) {
                 toneMode = runCatching { ToneDisplayMode.valueOf(p[Keys.TONE_MODE] ?: "") }.getOrDefault(ToneDisplayMode.OFF),
                 script = runCatching { ScriptProfile.valueOf(p[Keys.SCRIPT_PROFILE] ?: "") }.getOrDefault(ScriptProfile.HK_TRAD),
                 slowAudio = p[Keys.SLOW_AUDIO] ?: false,
-                quietMode = p[Keys.QUIET_MODE] ?: false
+                quietMode = p[Keys.QUIET_MODE] ?: false,
+                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true
             ),
             hasOnboarded = p[Keys.HAS_ONBOARDED] ?: false,
             companionName = p[Keys.COMPANION_NAME] ?: "TRAM_CAT",
             equippedAccessoryId = p[Keys.ACCESSORY_ID] ?: "acc_tea",
             equippedSkinId = p[Keys.SKIN_ID] ?: "skin_jade",
-            hideRankings = p[Keys.HIDE_RANKINGS] ?: false
+            hideRankings = p[Keys.HIDE_RANKINGS] ?: false,
+            activeLineId = p[Keys.ACTIVE_LINE_ID] ?: "line_hk",
+            hasUsedDictLongPress = p[Keys.USED_DICT_LONG_PRESS] ?: false,
+            hasUsedSlowLongPress = p[Keys.USED_SLOW_LONG_PRESS] ?: false,
+            newCardQuotaDate = p[Keys.NEW_CARD_QUOTA_DATE] ?: "",
+            newCardsStudiedToday = p[Keys.NEW_CARDS_STUDIED_TODAY] ?: 0,
+            extraNewCardsGranted = p[Keys.EXTRA_NEW_CARDS_GRANTED] ?: 0
         )
     }
 
@@ -82,6 +103,26 @@ class PrefsStore(private val context: Context) {
         context.jadePassPrefs.edit { it[Keys.HIDE_RANKINGS] = hidden }
     }
 
+    suspend fun setActiveLineId(lineId: String) {
+        context.jadePassPrefs.edit { it[Keys.ACTIVE_LINE_ID] = lineId }
+    }
+
+    suspend fun markDictLongPressUsed() {
+        context.jadePassPrefs.edit { it[Keys.USED_DICT_LONG_PRESS] = true }
+    }
+
+    suspend fun markSlowLongPressUsed() {
+        context.jadePassPrefs.edit { it[Keys.USED_SLOW_LONG_PRESS] = true }
+    }
+
+    suspend fun setNewCardQuota(dateIso: String, studiedToday: Int, extraGranted: Int) {
+        context.jadePassPrefs.edit {
+            it[Keys.NEW_CARD_QUOTA_DATE] = dateIso
+            it[Keys.NEW_CARDS_STUDIED_TODAY] = studiedToday.coerceAtLeast(0)
+            it[Keys.EXTRA_NEW_CARDS_GRANTED] = extraGranted.coerceAtLeast(0)
+        }
+    }
+
     suspend fun updateDisplay(transform: (DisplaySettings) -> DisplaySettings) {
         context.jadePassPrefs.edit { p ->
             val current = DisplaySettings(
@@ -90,7 +131,8 @@ class PrefsStore(private val context: Context) {
                 toneMode = runCatching { ToneDisplayMode.valueOf(p[Keys.TONE_MODE] ?: "") }.getOrDefault(ToneDisplayMode.OFF),
                 script = runCatching { ScriptProfile.valueOf(p[Keys.SCRIPT_PROFILE] ?: "") }.getOrDefault(ScriptProfile.HK_TRAD),
                 slowAudio = p[Keys.SLOW_AUDIO] ?: false,
-                quietMode = p[Keys.QUIET_MODE] ?: false
+                quietMode = p[Keys.QUIET_MODE] ?: false,
+                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true
             )
             val next = transform(current)
             p[Keys.THEME_MODE] = next.themeMode.name
@@ -99,6 +141,7 @@ class PrefsStore(private val context: Context) {
             p[Keys.SCRIPT_PROFILE] = next.script.name
             p[Keys.SLOW_AUDIO] = next.slowAudio
             p[Keys.QUIET_MODE] = next.quietMode
+            p[Keys.AUTO_PLAY_AUDIO] = next.autoPlayAudio
         }
     }
 }

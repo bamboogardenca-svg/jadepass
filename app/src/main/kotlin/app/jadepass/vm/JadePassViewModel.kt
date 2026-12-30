@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import app.jadepass.data.AudioPlayer
 import app.jadepass.data.BackupManager
 import app.jadepass.data.ChatHistoryItem
+import app.jadepass.data.ContentRegistry
 import app.jadepass.data.DictFilter
 import app.jadepass.data.DictSearchEntry
 import app.jadepass.data.DictionaryMeta
@@ -16,6 +17,7 @@ import app.jadepass.data.DisplaySettings
 import app.jadepass.data.FsrsCardEntity
 import app.jadepass.data.LessonProgressEntity
 import app.jadepass.data.PassportStamp
+import app.jadepass.data.PlaybackEndedEvent
 import app.jadepass.data.PrefsStore
 import app.jadepass.data.ReviewCardItem
 import app.jadepass.data.ReviewLogEntity
@@ -25,6 +27,8 @@ import app.jadepass.data.ShareCardExporter
 import app.jadepass.data.StudyTrack
 import app.jadepass.data.UserDatabase
 import app.jadepass.data.WordEntry
+import kotlinx.coroutines.flow.SharedFlow
+import java.time.LocalDate
 import app.jadepass.social.CompanionType
 import app.jadepass.social.CosmeticSlot
 import app.jadepass.social.MasteryIncentives
@@ -85,9 +89,19 @@ data class JadePassUiState(
     val equippedAccessoryId: String = "acc_tea",
     val equippedSkinId: String = "skin_jade",
     val hideRankings: Boolean = false,
+    // Multi-line & persistent UX state
+    val activeLineId: String = "line_hk",
+    val hasUsedDictLongPress: Boolean = false,
+    val hasUsedSlowLongPress: Boolean = false,
+    val newCardQuotaDate: String = "",
+    val newCardsStudiedToday: Int = 0,
+    val extraNewCardsGranted: Int = 0,
+    val newCardsWaitingToday: Int = 0,
+    val reviewLineFilter: String? = null,
     // FSRS-6 due-aware review session
-    val dueCardKeys: List<String> = SeedContent.reviewCards.map { it.cardKey },
-    val sessionCardKeys: List<String> = SeedContent.reviewCards.map { it.cardKey },
+    val dueCardKeys: List<String> = emptyList(),
+    val sessionCardKeys: List<String> = emptyList(),
+    val unlockedReviewCount: Int = SeedContent.reviewCards.size,
     val practiceAhead: Boolean = false,
     val reviewIndex: Int = 0,
     val reviewFlipped: Boolean = false,
@@ -101,6 +115,7 @@ data class JadePassUiState(
     val shareDarkOverride: Boolean? = null,
     // Audio & toast
     val playingId: String? = null,
+    val totalClipCount: Int = 0,
     val toastMessage: String? = null
 ) {
     val ep2Completed: Boolean
@@ -109,20 +124,11 @@ data class JadePassUiState(
     val soundLabCompleted: Boolean
         get() = "l0_sound_lab" in completedEpisodeIds
 
-    fun sessionCards(): List<ReviewCardItem> {
-        val byKey = SeedContent.reviewCards.associateBy { it.cardKey }
-        return sessionCardKeys.mapNotNull { byKey[it] }
-    }
+    fun sessionCards(): List<ReviewCardItem> =
+        sessionCardKeys.mapNotNull { ContentRegistry.allReviewCardsByKey[it] }
 
-    fun stamps(): List<PassportStamp> = SeedContent.allStamps.map { (episodeId, meta) ->
-        PassportStamp(
-            stampId = "stamp_$episodeId",
-            episodeId = episodeId,
-            label = meta.first,
-            zhGlyph = meta.second,
-            unlocked = (episodeId == "ep_01" && hasOnboarded) || episodeId in completedEpisodeIds
-        )
-    }
+    fun stamps(): List<PassportStamp> =
+        ContentRegistry.groupedStamps(completedEpisodeIds).flatMap { it.second }
 }
 
 class JadePassViewModel(app: Application) : AndroidViewModel(app) {
@@ -132,18 +138,22 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     private val dictionaryRepo = DictionaryRepository(app)
     private val scheduler = FsrsScheduler()
     val audioPlayer = AudioPlayer(app)
+    val playbackEndedEvents: SharedFlow<PlaybackEndedEvent> = audioPlayer.endedEvents
 
+    private val DAILY_NEW_CARD_BASE_CAP = 8
     private var cachedCardEntities: Map<String, FsrsCardEntity> = emptyMap()
     private var cardsLoaded = false
     private var initialSessionBuilt = false
     private var isGrading = false
+    private var lastAutoPlayedTurnKey: String? = null
 
     private var searchJob: Job? = null
     private var chatTypingJob: Job? = null
+    private var autoPlayJob: Job? = null
     private var wordLookupJob: Job? = null
     private var previewJob: Job? = null
 
-    private val _uiState = MutableStateFlow(JadePassUiState())
+    private val _uiState = MutableStateFlow(JadePassUiState(totalClipCount = audioPlayer.clipCount))
     val uiState: StateFlow<JadePassUiState> = _uiState.asStateFlow()
 
     init {
@@ -167,7 +177,13 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                         selectedCompanion = companion,
                         equippedAccessoryId = stored.equippedAccessoryId,
                         equippedSkinId = stored.equippedSkinId,
-                        hideRankings = stored.hideRankings
+                        hideRankings = stored.hideRankings,
+                        activeLineId = stored.activeLineId,
+                        hasUsedDictLongPress = stored.hasUsedDictLongPress,
+                        hasUsedSlowLongPress = stored.hasUsedSlowLongPress,
+                        newCardQuotaDate = stored.newCardQuotaDate,
+                        newCardsStudiedToday = stored.newCardsStudiedToday,
+                        extraNewCardsGranted = stored.extraNewCardsGranted
                     )
                 }
                 if (cardsLoaded && (!initialSessionBuilt || trackChanged)) {
@@ -191,6 +207,9 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                         completedEpisodeIds = doneIds,
                         toneDuelPasses = duelPasses
                     )
+                }
+                if (cardsLoaded) {
+                    recomputeDueQueue(resetSession = false)
                 }
             }
         }
@@ -224,25 +243,52 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun trackId(track: StudyTrack): String = if (track == StudyTrack.MANDO) "cmn" else "yue"
 
-    private fun computeDueKeys(track: StudyTrack, nowUtcMillis: Long): List<String> {
+    private fun todayIso(): String = LocalDate.now().toString()
+
+    private fun remainingNewBudget(state: JadePassUiState): Int {
+        val today = todayIso()
+        val used = if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0
+        val extra = if (state.newCardQuotaDate == today) state.extraNewCardsGranted else 0
+        return (DAILY_NEW_CARD_BASE_CAP + extra - used).coerceAtLeast(0)
+    }
+
+    private fun computeDueKeys(track: StudyTrack, nowUtcMillis: Long, lineFilter: String? = null): Triple<List<String>, Int, Int> {
+        val state = _uiState.value
         val tid = trackId(track)
-        return SeedContent.reviewCards
-            .filter { card ->
-                val entity = cachedCardEntities["${card.cardKey}_$tid"]
-                entity == null || entity.dueUtcMillis <= nowUtcMillis
+        val studiedAnyTrack = cachedCardEntities.keys.map { it.substringBeforeLast("_") }.toSet()
+        val unlocked = ContentRegistry.unlockedReviewCards(
+            completedEpisodeIds = state.completedEpisodeIds,
+            hasOnboarded = state.hasOnboarded,
+            alreadyStudiedKeys = studiedAnyTrack
+        ).filter { lineFilter == null || it.lineId == lineFilter }
+
+        val dueReviews = mutableListOf<String>()
+        val dueNew = mutableListOf<String>()
+        unlocked.forEach { card ->
+            val entity = cachedCardEntities["${card.cardKey}_$tid"]
+            if (entity == null) {
+                dueNew.add(card.cardKey)
+            } else if (entity.dueUtcMillis <= nowUtcMillis) {
+                dueReviews.add(card.cardKey)
             }
-            .map { it.cardKey }
+        }
+        val cap = remainingNewBudget(state)
+        val includedNew = dueNew.take(cap)
+        val waiting = (dueNew.size - includedNew.size).coerceAtLeast(0)
+        return Triple(dueReviews + includedNew, waiting, unlocked.size)
     }
 
     private fun recomputeDueQueue(resetSession: Boolean) {
         val state = _uiState.value
         val now = System.currentTimeMillis()
-        val dueKeys = computeDueKeys(state.primaryTrack, now)
+        val (dueKeys, waiting, unlockedCount) = computeDueKeys(state.primaryTrack, now, state.reviewLineFilter)
         _uiState.update { current ->
             if (resetSession) {
                 current.copy(
                     dueCardKeys = dueKeys,
                     sessionCardKeys = dueKeys,
+                    newCardsWaitingToday = waiting,
+                    unlockedReviewCount = unlockedCount,
                     practiceAhead = false,
                     reviewIndex = 0,
                     reviewFlipped = false,
@@ -252,17 +298,63 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                     lastUndo = null
                 )
             } else {
-                current.copy(dueCardKeys = dueKeys)
+                current.copy(
+                    dueCardKeys = dueKeys,
+                    newCardsWaitingToday = waiting,
+                    unlockedReviewCount = unlockedCount
+                )
             }
         }
+    }
+
+    fun selectCityLine(lineId: String) {
+        val line = ContentRegistry.lineById(lineId)
+        viewModelScope.launch { prefsStore.setActiveLineId(line.lineId) }
+        _uiState.update { it.copy(activeLineId = line.lineId, peekLens = line.defaultLens) }
+    }
+
+    fun setReviewLineFilter(lineId: String?) {
+        _uiState.update { it.copy(reviewLineFilter = lineId) }
+        recomputeDueQueue(resetSession = true)
+        refreshCurrentReviewPreview()
+    }
+
+    fun grantExtraNewCards(count: Int = 5) {
+        val today = todayIso()
+        val state = _uiState.value
+        val used = if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0
+        val extra = (if (state.newCardQuotaDate == today) state.extraNewCardsGranted else 0) + count
+        viewModelScope.launch { prefsStore.setNewCardQuota(today, used, extra) }
+        _uiState.update {
+            it.copy(
+                newCardQuotaDate = today,
+                newCardsStudiedToday = used,
+                extraNewCardsGranted = extra
+            )
+        }
+        recomputeDueQueue(resetSession = true)
+        refreshCurrentReviewPreview()
+    }
+
+    fun markDictLongPressUsed() {
+        if (_uiState.value.hasUsedDictLongPress) return
+        viewModelScope.launch { prefsStore.markDictLongPressUsed() }
+        _uiState.update { it.copy(hasUsedDictLongPress = true) }
+    }
+
+    fun markSlowLongPressUsed() {
+        if (_uiState.value.hasUsedSlowLongPress) return
+        viewModelScope.launch { prefsStore.markSlowLongPressUsed() }
+        _uiState.update { it.copy(hasUsedSlowLongPress = true) }
     }
 
     fun selectPrimaryTrack(track: StudyTrack) {
         val current = _uiState.value
         if (current.hasOnboarded && track == current.primaryTrack) return
         chatTypingJob?.cancel()
+        autoPlayJob?.cancel()
         viewModelScope.launch { prefsStore.setPrimaryTrack(track) }
-        val dueKeys = computeDueKeys(track, System.currentTimeMillis())
+        val (dueKeys, waiting, unlockedCount) = computeDueKeys(track, System.currentTimeMillis(), current.reviewLineFilter)
         _uiState.update {
             it.copy(
                 primaryTrack = track,
@@ -275,6 +367,8 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                 chatHistory = emptyList(),
                 dueCardKeys = dueKeys,
                 sessionCardKeys = dueKeys,
+                newCardsWaitingToday = waiting,
+                unlockedReviewCount = unlockedCount,
                 practiceAhead = false,
                 reviewIndex = 0,
                 reviewFlipped = false,
@@ -316,16 +410,40 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
 
     fun openEpisode(episodeId: String) {
         chatTypingJob?.cancel()
+        autoPlayJob?.cancel()
+        lastAutoPlayedTurnKey = null
         audioPlayer.stop()
-        val resolvedId = if (SeedContent.episodesById.containsKey(episodeId)) episodeId else "ep_02"
+        val episode = ContentRegistry.allEpisodesById[episodeId] ?: SeedContent.episodes.first()
+        val line = ContentRegistry.lineById(episode.lineId)
         _uiState.update {
             it.copy(
-                activeEpisodeId = resolvedId,
-                peekLens = it.primaryTrack,
+                activeLineId = line.lineId,
+                activeEpisodeId = episode.episodeId,
+                peekLens = if (line.lineId == "line_hk") it.primaryTrack else line.defaultLens,
                 chatTurn = 1,
                 chatTyping = false,
                 chatWrongHint = null,
                 chatHistory = emptyList()
+            )
+        }
+    }
+
+    /** Guarded 400ms auto-play for incoming Lesson Chat turns (never replays on rotation!). */
+    fun maybeAutoPlayIncomingTurn(turnKey: String, id: String, text: String, langTag: String, clipId: String? = null, speakerId: String? = null) {
+        val state = _uiState.value
+        if (!state.display.autoPlayAudio || state.display.quietMode) return
+        if (lastAutoPlayedTurnKey == turnKey) return
+        lastAutoPlayedTurnKey = turnKey
+        autoPlayJob?.cancel()
+        autoPlayJob = viewModelScope.launch {
+            delay(400)
+            audioPlayer.play(
+                id = id,
+                text = text,
+                langTag = langTag,
+                slow = state.display.slowAudio,
+                clipId = clipId,
+                speakerId = speakerId
             )
         }
     }
@@ -356,7 +474,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseChatReply(optionId: String) {
         val state = _uiState.value
         if (state.chatTyping || state.chatTurn >= 3) return
-        val episode = SeedContent.episodesById[state.activeEpisodeId] ?: SeedContent.episodes.first()
+        val episode = ContentRegistry.allEpisodesById[state.activeEpisodeId] ?: SeedContent.episodes.first()
         val isMandoLens = state.peekLens == StudyTrack.MANDO
         val data = if (isMandoLens) episode.mando else episode.canto
         val options = if (state.chatTurn == 1) data.turn1Options else data.turn2Options
@@ -587,12 +705,14 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     fun prepareReviewTab() {
         val state = _uiState.value
         if (state.reviewDone || state.sessionCardKeys.isEmpty()) {
-            val dueKeys = computeDueKeys(state.primaryTrack, System.currentTimeMillis())
+            val (dueKeys, waiting, unlockedCount) = computeDueKeys(state.primaryTrack, System.currentTimeMillis(), state.reviewLineFilter)
             if (dueKeys.isNotEmpty()) {
                 _uiState.update {
                     it.copy(
                         dueCardKeys = dueKeys,
                         sessionCardKeys = dueKeys,
+                        newCardsWaitingToday = waiting,
+                        unlockedReviewCount = unlockedCount,
                         practiceAhead = false,
                         reviewIndex = 0,
                         reviewDone = false,
@@ -608,10 +728,17 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun startPracticeAhead() {
-        val allKeys = SeedContent.reviewCards.map { it.cardKey }
+        val state = _uiState.value
+        val studiedAnyTrack = cachedCardEntities.keys.map { it.substringBeforeLast("_") }.toSet()
+        val unlockedKeys = ContentRegistry.unlockedReviewCards(
+            completedEpisodeIds = state.completedEpisodeIds,
+            hasOnboarded = state.hasOnboarded,
+            alreadyStudiedKeys = studiedAnyTrack
+        ).filter { state.reviewLineFilter == null || it.lineId == state.reviewLineFilter }.map { it.cardKey }
         _uiState.update {
             it.copy(
-                sessionCardKeys = allKeys,
+                sessionCardKeys = unlockedKeys,
+                unlockedReviewCount = unlockedKeys.size,
                 practiceAhead = true,
                 reviewIndex = 0,
                 reviewDone = false,
@@ -640,9 +767,17 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val prevEntity = dao.getCard(key)
+                val wasNew = prevEntity == null
                 val prevModel = prevEntity?.toModel() ?: FsrsCardState()
                 val result = scheduler.schedule(prevModel, rating, now)
                 dao.upsertCard(result.nextState.toEntity(key, card.entryUid, tid))
+                if (wasNew) {
+                    val today = todayIso()
+                    val used = (if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0) + 1
+                    val extra = if (state.newCardQuotaDate == today) state.extraNewCardsGranted else 0
+                    prefsStore.setNewCardQuota(today, used, extra)
+                    _uiState.update { it.copy(newCardQuotaDate = today, newCardsStudiedToday = used, extraNewCardsGranted = extra) }
+                }
                 val logId = dao.insertReviewLog(
                     ReviewLogEntity(
                         cardKey = key,
@@ -708,12 +843,15 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun resetReviewSession() {
-        val dueKeys = computeDueKeys(_uiState.value.primaryTrack, System.currentTimeMillis())
+        val state = _uiState.value
+        val (dueKeys, waiting, unlockedCount) = computeDueKeys(state.primaryTrack, System.currentTimeMillis(), state.reviewLineFilter)
         if (dueKeys.isNotEmpty()) {
             _uiState.update {
                 it.copy(
                     dueCardKeys = dueKeys,
                     sessionCardKeys = dueKeys,
+                    newCardsWaitingToday = waiting,
+                    unlockedReviewCount = unlockedCount,
                     practiceAhead = false,
                     reviewIndex = 0,
                     reviewDone = false,
@@ -731,11 +869,13 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
 
     fun nextShareCard() {
         audioPlayer.stop()
-        _uiState.update { it.copy(shareIndex = (it.shareIndex + 1) % SeedContent.shareCards.size) }
+        val size = ContentRegistry.activeShareCards.size.coerceAtLeast(1)
+        _uiState.update { it.copy(shareIndex = (it.shareIndex + 1) % size) }
     }
 
     fun setShareIndex(index: Int) {
-        val safe = index.coerceIn(0, SeedContent.shareCards.lastIndex)
+        val maxIdx = (ContentRegistry.activeShareCards.size - 1).coerceAtLeast(0)
+        val safe = index.coerceIn(0, maxIdx)
         if (safe == _uiState.value.shareIndex) return
         audioPlayer.stop()
         _uiState.update { it.copy(shareIndex = safe) }
@@ -767,15 +907,20 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         text: String,
         langTag: String,
         assetPath: String? = null,
-        speedOverride: Float? = null
-    ) {
-        audioPlayer.play(
+        speedOverride: Float? = null,
+        clipId: String? = null,
+        speakerId: String? = null
+    ): Long {
+        autoPlayJob?.cancel()
+        return audioPlayer.play(
             id = id,
             text = text,
             langTag = langTag,
             slow = _uiState.value.display.slowAudio,
             assetPath = assetPath,
-            speedOverride = speedOverride
+            speedOverride = speedOverride,
+            clipId = clipId,
+            speakerId = speakerId
         )
     }
 

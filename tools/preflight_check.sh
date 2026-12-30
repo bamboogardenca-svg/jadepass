@@ -46,8 +46,10 @@ assert leak == 0, f"words.hk leakage detected: {leak}"
 print(f"OK: dictionary.db has {count} entries ({fts} FTS rows, 0 words.hk leaks)")
 PY
 
-echo "=== 3. Audio Pack Status ==="
-"$PYTHON" tools/build_audio/check_audio_pack.py
+echo "=== 3. Audio Pack & Content Factory Checks ==="
+"$PYTHON" tools/build_audio/check_audio_pack.py --strict
+"$PYTHON" tools/content_factory/lint_content_factory.py
+"$PYTHON" tools/content_factory/verify_kotlin_sync.py
 
 echo "=== 4. Unit Tests (JVM + Android App) & Release Signing Check ==="
 "$GRADLE" --no-daemon :core-srs:test :core-dsp:test :feature-social:test :app:testDebugUnitTest

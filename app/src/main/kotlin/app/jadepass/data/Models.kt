@@ -43,7 +43,34 @@ data class DisplaySettings(
     val toneMode: ToneDisplayMode = ToneDisplayMode.OFF,
     val script: ScriptProfile = ScriptProfile.HK_TRAD,
     val slowAudio: Boolean = false,
-    val quietMode: Boolean = false
+    val quietMode: Boolean = false,
+    val autoPlayAudio: Boolean = true
+)
+
+@Immutable
+data class CityLine(
+    val lineId: String,
+    val lineNumber: Int,
+    val cityEn: String,
+    val cityShort: String,
+    val cityZh: String,
+    val subtitle: String,
+    val primaryLangTag: String,
+    val defaultLens: StudyTrack,
+    val guestSpeakerId: String? = null,
+    val guestName: String? = null,
+    val recommendationTag: String? = null,
+    val episodeIds: List<String>,
+    val masterStampLabel: String,
+    val masterStampGlyph: String
+)
+
+@Immutable
+data class DidYouKnowPill(
+    val pillId: String,
+    val title: String,
+    val body: String,
+    val tag: String = "Culture"
 )
 
 @Immutable
@@ -147,7 +174,13 @@ data class ChatLessonData(
     val turn2English: String = "",
     val turn2Options: List<ChatReplyOption>,
     val bridgeTurn1: BridgePreview,
-    val bridgeTurn2: BridgePreview
+    val bridgeTurn2: BridgePreview,
+    val turn1SpeakerId: String? = null,
+    val turn2SpeakerId: String? = null,
+    val turn1ClipId: String? = null,
+    val turn2ClipId: String? = null,
+    val bridgeTurn1ClipId: String? = null,
+    val bridgeTurn2ClipId: String? = null
 )
 
 @Immutable
@@ -165,7 +198,8 @@ data class ReviewCardSide(
     val langTag: String,
     val readingLabel: String,
     val ttsText: String,
-    val groups: List<WordGroup>
+    val groups: List<WordGroup>,
+    val clipId: String? = null
 )
 
 @Immutable
@@ -179,7 +213,10 @@ data class ReviewCardItem(
     val nuanceCanto: String,
     val nuanceMando: String,
     val bridgeToMando: String,
-    val bridgeToCanto: String
+    val bridgeToCanto: String,
+    val lineId: String = "line_hk",
+    val unlockEpisodeId: String? = null,
+    val regionalBadge: String? = null
 )
 
 @Immutable
@@ -191,10 +228,23 @@ data class BridgeSharePayload(
     val mandoTextHant: String,
     val mandoReading: String,
     val shifts: List<String>,
-    val gloss: String
+    val gloss: String,
+    val lineId: String = "line_hk",
+    val category: String = "General",
+    val cantoClipId: String? = null,
+    val mandoClipId: String? = null,
+    val mandoLangTag: String = "zh-CN",
+    val thirdLabel: String? = null,
+    val thirdText: String? = null,
+    val thirdReading: String? = null,
+    val thirdLangTag: String? = null,
+    val thirdClipId: String? = null
 ) {
     fun resolveMando(script: ScriptProfile): String =
         if (script == ScriptProfile.CN_SIMP) mandoTextSc else mandoTextHant
+
+    val isTriBridge: Boolean
+        get() = !thirdLabel.isNullOrBlank() && !thirdText.isNullOrBlank()
 }
 
 @Immutable
@@ -219,7 +269,11 @@ data class ChatEpisode(
     val senderName: String,
     val stampLabel: String,
     val canto: ChatLessonData,
-    val mando: ChatLessonData
+    val mando: ChatLessonData,
+    val lineId: String = "line_hk",
+    val speakerId: String? = null,
+    val stampGlyph: String = "玉",
+    val didYouKnow: DidYouKnowPill? = null
 )
 
 @Immutable
@@ -249,7 +303,9 @@ data class PassportStamp(
     val episodeId: String,
     val label: String,
     val zhGlyph: String,
-    val unlocked: Boolean
+    val unlocked: Boolean,
+    val lineId: String = "line_hk",
+    val didYouKnow: DidYouKnowPill? = null
 )
 
 enum class StoryLevel(val label: String) {
@@ -268,7 +324,9 @@ data class StoryParagraph(
     val mandoGroups: List<WordGroup>,
     val mandoTts: String,
     val english: String,
-    val bridgeNote: String
+    val bridgeNote: String,
+    val cantoClipId: String? = null,
+    val mandoClipId: String? = null
 )
 
 @Immutable
@@ -281,7 +339,10 @@ data class PocketStory(
     val setting: String,
     val readTimeMin: Int,
     val hook: String,
-    val paragraphs: List<StoryParagraph>
+    val paragraphs: List<StoryParagraph>,
+    val lineId: String = "line_hk",
+    val cityTag: String = "HK",
+    val didYouKnow: DidYouKnowPill? = null
 )
 
 @Immutable

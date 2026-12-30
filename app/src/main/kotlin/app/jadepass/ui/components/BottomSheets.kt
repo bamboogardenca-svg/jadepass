@@ -169,6 +169,34 @@ fun AaReadingSettingsSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
+                    Text("Auto-play Audio", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text("Speak new turns, cards & drills (paused in Quiet Mode)", color = colors.muted, fontSize = 12.sp)
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (display.autoPlayAudio && !display.quietMode) colors.jadeSoft else colors.bg)
+                        .border(1.dp, if (display.autoPlayAudio && !display.quietMode) colors.jade else colors.border, RoundedCornerShape(10.dp))
+                        .clickable { onUpdate { it.copy(autoPlayAudio = !it.autoPlayAudio) } }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (display.quietMode) "Paused" else if (display.autoPlayAudio) "On" else "Off",
+                        color = if (display.autoPlayAudio && !display.quietMode) colors.jade else colors.text,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text("Quiet / Ear-Only Mode", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     Text("Skip speaking prompts on transit", color = colors.muted, fontSize = 12.sp)
                 }
@@ -178,7 +206,7 @@ fun AaReadingSettingsSheet(
                         .background(if (display.quietMode) colors.amberSoft else colors.bg)
                         .border(1.dp, if (display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
                         .clickable { onUpdate { it.copy(quietMode = !it.quietMode) } }
-                        .heightIn(min = 42.dp)
+                        .heightIn(min = 48.dp)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {

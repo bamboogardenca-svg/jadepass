@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -30,8 +30,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,11 +53,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.jadepass.data.SeedContent
+import app.jadepass.data.ContentRegistry
 import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.components.JadePassLogoBadge
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
@@ -62,19 +67,28 @@ fun ShareCardScreen(
     state: JadePassUiState,
     onPageChanged: (Int) -> Unit,
     onSetCardDark: (Boolean) -> Unit,
-    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
-    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
+    onPlayAudio: (id: String, text: String, langTag: String, clipId: String?) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String, clipId: String?) -> Unit = onPlayAudio,
     onExportBitmap: (Bitmap) -> Unit
 ) {
     val colors = LocalJadePassColors.current
     val haptics = LocalHapticFeedback.current
-    val cards = SeedContent.shareCards
+    val activeLines = ContentRegistry.activeLines
+    var lineFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    val allCards = ContentRegistry.activeShareCards
+    val cards = remember(lineFilter, allCards) {
+        if (lineFilter == null) allCards else allCards.filter { it.lineId == lineFilter }
+    }.ifEmpty { allCards }
+
     val pagerState = rememberPagerState(
-        initialPage = state.shareIndex.coerceIn(0, cards.lastIndex),
+        initialPage = state.shareIndex.coerceIn(0, (cards.size - 1).coerceAtLeast(0)),
         pageCount = { cards.size }
     )
-    LaunchedEffect(pagerState.currentPage) {
-        onPageChanged(pagerState.currentPage)
+    LaunchedEffect(pagerState.currentPage, lineFilter) {
+        onPageChanged(pagerState.currentPage.coerceIn(0, (cards.size - 1).coerceAtLeast(0)))
+    }
+    LaunchedEffect(lineFilter) {
+        pagerState.scrollToPage(0)
     }
 
     val dark = state.shareDarkOverride ?: colors.isDark
@@ -84,10 +98,14 @@ fun ShareCardScreen(
     val cardBorder = if (dark) Color(0xFF303542) else Color(0xFFDDD5C6)
     val jade = if (dark) Color(0xFF3CB592) else Color(0xFF1B6B55)
     val amber = if (dark) Color(0xFFE5AC58) else Color(0xFF875512)
+    val coral = if (dark) Color(0xFFE57F73) else Color(0xFFB33A2E)
 
     val graphicsLayer = rememberGraphicsLayer()
     val scope = rememberCoroutineScope()
     val currentDensity = LocalDensity.current
+    var exporting by remember { mutableStateOf(false) }
+    val renderDensity = if (exporting) Density(currentDensity.density, fontScale = 1f) else currentDensity
+    val progressFraction = if (cards.isEmpty()) 0f else (pagerState.currentPage + 1).toFloat() / cards.size.toFloat()
 
     Column(
         modifier = Modifier
@@ -99,30 +117,39 @@ fun ShareCardScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Bridge Cards", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Text(
-                "${pagerState.currentPage + 1} / ${cards.size}",
-                color = colors.muted,
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace
-            )
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Bridge Cards", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "Card ${pagerState.currentPage + 1} of ${cards.size}",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+
+            if (activeLines.size > 1) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    ShareFilterChip("All", lineFilter == null) { lineFilter = null }
+                    activeLines.forEach { line ->
+                        ShareFilterChip(line.cityShort, lineFilter == line.lineId) { lineFilter = line.lineId }
+                    }
+                }
+            }
+
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.fillMaxWidth(),
@@ -140,8 +167,8 @@ fun ShareCardScreen(
                     Modifier
                 }
 
-                // Fixed fontScale = 1f wrapper so PNG exports stay crisp regardless of accessibility scaling
-                CompositionLocalProvider(LocalDensity provides Density(currentDensity.density, fontScale = 1f)) {
+                // Respects live accessibility fontScale on screen; temporarily locks 1f only during PNG capture!
+                CompositionLocalProvider(LocalDensity provides renderDensity) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -151,7 +178,7 @@ fun ShareCardScreen(
                             .background(cardBg)
                             .border(1.dp, cardBorder, RoundedCornerShape(24.dp))
                             .padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -166,30 +193,20 @@ fun ShareCardScreen(
                         }
 
                         val hkPlaying = state.playingId == "sc_hk_$page"
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .border(if (hkPlaying) 1.5.dp else 0.dp, if (hkPlaying) jade else Color.Transparent, RoundedCornerShape(14.dp))
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
-                                .combinedClickable(
-                                    onClickLabel = "Play Cantonese audio",
-                                    onLongClickLabel = "Play Cantonese slowly",
-                                    onLongClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        onPlaySlow("sc_hk_$page", payload.cantoText, "zh-HK")
-                                    },
-                                    onClick = { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK") }
-                                ),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                AudioWaveIcon(isPlaying = hkPlaying, color = jade)
+                        CardPhraseRow(
+                            label = "Cantonese",
+                            text = payload.cantoText,
+                            reading = payload.cantoReading,
+                            accent = jade,
+                            cardText = cardText,
+                            cardMuted = cardMuted,
+                            isPlaying = hkPlaying,
+                            onClick = { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK", payload.cantoClipId) },
+                            onLongClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onPlaySlow("sc_hk_$page", payload.cantoText, "zh-HK", payload.cantoClipId)
                             }
-                            Text(payload.cantoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-                            Text(payload.cantoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                        }
+                        )
 
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Box(Modifier.size(8.dp).clip(CircleShape).background(jade))
@@ -198,29 +215,44 @@ fun ShareCardScreen(
                         }
 
                         val cnPlaying = state.playingId == "sc_cn_$page"
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .border(if (cnPlaying) 1.5.dp else 0.dp, if (cnPlaying) amber else Color.Transparent, RoundedCornerShape(14.dp))
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
-                                .combinedClickable(
-                                    onClickLabel = "Play Mandarin audio",
-                                    onLongClickLabel = "Play Mandarin slowly",
-                                    onLongClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        onPlaySlow("sc_cn_$page", mandoText, "zh-CN")
-                                    },
-                                    onClick = { onPlayAudio("sc_cn_$page", mandoText, "zh-CN") }
-                                ),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("Mandarin", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                AudioWaveIcon(isPlaying = cnPlaying, color = amber)
+                        CardPhraseRow(
+                            label = if (payload.isTriBridge) "Mandarin (Mainland)" else "Mandarin",
+                            text = mandoText,
+                            reading = payload.mandoReading,
+                            accent = amber,
+                            cardText = cardText,
+                            cardMuted = cardMuted,
+                            isPlaying = cnPlaying,
+                            onClick = { onPlayAudio("sc_cn_$page", mandoText, payload.mandoLangTag, payload.mandoClipId) },
+                            onLongClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onPlaySlow("sc_cn_$page", mandoText, payload.mandoLangTag, payload.mandoClipId)
                             }
-                            Text(mandoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-                            Text(payload.mandoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                        )
+
+                        if (payload.isTriBridge) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
+                                Box(Modifier.weight(1f).height(1.dp).background(cardBorder))
+                                Box(Modifier.size(8.dp).clip(CircleShape).background(coral))
+                            }
+                            val thirdPlaying = state.playingId == "sc_3_$page"
+                            CardPhraseRow(
+                                label = payload.thirdLabel.orEmpty(),
+                                text = payload.thirdText.orEmpty(),
+                                reading = payload.thirdReading.orEmpty(),
+                                accent = coral,
+                                cardText = cardText,
+                                cardMuted = cardMuted,
+                                isPlaying = thirdPlaying,
+                                onClick = {
+                                    onPlayAudio("sc_3_$page", payload.thirdText.orEmpty(), payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
+                                },
+                                onLongClick = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onPlaySlow("sc_3_$page", payload.thirdText.orEmpty(), payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
+                                }
+                            )
                         }
 
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -254,36 +286,36 @@ fun ShareCardScreen(
                 }
             }
 
-            // Pager dot indicator + gesture cue
+            // Overflow-safe capsule progress bar (replaces dot list that overflows at 28 cards!)
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 40.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(colors.surface2)
                 ) {
-                    repeat(cards.size) { idx ->
-                        val active = idx == pagerState.currentPage
-                        Box(
-                            modifier = Modifier
-                                .height(8.dp)
-                                .width(if (active) 24.dp else 8.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(if (active) colors.jade else colors.border)
-                                .clickable { scope.launch { pagerState.animateScrollToPage(idx) } }
-                        )
-                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(progressFraction)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(colors.jade)
+                    )
                 }
                 Text(
-                    "Swipe left or right for more cards",
+                    "Swipe left or right · tap phrase = hear · hold = 0.75×",
                     color = colors.muted,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center
                 )
             }
-        }
         }
 
         Column(
@@ -330,7 +362,10 @@ fun ShareCardScreen(
                     .background(colors.jade)
                     .clickable {
                         scope.launch {
+                            exporting = true
+                            delay(60)
                             val bmp = graphicsLayer.toImageBitmap().asAndroidBitmap()
+                            exporting = false
                             onExportBitmap(bmp)
                         }
                     }
@@ -341,5 +376,67 @@ fun ShareCardScreen(
             }
             Spacer(Modifier.height(2.dp))
         }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun CardPhraseRow(
+    label: String,
+    text: String,
+    reading: String,
+    accent: Color,
+    cardText: Color,
+    cardMuted: Color,
+    isPlaying: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .border(if (isPlaying) 1.5.dp else 0.dp, if (isPlaying) accent else Color.Transparent, RoundedCornerShape(14.dp))
+            .combinedClickable(
+                onClickLabel = "Play $label audio",
+                onLongClickLabel = "Play $label slowly",
+                onLongClick = onLongClick,
+                onClick = onClick
+            )
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(label, color = accent, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            AudioWaveIcon(isPlaying = isPlaying, color = accent)
+        }
+        Text(text, color = cardText, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
+        Text(reading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+    }
+}
+
+@Composable
+private fun ShareFilterChip(label: String, active: Boolean, onClick: () -> Unit) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (active) colors.jade else colors.surface)
+            .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
+            .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label,
+            color = if (active) colors.inkOnAccent else colors.muted,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }

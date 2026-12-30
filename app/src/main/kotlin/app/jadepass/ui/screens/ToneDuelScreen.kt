@@ -173,7 +173,7 @@ fun ToneDuelScreen(
                     .background(if (state.display.quietMode) colors.amberSoft else colors.surface)
                     .border(1.dp, if (state.display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
                     .clickable(onClick = onQuietBypass)
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -205,7 +205,7 @@ fun ToneDuelScreen(
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    listOf("Low (85–210)", "Mid (120–285)", "High (175–380)").forEachIndexed { idx, label ->
+                    listOf("Low" to "85–210 Hz", "Mid" to "120–285 Hz", "High" to "175–380 Hz").forEachIndexed { idx, (name, range) ->
                         val active = voicePresetIdx == idx
                         Box(
                             modifier = Modifier
@@ -213,18 +213,14 @@ fun ToneDuelScreen(
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (active) colors.jade else colors.surface)
                                 .clickable { voicePresetIdx = idx }
-                                .heightIn(min = 44.dp)
+                                .heightIn(min = 48.dp)
                                 .padding(horizontal = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                label,
-                                color = if (active) colors.inkOnAccent else colors.muted,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(name, color = if (active) colors.inkOnAccent else colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                Text(range, color = if (active) colors.inkOnAccent.copy(alpha = 0.85f) else colors.muted, fontSize = 10.sp)
+                            }
                         }
                     }
                 }
@@ -246,7 +242,7 @@ fun ToneDuelScreen(
                             .background(if (active) colors.amber else if (passed) colors.jadeSoft else colors.surface)
                             .border(1.dp, if (active) colors.amber else if (passed) colors.jade else colors.border, RoundedCornerShape(12.dp))
                             .clickable { targetIdx = idx }
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -284,7 +280,7 @@ fun ToneDuelScreen(
                             .clip(RoundedCornerShape(12.dp))
                             .background(colors.jadeSoft)
                             .clickable { onPlayAudio("td_${target.id}", target.ttsText, target.langTag) }
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -474,7 +470,7 @@ fun ToneDuelScreen(
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.jadeSoft)
                             .clickable { wifiOnlyPacks = !wifiOnlyPacks }
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -496,12 +492,12 @@ fun ToneDuelScreen(
                     onClick = { onShowNotice("Offline dictionary is active with zero network access.") }
                 )
                 PackRow(
-                    title = "Native Cantonese & Mandarin Voice Pack",
-                    subtitle = "32 human-recorded clips · 0.75× slow playback",
-                    sizeLabel = "242 KB",
+                    title = "Cantonese & Mandarin Voice Pack",
+                    subtitle = "${state.totalClipCount} AI-synthesized clips (VoxCPM2) · 0.75× slow playback",
+                    sizeLabel = "Bundled",
                     actionLabel = "Active",
                     isInstalled = true,
-                    onClick = { onShowNotice("All 32 native Cantonese & Mandarin audio clips are bundled offline.") }
+                    onClick = { onShowNotice("All ${state.totalClipCount} Cantonese & Mandarin audio clips are bundled offline.") }
                 )
                 PackRow(
                     title = "Live Mic Pitch Coach",

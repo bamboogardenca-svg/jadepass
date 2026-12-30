@@ -40,9 +40,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -52,7 +54,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.BridgePreview
-import app.jadepass.data.SeedContent
+import app.jadepass.data.ContentRegistry
+import app.jadepass.data.DidYouKnowPill
 import app.jadepass.data.StudyTrack
 import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.components.RubySentenceFlow
@@ -63,6 +66,9 @@ import app.jadepass.vm.JadePassUiState
  * Full-screen 2-turn WhatsApp-style branching chat with:
  * - gentle inline hint on wrong picks (never pollutes the thread)
  * - typing indicator beat between Turn 1 & Turn 2
+ * - guarded 400ms auto-play for incoming turns (VM deduplicates across rotation)
+ * - inline "Did You Know?" curiosity card + City Line Complete banner at turn 3
+ * - persistent-until-used gesture hint + CustomAccessibilityActions for TalkBack
  * - non-destructive bottom thumb-zone Switchboard (peekLens != primaryTrack!)
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
@@ -73,8 +79,11 @@ fun LessonChatScreen(
     onToggleSlow: () -> Unit,
     onOpenAa: () -> Unit,
     onWordTap: (String) -> Unit,
-    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
-    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
+    onPlayAudio: (id: String, text: String, langTag: String, clipId: String?, speakerId: String?) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String, clipId: String?, speakerId: String?) -> Unit = onPlayAudio,
+    onMaybeAutoPlayIncomingTurn: (turnKey: String, id: String, text: String, langTag: String, clipId: String?, speakerId: String?) -> Unit = { _, _, _, _, _, _ -> },
+    onDictLongPress: () -> Unit = {},
+    onSlowLongPress: () -> Unit = {},
     onChooseReply: (String) -> Unit,
     onResetChat: () -> Unit,
     onSetPeekLens: (StudyTrack) -> Unit,
@@ -83,19 +92,49 @@ fun LessonChatScreen(
 ) {
     val colors = LocalJadePassColors.current
     val haptics = LocalHapticFeedback.current
-    val episodeIdx = SeedContent.episodes.indexOfFirst { it.episodeId == state.activeEpisodeId }.coerceAtLeast(0)
-    val episode = SeedContent.episodes[episodeIdx]
-    val nextEpisode = SeedContent.episodes.getOrNull(episodeIdx + 1)
+    val episodeList = ContentRegistry.activeEpisodes
+    val episode = ContentRegistry.allEpisodesById[state.activeEpisodeId] ?: episodeList.first()
+    val episodeIdx = episodeList.indexOfFirst { it.episodeId == episode.episodeId }
+    val nextEpisode = if (episodeIdx >= 0) episodeList.getOrNull(episodeIdx + 1) else null
+    val currentLine = ContentRegistry.lineById(episode.lineId)
+    val lineCompleted = state.chatTurn == 3 && (nextEpisode == null || nextEpisode.lineId != episode.lineId)
+
     val isMandoLens = state.peekLens == StudyTrack.MANDO
     val isBridgeLens = state.peekLens == StudyTrack.BRIDGE
     val data = if (isMandoLens) episode.mando else episode.canto
+    val t1Speaker = data.turn1SpeakerId ?: episode.speakerId
+    val t2Speaker = data.turn2SpeakerId ?: episode.speakerId
     val progress = when (state.chatTurn) { 1 -> 0.35f; 2 -> 0.72f; else -> 1.0f }
     val options = when (state.chatTurn) { 1 -> data.turn1Options; 2 -> data.turn2Options; else -> emptyList() }
     val scrollState = rememberScrollState()
     var showEnglish by rememberSaveable { mutableStateOf(true) }
+    val showGestureHint = !state.hasUsedDictLongPress || !state.hasUsedSlowLongPress
 
     LaunchedEffect(state.chatHistory.size, state.chatTyping, state.chatTurn) {
         scrollState.animateScrollTo(scrollState.maxValue)
+    }
+
+    // Guarded 400ms auto-play for incoming turn 1 / turn 2 (VM tracks lastAutoPlayedTurnKey)
+    LaunchedEffect(episode.episodeId, state.chatTurn, state.peekLens, state.display.autoPlayAudio, state.display.quietMode) {
+        if (state.chatTurn == 1) {
+            onMaybeAutoPlayIncomingTurn(
+                "${episode.episodeId}_t1_${state.peekLens}",
+                "t1",
+                data.turn1Tts,
+                data.langTag,
+                data.turn1ClipId,
+                t1Speaker
+            )
+        } else if (state.chatTurn == 2) {
+            onMaybeAutoPlayIncomingTurn(
+                "${episode.episodeId}_t2_${state.peekLens}",
+                "t2",
+                data.turn2Tts,
+                data.langTag,
+                data.turn2ClipId,
+                t2Speaker
+            )
+        }
     }
 
     Column(
@@ -163,28 +202,41 @@ fun LessonChatScreen(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(episode.sceneHeader, color = colors.muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                Text(
-                    if (showEnglish) "Hide EN" else "Show EN",
-                    color = colors.muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
+                Box(
                     modifier = Modifier
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { showEnglish = !showEnglish }
-                        .padding(horizontal = 8.dp, vertical = 8.dp)
-                )
-                if (state.chatTurn > 1) {
+                        .padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
-                        "Replay",
+                        if (showEnglish) "Hide EN" else "Show EN",
                         color = colors.muted,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.clickable(onClick = onResetChat).padding(horizontal = 8.dp, vertical = 8.dp)
+                        fontWeight = FontWeight.Medium
                     )
+                }
+                if (state.chatTurn > 1) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(onClick = onResetChat)
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "Replay",
+                            color = colors.muted,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
             }
 
@@ -200,14 +252,23 @@ fun LessonChatScreen(
                 display = state.display,
                 selectedEntryUid = state.selectedWordUid,
                 isPlaying = state.playingId == "t1",
-                onWordTap = onWordTap,
-                onPlay = { onPlayAudio("t1", data.turn1Tts, data.langTag) },
-                onPlaySlow = { onPlaySlow("t1", data.turn1Tts, data.langTag) },
-                showGestureHint = state.chatTurn == 1,
+                onWordTap = { uid ->
+                    onDictLongPress()
+                    onWordTap(uid)
+                },
+                onPlay = { onPlayAudio("t1", data.turn1Tts, data.langTag, data.turn1ClipId, t1Speaker) },
+                onPlaySlow = {
+                    onSlowLongPress()
+                    onPlaySlow("t1", data.turn1Tts, data.langTag, data.turn1ClipId, t1Speaker)
+                },
+                showGestureHint = showGestureHint && state.chatTurn == 1,
                 bridge = if (isBridgeLens) data.bridgeTurn1 else null,
                 isBridgePlaying = state.playingId == "b1",
-                onPlayBridge = { onPlayAudio("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag) },
-                onPlayBridgeSlow = { onPlaySlow("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag) }
+                onPlayBridge = { onPlayAudio("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag, data.bridgeTurn1ClipId, null) },
+                onPlayBridgeSlow = {
+                    onSlowLongPress()
+                    onPlaySlow("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag, data.bridgeTurn1ClipId, null)
+                }
             )
 
             // Subsequent turns
@@ -226,9 +287,10 @@ fun LessonChatScreen(
                                     onLongClickLabel = "Play slowly",
                                     onLongClick = {
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        onPlaySlow("m_$idx", item.ttsText, item.langTag)
+                                        onSlowLongPress()
+                                        onPlaySlow("m_$idx", item.ttsText, item.langTag, null, null)
                                     },
-                                    onClick = { onPlayAudio("m_$idx", item.ttsText, item.langTag) }
+                                    onClick = { onPlayAudio("m_$idx", item.ttsText, item.langTag, null, null) }
                                 )
                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -251,13 +313,22 @@ fun LessonChatScreen(
                         display = state.display,
                         selectedEntryUid = state.selectedWordUid,
                         isPlaying = state.playingId == "t2",
-                        onWordTap = onWordTap,
-                        onPlay = { onPlayAudio("t2", data.turn2Tts, data.langTag) },
-                        onPlaySlow = { onPlaySlow("t2", data.turn2Tts, data.langTag) },
+                        onWordTap = { uid ->
+                            onDictLongPress()
+                            onWordTap(uid)
+                        },
+                        onPlay = { onPlayAudio("t2", data.turn2Tts, data.langTag, data.turn2ClipId, t2Speaker) },
+                        onPlaySlow = {
+                            onSlowLongPress()
+                            onPlaySlow("t2", data.turn2Tts, data.langTag, data.turn2ClipId, t2Speaker)
+                        },
                         bridge = if (isBridgeLens) data.bridgeTurn2 else null,
                         isBridgePlaying = state.playingId == "b2",
-                        onPlayBridge = { onPlayAudio("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag) },
-                        onPlayBridgeSlow = { onPlaySlow("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag) }
+                        onPlayBridge = { onPlayAudio("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag, data.bridgeTurn2ClipId, null) },
+                        onPlayBridgeSlow = {
+                            onSlowLongPress()
+                            onPlaySlow("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag, data.bridgeTurn2ClipId, null)
+                        }
                     )
                 }
             }
@@ -275,6 +346,37 @@ fun LessonChatScreen(
             }
 
             if (state.chatTurn == 3) {
+                episode.didYouKnow?.let { pill ->
+                    DidYouKnowCard(pill)
+                }
+
+                if (lineCompleted) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.amberSoft)
+                            .border(1.dp, colors.amber, RoundedCornerShape(18.dp))
+                            .padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            "${currentLine.masterStampGlyph}  ${currentLine.cityEn} Line Complete!",
+                            color = colors.amber,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center
+                        )
+                        Text(
+                            "Passport stamp unlocked · ${currentLine.subtitle}",
+                            color = colors.muted,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -287,7 +389,7 @@ fun LessonChatScreen(
                 ) {
                     Text("Episode ${episode.num} complete · ${episode.stampLabel}", color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Text(
-                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} ready in your ${if (state.primaryTrack == StudyTrack.MANDO) "Mandarin" else "Cantonese"} review deck.",
+                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} due in your ${if (state.primaryTrack == StudyTrack.MANDO) "Mandarin" else "Cantonese"} review deck.",
                         color = colors.muted,
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center
@@ -299,7 +401,8 @@ fun LessonChatScreen(
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(colors.jade)
                                 .clickable { onNextEpisode(nextEpisode.episodeId) }
-                                .heightIn(min = 48.dp),
+                                .heightIn(min = 48.dp)
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -361,7 +464,13 @@ fun LessonChatScreen(
             }
 
             if (!state.chatTyping && options.isNotEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 240.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     options.forEach { opt ->
                         Row(
                             modifier = Modifier
@@ -395,7 +504,7 @@ fun LessonChatScreen(
                                     .clickable(
                                         role = Role.Button,
                                         onClickLabel = "Play audio"
-                                    ) { onPlayAudio("opt_${opt.id}", opt.ttsText, data.langTag) }
+                                    ) { onPlayAudio("opt_${opt.id}", opt.ttsText, data.langTag, null, null) }
                                     .semantics {
                                         contentDescription = "Play ${opt.english} audio"
                                         role = Role.Button
@@ -409,7 +518,7 @@ fun LessonChatScreen(
                 }
             }
 
-            // Switchboard (strictly ephemeral peekLens!)
+            // Switchboard (strictly ephemeral peekLens, 48dp targets!)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -428,7 +537,7 @@ fun LessonChatScreen(
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (active) activeColor else Color.Transparent)
                             .clickable { onSetPeekLens(lens) }
-                            .heightIn(min = 40.dp),
+                            .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -441,6 +550,44 @@ fun LessonChatScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DidYouKnowCard(pill: DidYouKnowPill) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.amber.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Did you know?",
+                color = colors.amber,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                pill.tag,
+                color = colors.muted,
+                fontSize = 10.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(colors.surface2)
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            )
+        }
+        Text(pill.title, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(pill.body, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
     }
 }
 
@@ -465,6 +612,8 @@ private fun IncomingMessageBubble(
     val colors = LocalJadePassColors.current
     val haptics = LocalHapticFeedback.current
     val bubbleShape = RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp)
+    val firstWordUid = groups.firstOrNull { it.entryUid != null }?.entryUid
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -484,6 +633,23 @@ private fun IncomingMessageBubble(
                 },
                 onClick = onPlay
             )
+            .semantics {
+                val actions = mutableListOf(
+                    CustomAccessibilityAction("Play slowly") {
+                        onPlaySlow()
+                        true
+                    }
+                )
+                if (firstWordUid != null) {
+                    actions.add(
+                        CustomAccessibilityAction("Show gloss") {
+                            onWordTap(firstWordUid)
+                            true
+                        }
+                    )
+                }
+                customActions = actions
+            }
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -526,9 +692,9 @@ private fun IncomingMessageBubble(
 
         if (showGestureHint) {
             Text(
-                "Tap = hear · Hold word = dict · Hold bubble = slow",
-                color = colors.muted.copy(alpha = 0.78f),
-                fontSize = 10.sp
+                "Tap = hear · Hold word = dict · Hold bubble = 0.75×",
+                color = colors.muted.copy(alpha = 0.85f),
+                fontSize = 11.sp
             )
         }
 

@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,9 +15,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,12 +33,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.jadepass.data.ContentRegistry
 import app.jadepass.data.RailStation
 import app.jadepass.data.SeedContent
 import app.jadepass.data.StudyTrack
@@ -53,9 +58,11 @@ fun RailHomeScreen(
     onOpenCompanion: () -> Unit = {},
     onReplayEp1: () -> Unit,
     onOpenEpisode: (String) -> Unit,
+    onSelectLine: (String) -> Unit = {},
     onLockedTap: (String) -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val fontScale = LocalDensity.current.fontScale
     val trackLabel = when (state.primaryTrack) {
         StudyTrack.MANDO -> "Mandarin ▾"
         StudyTrack.BRIDGE -> "Bridge ▾"
@@ -63,62 +70,51 @@ fun RailHomeScreen(
     }
 
     val doneIds = state.completedEpisodeIds
-    val ep1Done = state.hasOnboarded || "ep_01" in doneIds
-    val ep2Done = "ep_02" in doneIds
-    val ep3Done = "ep_03" in doneIds
-    val ep4Done = "ep_04" in doneIds
-    val ep5Done = "ep_05" in doneIds
-
-    val unlockedCount = listOf(ep1Done, ep2Done, ep3Done, ep4Done, ep5Done).count { it }
-    val weeklyDone = unlockedCount.coerceIn(0, 5)
+    val lines = ContentRegistry.activeLines
+    val activeLine = lines.firstOrNull { it.lineId == state.activeLineId } ?: lines.first()
+    val lineEpisodes = activeLine.episodeIds.map { epId ->
+        val isEp1 = epId == "ep_01"
+        val isDone = (isEp1 && state.hasOnboarded) || epId in doneIds
+        epId to isDone
+    }
+    val lineDoneCount = lineEpisodes.count { it.second }
     val stampCount = state.stamps().count { it.unlocked }
+    val totalStamps = state.stamps().size.coerceAtLeast(1)
 
-    // Sequential unlock across Line 1 (Ep. 01 & 02 always reachable)
-    val stations = listOf(
-        RailStation(
-            "01", "ep_01",
-            if (state.primaryTrack == StudyTrack.MANDO) "Taipei / Shanghai Café" else "Cha Chaan Teng",
-            if (state.primaryTrack == StudyTrack.MANDO) "冰柠檬茶" else "茶餐廳",
-            if (ep1Done) "Ep. 1 · Done ✓ · Replay 15s order" else "Ep. 1 · First 15s order",
-            isDone = ep1Done, isActive = !ep1Done
-        ),
-        RailStation(
-            "02", "ep_02", "Texting a Friend", "約朋友出街",
-            if (ep2Done) "Ep. 2 · Done ✓ · Replay" else "Ep. 2 · 2-turn chat · 2 min",
-            isDone = ep2Done, isActive = ep1Done && !ep2Done
-        ),
-        RailStation(
-            "03", "ep_03", "Wrong Drink Order", "落錯單",
-            when {
-                ep3Done -> "Ep. 3 · Done ✓ · Replay"
-                ep2Done -> "Ep. 3 · Changed tones (變調)"
-                else -> "Ep. 3 · Complete Ep. 2 to unlock"
-            },
-            isDone = ep3Done, isActive = ep2Done && !ep3Done, isLocked = !ep2Done
-        ),
-        RailStation(
-            "04", "ep_04", "Temple St. Night Walk", "廟街夜市",
-            when {
-                ep4Done -> "Ep. 4 · Done ✓ · Replay"
-                ep3Done -> "Ep. 4 · False friends & markets"
-                else -> "Ep. 4 · Complete Ep. 3 to unlock"
-            },
-            isDone = ep4Done, isActive = ep3Done && !ep4Done, isLocked = !ep3Done
-        ),
-        RailStation(
-            "05", "ep_05", "Splitting the Bill", "埋單 AA 制",
-            when {
-                ep5Done -> "Ep. 5 · Done ✓ · Line 1 Complete"
-                ep4Done -> "Ep. 5 · 唔該 vs 多謝 finale"
-                else -> "Ep. 5 · Complete Ep. 4 to unlock"
-            },
-            isDone = ep5Done, isActive = ep4Done && !ep5Done, isLocked = !ep4Done
-        )
-    )
+    // Build dynamic stations for the active CityLine
+    val stations = activeLine.episodeIds.mapIndexed { idx, epId ->
+        val isDone = (epId == "ep_01" && state.hasOnboarded) || epId in doneIds
+        val prevDone = if (idx == 0) true else (activeLine.episodeIds[idx - 1] == "ep_01" && state.hasOnboarded) || activeLine.episodeIds[idx - 1] in doneIds
+        val isLocked = idx > 1 && !prevDone
+        if (epId == "ep_01") {
+            RailStation(
+                "01", "ep_01",
+                if (state.primaryTrack == StudyTrack.MANDO) "HK Café (Mandarin lens)" else "Cha Chaan Teng",
+                if (state.primaryTrack == StudyTrack.MANDO) "冰柠檬茶" else "茶餐廳",
+                if (isDone) "Stop 01 · Done ✓ · Replay 15s order" else "Stop 01 · First 15s order",
+                isDone = isDone, isActive = !isDone
+            )
+        } else {
+            val ep = ContentRegistry.allEpisodesById[epId]
+            val title = ep?.title ?: epId
+            val zh = ep?.zhLabel ?: ""
+            val meta = when {
+                isDone -> "Ep. ${ep?.num ?: ""} · Done ✓ · Replay"
+                !isLocked -> "Ep. ${ep?.num ?: ""} · ${ep?.stampLabel ?: "2-turn chat"}"
+                else -> "Ep. ${ep?.num ?: ""} · Complete previous to unlock"
+            }
+            RailStation(
+                ep?.num ?: "0${idx + 1}", epId, title, zh, meta,
+                isDone = isDone, isActive = prevDone && !isDone, isLocked = isLocked
+            )
+        }
+    }
 
-    val nextEpisode = SeedContent.episodes.firstOrNull { it.episodeId !in doneIds }
-        ?: SeedContent.episodes.last()
-    val allLine1Done = SeedContent.episodes.all { it.episodeId in doneIds }
+    val lineChatEpisodes = activeLine.episodeIds.mapNotNull { ContentRegistry.allEpisodesById[it] }
+    val nextEpisode = lineChatEpisodes.firstOrNull { it.episodeId !in doneIds }
+        ?: lineChatEpisodes.lastOrNull()
+        ?: SeedContent.episodes.first()
+    val allLineDone = lineChatEpisodes.isNotEmpty() && lineChatEpisodes.all { it.episodeId in doneIds }
 
     Column(
         modifier = Modifier
@@ -127,7 +123,7 @@ fun RailHomeScreen(
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Header
+        // Header (wraps gracefully at fontScale >= 1.3f)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -135,15 +131,17 @@ fun RailHomeScreen(
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Line 1", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(colors.surface2)
-                            .clickable(onClickLabel = "Change primary track", onClick = onOpenTracks)
-                            .padding(horizontal = 10.dp, vertical = 8.dp)
-                    ) {
-                        Text(trackLabel, color = colors.text, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                    Text("Line ${activeLine.lineNumber} · ${activeLine.cityEn}", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    if (fontScale < 1.3f) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(colors.surface2)
+                                .clickable(onClickLabel = "Change primary track", onClick = onOpenTracks)
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text(trackLabel, color = colors.text, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                        }
                     }
                 }
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -158,12 +156,12 @@ fun RailHomeScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.surface)
                         .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                        .semantics { contentDescription = "Passport stamps, backup and credits" }
                         .clickable(onClick = onOpenPass)
-                        .padding(horizontal = 10.dp)
-                        .semantics { contentDescription = "Passport stamps, backup and credits" },
+                        .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("玉 $stampCount/5", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("玉 $stampCount/$totalStamps", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Box(
                     modifier = Modifier
@@ -180,6 +178,52 @@ fun RailHomeScreen(
             }
         }
 
+        if (fontScale >= 1.3f) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(colors.surface2)
+                    .clickable(onClickLabel = "Change primary track", onClick = onOpenTracks)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(trackLabel, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+
+        // Metro Line Strip (shown when 2+ lines are active)
+        if (lines.size > 1) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                lines.forEach { line ->
+                    val selected = line.lineId == activeLine.lineId
+                    val done = line.episodeIds.count { (it == "ep_01" && state.hasOnboarded) || it in doneIds }
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (selected) colors.jadeSoft else colors.surface)
+                            .border(1.dp, if (selected) colors.jade else colors.border, RoundedCornerShape(999.dp))
+                            .clickable { onSelectLine(line.lineId) }
+                            .heightIn(min = 48.dp)
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "${line.cityShort} $done/${line.episodeIds.size}",
+                            color = if (selected) colors.jade else colors.text,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+        }
+
         // Anti-Guilt Weekly Rhythm Card
         Row(
             modifier = Modifier
@@ -191,9 +235,9 @@ fun RailHomeScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            WeeklyRhythmRing(done = weeklyDone, goal = 5)
+            WeeklyRhythmRing(done = lineDoneCount, goal = activeLine.episodeIds.size, lineLabel = activeLine.cityEn)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("$unlockedCount of 5 episodes · calm pace", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("$lineDoneCount of ${activeLine.episodeIds.size} stops · ${activeLine.cityEn}", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 val dueSuffix = if (state.dueCardKeys.isNotEmpty()) "${state.dueCardKeys.size} due" else "All reviews caught up"
                 val savedSuffix = if (state.savedWordUids.isNotEmpty()) " · ${state.savedWordUids.size} saved" else ""
                 Text("$dueSuffix$savedSuffix", color = colors.muted, fontSize = 12.sp)
@@ -214,7 +258,7 @@ fun RailHomeScreen(
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    if (allLine1Done) "Replay Episode ${nextEpisode.num}" else "Continue Episode ${nextEpisode.num}",
+                    if (allLineDone) "Replay Episode ${nextEpisode.num}" else "Continue Episode ${nextEpisode.num}",
                     color = colors.jade,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
@@ -233,11 +277,12 @@ fun RailHomeScreen(
             }
         }
 
-        // Quick Lab Row: Sound Lab + Live Tone Duel (Wave 4) + Jade Companion (Wave 5a)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Quick Lab Row (horizontally scrollable at fontScale >= 1.3f so 360dp never clips!)
+        val labScrollMod = if (fontScale >= 1.3f) Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
+        Row(modifier = labScrollMod, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val cardMod = if (fontScale >= 1.3f) Modifier.widthIn(min = 124.dp) else Modifier.weight(1f)
             Column(
-                modifier = Modifier
-                    .weight(1f)
+                modifier = cardMod
                     .clip(RoundedCornerShape(16.dp))
                     .background(colors.surface)
                     .border(1.dp, if (state.soundLabCompleted) colors.amber else colors.border, RoundedCornerShape(16.dp))
@@ -249,8 +294,7 @@ fun RailHomeScreen(
                 Text("Ear Drills", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
             Column(
-                modifier = Modifier
-                    .weight(1f)
+                modifier = cardMod
                     .clip(RoundedCornerShape(16.dp))
                     .background(colors.surface)
                     .border(1.dp, if (state.toneDuelPasses > 0) colors.jade else colors.border, RoundedCornerShape(16.dp))
@@ -262,8 +306,7 @@ fun RailHomeScreen(
                 Text("Tone Duel", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
             Column(
-                modifier = Modifier
-                    .weight(1f)
+                modifier = cardMod
                     .clip(RoundedCornerShape(16.dp))
                     .background(colors.surface)
                     .border(1.dp, colors.border, RoundedCornerShape(16.dp))
@@ -298,13 +341,13 @@ fun RailHomeScreen(
 }
 
 @Composable
-private fun WeeklyRhythmRing(done: Int, goal: Int) {
+private fun WeeklyRhythmRing(done: Int, goal: Int, lineLabel: String = "Line 1") {
     val colors = LocalJadePassColors.current
-    val sweep = (done.toFloat() / goal.toFloat()).coerceIn(0f, 1f) * 360f
+    val sweep = (done.toFloat() / goal.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f) * 360f
     Box(
         modifier = Modifier
             .size(50.dp)
-            .semantics { contentDescription = "$done of $goal episodes completed on Line 1" },
+            .semantics { contentDescription = "$done of $goal episodes completed in $lineLabel" },
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
