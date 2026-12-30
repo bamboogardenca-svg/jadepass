@@ -157,9 +157,7 @@ fun PassSettingsSheet(
                             Text(
                                 stamp.label,
                                 color = if (stamp.unlocked) colors.text else colors.disabled,
-                                fontSize = 11.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                fontSize = 11.sp
                             )
                         }
                     }
@@ -170,7 +168,7 @@ fun PassSettingsSheet(
 
             // SAF JSON Backup
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Offline Backup (user_data.db)", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Text("Offline Backup", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Text(
                     "Export your FSRS-6 progress, saved words, settings, and completed episodes as JSON — no account required.",
                     color = colors.muted,
@@ -222,8 +220,8 @@ fun PassSettingsSheet(
             // Complete Open-Source & ShareAlike Attribution Notices
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Open-Source & Data Notices", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                Text("• AndroidX (Compose, Room, Bundled SQLite, Media3, DataStore, Navigation, Activity, Core KTX), Kotlin Stdlib & Coroutines — Apache 2.0", color = colors.muted, fontSize = 11.sp)
-                Text("• FSRS v6 Scheduling Algorithm — open-spaced-repetition (MIT)", color = colors.muted, fontSize = 11.sp)
+                Text("• AndroidX (Compose, Room, Bundled SQLite, Media3, DataStore, Navigation, Activity, Core KTX), Kotlin Stdlib & Coroutines — Apache 2.0", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                Text("• FSRS v6 Scheduling Algorithm — open-spaced-repetition (MIT)", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 Text(
                     buildString {
                         append("• dictionary.db")
@@ -231,11 +229,12 @@ fun PassSettingsSheet(
                         append(": adapted from CC-CEDICT (MDBG, CC BY-SA 4.0), CC-Canto & CC-CEDICT Canto Readings (CC BY-SA 3.0), plus JadePass editorial overrides (CC BY 4.0). Combined adaptation & build script (tools/build_dicts/build_dict.py) distributed under CC BY-SA 4.0.")
                     },
                     color = colors.muted,
-                    fontSize = 11.sp
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
                 )
-                Text("• Source & build script (CC BY-SA 4.0): github.com/bamboogardenca-svg/jadepass", color = colors.muted, fontSize = 11.sp)
-                Text("• Licenses: creativecommons.org/licenses/by-sa/4.0/ · by-sa/3.0/ · by/4.0/", color = colors.muted, fontSize = 11.sp)
-                Text("• Privacy: 100% offline. No accounts, no tracking, zero bundled words.hk data (Non-Commercial excluded). Policy: bamboogardenca-svg.github.io/jadepass/privacy-policy.html", color = colors.muted, fontSize = 11.sp)
+                Text("• Source & build script (CC BY-SA 4.0): github.com/bamboogardenca-svg/jadepass", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                Text("• Licenses: creativecommons.org/licenses/by-sa/4.0/ · by-sa/3.0/ · by/4.0/", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                Text("• Privacy: 100% offline. No accounts, no tracking, zero bundled words.hk data (Non-Commercial excluded). Policy: bamboogardenca-svg.github.io/jadepass/privacy-policy.html", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
             }
         }
     }

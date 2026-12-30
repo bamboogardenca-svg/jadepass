@@ -43,11 +43,12 @@ import app.jadepass.vm.JadePassUiState
 @Composable
 fun OnboardingTrackScreen(
     state: JadePassUiState,
+    onBack: (() -> Unit)? = null,
     onPickTrack: (StudyTrack) -> Unit
 ) {
     val colors = LocalJadePassColors.current
     val tracks = listOf(
-        Triple(StudyTrack.CANTO, "HK Cantonese", "廣東話 · Real spoken Hong Kong"),
+        Triple(StudyTrack.CANTO, "Cantonese", "廣東話 · Spoken Guangzhou & Hong Kong"),
         Triple(StudyTrack.MANDO, "Putonghua", "普通话 · HSK 3.0 aligned"),
         Triple(StudyTrack.BRIDGE, "Both (Bridge)", "Shared roots side by side")
     )
@@ -67,7 +68,19 @@ fun OnboardingTrackScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            Spacer(Modifier.height(10.dp))
+            if (onBack != null) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClick = onBack)
+                        .padding(end = 12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text("← Home", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                }
+            } else {
+                Spacer(Modifier.height(10.dp))
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -84,7 +97,7 @@ fun OnboardingTrackScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    "Where should we start?",
+                    if (state.hasOnboarded) "Switch primary track" else "Where should we start?",
                     color = colors.text,
                     fontSize = 26.sp,
                     lineHeight = 32.sp,
@@ -136,7 +149,7 @@ fun OnboardingTrackScreen(
         }
 
         Text(
-            "Tap a track to try your first 15-sec order",
+            if (state.hasOnboarded) "Tap a track to return to Line 1" else "Tap a track to try your first 15-sec order",
             color = colors.muted,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -191,7 +204,7 @@ fun OnboardingOrderScreen(
                         .padding(end = 12.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
-                    Text("← Tracks", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text(if (state.hasOnboarded) "← Home" else "← Tracks", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
                 SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
             }
@@ -282,14 +295,14 @@ fun OnboardingOrderScreen(
                         ) {
                             Text("Bridge Morph", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             Text(
-                                if (state.onboardBridged) "Hide −" else if (isMando) "See HK Canto →" else "See Putonghua →",
+                                if (state.onboardBridged) "Hide −" else if (isMando) "See Cantonese →" else "See Putonghua →",
                                 color = colors.muted,
                                 fontSize = 12.sp
                             )
                         }
                         if (state.onboardBridged) {
                             HorizontalDivider(color = colors.border)
-                            Text("HK Canto: 凍檸茶，唔該  dung3 ling4 caa4, m4 goi1", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("Cantonese: 凍檸茶，唔該  dung3 ling4 caa4, m4 goi1", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                             Text("Putonghua: 一杯冰柠檬茶，谢谢  yì bēi bīng níngméngchá, xièxie", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                             Text("False friend: 凍 means “cold / iced” in general in HK, vs. “frozen” in Putonghua!", color = colors.muted, fontSize = 12.sp)
                         } else {
@@ -311,7 +324,11 @@ fun OnboardingOrderScreen(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                if (state.onboardOrdered) "Continue to Line 1 →" else "Skip to Line 1 →",
+                when {
+                    state.onboardOrdered -> "Continue to Line 1 →"
+                    state.hasOnboarded -> "Back to Line 1 →"
+                    else -> "Skip to Line 1 →"
+                },
                 color = if (state.onboardOrdered) colors.inkOnAccent else colors.muted,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold

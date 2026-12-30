@@ -70,14 +70,14 @@ object SeedContent {
             entryUid = "yue_sai3", hk = "細", tw = "細", sc = "细",
             mandarinEquivHk = "小", mandarinEquivSc = "小",
             jyutping = "sai3", pinyin = "xiǎo", english = "small", pos = "Adjective",
-            note = "False friend! 細 means \"small\" in HK Cantonese (細份 small portion), vs. \"thin/fine\" in Putonghua.",
+            note = "False friend! 細 means \"small\" in Cantonese (細份 small portion), vs. \"thin/fine\" in Putonghua.",
             bridgeShift = "Canto 細 ↔ Putonghua 小"
         ),
         "yue_maai4daan1" to WordEntry(
             entryUid = "yue_maai4daan1", hk = "埋單", tw = "結帳", sc = "买单",
             mandarinEquivHk = "結帳 / 買單", mandarinEquivSc = "买单 / 结账",
             jyutping = "maai4 daan1", pinyin = "mǎidān", english = "check please / pay the bill", pos = "Verb phrase",
-            note = "Written 埋單 in HK (note 埋 maai4 is literary \"bury\", colloquial \"close/settle\"); Putonghua writes 买单 (TW: 結帳)."
+            note = "Written 埋單 in HK (埋 maai4 means \"bury\" in standard Chinese, colloquially \"close/settle\" in Cantonese); Putonghua writes 买单 or 结账 (TW: 結帳)."
         ),
         "yue_do1ze6" to WordEntry(
             entryUid = "yue_do1ze6", hk = "多謝", tw = "多謝", sc = "多谢",
@@ -94,7 +94,7 @@ object SeedContent {
                 classification = "Phono-Semantic (形聲字)",
                 leftComponent = "氵", leftRole = "Meaning: water",
                 rightComponent = "胡", rightRole = "Sound: hú / wu4",
-                soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2)", "蝴 butterfly", "葫 gourd"),
+                soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2, e.g. 芝麻糊 wu4*2)", "蝴 butterfly", "葫 gourd"),
                 deepNote = "Historical note: inside 胡, the right side is ⺼ (flesh/meat radical — ox dewlap), NOT 月 (moon)."
             )
         )
@@ -180,7 +180,7 @@ object SeedContent {
             turn2English = "Awesome! Meet at Temple Street at 9?",
             turn2Options = listOf(
                 ChatReplyOption("yat", "一陣見！", "一阵见！", "jat1 zan6 gin3", "一陣見！", "See you in a bit!", true, "The classic Hong Kong friend sign-off."),
-                ChatReplyOption("hou", "好呀，陣間見！", "好呀，阵间见！", "hou2 aa3, zan6 gaan1 gin3", "好呀，陣間見！", "Sounds good, see you soon!", true, "Natural & warm with close friends — save 唔該 for favors & service.")
+                ChatReplyOption("hou", "好呀，陣間見！", "好呀，阵间见！", "hou2 aa3, zan6 gaan1 gin3", "好呀，陣間見！", "Sounds good, see you soon!", true, "Natural & warm with close friends!")
             ),
             bridgeTurn1 = BridgePreview("你今晚有空吗？", "nǐ jīnwǎn yǒukòng ma?", "得唔得閒 ↔ 有空 · 呀 (aa3) ↔ 啊 (a)", "zh-CN"),
             bridgeTurn2 = BridgePreview("太好了！九点庙街见？", "tài hǎo le! jiú diǎn miàojiē jiàn?", "正 (zeng3) ↔ 太好了 · 點 ↔ 点", "zh-CN")
@@ -277,7 +277,7 @@ object SeedContent {
             turn2Tts = "唔好意思！加一碟燒賣？", turn2Reading = "m4 hou2 ji3 si1! gaa1 jat1 dip2 siu1 maai2?",
             turn2English = "Sorry about that! Add a plate of siu mai?",
             turn2Options = listOf(
-                ChatReplyOption("zb", "好呀，凍檸茶走冰！", "好呀，冻柠茶走冰！", "hou2 aa3, dung3 ling4 caa4 zau2 bing1!", "好呀，凍檸茶走冰！", "Sure, iced lemon tea no ice!", true, "Bonus: 走冰 (zau2 bing1) = “hold the ice” — and notice 變調 on 碟 dip2 & 賣 maai2!"),
+                ChatReplyOption("zb", "好呀，凍檸茶走冰！", "好呀，冻柠茶走冰！", "hou2 aa3, dung3 ling4 caa4 zau2 bing1!", "好呀，凍檸茶走冰！", "Sure — and iced lemon tea, no ice!", true, "Bonus: 走冰 (zau2 bing1) = “hold the ice” — and notice 變調 on 碟 dip2 & 賣 maai2!"),
                 ChatReplyOption("ok", "唔該晒！", "唔该晒！", "m4 goi1 saai3!", "唔該晒！", "Thanks a lot!", true, "晒 (saai3) intensifies thanks — super idiomatic HK.")
             ),
             bridgeTurn1 = BridgePreview("热柠檬茶，对吗？", "rè níngméngchá, duì ma?", "係唔係 ↔ 是不是 / 对吗", "zh-CN"),
@@ -326,7 +326,7 @@ object SeedContent {
             turn2Tts = "不好意思！少冰还是去冰？", turn2Reading = "bù hǎoyìsi! shǎobīng háishi qùbīng?",
             turn2English = "Sorry! Less ice or no ice?",
             turn2Options = listOf(
-                ChatReplyOption("zb", "去冰，謝謝！", "去冰，谢谢！", "qùbīng, xièxie!", "去冰，谢谢！", "No ice, thanks!", true, "去冰 (qùbīng) = HK Cantonese 走冰 (zau2 bing1)."),
+                ChatReplyOption("zb", "去冰，謝謝！", "去冰，谢谢！", "qùbīng, xièxie!", "去冰，谢谢！", "No ice, thanks!", true, "去冰 (qùbīng) = Cantonese 走冰 (zau2 bing1)."),
                 ChatReplyOption("sb", "少冰就好！", "少冰就好！", "shǎobīng jiù hǎo!", "少冰就好！", "Less ice is fine!", true, "Natural cafe phrasing across CN & TW.")
             ),
             bridgeTurn1 = BridgePreview("熱檸茶，係唔係？", "jit6 ling4 caa4, hai6 m4 hai6?", "对吗 ↔ 係唔係", "zh-HK"),
@@ -401,7 +401,7 @@ object SeedContent {
             turn1Tts = "这家好便宜啊！", turn1Reading = "zhè jiā hǎo piányi a!",
             turn1English = "This place is so cheap!",
             turn1Options = listOf(
-                ChatReplyOption("go", "真的便宜一點！", "真的便宜一点！", "zhēn de piányi yìdiǎn!", "真的便宜一点！", "Really is a bit cheaper!", true, "Remember Cantonese says 平啲 (peng4 di1) for this!"),
+                ChatReplyOption("go", "真的便宜一點！", "真的便宜一点！", "zhēn de piányi yìdiǎn!", "真的便宜一点！", "It really is a bit cheaper!", true, "Remember Cantonese says 平啲 (peng4 di1) for this!"),
                 ChatReplyOption("flat", "便宜？是平的？", "便宜？是平的？", "piányi? shì píng de?", "便宜？是平的？", "Wait, it's flat?", false, "Don't mix piányi (cheap) with píng (flat)!")
             ),
             turn2Groups = listOf(
@@ -469,10 +469,10 @@ object SeedContent {
             turn2English = "Next time it's your treat! Bye-bye!",
             turn2Options = listOf(
                 ChatReplyOption("aa", "好，下次我請，或者 AA 制！", "好，下次我请，或者 AA 制！", "hou2, haa6 ci3 ngo5 ceng2, waak6 ze2 AA zai3!", "好，下次我請，或者 AA 制！", "Next time my treat or we split!", true, "Line 1 complete! AA 制 = splitting the bill evenly in HK & CN."),
-                ChatReplyOption("next", "得啦，返屋企小心！", "得啦，返屋企小心！", "dak1 laa1, faan1 uk1 kei2 siu2 sam1!", "得啦，返屋企小心！", "Sure, get home safe!", true, "Line 1 complete! 返屋企 = go home in HK Cantonese.")
+                ChatReplyOption("next", "得啦，返屋企小心！", "得啦，返屋企小心！", "dak1 laa1, faan1 uk1 kei2 siu2 sam1!", "得啦，返屋企小心！", "Sure, get home safe!", true, "Line 1 complete! 返屋企 = go home in Cantonese.")
             ),
             bridgeTurn1 = BridgePreview("买单，我请你！", "mǎidān, wǒ qíng nǐ!", "埋單 ↔ 买单 · 多謝 ↔ 谢谢", "zh-CN"),
-            bridgeTurn2 = BridgePreview("下次你请！拜拜！", "xià cì ní qǐng! bāibai!", "下次你請 ↔ 下次你请 (cognate!)", "zh-CN")
+            bridgeTurn2 = BridgePreview("下次你请！", "xià cì ní qǐng!", "下次你請 ↔ 下次你请 (cognate!)", "zh-CN")
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -490,7 +490,7 @@ object SeedContent {
             turn1Tts = "买单，我请你！", turn1Reading = "mǎidān, wǒ qíng nǐ!",
             turn1English = "Check please, it's on me!",
             turn1Options = listOf(
-                ChatReplyOption("doze", "謝謝你！", "谢谢你！", "xièxie nǐ!", "谢谢你！", "Thank you!", true, "In HK Cantonese, a treat requires 多謝 (do1 ze6) rather than 唔該!"),
+                ChatReplyOption("doze", "謝謝你！", "谢谢你！", "xièxie nǐ!", "谢谢你！", "Thank you!", true, "In Cantonese, a treat requires 多謝 (do1 ze6) rather than 唔該!"),
                 ChatReplyOption("aa", "我們 AA 吧！", "我们 AA 吧！", "wǒmen AA ba!", "我们 AA 吧！", "Let's split the bill!", true, "AA 制 is universally understood in CN & HK.")
             ),
             turn2Groups = listOf(
@@ -507,7 +507,7 @@ object SeedContent {
                 ChatReplyOption("deal", "沒問題，路上小心！", "没问题，路上小心！", "méi wèntí, lùshang xiǎoxīn!", "没问题，路上小心！", "Deal, get home safe!", true, "Line 1 complete! 路上小心 = take care on the way home.")
             ),
             bridgeTurn1 = BridgePreview("埋單，我請你！", "maai4 daan1, ngo5 ceng2 nei5!", "买单 ↔ 埋單 · 谢谢 ↔ 多謝", "zh-HK"),
-            bridgeTurn2 = BridgePreview("下次你請！", "haa6 ci3 nei5 ceng2!", "Cognate across both languages!", "zh-HK")
+            bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Cognate across both languages!", "zh-HK")
         )
     )
 
@@ -526,7 +526,7 @@ object SeedContent {
             langTag = "zh-HK",
             promptText = "Which word did you hear?",
             promptTts = "八",
-            tip = "Checked tones (-p/-t/-k) are SHORT (~100 ms) with an unreleased stop closure — no puff of air!",
+            tip = "Checked tones (-p/-t/-k) are SHORT (~100 ms) with an unreleased stop closure — like English \"sick\" cut short vs. smooth \"see\"!",
             options = listOf(
                 SoundDrillOption("baat3", "八", "baat3", "Mid checked (-t)", "eight", true),
                 SoundDrillOption("baa3", "霸", "baa3", "Mid level (open)", "dominate", false)
@@ -550,7 +550,7 @@ object SeedContent {
             langTag = "zh-HK",
             promptText = "Colloquial plate/dish shifts UP:",
             promptTts = "一碟",
-            tip = "Everyday HK Cantonese raises 碟 from citation dip6 → colloquial high-rising dip2!",
+            tip = "Everyday Cantonese raises 碟 from citation dip6 → colloquial high-rising dip2!",
             options = listOf(
                 SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true),
                 SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level", "dictionary tone", false)
@@ -630,14 +630,14 @@ object SeedContent {
             )))),
             mando = ReviewCardSide("zh-CN", "máfan nǐ", "麻烦你", listOf(WordGroup(syllables = listOf(
                 RubySyllable("麻", citationReading = "má", tone = AcousticTone.RISE),
-                RubySyllable("煩", "煩", "烦", "fan", "fan", AcousticTone.NEUTRAL),
+                RubySyllable("煩", "煩", "烦", "fán", "fan", AcousticTone.NEUTRAL),
                 RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW)
             )))),
-            english = "Excuse me / Thank you (for a service or favor)",
+            english = "Excuse me / Thanks for a service (HK); Trouble you / Excuse me (CN)",
             nuanceCanto = "Use 唔該 (m4 goi1) for waiters & favors. Use 多謝 (do1 ze6) for gifts, money, or big favors.",
             nuanceMando = "Use 麻烦你 / 不好意思 for requests and 谢谢 for thanks (劳驾 is northern/regional).",
             bridgeToMando = "Putonghua: 麻烦你 (máfan nǐ) / 谢谢 (xièxie).",
-            bridgeToCanto = "HK Canto: 唔該 (m4 goi1) vs. 多謝 (do1 ze6)."
+            bridgeToCanto = "Cantonese: 唔該 (m4 goi1) vs. 多謝 (do1 ze6)."
         ),
         ReviewCardItem(
             cardKey = "rev_pengdi", entryUid = "yue_peng4di1", tag = "Reading Split",
@@ -647,14 +647,14 @@ object SeedContent {
             )))),
             mando = ReviewCardSide("zh-CN", "piányi diǎn", "便宜点", listOf(WordGroup(syllables = listOf(
                 RubySyllable("便", citationReading = "pián", tone = AcousticTone.RISE),
-                RubySyllable("宜", citationReading = "yi", tone = AcousticTone.NEUTRAL),
+                RubySyllable("宜", citationReading = "yí", surfaceReading = "yi", tone = AcousticTone.NEUTRAL),
                 RubySyllable("點", "點", "点", "diǎn", "diǎn", AcousticTone.LOW)
             )))),
             english = "A bit cheaper",
-            nuanceCanto = "平 = \"cheap\" when read peng4 (白讀), vs. \"flat/peaceful\" when read ping4 (文讀, 平安). 啲 = Mandarin reading dī.",
+            nuanceCanto = "平 = \"cheap\" when read peng4 (白讀), vs. \"flat/peaceful\" when read ping4 (文讀, 平安). 啲 (di1) is Cantonese-only for \"a bit / some\" (Putonghua equiv. 点 diǎn).",
             nuanceMando = "Taiwan Mandarin says piányí (full 2nd tone) and prefers 一點 over bare 点.",
             bridgeToMando = "Putonghua: 便宜点 (piányi diǎn).",
-            bridgeToCanto = "HK Canto: 平啲 (peng4 di1)."
+            bridgeToCanto = "Cantonese: 平啲 (peng4 di1)."
         ),
         ReviewCardItem(
             cardKey = "rev_beibunsyu", entryUid = "yue_bei2bun2syu1nei5", tag = "Grammar Flip",
@@ -672,10 +672,10 @@ object SeedContent {
                 RubySyllable("書", "書", "书", "shū", "shū", AcousticTone.HIGH, isMasteredDemo = true)
             )))),
             english = "Give you a book",
-            nuanceCanto = "Double-object flip: object FIRST (畀 + 書 + 你). 畀 = Mandarin bì. Most HK speakers under ~50 say 你 as lei5 (n→l).",
+            nuanceCanto = "Double-object flip: object FIRST (畀 + 書 + 你). 畀 (bì in Mandarin dictionaries; equiv. 给 gěi). Most HK speakers under ~50 say 你 as lei5 (n→l).",
             nuanceMando = "Surface sandhi: 给 gěi → géi (before 你), 一 yī → yì (before 本).",
             bridgeToMando = "Putonghua: 给你一本书 (person first).",
-            bridgeToCanto = "HK Canto: 畀本書你 (object first)."
+            bridgeToCanto = "Cantonese: 畀本書你 (object first)."
         ),
         ReviewCardItem(
             cardKey = "rev_zaubing", entryUid = "yue_zau2bing1", tag = "Café Essential",
@@ -683,15 +683,15 @@ object SeedContent {
                 RubySyllable("走", citationReading = "zau2", tone = AcousticTone.RISE),
                 RubySyllable("冰", citationReading = "bing1", tone = AcousticTone.HIGH)
             )))),
-            mando = ReviewCardSide("zh-CN", "qù bīng", "去冰", listOf(WordGroup(syllables = listOf(
+            mando = ReviewCardSide("zh-CN", "qùbīng", "去冰", listOf(WordGroup(syllables = listOf(
                 RubySyllable("去", citationReading = "qù", tone = AcousticTone.FALL),
                 RubySyllable("冰", citationReading = "bīng", tone = AcousticTone.HIGH)
             )))),
             english = "No ice (hold the ice)",
             nuanceCanto = "走 means \"hold / leave out\" in HK orders (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
             nuanceMando = "Use 去冰 (no ice) or 少冰 (less ice) across Mainland & Taiwan.",
-            bridgeToMando = "Putonghua: 去冰 (qù bīng).",
-            bridgeToCanto = "HK Canto: 走冰 (zau2 bing1)."
+            bridgeToMando = "Putonghua: 去冰 (qùbīng).",
+            bridgeToCanto = "Cantonese: 走冰 (zau2 bing1)."
         ),
         ReviewCardItem(
             cardKey = "rev_siumaai", entryUid = "yue_siu1maai2", tag = "Changed Tone (變調)",
@@ -705,9 +705,9 @@ object SeedContent {
             )))),
             english = "Siu mai (dumplings)",
             nuanceCanto = "Changed tone (變調): citation maai6 rises to maai2 in everyday speech!",
-            nuanceMando = "Same characters, flat 4th tone mài in Putonghua.",
+            nuanceMando = "Same characters, falling 4th tone mài in Putonghua.",
             bridgeToMando = "Putonghua: 烧卖 (shāomài).",
-            bridgeToCanto = "HK Canto: 燒賣 (siu1 maai6*2)."
+            bridgeToCanto = "Cantonese: 燒賣 (siu1 maai6*2)."
         ),
         ReviewCardItem(
             cardKey = "rev_saifan", entryUid = "yue_sai3fan6", tag = "False Friend",
@@ -715,15 +715,15 @@ object SeedContent {
                 RubySyllable("細", hanziSc = "细", citationReading = "sai3", tone = AcousticTone.MID),
                 RubySyllable("份", citationReading = "fan6", tone = AcousticTone.LOW)
             )))),
-            mando = ReviewCardSide("zh-CN", "xiǎo fèn", "小份", listOf(WordGroup(syllables = listOf(
+            mando = ReviewCardSide("zh-CN", "xiǎofèn", "小份", listOf(WordGroup(syllables = listOf(
                 RubySyllable("小", citationReading = "xiǎo", tone = AcousticTone.LOW),
                 RubySyllable("份", citationReading = "fèn", tone = AcousticTone.FALL)
             )))),
             english = "Small portion",
             nuanceCanto = "細 (sai3) means \"small\" in HK (細佬 little brother, 細份 small portion).",
             nuanceMando = "Putonghua uses 小 (xiǎo); 细 (xì) means \"thin / fine\".",
-            bridgeToMando = "Putonghua: 小份 (xiǎo fèn).",
-            bridgeToCanto = "HK Canto: 細份 (sai3 fan6)."
+            bridgeToMando = "Putonghua: 小份 (xiǎofèn).",
+            bridgeToCanto = "Cantonese: 細份 (sai3 fan6)."
         ),
         ReviewCardItem(
             cardKey = "rev_doze", entryUid = "yue_do1ze6", tag = "Social Split",
@@ -739,7 +739,7 @@ object SeedContent {
             nuanceCanto = "Use 多謝 for gifts, treats, and big favors — use 唔該 for service!",
             nuanceMando = "Putonghua uses 谢谢 across both gifts and everyday favors.",
             bridgeToMando = "Putonghua: 谢谢 (xièxie).",
-            bridgeToCanto = "HK Canto splits 多謝 (gifts) vs 唔該 (service)."
+            bridgeToCanto = "Cantonese splits 多謝 (gifts) vs 唔該 (service)."
         )
     )
 
@@ -752,17 +752,17 @@ object SeedContent {
         BridgeSharePayload(
             lineLabel = "LINE 01 · HK", cantoText = "畀本書你", cantoReading = "bei2 · bun2 · syu1 · nei5",
             mandoTextSc = "给你一本书", mandoTextHant = "給你一本書", mandoReading = "géi · nǐ · yì · běn · shū",
-            shifts = listOf("給 → 畀", "Double-object flip", "gěi → géi sandhi"), gloss = "“Give you a book.”"
+            shifts = listOf("给 → 畀", "Double-object flip", "gěi → géi sandhi"), gloss = "“Give you a book.”"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · CAFÉ", cantoText = "凍檸茶，走冰！", cantoReading = "dung3 · ling4 · caa4 · zau2 · bing1",
             mandoTextSc = "冰柠檬茶，去冰！", mandoTextHant = "冰檸檬茶，去冰！", mandoReading = "bīng · níngméngchá · qùbīng",
-            shifts = listOf("凍 → 冰", "走冰 → 去冰", "ning4 → ling4"), gloss = "“Iced lemon tea, no ice!”"
+            shifts = listOf("冰 → 凍", "去冰 → 走冰", "ning4 → ling4"), gloss = "“Iced lemon tea, no ice!”"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · BILL", cantoText = "埋單，多謝晒！", cantoReading = "maai4 · daan1 · do1 · ze6 · saai3",
             mandoTextSc = "买单，谢谢！", mandoTextHant = "買單，謝謝！", mandoReading = "mǎidān · xièxie",
-            shifts = listOf("埋單 → 买单", "多謝 (treats)", "晒 (trad. 曬) = intensify"), gloss = "“Check please, thanks a lot!”"
+            shifts = listOf("买单 → 埋單", "多謝 (treats)", "晒 (saai3) = all / intensify"), gloss = "“Check please, thanks a lot!”"
         )
     )
 

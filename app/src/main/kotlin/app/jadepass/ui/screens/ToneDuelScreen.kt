@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,7 +45,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -110,8 +114,8 @@ fun ToneDuelScreen(
         }
     }
 
-    var targetIdx by remember(isMando) { mutableIntStateOf(0) }
-    var voicePresetIdx by remember { mutableIntStateOf(1) } // 0=Low, 1=Mid, 2=High
+    var targetIdx by rememberSaveable(isMando) { mutableIntStateOf(0) }
+    var voicePresetIdx by rememberSaveable { mutableIntStateOf(1) } // 0=Low, 1=Mid, 2=High
     val calibration = when (voicePresetIdx) {
         0 -> VocalCalibration(85.0, 210.0)
         2 -> VocalCalibration(175.0, 380.0)
@@ -123,7 +127,7 @@ fun ToneDuelScreen(
     var dragEndMs by remember(targetIdx, isMando) { mutableLongStateOf(0L) }
     var evalFeedback by remember(targetIdx, isMando) { mutableStateOf<Pair<ToneGrade, String>?>(null) }
     var canvasHeightPx by remember { mutableIntStateOf(300) }
-    var wifiOnlyPacks by remember { mutableStateOf(true) }
+    var wifiOnlyPacks by rememberSaveable { mutableStateOf(true) }
 
     val target = targets[targetIdx]
     val padY = 20f
@@ -156,7 +160,7 @@ fun ToneDuelScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text("Tone Duel", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (isMando) "Putonghua · 4 Tones (Chao 1–5)" else "HK Canto · 6 Tones + Checked",
+                    if (isMando) "Putonghua · 4 Tones" else "Cantonese · 6 Tones + Checked",
                     color = colors.muted,
                     fontSize = 12.sp,
                     maxLines = 1,
@@ -189,9 +193,9 @@ fun ToneDuelScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Vocal Range Reference (log-semitone Chao 1–5 calibration)
+            // Vocal Range Reference
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Reference Vocal Range (log-semitone Chao 1–5)", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Text("Pitch Height Guide (your vocal range)", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -305,23 +309,25 @@ fun ToneDuelScreen(
                     Canvas(
                         modifier = Modifier
                             .fillMaxSize()
+                            .systemGestureExclusion()
                             .pointerInput(targetIdx, isMando, voicePresetIdx) {
                                 detectDragGestures(
                                     onDragStart = { start ->
                                         canvasHeightPx = size.height
                                         tracePoints.clear()
                                         tracePoints.add(start)
-                                        dragStartMs = System.currentTimeMillis()
-                                        dragEndMs = dragStartMs
+                                        // Use consistent uptime clock (0L sentinel set on first pointer event)
+                                        dragStartMs = 0L
+                                        dragEndMs = 0L
                                         evalFeedback = null
                                     },
                                     onDrag = { change, _ ->
                                         change.consume()
                                         tracePoints.add(change.position)
-                                        dragEndMs = change.uptimeMillis
-                                        if (dragStartMs == 0L || dragEndMs < dragStartMs) {
+                                        if (dragStartMs == 0L) {
                                             dragStartMs = change.uptimeMillis
                                         }
+                                        dragEndMs = change.uptimeMillis
                                     },
                                     onDragCancel = {
                                         tracePoints.clear()
@@ -363,10 +369,11 @@ fun ToneDuelScreen(
                         val gridDash = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
                         val usableH = size.height - padY * 2f
 
-                        for (lvl in 1..5) {
-                            val y = padY + (1f - (lvl - 1) / 4f) * usableH
-                            drawLine(colors.border, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.5f, pathEffect = gridDash)
-                        }
+            val gridColor = colors.muted.copy(alpha = 0.35f)
+            for (lvl in 1..5) {
+                val y = padY + (1f - (lvl - 1) / 4f) * usableH
+                drawLine(gridColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.5f, pathEffect = gridDash)
+            }
 
                         val refPts = target.chaoContour.mapIndexed { i, chao ->
                             val x = if (target.chaoContour.size == 1) size.width / 2f
@@ -423,12 +430,31 @@ fun ToneDuelScreen(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .background(bg)
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite },
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(fg))
-                        Text("${grade.name}: $msg", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text("${grade.name}: $msg", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    }
+                    if (grade == ToneGrade.PASS && targetIdx < targets.lastIndex) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.jade)
+                                .clickable { targetIdx += 1 }
+                                .heightIn(min = 48.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "Next tone: ${targets[targetIdx + 1].label} →",
+                                color = colors.inkOnAccent,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
             }
@@ -462,28 +488,28 @@ fun ToneDuelScreen(
                 }
 
                 PackRow(
-                    title = "Core Dictionary (dictionary.db)",
-                    subtitle = "Isolated FTS5 · CC-CEDICT & CC-Canto",
+                    title = "Offline Dictionary",
+                    subtitle = "151,023 bilingual entries · zero network",
                     sizeLabel = "Bundled",
                     actionLabel = "Active",
                     isInstalled = true,
-                    onClick = { onShowNotice("dictionary.db is active offline (zero SQLite ATTACH).") }
+                    onClick = { onShowNotice("Offline dictionary is active with zero network access.") }
                 )
                 PackRow(
-                    title = "Native HK/CN Opus Audio Pack",
-                    subtitle = "Human speakers · 0.75× pitch-preserving",
-                    sizeLabel = "~6 MB",
-                    actionLabel = "Queued",
-                    isInstalled = false,
-                    onClick = { onShowNotice("Drop .ogg/.opus packs into assets/audio/ or Play Asset Delivery.") }
+                    title = "Native HK & Putonghua Voice Pack",
+                    subtitle = "32 human-recorded clips · 0.75× slow playback",
+                    sizeLabel = "242 KB",
+                    actionLabel = "Active",
+                    isInstalled = true,
+                    onClick = { onShowNotice("All 32 native HK & Putonghua audio clips are bundled offline.") }
                 )
                 PackRow(
-                    title = "Live Mic Pitch + SenseVoice (arm64-v8a)",
-                    subtitle = "Optional PAD pack · license-gated · NOT a tone scorer",
-                    sizeLabel = "~215 MB",
-                    actionLabel = "Gate Pending",
+                    title = "Live Mic Pitch Coach",
+                    subtitle = "Optional future pack · currently in touch mode",
+                    sizeLabel = "Planned",
+                    actionLabel = "Coming Soon",
                     isInstalled = false,
-                    onClick = { onShowNotice("Blocked until commercial redistribution & 16 KB ELF audit completes.") }
+                    onClick = { onShowNotice("Live microphone feedback is planned for a future update.") }
                 )
             }
             Spacer(Modifier.height(6.dp))

@@ -234,9 +234,12 @@ fun SoundLabScreen(
                             .clip(RoundedCornerShape(18.dp))
                             .background(bg)
                             .border(1.dp, border, RoundedCornerShape(18.dp))
-                            .clickable(enabled = pickedId == null) {
-                                pickedId = opt.id
-                                if (opt.isCorrect) score += 1
+                            .clickable {
+                                if (pickedId == null) {
+                                    pickedId = opt.id
+                                    if (opt.isCorrect) score += 1
+                                }
+                                onPlayAudio("sl_opt_${opt.id}", opt.hanzi, drill.langTag)
                             }
                             .padding(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

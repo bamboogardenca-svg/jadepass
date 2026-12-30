@@ -52,7 +52,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -132,7 +134,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
     }
 
     // Proper Android hardware/gesture Back navigation across all routes
-    BackHandler(enabled = initialRouteResolved && route != Route.HOME && route != Route.ONBOARD_PICK) {
+    BackHandler(enabled = initialRouteResolved && route != Route.HOME && (route != Route.ONBOARD_PICK || state.hasOnboarded)) {
         vm.stopAudio()
         route = when (route) {
             Route.READER, Route.XRAY_LAB -> Route.CINEMA
@@ -207,6 +209,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
             when (route) {
                 Route.ONBOARD_PICK -> OnboardingTrackScreen(
                     state = state,
+                    onBack = if (state.hasOnboarded) { { route = Route.HOME } } else null,
                     onPickTrack = { track ->
                         vm.selectPrimaryTrack(track)
                         route = if (state.hasOnboarded) Route.HOME else Route.ONBOARD_ORDER
@@ -297,9 +300,12 @@ private fun JadePassApp(vm: JadePassViewModel) {
                         vm.showToast("Tone target passed! +15 Mastery pts")
                     },
                     onQuietBypass = {
-                        vm.updateDisplay { it.copy(quietMode = true) }
-                        vm.showToast("Quiet Mode enabled — zero speaking penalty!")
-                        route = Route.HOME
+                        val next = !state.display.quietMode
+                        vm.updateDisplay { it.copy(quietMode = next) }
+                        vm.showToast(
+                            if (next) "Quiet Mode enabled — zero speaking penalty"
+                            else "Quiet Mode turned off"
+                        )
                     },
                     onShowNotice = { msg -> vm.showToast(msg) }
                 )
@@ -523,7 +529,8 @@ private fun NavTabItem(
             .clickable(role = Role.Tab, onClick = onClick)
             .heightIn(min = 50.dp)
             .padding(vertical = 4.dp, horizontal = 2.dp)
-            .semantics {
+            .clearAndSetSemantics {
+                role = Role.Tab
                 selected = active
                 contentDescription = a11yDesc
             },

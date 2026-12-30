@@ -54,7 +54,7 @@ val NightMarketColors = JadePassColors(
     border = Color(0xFF303542),
     text = Color(0xFFECE8E1),
     muted = Color(0xFF9BA2B0),
-    disabled = Color(0xFF828998),
+    disabled = Color(0xFF8C93A2),
     jade = Color(0xFF3CB592),
     jadeSoft = Color(0x243CB592),
     amber = Color(0xFFE5AC58),
@@ -106,21 +106,21 @@ fun JadePassTheme(
     val resolved = if (toneMode == ToneDisplayMode.CVD_SAFE) {
         if (base.isDark) {
             base.copy(
-                toneHigh = Color(0xFF5BB8EE),
-                toneRise = Color(0xFF18B488),
-                toneMid = Color(0xFFF0E454),
-                toneLow = Color(0xFFEEA718),
-                toneFall = Color(0xFFD68BB6),
-                toneNeut = Color(0xFFA7ADB8)
+                toneHigh = Color(0xFF56C2F6),
+                toneRise = Color(0xFF20C997),
+                toneMid = Color(0xFFF6E65C),
+                toneLow = Color(0xFFFF9626),
+                toneFall = Color(0xFFE05EA4),
+                toneNeut = Color(0xFFA9B0BC)
             )
         } else {
             base.copy(
-                toneHigh = Color(0xFF005B91),
-                toneRise = Color(0xFF00664D),
-                toneMid = Color(0xFF695600),
-                toneLow = Color(0xFF944F00),
-                toneFall = Color(0xFF862D60),
-                toneNeut = Color(0xFF4F5663)
+                toneHigh = Color(0xFF005A9C),
+                toneRise = Color(0xFF006E51),
+                toneMid = Color(0xFF7A6300),
+                toneLow = Color(0xFFB34700),
+                toneFall = Color(0xFFA31D63),
+                toneNeut = Color(0xFF4B5563)
             )
         }
     } else base

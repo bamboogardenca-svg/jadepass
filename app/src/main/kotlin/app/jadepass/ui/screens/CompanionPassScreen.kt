@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,7 +108,7 @@ fun CompanionPassScreen(
         else -> colors.jadeSoft
     }
 
-    var activeShopSlot by remember { mutableStateOf(CosmeticSlot.ACCESSORY) }
+    var activeShopSlot by rememberSaveable { mutableStateOf(CosmeticSlot.ACCESSORY) }
 
     Column(
         modifier = Modifier
@@ -210,7 +211,7 @@ fun CompanionPassScreen(
                                 .size(26.dp)
                                 .clip(CircleShape)
                                 .background(colors.amber)
-                                .border(2.dp, colors.surface, CircleShape),
+                                .border(2.dp, skinBg, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(accGlyph, color = colors.inkOnAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -300,10 +301,10 @@ fun CompanionPassScreen(
                                 when {
                                     equipped -> "Equipped"
                                     unlocked -> "Equip"
-                                    else -> "${item.tokenCost} tok"
+                                    else -> "${item.tokenCost} tokens"
                                 },
                                 color = if (equipped) colors.amber else colors.muted,
-                                fontSize = 10.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
@@ -428,7 +429,7 @@ fun CompanionPassScreen(
                         }
                     }
                     Text(
-                        "Wave 5b Friend Pods & Cohort Boards stay opt-in behind :feature-social — zero forced accounts.",
+                        "Optional friend pods and weekly pace boards stay 100% opt-in in a future update — zero forced accounts.",
                         color = colors.muted,
                         fontSize = 11.sp
                     )

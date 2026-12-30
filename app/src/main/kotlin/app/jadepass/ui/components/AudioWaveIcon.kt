@@ -68,14 +68,17 @@ fun AudioWaveIcon(
 
 @Composable
 fun JadePassLogoBadge(
-    backgroundColor: Color,
+    backgroundColor: Color = Color(0xFF1B6B55),
     modifier: Modifier = Modifier
 ) {
+    // Always use deep brand jade (#1B6B55) so cream (#F6F3EC) & amber (#E2A856) strokes
+    // satisfy non-text WCAG contrast in BOTH Night Market and Paper Tea themes.
+    val badgeBg = if (backgroundColor == Color(0xFF3CB592)) Color(0xFF1B6B55) else backgroundColor
     Box(
         modifier = modifier
             .size(36.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(backgroundColor),
+            .background(badgeBg),
         contentAlignment = Alignment.Center
     ) {
         androidx.compose.foundation.Canvas(modifier = Modifier.size(20.dp)) {

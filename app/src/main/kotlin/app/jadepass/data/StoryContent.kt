@@ -105,7 +105,7 @@ object StoryContent {
                     ),
                     mandoTts = "他在庙街找到一张旧照片。",
                     english = "They found an old photo on Temple Street.",
-                    bridgeNote = "搵到 (wan2 dou2) ↔ 找到 · 張相 (soeng2 變調!) ↔ 一张照片"
+                    bridgeNote = "搵到 (wan2 dou2) ↔ 找到 · 張相 (soeng2 變調!) ↔ 一张照片 · 佢 is gender-neutral"
                 ),
                 StoryParagraph(
                     paragraphId = "np_2",
@@ -166,7 +166,7 @@ object StoryContent {
                         WordGroup(syllables = listOf(RubySyllable("條", hanziSc = "条", citationReading = "tiu4", tone = AcousticTone.LOW), RubySyllable("船", citationReading = "syun4", tone = AcousticTone.LOW))),
                         WordGroup(syllables = listOf(RubySyllable("過", hanziSc = "过", citationReading = "gwo3", tone = AcousticTone.MID), RubySyllable("海", citationReading = "hoi2", tone = AcousticTone.RISE))),
                         WordGroup(syllables = listOf(RubySyllable("嗰", citationReading = "go2", tone = AcousticTone.RISE), RubySyllable("陣", hanziSc = "阵", citationReading = "zan6", tone = AcousticTone.LOW)), trailingPunctuation = "，"),
-                        WordGroup(syllables = listOf(RubySyllable("收", citationReading = "sau1", tone = AcousticTone.HIGH), RubySyllable("到", citationReading = "dou2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("收", citationReading = "sau1", tone = AcousticTone.HIGH), RubySyllable("到", citationReading = "dou3", surfaceReading = "dou2", tone = AcousticTone.RISE))),
                         WordGroup(syllables = listOf(RubySyllable("兩", hanziSc = "两", citationReading = "loeng5", tone = AcousticTone.RISE), RubySyllable("個", hanziSc = "个", citationReading = "go3", tone = AcousticTone.MID), RubySyllable("訊", hanziSc = "讯", citationReading = "seon3", tone = AcousticTone.MID), RubySyllable("息", citationReading = "sik1", tone = AcousticTone.HIGH, isCheckedTone = true)), trailingPunctuation = "。")
                     ),
                     cantoTts = "條船過海嗰陣，收到兩個訊息。",
@@ -268,15 +268,15 @@ object StoryContent {
         XRayLabItem(
             charId = "xray_bei2",
             glyphHk = "畀", glyphSc = "畀",
-            jyutping = "bei2", pinyin = "bì (equiv 给)",
-            meaning = "give / let (HK Cantonese)",
+            jyutping = "bei2", pinyin = "bì (equiv. 給 / 给 gěi)",
+            meaning = "give / let (Cantonese)",
             classification = "Visual Memory Hook + Cognate",
             isRealEtymology = false,
-            leftComponent = "田", leftRole = "Visual: wrapped parcel",
-            rightComponent = "丌", rightRole = "Visual: small table/legs",
+            leftComponent = "田 (top)", leftRole = "Visual: wrapped parcel",
+            rightComponent = "丌 (bottom)", rightRole = "Visual: small table/legs",
             soundFamily = listOf("畀 give (bei2)", "鼻 nose (bei6, 自+畀)", "痹 numb (bei3)"),
             strokeCountLabel = "8 strokes",
-            strokeStandardNote = "Standard HK Cantonese glyph — keep Traditional even in CN Simp view.",
+            strokeStandardNote = "Standard Cantonese glyph — keep Traditional even in CN Simp view.",
             strokeOrderCue = "田 (5 strokes) → 一, 丿, 丨 (3 strokes)",
             deepNote = "Memory Hook (not ancient origin): picture handing a square gift box (田) across a little stand (丌). Real origin: ancient verb meaning 'to bestow/grant' (preserved alive in Cantonese!). Note 比 is a homophone only — not the same phonetic series."
         ),
@@ -287,9 +287,9 @@ object StoryContent {
             meaning = "tea (凍檸茶 / 冰柠檬茶)",
             classification = "Phono-Semantic (形聲字)",
             isRealEtymology = true,
-            leftComponent = "艹", leftRole = "Meaning: plant / leaf",
-            rightComponent = "人 + 木", rightRole = "Abbrev. from 余 phonetic",
-            soundFamily = listOf("茶 tea (chá/caa4)", "塗 smear (tú/tou4, hist.)", "余 remainder"),
+            leftComponent = "艹 (top)", leftRole = "Meaning: plant / leaf",
+            rightComponent = "人 + 木 (bottom)", rightRole = "Abbrev. from 余 phonetic",
+            soundFamily = listOf("茶 tea (chá/caa4)", "塗 smear (tú/tou4, hist.)", "餘 / 余 remainder"),
             strokeCountLabel = "9 (HK/GB) · 10 (TW)",
             strokeStandardNote = "HK EDB & GB count 艹 as 3 strokes (9 total; TW Kangxi counts 10). Bottom 木: HK uses 亅 hook, GB uses 丨.",
             strokeOrderCue = "艹 (3) → 人 (2) → 木/朩 (4)",

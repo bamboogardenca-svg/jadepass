@@ -29,9 +29,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.invisibleToUser
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -80,21 +82,31 @@ fun RubySentenceFlow(
             val interactive = onWordTap != null && key != null
             val isSelected = interactive && key == selectedEntryUid
             val wordText = group.syllables.joinToString("") { it.resolveHanzi(display.script) }
-            val wordReading = group.syllables.joinToString(" ") { it.surfaceReading }
+            val visibleReading = group.syllables
+                .filter { syl ->
+                    display.rubyMode != RubyDisplayMode.HIDDEN &&
+                        !(display.rubyMode == RubyDisplayMode.FSRS_FADE && syl.isMasteredDemo)
+                }
+                .joinToString(" ") { it.surfaceReading }
+            val punctBottomPad = if (display.toneMode != ToneDisplayMode.OFF) 12.dp else 6.dp
 
             Row(verticalAlignment = Alignment.Bottom) {
                 Row(
                     modifier = Modifier
-                        .padding(end = 2.dp, bottom = 4.dp)
+                        .padding(end = 2.dp, bottom = 8.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (isSelected) colors.jadeSoft else Color.Transparent)
                         .then(
                             if (interactive) {
-                                Modifier.clickable { onWordTap?.invoke(key!!) }
+                                Modifier.clickable(
+                                    role = Role.Button,
+                                    onClickLabel = "Show gloss"
+                                ) { onWordTap?.invoke(key!!) }
                             } else Modifier
                         )
                         .semantics(mergeDescendants = true) {
-                            contentDescription = if (display.rubyMode == RubyDisplayMode.HIDDEN) wordText else "$wordText, $wordReading"
+                            contentDescription = if (visibleReading.isBlank()) wordText else "$wordText, $visibleReading"
+                            if (interactive) role = Role.Button
                         }
                         .padding(horizontal = 2.dp, vertical = 2.dp),
                     verticalAlignment = Alignment.Bottom
@@ -116,7 +128,7 @@ fun RubySentenceFlow(
                         color = colors.text.copy(alpha = 0.78f),
                         fontSize = hanziFontSize,
                         modifier = Modifier
-                            .padding(end = 3.dp, bottom = 10.dp)
+                            .padding(end = 3.dp, bottom = punctBottomPad)
                             .clearAndSetSemantics {}
                     )
                 }
@@ -169,14 +181,15 @@ private fun SyllableStack(
             lineHeight = hanziFontSize * 1.28f,
             style = TextStyle(localeList = localeList),
             modifier = if (showTappableHint) {
+                val hintColor = colors.muted.copy(alpha = 0.65f)
                 Modifier.drawBehind {
-                    val y = size.height - 1.dp.toPx()
+                    val y = size.height - 0.5.dp.toPx()
                     drawLine(
-                        color = colors.border,
+                        color = hintColor,
                         start = Offset(0f, y),
                         end = Offset(size.width, y),
-                        strokeWidth = 1.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 4f), 0f)
+                        strokeWidth = 1.2.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 4f), 0f)
                     )
                 }
             } else Modifier

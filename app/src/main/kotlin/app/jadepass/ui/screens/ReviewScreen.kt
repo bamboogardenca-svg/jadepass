@@ -1,5 +1,6 @@
 package app.jadepass.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,12 +19,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,8 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -90,9 +97,9 @@ fun ReviewScreen(
             Spacer(Modifier.height(6.dp))
             Text(
                 if (caughtUpOnly) {
-                    "No FSRS-6 cards are due right now in your ${if (useMando) "Putonghua" else "HK Canto"} deck."
+                    "No FSRS-6 cards are due right now in your ${if (useMando) "Putonghua" else "Cantonese"} deck."
                 } else {
-                    "FSRS-6 scheduled your next due timestamps automatically in UTC."
+                    "Smart spaced repetition scheduled your next review automatically."
                 },
                 color = colors.muted,
                 fontSize = 13.sp,
@@ -154,14 +161,22 @@ fun ReviewScreen(
     val swipeCommitPx = with(LocalDensity.current) { 96.dp.toPx() }
 
     var dragX by remember(safeIndex) { mutableFloatStateOf(0f) }
+    val animatedDragX by animateFloatAsState(targetValue = dragX, label = "review_drag")
+    val haptics = LocalHapticFeedback.current
+    var hapticFired by remember(safeIndex) { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -173,7 +188,7 @@ fun ReviewScreen(
                         when (state.primaryTrack) {
                             StudyTrack.MANDO -> "Putonghua Deck"
                             StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
-                            StudyTrack.CANTO -> "HK Cantonese Deck"
+                            StudyTrack.CANTO -> "Cantonese Deck"
                         },
                         color = colors.text,
                         fontSize = 13.sp,
@@ -191,7 +206,8 @@ fun ReviewScreen(
                             .clip(RoundedCornerShape(12.dp))
                             .background(colors.surface)
                             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                            .clickable(onClick = onOpenAa),
+                            .clickable(onClick = onOpenAa)
+                            .semantics { contentDescription = "Reading display settings" },
                         contentAlignment = Alignment.Center
                     ) {
                         Text("Aa", color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
@@ -229,9 +245,10 @@ fun ReviewScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer {
-                        translationX = dragX
-                        rotationZ = dragX * 0.025f
+                        translationX = animatedDragX
+                        rotationZ = (animatedDragX * 0.025f).coerceIn(-8f, 8f)
                     }
+                    .systemGestureExclusion()
                     .pointerInput(safeIndex, state.reviewFlipped) {
                         if (!state.reviewFlipped) return@pointerInput
                         detectHorizontalDragGestures(
@@ -241,15 +258,32 @@ fun ReviewScreen(
                                     dragX < -swipeCommitPx -> onGrade(FsrsRating.AGAIN)
                                 }
                                 dragX = 0f
+                                hapticFired = false
                             },
-                            onDragCancel = { dragX = 0f },
-                            onHorizontalDrag = { _, delta -> dragX += delta }
+                            onDragCancel = {
+                                dragX = 0f
+                                hapticFired = false
+                            },
+                            onHorizontalDrag = { _, delta ->
+                                dragX = (dragX + delta).coerceIn(-swipeCommitPx * 1.6f, swipeCommitPx * 1.6f)
+                                val crossed = kotlin.math.abs(dragX) >= swipeCommitPx
+                                if (crossed && !hapticFired) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    hapticFired = true
+                                } else if (!crossed) {
+                                    hapticFired = false
+                                }
+                            }
                         )
                     }
                     .clip(RoundedCornerShape(24.dp))
                     .background(colors.surface)
                     .border(1.dp, borderColor, RoundedCornerShape(24.dp))
-                    .clickable(enabled = !state.reviewFlipped, onClick = onFlip)
+                    .clickable(
+                        enabled = !state.reviewFlipped,
+                        onClickLabel = "Reveal answer",
+                        onClick = onFlip
+                    )
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp)
             ) {
@@ -290,7 +324,7 @@ fun ReviewScreen(
                         Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
                         Text(
-                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek HK Canto +" else "Peek Putonghua +",
+                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Putonghua +",
                             color = colors.jade,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -333,7 +367,11 @@ fun ReviewScreen(
             )
         }
 
-        // FSRS-6 Rating Row (wraps cleanly to 2x2 at large fontScale >= 1.4f!)
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        // Pinned FSRS-6 Rating Row (stays in thumb zone; wraps cleanly to 2x2 at fontScale >= 1.4f!)
         if (state.reviewFlipped) {
             val buttons = listOf(
                 Triple(FsrsRating.AGAIN, "Again", preview?.again?.intervalLabel ?: "10m") to Pair(colors.coral, colors.coralSoft),

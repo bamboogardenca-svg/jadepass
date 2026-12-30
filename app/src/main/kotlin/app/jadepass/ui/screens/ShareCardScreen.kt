@@ -86,10 +86,15 @@ fun ShareCardScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(vertical = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -161,7 +166,7 @@ fun ShareCardScreen(
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("HK Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text("Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                     AudioWaveIcon(isPlaying = state.playingId == "sc_hk_$page", color = jade)
                                     Text("Hear", color = jade, fontSize = 12.sp)
@@ -239,10 +244,11 @@ fun ShareCardScreen(
                         val active = idx == pagerState.currentPage
                         Box(
                             modifier = Modifier
-                                .height(6.dp)
-                                .width(if (active) 20.dp else 6.dp)
+                                .height(8.dp)
+                                .width(if (active) 24.dp else 8.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(if (active) colors.jade else colors.border)
+                                .clickable { scope.launch { pagerState.animateScrollToPage(idx) } }
                         )
                     }
                 }
@@ -254,9 +260,10 @@ fun ShareCardScreen(
                 )
             }
         }
+        }
 
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
@@ -274,10 +281,10 @@ fun ShareCardScreen(
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (dark) colors.surface2 else Color.Transparent)
                         .clickable { onSetCardDark(true) }
-                        .heightIn(min = 42.dp),
+                        .heightIn(min = 48.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Night Market", color = if (dark) colors.text else colors.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Card: Dark", color = if (dark) colors.text else colors.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Box(
                     modifier = Modifier
@@ -285,10 +292,10 @@ fun ShareCardScreen(
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (!dark) colors.surface2 else Color.Transparent)
                         .clickable { onSetCardDark(false) }
-                        .heightIn(min = 42.dp),
+                        .heightIn(min = 48.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Paper Tea", color = if (!dark) colors.text else colors.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Card: Light", color = if (!dark) colors.text else colors.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 

@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,11 +69,11 @@ fun XRayLabScreen(
 ) {
     val colors = LocalJadePassColors.current
     val items = StoryContent.xrayLabItems
-    var selectedIdx by remember { mutableIntStateOf(0) }
+    var selectedIdx by rememberSaveable { mutableIntStateOf(0) }
     val item = items[selectedIdx]
     val glyph = item.resolveGlyph(state.display.script)
 
-    var showGuide by remember { mutableStateOf(true) }
+    var showGuide by rememberSaveable { mutableStateOf(true) }
     val strokes = remember(selectedIdx, state.display.script) { mutableStateListOf<List<Offset>>() }
     var activeStroke by remember(selectedIdx, state.display.script) { mutableStateOf<List<Offset>>(emptyList()) }
 
@@ -300,6 +301,9 @@ fun XRayLabScreen(
                     Canvas(
                         modifier = Modifier
                             .fillMaxSize()
+                            .semantics {
+                                contentDescription = "Character trace pad for $glyph, ${item.strokeCountLabel}. Drag to practice strokes."
+                            }
                             .pointerInput(selectedIdx, state.display.script) {
                                 detectDragGestures(
                                     onDragStart = { start -> activeStroke = listOf(start) },

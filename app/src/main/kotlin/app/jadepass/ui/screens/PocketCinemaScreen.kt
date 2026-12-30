@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +64,7 @@ fun PocketCinemaShelfScreen(
     onOpenXRayLab: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
-    var levelFilter by remember { mutableStateOf(StoryLevel.ALL) }
+    var levelFilter by rememberSaveable { mutableStateOf(StoryLevel.ALL) }
     val filtered = if (levelFilter == StoryLevel.ALL) {
         StoryContent.stories
     } else {
@@ -86,7 +87,7 @@ fun PocketCinemaShelfScreen(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Pocket Cinema", color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "$completedStories of ${StoryContent.stories.size} stories read · pre-segmented",
+                    "$completedStories of ${StoryContent.stories.size} stories read · tap any word",
                     color = colors.muted,
                     fontSize = 12.sp
                 )
@@ -133,7 +134,7 @@ fun PocketCinemaShelfScreen(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Text("X-Ray Character Lab", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Phono-semantic families · trace pad", color = colors.muted, fontSize = 12.sp)
+                    Text("Sound families · origin · trace pad", color = colors.muted, fontSize = 12.sp)
                 }
             }
             Text("Open →", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
@@ -262,8 +263,8 @@ fun StoryReaderScreen(
     val isBridgeLens = state.peekLens == StudyTrack.BRIDGE
     val isDone = story.storyId in state.completedEpisodeIds
 
-    var speed by remember { mutableFloatStateOf(1.0f) }
-    var showEnglish by remember { mutableStateOf(true) }
+    var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
+    var showEnglish by rememberSaveable { mutableStateOf(true) }
 
     Column(
         modifier = Modifier

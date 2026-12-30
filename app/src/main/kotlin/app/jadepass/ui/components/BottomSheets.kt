@@ -99,7 +99,7 @@ fun AaReadingSettingsSheet(
                         .clip(RoundedCornerShape(10.dp))
                         .background(colors.surface2)
                         .clickable(onClick = onDismiss)
-                        .heightIn(min = 40.dp)
+                        .heightIn(min = 48.dp)
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -129,7 +129,7 @@ fun AaReadingSettingsSheet(
             )
 
             SegmentedSettingRow(
-                title = "Acoustic Tone Colors (+ 6 contour shapes)",
+                title = "Tone Colors & Contour Shapes",
                 options = ToneDisplayMode.entries,
                 selected = display.toneMode,
                 label = { it.label },
@@ -252,7 +252,7 @@ fun WordGlossSheet(
                         .background(if (isSaved) colors.jadeSoft else colors.bg)
                         .border(1.dp, if (isSaved) colors.jade else colors.border, RoundedCornerShape(10.dp))
                         .clickable(onClick = onToggleSave)
-                        .heightIn(min = 42.dp)
+                        .heightIn(min = 48.dp)
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -351,7 +351,7 @@ private fun SmallAudioChip(
             .clip(RoundedCornerShape(10.dp))
             .background(bg)
             .clickable(onClick = onClick)
-            .heightIn(min = 38.dp)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically

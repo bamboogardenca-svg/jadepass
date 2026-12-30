@@ -87,8 +87,8 @@ fun DictionarySearchScreen(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    if (state.dictMeta.rowCount > 0) "${state.dictMeta.rowCount} entries · FTS5 · no network"
-                    else "CC-CEDICT + CC-Canto · FTS5",
+                    if (state.dictMeta.rowCount > 0) "${state.dictMeta.rowCount} entries · 100% offline"
+                    else "Offline bilingual dictionary",
                     color = colors.muted,
                     fontSize = 12.sp,
                     maxLines = 2,
@@ -227,7 +227,8 @@ fun DictionarySearchScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("No matches found", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Try toneless Jyutping (zau bing), Pinyin (qu bing), Hanzi, or English.",
+                        if (state.searchFilter == DictFilter.SAVED) "Bookmark words while reading or searching to see them here."
+                        else "Try toneless Jyutping (zau bing), Pinyin (qu bing), Hanzi, or English.",
                         color = colors.muted,
                         fontSize = 12.sp
                     )

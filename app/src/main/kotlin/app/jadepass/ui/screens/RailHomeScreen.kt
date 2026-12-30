@@ -59,7 +59,7 @@ fun RailHomeScreen(
     val trackLabel = when (state.primaryTrack) {
         StudyTrack.MANDO -> "Putonghua ▾"
         StudyTrack.BRIDGE -> "Bridge ▾"
-        StudyTrack.CANTO -> "HK Canto ▾"
+        StudyTrack.CANTO -> "Cantonese ▾"
     }
 
     val doneIds = state.completedEpisodeIds
@@ -76,7 +76,9 @@ fun RailHomeScreen(
     // Sequential unlock across Line 1 (Ep. 01 & 02 always reachable)
     val stations = listOf(
         RailStation(
-            "01", "ep_01", "Cha Chaan Teng", "茶餐廳",
+            "01", "ep_01",
+            if (state.primaryTrack == StudyTrack.MANDO) "Taipei / Shanghai Café" else "Cha Chaan Teng",
+            if (state.primaryTrack == StudyTrack.MANDO) "冰柠檬茶" else "茶餐廳",
             if (ep1Done) "Ep. 1 · Done ✓ · Replay 15s order" else "Ep. 1 · First 15s order",
             isDone = ep1Done, isActive = !ep1Done
         ),
@@ -243,7 +245,7 @@ fun RailHomeScreen(
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Text(if (state.soundLabCompleted) "L0 ✓" else "L0 Lab", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (state.soundLabCompleted) "Sound ✓" else "Sound Lab", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text("Ear Drills", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
             Column(
@@ -256,7 +258,7 @@ fun RailHomeScreen(
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Text("Chao 1–5", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (state.primaryTrack == StudyTrack.MANDO) "4 Tones" else "6 Tones", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text("Tone Duel", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
             Column(
@@ -269,7 +271,7 @@ fun RailHomeScreen(
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Text(state.selectedCompanion.titleZh.take(1), color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text("Pass", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text("Companion", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }

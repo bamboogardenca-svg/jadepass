@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,11 +28,19 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -51,6 +61,7 @@ import app.jadepass.vm.JadePassUiState
  * - typing indicator beat between Turn 1 & Turn 2
  * - non-destructive bottom thumb-zone Switchboard (peekLens != primaryTrack!)
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonChatScreen(
     state: JadePassUiState,
@@ -75,6 +86,7 @@ fun LessonChatScreen(
     val progress = when (state.chatTurn) { 1 -> 0.35f; 2 -> 0.72f; else -> 1.0f }
     val options = when (state.chatTurn) { 1 -> data.turn1Options; 2 -> data.turn2Options; else -> emptyList() }
     val scrollState = rememberScrollState()
+    var showEnglish by rememberSaveable { mutableStateOf(true) }
 
     LaunchedEffect(state.chatHistory.size, state.chatTyping, state.chatTurn) {
         scrollState.animateScrollTo(scrollState.maxValue)
@@ -149,6 +161,16 @@ fun LessonChatScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(episode.sceneHeader, color = colors.muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                Text(
+                    if (showEnglish) "Hide EN" else "Show EN",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { showEnglish = !showEnglish }
+                        .padding(horizontal = 8.dp, vertical = 8.dp)
+                )
                 if (state.chatTurn > 1) {
                     Text(
                         "Replay",
@@ -157,8 +179,6 @@ fun LessonChatScreen(
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.clickable(onClick = onResetChat).padding(horizontal = 8.dp, vertical = 8.dp)
                     )
-                } else {
-                    Text("Tap dotted words", color = colors.muted, fontSize = 12.sp)
                 }
             }
 
@@ -167,10 +187,10 @@ fun LessonChatScreen(
                 senderLabel = when {
                     isMandoLens -> "${episode.senderName} · Putonghua"
                     isBridgeLens -> "${episode.senderName} · Bridge"
-                    else -> "${episode.senderName} · HK Canto"
+                    else -> "${episode.senderName} · Cantonese"
                 },
                 groups = data.turn1Groups,
-                english = data.turn1English,
+                english = if (showEnglish) data.turn1English else "",
                 display = state.display,
                 selectedEntryUid = state.selectedWordUid,
                 isPlaying = state.playingId == "t1",
@@ -209,7 +229,7 @@ fun LessonChatScreen(
                     IncomingMessageBubble(
                         senderLabel = episode.senderName,
                         groups = data.turn2Groups,
-                        english = data.turn2English,
+                        english = if (showEnglish) data.turn2English else "",
                         display = state.display,
                         selectedEntryUid = state.selectedWordUid,
                         isPlaying = state.playingId == "t2",
@@ -247,7 +267,7 @@ fun LessonChatScreen(
                 ) {
                     Text("Episode ${episode.num} complete · ${episode.stampLabel}", color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Text(
-                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} ready in your ${if (state.primaryTrack == StudyTrack.MANDO) "Putonghua" else "HK Canto"} review deck.",
+                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} ready in your ${if (state.primaryTrack == StudyTrack.MANDO) "Putonghua" else "Cantonese"} review deck.",
                         color = colors.muted,
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center
@@ -314,6 +334,7 @@ fun LessonChatScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.coralSoft)
                         .padding(horizontal = 12.dp, vertical = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite }
                 ) {
                     Text(state.chatWrongHint.orEmpty(), color = colors.coral, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
@@ -330,30 +351,35 @@ fun LessonChatScreen(
                                 .border(1.dp, colors.border, RoundedCornerShape(16.dp)),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
+                            Column(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable { onChooseReply(opt.id) }
                                     .heightIn(min = 50.dp)
                                     .padding(horizontal = 14.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.Bottom,
+                                FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    modifier = Modifier.weight(1f)
+                                    verticalArrangement = Arrangement.spacedBy(2.dp)
                                 ) {
                                     Text(opt.resolveText(state.display.script), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                    Text(opt.reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                                    Text(opt.reading, color = colors.muted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                                 }
                                 Text(opt.english, color = colors.muted, fontSize = 12.sp)
                             }
                             Box(
                                 modifier = Modifier
-                                    .width(46.dp)
+                                    .width(48.dp)
                                     .heightIn(min = 50.dp)
-                                    .clickable { onPlayAudio("opt_${opt.id}", opt.ttsText, data.langTag) },
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = "Play audio"
+                                    ) { onPlayAudio("opt_${opt.id}", opt.ttsText, data.langTag) }
+                                    .semantics {
+                                        contentDescription = "Play ${opt.english} audio"
+                                        role = Role.Button
+                                    },
                                 contentAlignment = Alignment.Center
                             ) {
                                 AudioWaveIcon(isPlaying = state.playingId == "opt_${opt.id}", color = colors.jade)

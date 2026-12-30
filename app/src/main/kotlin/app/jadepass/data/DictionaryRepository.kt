@@ -13,7 +13,8 @@ import java.io.File
 
 enum class DictFilter(val label: String) {
     ALL("All"),
-    HK("HK Canto"),
+    SAVED("Saved"),
+    HK("Cantonese"),
     MANDO("Putonghua"),
     BRIDGE("Bridge Splits")
 }
@@ -263,7 +264,7 @@ class DictionaryRepository(context: Context) {
     }
 
     private fun filterSqlWhere(filter: DictFilter, prefix: String): String = when (filter) {
-        DictFilter.ALL -> ""
+        DictFilter.ALL, DictFilter.SAVED -> ""
         DictFilter.HK -> "${prefix}region_tag = 'HK'"
         DictFilter.MANDO -> "${prefix}(region_tag = 'Pan-Chinese' OR entry_uid LIKE 'cmn_%')"
         DictFilter.BRIDGE -> "${prefix}length(bridge_shift) > 0"

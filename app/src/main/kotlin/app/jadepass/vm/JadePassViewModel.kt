@@ -502,7 +502,28 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         searchJob?.cancel()
         searchJob = viewModelScope.launch {
             if (debounceMs > 0L) delay(debounceMs)
-            val hits = dictionaryRepo.search(query, filter, limit = 50)
+            val hits = if (filter == DictFilter.SAVED) {
+                val savedIds = _uiState.value.savedWordUids
+                val q = query.trim().lowercase()
+                savedIds.mapNotNull { uid ->
+                    dictionaryRepo.lookupByUid(uid) ?: SeedContent.words[uid]?.let { w ->
+                        DictSearchEntry(
+                            entryUid = w.entryUid, tradHk = w.hk, tradTw = w.tw, simpCn = w.sc,
+                            jyutping = w.jyutping, pinyinMark = w.pinyin, english = w.english,
+                            pos = w.pos, regionTag = "Saved", registerTag = "",
+                            mandarinEquivHk = w.mandarinEquivHk, mandarinEquivSc = w.mandarinEquivSc,
+                            bridgeShift = w.bridgeShift, editorialNote = w.note
+                        )
+                    }
+                }.filter { e ->
+                    q.isEmpty() ||
+                        e.tradHk.contains(q) || e.simpCn.contains(q) ||
+                        e.jyutping.lowercase().contains(q) || e.pinyinMark.lowercase().contains(q) ||
+                        e.english.lowercase().contains(q)
+                }
+            } else {
+                dictionaryRepo.search(query, filter, limit = 50)
+            }
             _uiState.update { it.copy(searchResults = hits) }
         }
     }
