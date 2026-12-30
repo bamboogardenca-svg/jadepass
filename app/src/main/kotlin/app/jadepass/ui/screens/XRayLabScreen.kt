@@ -1,0 +1,379 @@
+package app.jadepass.ui.screens
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.StoryContent
+import app.jadepass.ui.components.AudioWaveIcon
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassUiState
+
+/**
+ * Interactive X-Ray Character Lab:
+ * - Phono-semantic (形聲字) breakdown FIRST + sound family transfer strip
+ * - Explicit REAL ETYMOLOGY vs MEMORY HOOK badges (linguistics audit guardrail)
+ * - Offline Mi-Zi-Ge (米字格) finger-trace practice pad with HK EDB vs GB stroke notes
+ */
+@Composable
+fun XRayLabScreen(
+    state: JadePassUiState,
+    onBack: () -> Unit,
+    onPlayAudio: (id: String, text: String, langTag: String) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val items = StoryContent.xrayLabItems
+    var selectedIdx by remember { mutableIntStateOf(0) }
+    val item = items[selectedIdx]
+    val glyph = item.resolveGlyph(state.display.script)
+
+    var showGuide by remember { mutableStateOf(true) }
+    val strokes = remember(selectedIdx, state.display.script) { mutableStateListOf<List<Offset>>() }
+    var activeStroke by remember(selectedIdx, state.display.script) { mutableStateOf<List<Offset>>(emptyList()) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.bg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
+        // Header
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onBack)
+                    .semantics { contentDescription = "Back" },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("←", color = colors.muted, fontSize = 18.sp)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text("X-Ray Character Lab", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("Sound families · origin · trace pad", color = colors.muted, fontSize = 12.sp)
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            // Character selector strip
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items.forEachIndexed { idx, entry ->
+                    val active = idx == selectedIdx
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (active) colors.jade else colors.surface)
+                            .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(14.dp))
+                            .clickable { selectedIdx = idx },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            entry.resolveGlyph(state.display.script),
+                            color = if (active) colors.inkOnAccent else colors.text,
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+
+            // Character summary + badge
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, RoundedCornerShape(20.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
+                        Text(
+                            if (item.isRealEtymology) "REAL ETYMOLOGY" else "MEMORY HOOK",
+                            color = if (item.isRealEtymology) colors.jade else colors.amber,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(if (item.isRealEtymology) colors.jadeSoft else colors.amberSoft)
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text("$glyph · ${item.meaning}", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "Canto ${item.jyutping}  ·  Mando ${item.pinyin}",
+                            color = colors.muted,
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.jadeSoft)
+                                .clickable { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
+                                .heightIn(min = 40.dp)
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                AudioWaveIcon(isPlaying = state.playingId == "xr_hk", color = colors.jade)
+                                Text("HK", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.amberSoft)
+                                .clickable { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
+                                .heightIn(min = 40.dp)
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                AudioWaveIcon(isPlaying = state.playingId == "xr_cn", color = colors.amber)
+                                Text("CN", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+                }
+
+                // Component decomposition
+                Text(item.classification, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(colors.jadeSoft)
+                            .padding(12.dp)
+                    ) {
+                        Text(item.leftComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                        Text(item.leftRole, color = colors.muted, fontSize = 12.sp)
+                    }
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(colors.amberSoft)
+                            .padding(12.dp)
+                    ) {
+                        Text(item.rightComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                        Text(item.rightRole, color = colors.muted, fontSize = 12.sp)
+                    }
+                }
+
+                Text("Sound family: ${item.soundFamily.joinToString(" · ")}", color = colors.text, fontSize = 12.sp, lineHeight = 17.sp)
+                Text(item.deepNote, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+
+            // Interactive Mi-Zi-Ge (米字格) Trace Pad
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, RoundedCornerShape(20.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Trace Pad · ${item.strokeCountLabel}", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        Text(item.strokeOrderCue, color = colors.muted, fontSize = 11.sp)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.jadeSoft)
+                            .clickable { showGuide = !showGuide }
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            if (showGuide) "Hide guide" else "Show guide",
+                            color = colors.jade,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth(0.76f)
+                        .aspectRatio(1f)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(colors.bg)
+                        .border(1.dp, colors.border, RoundedCornerShape(18.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val guideSp = with(androidx.compose.ui.platform.LocalDensity.current) {
+                        (maxWidth * 0.68f).toSp()
+                    }
+                    if (showGuide) {
+                        Text(
+                            glyph,
+                            color = colors.muted,
+                            fontSize = guideSp,
+                            fontWeight = FontWeight.Light,
+                            modifier = Modifier.alpha(0.18f)
+                        )
+                    }
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(selectedIdx, state.display.script) {
+                                detectDragGestures(
+                                    onDragStart = { start -> activeStroke = listOf(start) },
+                                    onDrag = { change, _ ->
+                                        change.consume()
+                                        activeStroke = activeStroke + change.position
+                                    },
+                                    onDragEnd = {
+                                        if (activeStroke.size > 1) strokes.add(activeStroke)
+                                        activeStroke = emptyList()
+                                    },
+                                    onDragCancel = { activeStroke = emptyList() }
+                                )
+                            }
+                    ) {
+                        val dash = PathEffect.dashPathEffect(floatArrayOf(10f, 10f), 0f)
+                        val gridColor = colors.border
+                        drawLine(gridColor, Offset(size.width / 2f, 0f), Offset(size.width / 2f, size.height), strokeWidth = 2f, pathEffect = dash)
+                        drawLine(gridColor, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), strokeWidth = 2f, pathEffect = dash)
+                        drawLine(gridColor, Offset(0f, 0f), Offset(size.width, size.height), strokeWidth = 1.5f, pathEffect = dash)
+                        drawLine(gridColor, Offset(size.width, 0f), Offset(0f, size.height), strokeWidth = 1.5f, pathEffect = dash)
+
+                        val brush = Stroke(width = 14f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                        val inkColor = colors.jade
+                        (strokes + listOfNotNull(activeStroke.takeIf { it.size > 1 })).forEach { pts ->
+                            val path = Path().apply {
+                                moveTo(pts.first().x, pts.first().y)
+                                pts.drop(1).forEach { lineTo(it.x, it.y) }
+                            }
+                            drawPath(path, inkColor, style = brush)
+                        }
+                    }
+                }
+
+                Text(item.strokeStandardNote, color = colors.muted, fontSize = 11.sp)
+
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.bg)
+                            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                            .clickable(enabled = strokes.isNotEmpty()) { strokes.removeAt(strokes.lastIndex) }
+                            .heightIn(min = 44.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "Undo stroke",
+                            color = if (strokes.isNotEmpty()) colors.text else colors.disabled,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.bg)
+                            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                            .clickable(enabled = strokes.isNotEmpty()) { strokes.clear() }
+                            .heightIn(min = 44.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "Clear (${strokes.size})",
+                            color = if (strokes.isNotEmpty()) colors.coral else colors.disabled,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+        }
+    }
+}

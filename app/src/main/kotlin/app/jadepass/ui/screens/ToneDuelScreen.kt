@@ -1,0 +1,530 @@
+package app.jadepass.ui.screens
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.StudyTrack
+import app.jadepass.dsp.PitchEngine
+import app.jadepass.dsp.ToneGrade
+import app.jadepass.dsp.VocalCalibration
+import app.jadepass.ui.components.AudioWaveIcon
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassUiState
+import kotlin.math.pow
+
+private data class ToneTarget(
+    val id: String,
+    val label: String,
+    val hanzi: String,
+    val ttsText: String,
+    val reading: String,
+    val chaoContour: List<Double>,
+    val isChecked: Boolean = false,
+    val langTag: String,
+    val tip: String
+)
+
+/**
+ * Wave 4 Tone Duel (Chao 1–5 Pitch Contour Trainer) + Voice/AI Pack Manager:
+ * - Includes ALL 6 HK Cantonese tones (T1–T6) + checked (-t), and all 4 Mandarin tones (with Half-Third 21).
+ * - Touch-trace practice powered by pure-JVM :core-dsp PitchEngine using exact inverse log-semitone Chao 1–5
+ *   mapping & real uptimeMillis duration (live microphone capture deferred to optional RECORD_AUDIO pack).
+ * - Zero SenseVoice GOP misrepresentation; transparent downloadable pack manager.
+ */
+@Composable
+fun ToneDuelScreen(
+    state: JadePassUiState,
+    onBack: () -> Unit,
+    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onToneDuelPassed: (targetId: String) -> Unit,
+    onQuietBypass: () -> Unit,
+    onShowNotice: (String) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val isMando = state.primaryTrack == StudyTrack.MANDO
+    val targets = remember(isMando) {
+        if (isMando) {
+            listOf(
+                ToneTarget("m1", "T1 High (55)", "媽 / 妈", "妈", "mā", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-CN", "Steady high flat — like humming a clear top note."),
+                ToneTarget("m2", "T2 Rising (35)", "麻", "麻", "má", listOf(3.0, 3.6, 4.3, 5.0), false, "zh-CN", "Crisp upward glide — like asking \"Huh?\"."),
+                ToneTarget("m3", "T3 Half-Low (21)", "馬 / 马", "马", "mǎ", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-CN", "Mid-sentence Tone 3 stays LOW (21) — no bouncy rise!"),
+                ToneTarget("m4", "T4 Falling (51)", "罵 / 骂", "骂", "mà", listOf(5.0, 3.8, 2.2, 1.0), false, "zh-CN", "Decisive drop from top to bottom — quick & firm.")
+            )
+        } else {
+            listOf(
+                ToneTarget("c1", "T1 High (55)", "詩", "詩", "si1", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-HK", "High flat ceiling tone."),
+                ToneTarget("c2", "T2 Rising (25)", "史", "史", "si2", listOf(2.0, 2.9, 4.0, 5.0), false, "zh-HK", "Wide swoop from low to high — also used in 變調 (dip2, maai2)!"),
+                ToneTarget("c3", "T3 Mid (33)", "試", "試", "si3", listOf(3.0, 3.0, 3.0, 3.0), false, "zh-HK", "Calm flat middle tone — steady pitch."),
+                ToneTarget("c4", "T4 Low Fall (21)", "時", "時", "si4", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-HK", "Relaxed drop into your lowest comfortable register."),
+                ToneTarget("c5", "T5 Low Rise (23)", "市", "市", "si5", listOf(2.0, 2.3, 2.7, 3.0), false, "zh-HK", "Gentle shallow rise — stops at mid height (never as high as T2!)."),
+                ToneTarget("c6", "T6 Low (22)", "事", "事", "si6", listOf(2.0, 2.0, 2.0, 2.0), false, "zh-HK", "Steady low flat tone — distinct from open T4 drop."),
+                ToneTarget("c_chk", "Checked (-t)", "八", "八", "baat3", listOf(3.0, 3.0), true, "zh-HK", "Judged on short duration (~80–220 ms) + unreleased stop + height — NEVER slope!")
+            )
+        }
+    }
+
+    var targetIdx by remember(isMando) { mutableIntStateOf(0) }
+    var voicePresetIdx by remember { mutableIntStateOf(1) } // 0=Low, 1=Mid, 2=High
+    val calibration = when (voicePresetIdx) {
+        0 -> VocalCalibration(85.0, 210.0)
+        2 -> VocalCalibration(175.0, 380.0)
+        else -> VocalCalibration(120.0, 285.0)
+    }
+
+    val tracePoints = remember(targetIdx, isMando) { mutableStateListOf<Offset>() }
+    var dragStartMs by remember(targetIdx, isMando) { mutableLongStateOf(0L) }
+    var dragEndMs by remember(targetIdx, isMando) { mutableLongStateOf(0L) }
+    var evalFeedback by remember(targetIdx, isMando) { mutableStateOf<Pair<ToneGrade, String>?>(null) }
+    var canvasHeightPx by remember { mutableIntStateOf(300) }
+    var wifiOnlyPacks by remember { mutableStateOf(true) }
+
+    val target = targets[targetIdx]
+    val padY = 20f
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.bg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
+        // Header
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onBack)
+                    .semantics { contentDescription = "Back to Home" },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("←", color = colors.muted, fontSize = 18.sp)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Tone Duel", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (isMando) "Putonghua · 4 Tones (Chao 1–5)" else "HK Canto · 6 Tones + Checked",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (state.display.quietMode) colors.amberSoft else colors.surface)
+                    .border(1.dp, if (state.display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
+                    .clickable(onClick = onQuietBypass)
+                    .heightIn(min = 44.dp)
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    if (state.display.quietMode) "Quiet On" else "Quiet Mode",
+                    color = if (state.display.quietMode) colors.amber else colors.muted,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            // Vocal Range Reference (log-semitone Chao 1–5 calibration)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Reference Vocal Range (log-semitone Chao 1–5)", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.surface)
+                        .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    listOf("Low (85–210)", "Mid (120–285)", "High (175–380)").forEachIndexed { idx, label ->
+                        val active = voicePresetIdx == idx
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (active) colors.jade else colors.surface)
+                                .clickable { voicePresetIdx = idx }
+                                .heightIn(min = 44.dp)
+                                .padding(horizontal = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                label,
+                                color = if (active) colors.inkOnAccent else colors.muted,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Target selector strip (all 6 Cantonese tones + checked, or 4 Mandarin tones)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                targets.forEachIndexed { idx, t ->
+                    val active = idx == targetIdx
+                    val passed = "tone_duel_${t.id}" in state.completedEpisodeIds
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (active) colors.amber else if (passed) colors.jadeSoft else colors.surface)
+                            .border(1.dp, if (active) colors.amber else if (passed) colors.jade else colors.border, RoundedCornerShape(12.dp))
+                            .clickable { targetIdx = idx }
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            if (passed) "${t.label} ✓" else t.label,
+                            color = if (active) colors.inkOnAccent else if (passed) colors.jade else colors.muted,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+
+            // Interactive Pitch Contour Card
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, RoundedCornerShape(22.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(target.hanzi, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                        Text(target.reading, color = colors.amber, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.jadeSoft)
+                            .clickable { onPlayAudio("td_${target.id}", target.ttsText, target.langTag) }
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AudioWaveIcon(isPlaying = state.playingId == "td_${target.id}", color = colors.jade)
+                        Text("Target", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+
+                // Chao 1–5 Canvas (exact inverse log-semitone Y->Hz inside padY, real elapsed duration!)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(176.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(colors.bg)
+                        .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                        .semantics {
+                            contentDescription = "Pitch contour pad for ${target.label}. Drag along the amber curve to practice; mic capture ships in an optional pack."
+                        }
+                ) {
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(targetIdx, isMando, voicePresetIdx) {
+                                detectDragGestures(
+                                    onDragStart = { start ->
+                                        canvasHeightPx = size.height
+                                        tracePoints.clear()
+                                        tracePoints.add(start)
+                                        dragStartMs = System.currentTimeMillis()
+                                        dragEndMs = dragStartMs
+                                        evalFeedback = null
+                                    },
+                                    onDrag = { change, _ ->
+                                        change.consume()
+                                        tracePoints.add(change.position)
+                                        dragEndMs = change.uptimeMillis
+                                        if (dragStartMs == 0L || dragEndMs < dragStartMs) {
+                                            dragStartMs = change.uptimeMillis
+                                        }
+                                    },
+                                    onDragCancel = {
+                                        tracePoints.clear()
+                                    },
+                                    onDragEnd = {
+                                        if (tracePoints.size >= 3) {
+                                            val usableH = (canvasHeightPx - padY * 2f).coerceAtLeast(1f).toDouble()
+                                            val ratioSpan = calibration.highHz / calibration.lowHz
+                                            // Exact inverse log-semitone mapping matching PitchEngine.toChaoLevel!
+                                            val freqs = tracePoints.map { pt ->
+                                                val norm = (1.0 - ((pt.y - padY) / usableH).coerceIn(0.0, 1.0))
+                                                calibration.lowHz * ratioSpan.pow(norm)
+                                            }
+                                            if (target.isChecked) {
+                                                val durMs = (dragEndMs - dragStartMs).coerceAtLeast(1L).toDouble()
+                                                val res = PitchEngine.evaluateCheckedTone(
+                                                    voicedDurationMs = durMs,
+                                                    meanFreqHz = freqs.average(),
+                                                    trailingDropRatio = if (durMs <= 235.0) 0.72 else 0.30,
+                                                    targetChaoHeight = target.chaoContour.average(),
+                                                    calibration = calibration
+                                                )
+                                                evalFeedback = res.grade to res.feedback
+                                                if (res.grade == ToneGrade.PASS) onToneDuelPassed(target.id)
+                                            } else {
+                                                val res = PitchEngine.evaluateOpenContour(
+                                                    voicedFrequenciesHz = freqs,
+                                                    referenceChao = target.chaoContour,
+                                                    calibration = calibration
+                                                )
+                                                evalFeedback = res.grade to res.feedback
+                                                if (res.grade == ToneGrade.PASS) onToneDuelPassed(target.id)
+                                            }
+                                        }
+                                    }
+                                )
+                            }
+                    ) {
+                        val gridDash = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
+                        val usableH = size.height - padY * 2f
+
+                        for (lvl in 1..5) {
+                            val y = padY + (1f - (lvl - 1) / 4f) * usableH
+                            drawLine(colors.border, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.5f, pathEffect = gridDash)
+                        }
+
+                        val refPts = target.chaoContour.mapIndexed { i, chao ->
+                            val x = if (target.chaoContour.size == 1) size.width / 2f
+                            else (0.14f + (i.toFloat() / (target.chaoContour.size - 1)) * 0.72f) * size.width
+                            val y = padY + (1f - ((chao.toFloat() - 1f) / 4f)) * usableH
+                            Offset(x, y)
+                        }
+                        if (target.isChecked) {
+                            drawLine(colors.amber, refPts.first(), Offset(size.width * 0.42f, refPts.first().y), strokeWidth = 14f, cap = StrokeCap.Round)
+                            drawCircle(colors.amber, radius = 9f, center = Offset(size.width * 0.42f, refPts.first().y))
+                        } else {
+                            val refPath = Path().apply {
+                                moveTo(refPts.first().x, refPts.first().y)
+                                refPts.drop(1).forEach { lineTo(it.x, it.y) }
+                            }
+                            drawPath(refPath, colors.amber, style = Stroke(width = 12f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        }
+
+                        if (tracePoints.size > 1) {
+                            val uPath = Path().apply {
+                                moveTo(tracePoints.first().x, tracePoints.first().y)
+                                tracePoints.drop(1).forEach { lineTo(it.x, it.y) }
+                            }
+                            drawPath(uPath, colors.jade, style = Stroke(width = 9f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        }
+                    }
+                    if (tracePoints.isEmpty()) {
+                        Text(
+                            if (target.isChecked) "Quick crisp swipe (~100 ms) along level 3" else "Drag along the amber contour (touch mode)",
+                            color = colors.muted,
+                            fontSize = 11.sp,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 8.dp)
+                        )
+                    }
+                }
+
+                Text(target.tip, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
+
+                evalFeedback?.let { (grade, msg) ->
+                    val fg = when (grade) {
+                        ToneGrade.PASS -> colors.jade
+                        ToneGrade.CLOSE -> colors.amber
+                        ToneGrade.RETRY -> colors.coral
+                    }
+                    val bg = when (grade) {
+                        ToneGrade.PASS -> colors.jadeSoft
+                        ToneGrade.CLOSE -> colors.amberSoft
+                        ToneGrade.RETRY -> colors.coralSoft
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(bg)
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(fg))
+                        Text("${grade.name}: $msg", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
+
+            HorizontalDivider(color = colors.border)
+
+            // Downloadable Voice & AI Pack Manager
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Offline Voice & AI Packs", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.jadeSoft)
+                            .clickable { wifiOnlyPacks = !wifiOnlyPacks }
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            if (wifiOnlyPacks) "Wi-Fi only: On" else "Wi-Fi only: Off",
+                            color = colors.jade,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+
+                PackRow(
+                    title = "Core Dictionary (dictionary.db)",
+                    subtitle = "Isolated FTS5 · CC-CEDICT & CC-Canto",
+                    sizeLabel = "Bundled",
+                    actionLabel = "Active",
+                    isInstalled = true,
+                    onClick = { onShowNotice("dictionary.db is active offline (zero SQLite ATTACH).") }
+                )
+                PackRow(
+                    title = "Native HK/CN Opus Audio Pack",
+                    subtitle = "Human speakers · 0.75× pitch-preserving",
+                    sizeLabel = "~6 MB",
+                    actionLabel = "Queued",
+                    isInstalled = false,
+                    onClick = { onShowNotice("Drop .ogg/.opus packs into assets/audio/ or Play Asset Delivery.") }
+                )
+                PackRow(
+                    title = "Live Mic Pitch + SenseVoice (arm64-v8a)",
+                    subtitle = "Optional PAD pack · license-gated · NOT a tone scorer",
+                    sizeLabel = "~215 MB",
+                    actionLabel = "Gate Pending",
+                    isInstalled = false,
+                    onClick = { onShowNotice("Blocked until commercial redistribution & 16 KB ELF audit completes.") }
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+        }
+    }
+}
+
+@Composable
+private fun PackRow(
+    title: String,
+    subtitle: String,
+    sizeLabel: String,
+    actionLabel: String,
+    isInstalled: Boolean,
+    onClick: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(colors.surface)
+            .border(1.dp, if (isInstalled) colors.jade else colors.border, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(subtitle, color = colors.muted, fontSize = 11.sp)
+        }
+        Spacer(Modifier.size(8.dp))
+        Column(horizontalAlignment = Alignment.End) {
+            Text(sizeLabel, color = colors.muted, fontSize = 11.sp)
+            Text(
+                actionLabel,
+                color = if (isInstalled) colors.jade else colors.amber,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}

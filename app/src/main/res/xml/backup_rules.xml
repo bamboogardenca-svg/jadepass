@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android <= 11 Auto Backup rules: strict allowlist protects the 25 MB quota.
+     dictionary.db, curriculum.db, models/, and audio_packs/ are excluded automatically. -->
+<full-backup-content>
+    <include domain="database" path="user_data.db" />
+    <include domain="database" path="user_data.db-shm" />
+    <include domain="database" path="user_data.db-wal" />
+    <include domain="file" path="datastore/" />
+</full-backup-content>

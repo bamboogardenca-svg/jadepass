@@ -1,0 +1,310 @@
+package app.jadepass.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.DictFilter
+import app.jadepass.data.DictSearchEntry
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassUiState
+
+/**
+ * Offline instant dictionary search powered by isolated read-only dictionary.db (SQLite FTS5).
+ * Supports Hanzi (unigram + bigram), toneless Jyutping/Pinyin (ü/v normalized), and English.
+ */
+@Composable
+fun DictionarySearchScreen(
+    state: JadePassUiState,
+    onQueryChange: (String) -> Unit,
+    onFilterChange: (DictFilter) -> Unit,
+    onOpenEntry: (DictSearchEntry) -> Unit,
+    onToggleSave: (String) -> Unit,
+    onOpenAa: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val quickChips = listOf("凍檸茶", "平", "走冰", "m4 goi1", "dumplings", "sandhi")
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 20.dp)
+            .padding(top = 12.dp)
+    ) {
+        // Header
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Offline Dictionary", color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (state.dictMeta.rowCount > 0) "${state.dictMeta.rowCount} entries · FTS5 · no network"
+                    else "CC-CEDICT + CC-Canto · FTS5",
+                    color = colors.muted,
+                    fontSize = 12.sp
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                    .clickable(onClick = onOpenAa)
+                    .semantics { contentDescription = "Reading display settings" },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Search input bar
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 50.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.surface)
+                .border(1.dp, if (state.searchQuery.isNotEmpty()) colors.jade else colors.border, RoundedCornerShape(16.dp))
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.muted, modifier = Modifier.size(20.dp))
+            Box(modifier = Modifier.weight(1f)) {
+                if (state.searchQuery.isEmpty()) {
+                    Text(
+                        "Hanzi, Jyutping, Pinyin, or English…",
+                        color = colors.muted,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                BasicTextField(
+                    value = state.searchQuery,
+                    onValueChange = onQueryChange,
+                    singleLine = true,
+                    cursorBrush = SolidColor(colors.jade),
+                    textStyle = TextStyle(color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (state.searchQuery.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onQueryChange("") }
+                        .semantics { contentDescription = "Clear search" },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.Close, contentDescription = null, tint = colors.muted, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        // Filter chips
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            DictFilter.entries.forEach { filter ->
+                val active = state.searchFilter == filter
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(if (active) colors.jade else colors.surface)
+                        .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
+                        .clickable { onFilterChange(filter) }
+                        .heightIn(min = 44.dp)
+                        .padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        filter.label,
+                        color = if (active) colors.inkOnAccent else colors.muted,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        if (state.searchQuery.isEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Try:", color = colors.muted, fontSize = 11.sp)
+                quickChips.forEach { chip ->
+                    Text(
+                        chip,
+                        color = colors.amber,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.amberSoft)
+                            .clickable { onQueryChange(chip) }
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
+
+        // Results list
+        if (state.searchResults.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("No matches found", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "Try toneless Jyutping (zau bing), Pinyin (qu bing), Hanzi, or English.",
+                        color = colors.muted,
+                        fontSize = 12.sp
+                    )
+                }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                verticalArrangement = Arrangement.spacedBy(0.dp)
+            ) {
+                items(state.searchResults, key = { it.entryUid }) { entry ->
+                    val isSaved = entry.entryUid in state.savedWordUids
+                    val mainText = entry.resolveDisplayText(state.display.script)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpenEntry(entry) }
+                            .padding(vertical = 12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(mainText, color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                                Text(
+                                    entry.regionTag,
+                                    color = if (entry.regionTag == "HK") colors.jade else colors.muted,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(if (entry.regionTag == "HK") colors.jadeSoft else colors.surface2)
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                            Text(
+                                "${entry.jyutping}  ·  ${entry.pinyinMark}",
+                                color = colors.muted,
+                                fontSize = 11.sp,
+                                fontFamily = FontFamily.Monospace,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                entry.english,
+                                color = colors.text,
+                                fontSize = 13.sp,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (!entry.bridgeShift.isNullOrBlank()) {
+                                Text(
+                                    entry.bridgeShift,
+                                    color = colors.amber,
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onToggleSave(entry.entryUid) }
+                                .semantics {
+                                    contentDescription = if (isSaved) "Remove from saved deck" else "Save to review deck"
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                contentDescription = null,
+                                tint = if (isSaved) colors.jade else colors.muted,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                    HorizontalDivider(color = colors.border)
+                }
+            }
+        }
+    }
+}

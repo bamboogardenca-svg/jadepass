@@ -1,0 +1,299 @@
+package app.jadepass.data
+
+/**
+ * Wave 3 pre-segmented Pocket Cinema graded reader stories (teen/adult tone, zero jieba guessing!)
+ * and linguistics-audited X-Ray Character Lab entries (explicit Real Etymology vs Memory Hook badges).
+ */
+object StoryContent {
+
+    val stories: List<PocketStory> = listOf(
+        PocketStory(
+            storyId = "story_rainy_tram",
+            level = StoryLevel.L1,
+            genre = "Slice of Life",
+            titleEn = "Rain on the 11pm Tram",
+            titleZh = "夜晚十一點電車",
+            setting = "Wan Chai · HK",
+            readTimeMin = 2,
+            hook = "A sudden drizzle, a spare umbrella, and the quiet rhythm of Hong Kong's last tram east.",
+            paragraphs = listOf(
+                StoryParagraph(
+                    paragraphId = "rt_1",
+                    cantoGroups = listOf(
+                        WordGroup("yue_gam1maan5", listOf(RubySyllable("今", citationReading = "gam1", tone = AcousticTone.HIGH), RubySyllable("晚", citationReading = "maan5", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("落", citationReading = "lok6", tone = AcousticTone.LOW, isCheckedTone = true), RubySyllable("雨", citationReading = "jyu5", tone = AcousticTone.RISE)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("電", hanziSc = "电", citationReading = "din6", tone = AcousticTone.LOW), RubySyllable("車", hanziSc = "车", citationReading = "ce1", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("好", citationReading = "hou2", tone = AcousticTone.RISE), RubySyllable("慢", citationReading = "maan6", tone = AcousticTone.LOW)), trailingPunctuation = "。")
+                    ),
+                    cantoTts = "今晚落雨，電車好慢。",
+                    mandoGroups = listOf(
+                        WordGroup("yue_gam1maan5", listOf(RubySyllable("今", citationReading = "jīn", tone = AcousticTone.HIGH), RubySyllable("晚", citationReading = "wǎn", tone = AcousticTone.LOW))),
+                        WordGroup(syllables = listOf(RubySyllable("下", citationReading = "xià", tone = AcousticTone.FALL), RubySyllable("雨", citationReading = "yǔ", tone = AcousticTone.LOW)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("電", "電", "电", "diàn", "diàn", AcousticTone.FALL), RubySyllable("車", "車", "车", "chē", "chē", AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("很", citationReading = "hěn", tone = AcousticTone.LOW), RubySyllable("慢", citationReading = "màn", tone = AcousticTone.FALL)), trailingPunctuation = "。")
+                    ),
+                    mandoTts = "今晚下雨，电车很慢。",
+                    english = "It's raining tonight, and the tram is moving slowly.",
+                    bridgeNote = "落雨 (lok6 jyu5) ↔ 下雨 (xiàyǔ) · 好慢 ↔ 很慢"
+                ),
+                StoryParagraph(
+                    paragraphId = "rt_2",
+                    speaker = "A-Mei",
+                    cantoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("你", citationReading = "nei5", tone = AcousticTone.RISE))),
+                        WordGroup("yue_mou5", listOf(RubySyllable("冇", citationReading = "mou5", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("帶", hanziSc = "带", citationReading = "daai3", tone = AcousticTone.MID), RubySyllable("遮", citationReading = "ze1", tone = AcousticTone.HIGH))),
+                        WordGroup("yue_aa3", listOf(RubySyllable("呀", citationReading = "aa3", tone = AcousticTone.MID)), trailingPunctuation = "？")
+                    ),
+                    cantoTts = "你冇帶遮呀？",
+                    mandoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW))),
+                        WordGroup("yue_mou5", listOf(RubySyllable("沒", "沒", "没", "méi", "méi", AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("帶", "帶", "带", "dài", "dài", AcousticTone.FALL), RubySyllable("傘", "傘", "伞", "sǎn", "sǎn", AcousticTone.LOW))),
+                        WordGroup(syllables = listOf(RubySyllable("嗎", "嗎", "吗", "ma", "ma", AcousticTone.NEUTRAL)), trailingPunctuation = "？")
+                    ),
+                    mandoTts = "你没带伞吗？",
+                    english = "You didn't bring an umbrella?",
+                    bridgeNote = "冇 (mou5) ↔ 没 · 遮 (ze1, HK umbrella) ↔ 伞 (sǎn)"
+                ),
+                StoryParagraph(
+                    paragraphId = "rt_3",
+                    speaker = "You",
+                    cantoGroups = listOf(
+                        WordGroup("yue_m4goi1", listOf(RubySyllable("唔", citationReading = "m4", tone = AcousticTone.LOW), RubySyllable("該", hanziSc = "该", citationReading = "goi1", tone = AcousticTone.HIGH)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("我", citationReading = "ngo5", tone = AcousticTone.RISE), RubySyllable("返", citationReading = "faan1", tone = AcousticTone.HIGH), RubySyllable("屋", citationReading = "uk1", tone = AcousticTone.HIGH, isCheckedTone = true), RubySyllable("企", citationReading = "kei5", surfaceReading = "kei2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("好", citationReading = "hou2", tone = AcousticTone.RISE), RubySyllable("近", citationReading = "gan6", tone = AcousticTone.LOW)), trailingPunctuation = "！")
+                    ),
+                    cantoTts = "唔該，我返屋企好近！",
+                    mandoGroups = listOf(
+                        WordGroup("cmn_xie4xie5", listOf(RubySyllable("謝", "謝", "谢", "xiè", "xiè", AcousticTone.FALL), RubySyllable("謝", "謝", "谢", "xiè", "xie", AcousticTone.NEUTRAL)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("我", citationReading = "wǒ", tone = AcousticTone.LOW), RubySyllable("回", citationReading = "huí", tone = AcousticTone.RISE), RubySyllable("家", citationReading = "jiā", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("很", citationReading = "hěn", tone = AcousticTone.LOW), RubySyllable("近", citationReading = "jìn", tone = AcousticTone.FALL)), trailingPunctuation = "！")
+                    ),
+                    mandoTts = "谢谢，我回家很近！",
+                    english = "Thanks — my place is really close!",
+                    bridgeNote = "返屋企 (faan1 uk1 kei2) ↔ 回家 (huí jiā)"
+                )
+            )
+        ),
+        PocketStory(
+            storyId = "story_night_photo",
+            level = StoryLevel.L2,
+            genre = "Urban Mystery",
+            titleEn = "The Polaroid at Temple St.",
+            titleZh = "廟街嘅舊相",
+            setting = "Yau Ma Tei · 10:40 pm",
+            readTimeMin = 3,
+            hook = "Inside a secondhand cassette box, someone slipped a faded photo with tonight's date.",
+            paragraphs = listOf(
+                StoryParagraph(
+                    paragraphId = "np_1",
+                    cantoGroups = listOf(
+                        WordGroup("yue_keoi5", listOf(RubySyllable("佢", citationReading = "keoi5", tone = AcousticTone.RISE))),
+                        WordGroup("yue_hai2", listOf(RubySyllable("喺", citationReading = "hai2", tone = AcousticTone.RISE))),
+                        WordGroup("yue_miu6gaai1", listOf(RubySyllable("廟", hanziSc = "庙", citationReading = "miu6", tone = AcousticTone.LOW), RubySyllable("街", citationReading = "gaai1", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("搵", citationReading = "wan2", tone = AcousticTone.RISE), RubySyllable("到", citationReading = "dou3", surfaceReading = "dou2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("張", hanziSc = "张", citationReading = "zoeng1", tone = AcousticTone.HIGH), RubySyllable("舊", hanziSc = "旧", citationReading = "gau6", tone = AcousticTone.LOW), RubySyllable("相", citationReading = "soeng3", surfaceReading = "soeng2", tone = AcousticTone.RISE)), trailingPunctuation = "。")
+                    ),
+                    cantoTts = "佢喺廟街搵到張舊相。",
+                    mandoGroups = listOf(
+                        WordGroup("yue_keoi5", listOf(RubySyllable("他", citationReading = "tā", tone = AcousticTone.HIGH))),
+                        WordGroup("yue_hai2", listOf(RubySyllable("在", citationReading = "zài", tone = AcousticTone.FALL))),
+                        WordGroup("yue_miu6gaai1", listOf(RubySyllable("廟", "廟", "庙", "miào", "miào", AcousticTone.FALL), RubySyllable("街", citationReading = "jiē", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("找", citationReading = "zhǎo", tone = AcousticTone.LOW), RubySyllable("到", citationReading = "dào", tone = AcousticTone.FALL))),
+                        WordGroup(syllables = listOf(RubySyllable("一", citationReading = "yī", surfaceReading = "yì", tone = AcousticTone.FALL), RubySyllable("張", "張", "张", "zhāng", "zhāng", AcousticTone.HIGH), RubySyllable("舊", "舊", "旧", "jiù", "jiù", AcousticTone.FALL), RubySyllable("照", citationReading = "zhào", tone = AcousticTone.FALL), RubySyllable("片", citationReading = "piàn", tone = AcousticTone.FALL)), trailingPunctuation = "。")
+                    ),
+                    mandoTts = "他在庙街找到一张旧照片。",
+                    english = "They found an old photo on Temple Street.",
+                    bridgeNote = "搵到 (wan2 dou2) ↔ 找到 · 張相 (soeng2 變調!) ↔ 一张照片"
+                ),
+                StoryParagraph(
+                    paragraphId = "np_2",
+                    speaker = "Stall Owner",
+                    cantoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("呢", citationReading = "ni1", tone = AcousticTone.HIGH), RubySyllable("張", hanziSc = "张", citationReading = "zoeng1", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("好", citationReading = "hou2", tone = AcousticTone.RISE))),
+                        WordGroup("yue_peng4", listOf(RubySyllable("平", citationReading = "peng4", tone = AcousticTone.LOW)), trailingPunctuation = "，"),
+                        WordGroup("yue_tai2", listOf(RubySyllable("睇", citationReading = "tai2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("後", hanziSc = "后", citationReading = "hau6", tone = AcousticTone.LOW), RubySyllable("面", citationReading = "min6", tone = AcousticTone.LOW)), trailingPunctuation = "！")
+                    ),
+                    cantoTts = "呢張好平，睇後面！",
+                    mandoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("這", "這", "这", "zhè", "zhè", AcousticTone.FALL), RubySyllable("張", "張", "张", "zhāng", "zhāng", AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("很", citationReading = "hěn", tone = AcousticTone.LOW))),
+                        WordGroup("yue_peng4", listOf(RubySyllable("便", citationReading = "pián", tone = AcousticTone.RISE), RubySyllable("宜", citationReading = "yi", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "，"),
+                        WordGroup("yue_tai2", listOf(RubySyllable("看", citationReading = "kàn", tone = AcousticTone.FALL))),
+                        WordGroup(syllables = listOf(RubySyllable("後", "後", "后", "hòu", "hòu", AcousticTone.FALL), RubySyllable("面", citationReading = "miàn", surfaceReading = "mian", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "！")
+                    ),
+                    mandoTts = "这张很便宜，看后面！",
+                    english = "This one's cheap — look at the back!",
+                    bridgeNote = "呢張 ↔ 这张 · 睇 (tai2) ↔ 看 · 平 (peng4) ↔ 便宜"
+                ),
+                StoryParagraph(
+                    paragraphId = "np_3",
+                    cantoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("背", citationReading = "bui3", tone = AcousticTone.MID), RubySyllable("面", citationReading = "min6", tone = AcousticTone.LOW))),
+                        WordGroup(syllables = listOf(RubySyllable("寫", hanziSc = "写", citationReading = "se2", tone = AcousticTone.RISE), RubySyllable("住", citationReading = "zyu6", tone = AcousticTone.LOW)), trailingPunctuation = "："),
+                        WordGroup("yue_gam1maan5", listOf(RubySyllable("今", citationReading = "gam1", tone = AcousticTone.HIGH), RubySyllable("晚", citationReading = "maan5", tone = AcousticTone.RISE))),
+                        WordGroup("yue_gin3", listOf(RubySyllable("見", hanziSc = "见", citationReading = "gin3", tone = AcousticTone.MID)), trailingPunctuation = "。")
+                    ),
+                    cantoTts = "背面寫住：今晚見。",
+                    mandoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("背", citationReading = "bèi", tone = AcousticTone.FALL), RubySyllable("面", citationReading = "miàn", surfaceReading = "mian", tone = AcousticTone.NEUTRAL))),
+                        WordGroup(syllables = listOf(RubySyllable("寫", "寫", "写", "xiě", "xiě", AcousticTone.LOW), RubySyllable("著", "著", "着", "zhe", "zhe", AcousticTone.NEUTRAL)), trailingPunctuation = "："),
+                        WordGroup("yue_gam1maan5", listOf(RubySyllable("今", citationReading = "jīn", tone = AcousticTone.HIGH), RubySyllable("晚", citationReading = "wǎn", tone = AcousticTone.LOW))),
+                        WordGroup("yue_gin3", listOf(RubySyllable("見", "見", "见", "jiàn", "jiàn", AcousticTone.FALL)), trailingPunctuation = "。")
+                    ),
+                    mandoTts = "背面写着：今晚见。",
+                    english = "Written on the back: \"See you tonight.\"",
+                    bridgeNote = "寫住 (se2 zyu6) ↔ 写着 (xiězhe) — continuous state aspect!"
+                )
+            )
+        ),
+        PocketStory(
+            storyId = "story_last_ferry",
+            level = StoryLevel.L3,
+            genre = "Sci-Fi Micro",
+            titleEn = "Two Cities on One Ferry",
+            titleZh = "天星小輪兩邊",
+            setting = "Victoria Harbour · 11:28 pm",
+            readTimeMin = 3,
+            hook = "Halfway across the harbour, your phone switches between two signal towers — and two timelines.",
+            paragraphs = listOf(
+                StoryParagraph(
+                    paragraphId = "lf_1",
+                    cantoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("條", hanziSc = "条", citationReading = "tiu4", tone = AcousticTone.LOW), RubySyllable("船", citationReading = "syun4", tone = AcousticTone.LOW))),
+                        WordGroup(syllables = listOf(RubySyllable("過", hanziSc = "过", citationReading = "gwo3", tone = AcousticTone.MID), RubySyllable("海", citationReading = "hoi2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("嗰", citationReading = "go2", tone = AcousticTone.RISE), RubySyllable("陣", hanziSc = "阵", citationReading = "zan6", tone = AcousticTone.LOW)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("收", citationReading = "sau1", tone = AcousticTone.HIGH), RubySyllable("到", citationReading = "dou2", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("兩", hanziSc = "两", citationReading = "loeng5", tone = AcousticTone.RISE), RubySyllable("個", hanziSc = "个", citationReading = "go3", tone = AcousticTone.MID), RubySyllable("訊", hanziSc = "讯", citationReading = "seon3", tone = AcousticTone.MID), RubySyllable("息", citationReading = "sik1", tone = AcousticTone.HIGH, isCheckedTone = true)), trailingPunctuation = "。")
+                    ),
+                    cantoTts = "條船過海嗰陣，收到兩個訊息。",
+                    mandoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("這", "這", "这", "zhè", "zhè", AcousticTone.FALL), RubySyllable("艘", citationReading = "sōu", tone = AcousticTone.HIGH), RubySyllable("船", citationReading = "chuán", tone = AcousticTone.RISE))),
+                        WordGroup(syllables = listOf(RubySyllable("過", "過", "过", "guò", "guò", AcousticTone.FALL), RubySyllable("海", citationReading = "hǎi", tone = AcousticTone.LOW), RubySyllable("時", "時", "时", "shí", "shí", AcousticTone.RISE)), trailingPunctuation = "，"),
+                        WordGroup(syllables = listOf(RubySyllable("收", citationReading = "shōu", tone = AcousticTone.HIGH), RubySyllable("到", citationReading = "dào", tone = AcousticTone.FALL))),
+                        WordGroup(syllables = listOf(RubySyllable("兩", "兩", "两", "liǎng", "liǎng", AcousticTone.LOW), RubySyllable("條", "條", "条", "tiáo", "tiáo", AcousticTone.RISE), RubySyllable("消", citationReading = "xiāo", tone = AcousticTone.HIGH), RubySyllable("息", citationReading = "xī", surfaceReading = "xi", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "。")
+                    ),
+                    mandoTts = "这艘船过海时，收到两条消息。",
+                    english = "As the ferry crossed the harbour, two messages arrived.",
+                    bridgeNote = "嗰陣 (go2 zan6) ↔ ...时 · 條船 ↔ 这艘船 · 訊息 ↔ 消息"
+                ),
+                StoryParagraph(
+                    paragraphId = "lf_2",
+                    speaker = "Future Wing",
+                    cantoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("記", hanziSc = "记", citationReading = "gei3", tone = AcousticTone.MID), RubySyllable("住", citationReading = "zyu6", tone = AcousticTone.LOW))),
+                        WordGroup("yue_do1ze6", listOf(RubySyllable("多", citationReading = "do1", tone = AcousticTone.HIGH), RubySyllable("謝", hanziSc = "谢", citationReading = "ze6", tone = AcousticTone.LOW))),
+                        WordGroup(syllables = listOf(RubySyllable("聽", hanziSc = "听", citationReading = "ting1", tone = AcousticTone.HIGH), RubySyllable("日", citationReading = "jat6", tone = AcousticTone.LOW, isCheckedTone = true))),
+                        WordGroup(syllables = listOf(RubySyllable("嘅", citationReading = "ge3", tone = AcousticTone.MID), RubySyllable("你", citationReading = "nei5", tone = AcousticTone.RISE)), trailingPunctuation = "。")
+                    ),
+                    cantoTts = "記住多謝聽日嘅你。",
+                    mandoGroups = listOf(
+                        WordGroup(syllables = listOf(RubySyllable("記", "記", "记", "jì", "jì", AcousticTone.FALL), RubySyllable("得", citationReading = "de", tone = AcousticTone.NEUTRAL))),
+                        WordGroup("yue_do1ze6", listOf(RubySyllable("謝", "謝", "谢", "xiè", "xiè", AcousticTone.FALL), RubySyllable("謝", "謝", "谢", "xiè", "xie", AcousticTone.NEUTRAL))),
+                        WordGroup(syllables = listOf(RubySyllable("明", citationReading = "míng", tone = AcousticTone.RISE), RubySyllable("天", citationReading = "tiān", tone = AcousticTone.HIGH))),
+                        WordGroup(syllables = listOf(RubySyllable("的", citationReading = "de", tone = AcousticTone.NEUTRAL), RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW)), trailingPunctuation = "。")
+                    ),
+                    mandoTts = "记得谢谢明天的你。",
+                    english = "Remember to thank tomorrow's version of yourself.",
+                    bridgeNote = "聽日 (ting1 jat6) ↔ 明天 (míngtiān) · 嘅 ↔ 的"
+                )
+            )
+        )
+    )
+
+    val xrayLabItems: List<XRayLabItem> = listOf(
+        XRayLabItem(
+            charId = "xray_wu4",
+            glyphHk = "湖", glyphSc = "湖",
+            jyutping = "wu4", pinyin = "hú",
+            meaning = "lake",
+            classification = "Phono-Semantic (形聲字)",
+            isRealEtymology = true,
+            leftComponent = "氵", leftRole = "Meaning: water",
+            rightComponent = "胡", rightRole = "Sound: hú / wu4",
+            soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2)", "蝴 butterfly", "葫 gourd"),
+            strokeCountLabel = "12 strokes",
+            strokeStandardNote = "Same stroke order in HK EDB & Mainland GB.",
+            strokeOrderCue = "氵 (3) → 古 (5) → 月/⺼ (4)",
+            deepNote = "Inside 胡, the right side is historically ⺼ (flesh/ox dewlap), NOT 月 (moon). Note 芝麻糊 uses changed tone wu4*2."
+        ),
+        XRayLabItem(
+            charId = "xray_ming4",
+            glyphHk = "明", glyphSc = "明",
+            jyutping = "ming4", pinyin = "míng",
+            meaning = "bright; tomorrow (明天)",
+            classification = "Compound Ideograph (會意字)",
+            isRealEtymology = true,
+            leftComponent = "日 / 囧", leftRole = "Window / sun light",
+            rightComponent = "月", rightRole = "Moonlight",
+            soundFamily = listOf("明 bright", "盟 alliance (méng/mang4)", "萌 sprout (méng/mang4)"),
+            strokeCountLabel = "8 strokes",
+            strokeStandardNote = "HK & GB: top-down left box 日 first, then 月.",
+            strokeOrderCue = "日 (4) → 月 (4)",
+            deepNote = "Early oracle-bone forms depicted moonlight shining through a window (囧 + 月), later standardized to 日 + 月."
+        ),
+        XRayLabItem(
+            charId = "xray_cing2",
+            glyphHk = "請", glyphSc = "请",
+            jyutping = "ceng2 / cing2", pinyin = "qǐng",
+            meaning = "treat / everyday please (ceng2) · formal (cing2)",
+            classification = "Phono-Semantic (形聲字)",
+            isRealEtymology = true,
+            leftComponent = "言 / 讠", leftRole = "Meaning: speech",
+            rightComponent = "青", rightRole = "Sound: qīng / cing1",
+            soundFamily = listOf("請 please/treat", "清 clear (qīng/cing1)", "晴 sunny", "情 emotion", "精 refined"),
+            strokeCountLabel = "15 (HK) · 10 (SC)",
+            strokeStandardNote = "Trad HK writes full 言 (7 strokes); Simp CN uses 讠 (2 strokes).",
+            strokeOrderCue = "言/讠 → 青 (top horizontal lines, 丨, bottom 月)",
+            deepNote = "HK speakers use 白讀 ceng2 for both 'treat' & everyday 'please' (請坐 ceng2 co5), and 文讀 cing2 in formal compounds (請問, 請假, 申請)."
+        ),
+        XRayLabItem(
+            charId = "xray_dung3",
+            glyphHk = "凍", glyphSc = "冻",
+            jyutping = "dung3", pinyin = "dòng",
+            meaning = "iced / cold (HK) · freeze (CN)",
+            classification = "Phono-Semantic (形聲字)",
+            isRealEtymology = true,
+            leftComponent = "冫", leftRole = "Meaning: ice",
+            rightComponent = "東 / 东", rightRole = "Sound: dōng / dung1",
+            soundFamily = listOf("凍 iced/freeze", "東 east (dōng/dung1)", "棟 building CL (dòng/dung6)"),
+            strokeCountLabel = "10 (HK) · 7 (SC)",
+            strokeStandardNote = "HK uses traditional 東 inside; CN uses simplified 东.",
+            strokeOrderCue = "冫 (2 strokes: dot, upward flick) → 東/东",
+            deepNote = "Notice the ice radical 冫 has 2 strokes (cold/ice: 冷, 冰, 凍) — unlike water 氵 which has 3 strokes (湖, 海, 汁)."
+        ),
+        XRayLabItem(
+            charId = "xray_bei2",
+            glyphHk = "畀", glyphSc = "畀",
+            jyutping = "bei2", pinyin = "bì (equiv 给)",
+            meaning = "give / let (HK Cantonese)",
+            classification = "Visual Memory Hook + Cognate",
+            isRealEtymology = false,
+            leftComponent = "田", leftRole = "Visual: wrapped parcel",
+            rightComponent = "丌", rightRole = "Visual: small table/legs",
+            soundFamily = listOf("畀 give (bei2)", "鼻 nose (bei6, 自+畀)", "痹 numb (bei3)"),
+            strokeCountLabel = "8 strokes",
+            strokeStandardNote = "Standard HK Cantonese glyph — keep Traditional even in CN Simp view.",
+            strokeOrderCue = "田 (5 strokes) → 一, 丿, 丨 (3 strokes)",
+            deepNote = "Memory Hook (not ancient origin): picture handing a square gift box (田) across a little stand (丌). Real origin: ancient verb meaning 'to bestow/grant' (preserved alive in Cantonese!). Note 比 is a homophone only — not the same phonetic series."
+        ),
+        XRayLabItem(
+            charId = "xray_caa4",
+            glyphHk = "茶", glyphSc = "茶",
+            jyutping = "caa4", pinyin = "chá",
+            meaning = "tea (凍檸茶 / 冰柠檬茶)",
+            classification = "Phono-Semantic (形聲字)",
+            isRealEtymology = true,
+            leftComponent = "艹", leftRole = "Meaning: plant / leaf",
+            rightComponent = "人 + 木", rightRole = "Abbrev. from 余 phonetic",
+            soundFamily = listOf("茶 tea (chá/caa4)", "塗 smear (tú/tou4, hist.)", "余 remainder"),
+            strokeCountLabel = "9 (HK/GB) · 10 (TW)",
+            strokeStandardNote = "HK EDB & GB count 艹 as 3 strokes (9 total; TW Kangxi counts 10). Bottom 木: HK uses 亅 hook, GB uses 丨.",
+            strokeOrderCue = "艹 (3) → 人 (2) → 木/朩 (4)",
+            deepNote = "Historically derived from 荼 (tú, bitter herb); the horizontal stroke was dropped in Tang dynasty times to form modern 茶 (origin of English 'cha' AND 'tea' via Min Nan!)."
+        )
+    )
+}

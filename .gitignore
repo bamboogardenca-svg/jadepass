@@ -1,0 +1,26 @@
+# Build outputs & caches
+.gradle/
+.kotlin/
+build/
+app/build/
+core-srs/build/
+core-dsp/build/
+feature-social/build/
+local.properties
+
+# Secrets & signing keystores (NEVER commit!)
+*.jks
+*.keystore
+keystore.properties
+
+# Downloaded raw upstream dictionary archives & rebuilt SQLite DB (reproducible via tools/build_dicts/fetch_and_build.py)
+tools/build_dicts/raw/
+app/src/main/assets/databases/dictionary.db
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# IDE metadata
+.idea/
+*.iml

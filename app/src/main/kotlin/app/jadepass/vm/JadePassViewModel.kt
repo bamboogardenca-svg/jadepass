@@ -1,0 +1,816 @@
+package app.jadepass.vm
+
+import android.app.Application
+import android.graphics.Bitmap
+import android.net.Uri
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import app.jadepass.data.AudioPlayer
+import app.jadepass.data.BackupManager
+import app.jadepass.data.ChatHistoryItem
+import app.jadepass.data.DictFilter
+import app.jadepass.data.DictSearchEntry
+import app.jadepass.data.DictionaryMeta
+import app.jadepass.data.DictionaryRepository
+import app.jadepass.data.DisplaySettings
+import app.jadepass.data.FsrsCardEntity
+import app.jadepass.data.LessonProgressEntity
+import app.jadepass.data.PassportStamp
+import app.jadepass.data.PrefsStore
+import app.jadepass.data.ReviewCardItem
+import app.jadepass.data.ReviewLogEntity
+import app.jadepass.data.SavedWordEntity
+import app.jadepass.data.SeedContent
+import app.jadepass.data.ShareCardExporter
+import app.jadepass.data.StudyTrack
+import app.jadepass.data.UserDatabase
+import app.jadepass.data.WordEntry
+import app.jadepass.social.CompanionType
+import app.jadepass.social.CosmeticSlot
+import app.jadepass.social.MasteryIncentives
+import app.jadepass.srs.CardPhase
+import app.jadepass.srs.FsrsCardState
+import app.jadepass.srs.FsrsPreview
+import app.jadepass.srs.FsrsRating
+import app.jadepass.srs.FsrsScheduler
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class UndoGradeSnapshot(
+    val cardIndex: Int,
+    val cardKey: String,
+    val entityKey: String,
+    val trackId: String,
+    val logId: Long,
+    val rating: FsrsRating,
+    val prevEntity: FsrsCardEntity?
+)
+
+data class JadePassUiState(
+    val prefsLoaded: Boolean = false,
+    val primaryTrack: StudyTrack = StudyTrack.CANTO,
+    val peekLens: StudyTrack = StudyTrack.CANTO, // Lesson/reader-local ONLY (never mutates Review deck!)
+    val display: DisplaySettings = DisplaySettings(),
+    val hasOnboarded: Boolean = false,
+    val onboardOrdered: Boolean = false,
+    val onboardBridged: Boolean = false,
+    // Multi-episode live chat state
+    val activeEpisodeId: String = "ep_02",
+    val completedEpisodeIds: Set<String> = emptySet(),
+    val chatTurn: Int = 1,
+    val chatTyping: Boolean = false,
+    val chatWrongHint: String? = null,
+    val chatHistory: List<ChatHistoryItem> = emptyList(),
+    // Bookmarks, dictionary lookup & sheets
+    val savedWordUids: Set<String> = emptySet(),
+    val selectedWordUid: String? = null,
+    val selectedWordEntry: WordEntry? = null,
+    val showAaSheet: Boolean = false,
+    val showPassSheet: Boolean = false,
+    // Wave 2 Offline Dictionary (strictly isolated read-only dictionary.db)
+    val dictMeta: DictionaryMeta = DictionaryMeta(),
+    val searchQuery: String = "",
+    val searchFilter: DictFilter = DictFilter.ALL,
+    val searchResults: List<DictSearchEntry> = emptyList(),
+    // Wave 4 & Wave 5a (Tone Duel + persisted Jade Companion local-first incentives)
+    val toneDuelPasses: Int = 0,
+    val stableCardsCount: Int = 0,
+    val selectedCompanion: CompanionType = CompanionType.TRAM_CAT,
+    val equippedAccessoryId: String = "acc_tea",
+    val equippedSkinId: String = "skin_jade",
+    val hideRankings: Boolean = false,
+    // FSRS-6 due-aware review session
+    val dueCardKeys: List<String> = SeedContent.reviewCards.map { it.cardKey },
+    val sessionCardKeys: List<String> = SeedContent.reviewCards.map { it.cardKey },
+    val practiceAhead: Boolean = false,
+    val reviewIndex: Int = 0,
+    val reviewFlipped: Boolean = false,
+    val reviewBridgePeek: Boolean = false,
+    val reviewDone: Boolean = false,
+    val reviewCounts: Map<FsrsRating, Int> = emptyMap(),
+    val currentPreview: FsrsPreview? = null,
+    val lastUndo: UndoGradeSnapshot? = null,
+    // Share card
+    val shareIndex: Int = 0,
+    val shareDarkOverride: Boolean? = null,
+    // Audio & toast
+    val playingId: String? = null,
+    val toastMessage: String? = null
+) {
+    val ep2Completed: Boolean
+        get() = "ep_02" in completedEpisodeIds
+
+    val soundLabCompleted: Boolean
+        get() = "l0_sound_lab" in completedEpisodeIds
+
+    fun sessionCards(): List<ReviewCardItem> {
+        val byKey = SeedContent.reviewCards.associateBy { it.cardKey }
+        return sessionCardKeys.mapNotNull { byKey[it] }
+    }
+
+    fun stamps(): List<PassportStamp> = SeedContent.allStamps.map { (episodeId, meta) ->
+        PassportStamp(
+            stampId = "stamp_$episodeId",
+            episodeId = episodeId,
+            label = meta.first,
+            zhGlyph = meta.second,
+            unlocked = (episodeId == "ep_01" && hasOnboarded) || episodeId in completedEpisodeIds
+        )
+    }
+}
+
+class JadePassViewModel(app: Application) : AndroidViewModel(app) {
+    private val prefsStore = PrefsStore(app)
+    private val userDb = UserDatabase.getInstance(app)
+    private val dao = userDb.userDataDao()
+    private val dictionaryRepo = DictionaryRepository(app)
+    private val scheduler = FsrsScheduler()
+    val audioPlayer = AudioPlayer(app)
+
+    private var cachedCardEntities: Map<String, FsrsCardEntity> = emptyMap()
+    private var cardsLoaded = false
+    private var initialSessionBuilt = false
+    private var isGrading = false
+
+    private var searchJob: Job? = null
+    private var chatTypingJob: Job? = null
+    private var wordLookupJob: Job? = null
+    private var previewJob: Job? = null
+
+    private val _uiState = MutableStateFlow(JadePassUiState())
+    val uiState: StateFlow<JadePassUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val meta = dictionaryRepo.getMeta()
+            val initialEntries = dictionaryRepo.search("", DictFilter.ALL, limit = 50)
+            _uiState.update { it.copy(dictMeta = meta, searchResults = initialEntries) }
+        }
+        viewModelScope.launch {
+            prefsStore.prefsFlow.collect { stored ->
+                val wasLoaded = _uiState.value.prefsLoaded
+                val trackChanged = wasLoaded && stored.primaryTrack != _uiState.value.primaryTrack
+                val companion = runCatching { CompanionType.valueOf(stored.companionName) }.getOrDefault(CompanionType.TRAM_CAT)
+                _uiState.update {
+                    it.copy(
+                        prefsLoaded = true,
+                        primaryTrack = stored.primaryTrack,
+                        peekLens = if (!wasLoaded) stored.primaryTrack else it.peekLens,
+                        display = stored.display,
+                        hasOnboarded = stored.hasOnboarded,
+                        selectedCompanion = companion,
+                        equippedAccessoryId = stored.equippedAccessoryId,
+                        equippedSkinId = stored.equippedSkinId,
+                        hideRankings = stored.hideRankings
+                    )
+                }
+                if (cardsLoaded && (!initialSessionBuilt || trackChanged)) {
+                    initialSessionBuilt = true
+                    recomputeDueQueue(resetSession = true)
+                    refreshCurrentReviewPreview()
+                }
+            }
+        }
+        viewModelScope.launch {
+            dao.observeSavedWords().collect { list ->
+                _uiState.update { it.copy(savedWordUids = list.map { w -> w.entryUid }.toSet()) }
+            }
+        }
+        viewModelScope.launch {
+            dao.observeLessonProgress().collect { list ->
+                val doneIds = list.map { p -> p.episodeId }.toSet()
+                val duelPasses = doneIds.count { it.startsWith("tone_duel_") }
+                _uiState.update {
+                    it.copy(
+                        completedEpisodeIds = doneIds,
+                        toneDuelPasses = duelPasses
+                    )
+                }
+            }
+        }
+        viewModelScope.launch {
+            dao.observeAllCards().collect { list ->
+                cachedCardEntities = list.associateBy { it.cardKey }
+                val stableCount = list.count { it.reps >= 1 && it.phase == CardPhase.REVIEW.name }
+                _uiState.update { it.copy(stableCardsCount = stableCount) }
+                val firstLoad = !cardsLoaded
+                cardsLoaded = true
+                val shouldReset = firstLoad && _uiState.value.prefsLoaded && !initialSessionBuilt
+                if (shouldReset) initialSessionBuilt = true
+                recomputeDueQueue(resetSession = shouldReset)
+                refreshCurrentReviewPreview()
+            }
+        }
+        viewModelScope.launch {
+            audioPlayer.playingId.collect { id ->
+                _uiState.update { it.copy(playingId = id) }
+            }
+        }
+        viewModelScope.launch {
+            audioPlayer.lastNotice.collect { notice ->
+                if (notice != null) {
+                    showToast(notice)
+                    audioPlayer.clearNotice()
+                }
+            }
+        }
+    }
+
+    private fun trackId(track: StudyTrack): String = if (track == StudyTrack.MANDO) "cmn" else "yue"
+
+    private fun computeDueKeys(track: StudyTrack, nowUtcMillis: Long): List<String> {
+        val tid = trackId(track)
+        return SeedContent.reviewCards
+            .filter { card ->
+                val entity = cachedCardEntities["${card.cardKey}_$tid"]
+                entity == null || entity.dueUtcMillis <= nowUtcMillis
+            }
+            .map { it.cardKey }
+    }
+
+    private fun recomputeDueQueue(resetSession: Boolean) {
+        val state = _uiState.value
+        val now = System.currentTimeMillis()
+        val dueKeys = computeDueKeys(state.primaryTrack, now)
+        _uiState.update { current ->
+            if (resetSession) {
+                current.copy(
+                    dueCardKeys = dueKeys,
+                    sessionCardKeys = dueKeys,
+                    practiceAhead = false,
+                    reviewIndex = 0,
+                    reviewFlipped = false,
+                    reviewBridgePeek = false,
+                    reviewDone = false,
+                    reviewCounts = emptyMap(),
+                    lastUndo = null
+                )
+            } else {
+                current.copy(dueCardKeys = dueKeys)
+            }
+        }
+    }
+
+    fun selectPrimaryTrack(track: StudyTrack) {
+        val current = _uiState.value
+        if (current.hasOnboarded && track == current.primaryTrack) return
+        chatTypingJob?.cancel()
+        viewModelScope.launch { prefsStore.setPrimaryTrack(track) }
+        val dueKeys = computeDueKeys(track, System.currentTimeMillis())
+        _uiState.update {
+            it.copy(
+                primaryTrack = track,
+                peekLens = track,
+                onboardOrdered = false,
+                onboardBridged = false,
+                chatTurn = 1,
+                chatTyping = false,
+                chatWrongHint = null,
+                chatHistory = emptyList(),
+                dueCardKeys = dueKeys,
+                sessionCardKeys = dueKeys,
+                practiceAhead = false,
+                reviewIndex = 0,
+                reviewFlipped = false,
+                reviewBridgePeek = false,
+                reviewDone = false,
+                reviewCounts = emptyMap(),
+                lastUndo = null
+            )
+        }
+        refreshCurrentReviewPreview()
+    }
+
+    fun markOnboardOrdered() {
+        _uiState.update { it.copy(onboardOrdered = true) }
+        val isMando = _uiState.value.primaryTrack == StudyTrack.MANDO
+        playSpeech(
+            id = "tea",
+            text = if (isMando) "一杯冰柠檬茶，谢谢" else "凍檸茶，唔該",
+            langTag = if (isMando) "zh-CN" else "zh-HK"
+        )
+    }
+
+    fun toggleOnboardBridge() {
+        _uiState.update { it.copy(onboardBridged = !it.onboardBridged) }
+    }
+
+    fun completeOnboarding() {
+        viewModelScope.launch {
+            prefsStore.setHasOnboarded(true)
+            dao.markEpisodeDone(LessonProgressEntity("ep_01", System.currentTimeMillis()))
+        }
+        _uiState.update {
+            it.copy(
+                hasOnboarded = true,
+                completedEpisodeIds = it.completedEpisodeIds + "ep_01"
+            )
+        }
+    }
+
+    fun openEpisode(episodeId: String) {
+        chatTypingJob?.cancel()
+        audioPlayer.stop()
+        val resolvedId = if (SeedContent.episodesById.containsKey(episodeId)) episodeId else "ep_02"
+        _uiState.update {
+            it.copy(
+                activeEpisodeId = resolvedId,
+                peekLens = it.primaryTrack,
+                chatTurn = 1,
+                chatTyping = false,
+                chatWrongHint = null,
+                chatHistory = emptyList()
+            )
+        }
+    }
+
+    /**
+     * Non-destructive lens switch (Canto | Mando | Bridge):
+     * Preserves in-progress chat history & turn state!
+     */
+    fun setPeekLens(lens: StudyTrack) {
+        if (lens == _uiState.value.peekLens) return
+        audioPlayer.stop()
+        _uiState.update { it.copy(peekLens = lens) }
+    }
+
+    fun resetChat() {
+        chatTypingJob?.cancel()
+        audioPlayer.stop()
+        _uiState.update {
+            it.copy(
+                chatTurn = 1,
+                chatTyping = false,
+                chatWrongHint = null,
+                chatHistory = emptyList()
+            )
+        }
+    }
+
+    fun chooseChatReply(optionId: String) {
+        val state = _uiState.value
+        if (state.chatTyping || state.chatTurn >= 3) return
+        val episode = SeedContent.episodesById[state.activeEpisodeId] ?: SeedContent.episodes.first()
+        val isMandoLens = state.peekLens == StudyTrack.MANDO
+        val data = if (isMandoLens) episode.mando else episode.canto
+        val options = if (state.chatTurn == 1) data.turn1Options else data.turn2Options
+        val opt = options.firstOrNull { it.id == optionId } ?: return
+
+        if (!opt.isCorrect) {
+            _uiState.update { it.copy(chatWrongHint = opt.feedbackOrHint) }
+            return
+        }
+
+        val outgoing = ChatHistoryItem(
+            isOutgoing = true,
+            text = opt.resolveText(state.display.script),
+            reading = opt.reading,
+            ttsText = opt.ttsText,
+            langTag = data.langTag,
+            note = opt.feedbackOrHint
+        )
+
+        if (state.chatTurn == 1) {
+            _uiState.update {
+                it.copy(
+                    chatWrongHint = null,
+                    chatTyping = true,
+                    chatHistory = it.chatHistory + outgoing
+                )
+            }
+            chatTypingJob?.cancel()
+            chatTypingJob = viewModelScope.launch {
+                delay(520)
+                _uiState.update {
+                    it.copy(
+                        chatTyping = false,
+                        chatTurn = 2,
+                        chatHistory = it.chatHistory + ChatHistoryItem(isOutgoing = false)
+                    )
+                }
+            }
+        } else {
+            val doneId = episode.episodeId
+            _uiState.update {
+                it.copy(
+                    chatWrongHint = null,
+                    chatTurn = 3,
+                    chatHistory = it.chatHistory + outgoing,
+                    completedEpisodeIds = it.completedEpisodeIds + doneId
+                )
+            }
+            viewModelScope.launch {
+                dao.markEpisodeDone(LessonProgressEntity(doneId, System.currentTimeMillis()))
+            }
+        }
+    }
+
+    fun markSoundLabDone() {
+        if ("l0_sound_lab" in _uiState.value.completedEpisodeIds) return
+        viewModelScope.launch {
+            dao.markEpisodeDone(LessonProgressEntity("l0_sound_lab", System.currentTimeMillis()))
+        }
+        _uiState.update {
+            it.copy(completedEpisodeIds = it.completedEpisodeIds + "l0_sound_lab")
+        }
+        showToast("Sound Lab complete")
+    }
+
+    fun recordToneDuelPass(targetId: String) {
+        val key = "tone_duel_$targetId"
+        if (key in _uiState.value.completedEpisodeIds) return
+        viewModelScope.launch {
+            dao.markEpisodeDone(LessonProgressEntity(key, System.currentTimeMillis()))
+        }
+        _uiState.update {
+            val nextIds = it.completedEpisodeIds + key
+            it.copy(
+                completedEpisodeIds = nextIds,
+                toneDuelPasses = nextIds.count { id -> id.startsWith("tone_duel_") }
+            )
+        }
+    }
+
+    fun selectCompanion(companion: CompanionType) {
+        viewModelScope.launch { prefsStore.setCompanion(companion.name) }
+        _uiState.update { it.copy(selectedCompanion = companion) }
+    }
+
+    fun toggleCosmetic(itemId: String) {
+        val item = MasteryIncentives.cosmetics.firstOrNull { it.itemId == itemId } ?: return
+        viewModelScope.launch {
+            if (item.slot == CosmeticSlot.ACCESSORY) prefsStore.setAccessoryId(itemId)
+            else prefsStore.setSkinId(itemId)
+        }
+        _uiState.update {
+            if (item.slot == CosmeticSlot.ACCESSORY) it.copy(equippedAccessoryId = itemId)
+            else it.copy(equippedSkinId = itemId)
+        }
+    }
+
+    fun toggleHideRankings() {
+        val next = !_uiState.value.hideRankings
+        viewModelScope.launch { prefsStore.setHideRankings(next) }
+        _uiState.update { it.copy(hideRankings = next) }
+    }
+
+    fun openWordSheet(entryUid: String) {
+        wordLookupJob?.cancel()
+        val seed = SeedContent.words[entryUid]
+        if (seed != null) {
+            _uiState.update { it.copy(selectedWordUid = entryUid, selectedWordEntry = seed) }
+        } else {
+            wordLookupJob = viewModelScope.launch {
+                val entry = dictionaryRepo.lookupByUid(entryUid)?.toWordEntry() ?: return@launch
+                _uiState.update { it.copy(selectedWordUid = entryUid, selectedWordEntry = entry) }
+            }
+        }
+    }
+
+    fun openDictEntry(entry: DictSearchEntry) {
+        wordLookupJob?.cancel()
+        _uiState.update {
+            it.copy(
+                selectedWordUid = entry.entryUid,
+                selectedWordEntry = entry.toWordEntry()
+            )
+        }
+    }
+
+    fun closeWordSheet() {
+        wordLookupJob?.cancel()
+        _uiState.update { it.copy(selectedWordUid = null, selectedWordEntry = null) }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
+        runDictionarySearch(query, _uiState.value.searchFilter, debounceMs = 80L)
+    }
+
+    fun updateSearchFilter(filter: DictFilter) {
+        _uiState.update { it.copy(searchFilter = filter) }
+        runDictionarySearch(_uiState.value.searchQuery, filter, debounceMs = 0L)
+    }
+
+    private fun runDictionarySearch(query: String, filter: DictFilter, debounceMs: Long) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            if (debounceMs > 0L) delay(debounceMs)
+            val hits = dictionaryRepo.search(query, filter, limit = 50)
+            _uiState.update { it.copy(searchResults = hits) }
+        }
+    }
+
+    fun toggleSaveWord(entryUid: String) {
+        val alreadySaved = entryUid in _uiState.value.savedWordUids
+        viewModelScope.launch {
+            if (alreadySaved) {
+                dao.removeSavedWord(entryUid)
+                showToast("Removed from saved")
+            } else {
+                dao.saveWord(SavedWordEntity(entryUid, System.currentTimeMillis()))
+                showToast("Saved to deck")
+            }
+        }
+    }
+
+    fun setAaSheetOpen(open: Boolean) {
+        _uiState.update { it.copy(showAaSheet = open) }
+    }
+
+    fun setPassSheetOpen(open: Boolean) {
+        _uiState.update { it.copy(showPassSheet = open) }
+    }
+
+    fun updateDisplay(transform: (DisplaySettings) -> DisplaySettings) {
+        viewModelScope.launch { prefsStore.updateDisplay(transform) }
+    }
+
+    fun exportBackup(uri: Uri) {
+        viewModelScope.launch {
+            val freshPrefs = prefsStore.prefsFlow.first()
+            val result = BackupManager.exportToUri(getApplication(), uri, dao, freshPrefs)
+            result.onSuccess { count -> showToast("Exported $count items to JSON") }
+                .onFailure { showToast("Export failed: ${it.message}") }
+        }
+    }
+
+    fun importBackup(uri: Uri) {
+        viewModelScope.launch {
+            val result = BackupManager.importFromUri(getApplication(), uri, userDb, prefsStore)
+            result.onSuccess { count ->
+                cachedCardEntities = dao.getAllCards().associateBy { it.cardKey }
+                recomputeDueQueue(resetSession = true)
+                refreshCurrentReviewPreview()
+                showToast("Imported $count items from backup")
+            }.onFailure {
+                showToast("Import failed: ${it.message}")
+            }
+        }
+    }
+
+    fun flipReviewCard() {
+        _uiState.update { it.copy(reviewFlipped = true) }
+    }
+
+    fun toggleReviewBridgePeek() {
+        _uiState.update { it.copy(reviewBridgePeek = !it.reviewBridgePeek) }
+    }
+
+    fun prepareReviewTab() {
+        val state = _uiState.value
+        if (state.reviewDone || state.sessionCardKeys.isEmpty()) {
+            val dueKeys = computeDueKeys(state.primaryTrack, System.currentTimeMillis())
+            if (dueKeys.isNotEmpty()) {
+                _uiState.update {
+                    it.copy(
+                        dueCardKeys = dueKeys,
+                        sessionCardKeys = dueKeys,
+                        practiceAhead = false,
+                        reviewIndex = 0,
+                        reviewDone = false,
+                        reviewFlipped = false,
+                        reviewBridgePeek = false,
+                        reviewCounts = emptyMap(),
+                        lastUndo = null
+                    )
+                }
+                refreshCurrentReviewPreview()
+            }
+        }
+    }
+
+    fun startPracticeAhead() {
+        val allKeys = SeedContent.reviewCards.map { it.cardKey }
+        _uiState.update {
+            it.copy(
+                sessionCardKeys = allKeys,
+                practiceAhead = true,
+                reviewIndex = 0,
+                reviewDone = false,
+                reviewFlipped = false,
+                reviewBridgePeek = false,
+                reviewCounts = emptyMap(),
+                lastUndo = null
+            )
+        }
+        refreshCurrentReviewPreview()
+    }
+
+    fun gradeReviewCard(rating: FsrsRating) {
+        if (isGrading) return
+        audioPlayer.stop()
+        val state = _uiState.value
+        val cards = state.sessionCards()
+        if (state.reviewIndex !in cards.indices) return
+        val card = cards[state.reviewIndex]
+        val gradedIndex = state.reviewIndex
+        val now = System.currentTimeMillis()
+        val tid = trackId(state.primaryTrack)
+        val key = "${card.cardKey}_$tid"
+
+        isGrading = true
+        viewModelScope.launch {
+            try {
+                val prevEntity = dao.getCard(key)
+                val prevModel = prevEntity?.toModel() ?: FsrsCardState()
+                val result = scheduler.schedule(prevModel, rating, now)
+                dao.upsertCard(result.nextState.toEntity(key, card.entryUid, tid))
+                val logId = dao.insertReviewLog(
+                    ReviewLogEntity(
+                        cardKey = key,
+                        reviewedAtUtcMillis = now,
+                        rating = rating.value,
+                        elapsedMillis = prevModel.lastReviewUtcMillis?.let { (now - it).coerceAtLeast(0L) } ?: 0L,
+                        schedulerVersion = FsrsScheduler.SCHEDULER_VERSION
+                    )
+                )
+
+                _uiState.update { current ->
+                    val nextCounts = current.reviewCounts.toMutableMap().apply {
+                        put(rating, (get(rating) ?: 0) + 1)
+                    }
+                    val nextIndex = gradedIndex + 1
+                    val isDone = nextIndex >= cards.size
+                    current.copy(
+                        reviewIndex = if (isDone) gradedIndex else nextIndex,
+                        reviewDone = isDone,
+                        reviewFlipped = false,
+                        reviewBridgePeek = false,
+                        reviewCounts = nextCounts,
+                        lastUndo = UndoGradeSnapshot(gradedIndex, card.cardKey, key, tid, logId, rating, prevEntity),
+                        toastMessage = "Graded ${rating.name.lowercase().replaceFirstChar { c -> c.uppercase() }} (${result.intervalLabel})"
+                    )
+                }
+                refreshCurrentReviewPreview()
+            } finally {
+                isGrading = false
+            }
+        }
+    }
+
+    fun undoLastGrade() {
+        val snap = _uiState.value.lastUndo ?: return
+        if (trackId(_uiState.value.primaryTrack) != snap.trackId) {
+            showToast("Switch back to original track to undo")
+            return
+        }
+
+        viewModelScope.launch {
+            if (snap.prevEntity != null) {
+                dao.upsertCard(snap.prevEntity)
+            } else {
+                dao.deleteCard(snap.entityKey)
+            }
+            dao.deleteReviewLogById(snap.logId)
+            _uiState.update {
+                val counts = it.reviewCounts.toMutableMap().apply {
+                    put(snap.rating, ((get(snap.rating) ?: 1) - 1).coerceAtLeast(0))
+                }
+                it.copy(
+                    reviewIndex = snap.cardIndex.coerceIn(0, (it.sessionCardKeys.size - 1).coerceAtLeast(0)),
+                    reviewDone = false,
+                    reviewFlipped = true,
+                    reviewCounts = counts,
+                    lastUndo = null,
+                    toastMessage = null
+                )
+            }
+            refreshCurrentReviewPreview()
+        }
+    }
+
+    fun resetReviewSession() {
+        val dueKeys = computeDueKeys(_uiState.value.primaryTrack, System.currentTimeMillis())
+        if (dueKeys.isNotEmpty()) {
+            _uiState.update {
+                it.copy(
+                    dueCardKeys = dueKeys,
+                    sessionCardKeys = dueKeys,
+                    practiceAhead = false,
+                    reviewIndex = 0,
+                    reviewDone = false,
+                    reviewFlipped = false,
+                    reviewBridgePeek = false,
+                    reviewCounts = emptyMap(),
+                    lastUndo = null
+                )
+            }
+            refreshCurrentReviewPreview()
+        } else {
+            startPracticeAhead()
+        }
+    }
+
+    fun nextShareCard() {
+        audioPlayer.stop()
+        _uiState.update { it.copy(shareIndex = (it.shareIndex + 1) % SeedContent.shareCards.size) }
+    }
+
+    fun setShareDark(dark: Boolean) {
+        _uiState.update { it.copy(shareDarkOverride = dark) }
+    }
+
+    fun exportShareCard(bitmap: Bitmap) {
+        viewModelScope.launch {
+            runCatching { ShareCardExporter.exportAndShare(getApplication(), bitmap) }
+                .onFailure { showToast("Could not export card: ${it.message}") }
+        }
+    }
+
+    fun markStoryDone(storyId: String) {
+        viewModelScope.launch {
+            dao.markEpisodeDone(LessonProgressEntity(storyId, System.currentTimeMillis()))
+        }
+        _uiState.update {
+            it.copy(completedEpisodeIds = it.completedEpisodeIds + storyId)
+        }
+        showToast("Story marked complete")
+    }
+
+    fun playSpeech(
+        id: String,
+        text: String,
+        langTag: String,
+        assetPath: String? = null,
+        speedOverride: Float? = null
+    ) {
+        audioPlayer.play(
+            id = id,
+            text = text,
+            langTag = langTag,
+            slow = _uiState.value.display.slowAudio,
+            assetPath = assetPath,
+            speedOverride = speedOverride
+        )
+    }
+
+    fun stopAudio() {
+        audioPlayer.stop()
+    }
+
+    fun showToast(msg: String) {
+        _uiState.update { it.copy(toastMessage = msg) }
+    }
+
+    fun dismissToast() {
+        _uiState.update { it.copy(toastMessage = null, lastUndo = null) }
+    }
+
+    private fun refreshCurrentReviewPreview() {
+        previewJob?.cancel()
+        val state = _uiState.value
+        val card = state.sessionCards().getOrNull(state.reviewIndex) ?: run {
+            _uiState.update { it.copy(currentPreview = null) }
+            return
+        }
+        val tid = trackId(state.primaryTrack)
+        val key = "${card.cardKey}_$tid"
+        previewJob = viewModelScope.launch {
+            val entity = dao.getCard(key)
+            val model = entity?.toModel() ?: FsrsCardState()
+            val preview = scheduler.preview(model, System.currentTimeMillis())
+            _uiState.update { it.copy(currentPreview = preview) }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        audioPlayer.release()
+        dictionaryRepo.close()
+    }
+}
+
+private fun FsrsCardEntity.toModel(): FsrsCardState = FsrsCardState(
+    stability = stability,
+    difficulty = difficulty,
+    elapsedDays = elapsedDays,
+    scheduledDays = scheduledDays,
+    reps = reps,
+    lapses = lapses,
+    phase = runCatching { CardPhase.valueOf(phase) }.getOrDefault(CardPhase.NEW),
+    lastReviewUtcMillis = lastReviewUtcMillis,
+    dueUtcMillis = dueUtcMillis
+)
+
+private fun FsrsCardState.toEntity(cardKey: String, entryUid: String, trackId: String): FsrsCardEntity =
+    FsrsCardEntity(
+        cardKey = cardKey,
+        entryUid = entryUid,
+        trackId = trackId,
+        stability = stability,
+        difficulty = difficulty,
+        elapsedDays = elapsedDays,
+        scheduledDays = scheduledDays,
+        reps = reps,
+        lapses = lapses,
+        phase = phase.name,
+        lastReviewUtcMillis = lastReviewUtcMillis,
+        dueUtcMillis = dueUtcMillis
+    )

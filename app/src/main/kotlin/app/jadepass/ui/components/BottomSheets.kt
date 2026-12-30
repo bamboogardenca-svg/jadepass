@@ -1,0 +1,408 @@
+package app.jadepass.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.AcousticTone
+import app.jadepass.data.DisplaySettings
+import app.jadepass.data.RubyDisplayMode
+import app.jadepass.data.RubySyllable
+import app.jadepass.data.ScriptProfile
+import app.jadepass.data.StudyTrack
+import app.jadepass.data.ThemeMode
+import app.jadepass.data.ToneDisplayMode
+import app.jadepass.data.WordEntry
+import app.jadepass.data.WordGroup
+import app.jadepass.ui.theme.LocalJadePassColors
+
+/**
+ * Flat-scrim ModalBottomSheet (safe on minSdk 26 — zero RenderEffect blur)
+ * with live Aa preview strip, theme toggle, script profile, tone cues, and Quiet Mode.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AaReadingSettingsSheet(
+    display: DisplaySettings,
+    peekLens: StudyTrack,
+    onUpdate: ((DisplaySettings) -> DisplaySettings) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    val previewGroups = if (peekLens == StudyTrack.MANDO) {
+        listOf(WordGroup(syllables = listOf(
+            RubySyllable("今", citationReading = "jīn", tone = AcousticTone.HIGH, isMasteredDemo = true),
+            RubySyllable("晚", citationReading = "wǎn", tone = AcousticTone.LOW),
+            RubySyllable("有", citationReading = "yǒu", tone = AcousticTone.LOW),
+            RubySyllable("空", citationReading = "kòng", tone = AcousticTone.FALL)
+        )))
+    } else {
+        listOf(WordGroup(syllables = listOf(
+            RubySyllable("今", citationReading = "gam1", tone = AcousticTone.HIGH, isMasteredDemo = true),
+            RubySyllable("晚", citationReading = "maan5", tone = AcousticTone.RISE),
+            RubySyllable("得", citationReading = "dak1", tone = AcousticTone.HIGH, isCheckedTone = true),
+            RubySyllable("閒", hanziSc = "闲", citationReading = "haan4", tone = AcousticTone.LOW)
+        )))
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = colors.surface,
+        scrimColor = if (colors.isDark) Color(0x94080A0E) else Color(0x6614161B)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Reading Display", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surface2)
+                        .clickable(onClick = onDismiss)
+                        .heightIn(min = 40.dp)
+                        .padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Done", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+
+            // Live Preview Strip
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(colors.bg)
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                    .padding(vertical = 12.dp, horizontal = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                RubySentenceFlow(groups = previewGroups, display = display, centered = true)
+            }
+
+            SegmentedSettingRow(
+                title = "Romanization",
+                options = RubyDisplayMode.entries,
+                selected = display.rubyMode,
+                label = { it.label },
+                onSelect = { mode -> onUpdate { it.copy(rubyMode = mode) } }
+            )
+
+            SegmentedSettingRow(
+                title = "Acoustic Tone Colors (+ 6 contour shapes)",
+                options = ToneDisplayMode.entries,
+                selected = display.toneMode,
+                label = { it.label },
+                onSelect = { mode -> onUpdate { it.copy(toneMode = mode) } }
+            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SegmentedSettingRow(
+                    title = "Script Profile",
+                    options = ScriptProfile.entries,
+                    selected = display.script,
+                    label = { it.label },
+                    onSelect = { script -> onUpdate { it.copy(script = script) } }
+                )
+                if (display.script == ScriptProfile.CN_SIMP && peekLens != StudyTrack.MANDO) {
+                    Text(
+                        "Colloquial HK glyphs (佢/咗/啲/嘢) stay Traditional.",
+                        color = colors.amber,
+                        fontSize = 12.sp
+                    )
+                }
+            }
+
+            SegmentedSettingRow(
+                title = "Theme",
+                options = ThemeMode.entries,
+                selected = display.themeMode,
+                label = { it.label },
+                onSelect = { theme -> onUpdate { it.copy(themeMode = theme) } }
+            )
+
+            HorizontalDivider(color = colors.border)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Quiet / Ear-Only Mode", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text("Skip speaking prompts on transit", color = colors.muted, fontSize = 12.sp)
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (display.quietMode) colors.amberSoft else colors.bg)
+                        .border(1.dp, if (display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
+                        .clickable { onUpdate { it.copy(quietMode = !it.quietMode) } }
+                        .heightIn(min = 42.dp)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (display.quietMode) "On" else "Off",
+                        color = if (display.quietMode) colors.amber else colors.text,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WordGlossSheet(
+    word: WordEntry,
+    display: DisplaySettings,
+    isSaved: Boolean,
+    playingId: String?,
+    onToggleSave: () -> Unit,
+    onPlayHk: () -> Unit,
+    onPlayMando: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val mainText = word.resolveText(display.script)
+    val equiv = word.resolveEquiv(display.script)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = colors.surface,
+        scrimColor = if (colors.isDark) Color(0x94080A0E) else Color(0x6614161B)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(mainText, color = colors.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+                        if (equiv != null && equiv != mainText) {
+                            Text("↔ $equiv", color = colors.muted, fontSize = 15.sp, modifier = Modifier.padding(bottom = 2.dp))
+                        }
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "Canto ${word.jyutping} · Mando ${word.pinyin}",
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.Monospace
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (isSaved) colors.jadeSoft else colors.bg)
+                        .border(1.dp, if (isSaved) colors.jade else colors.border, RoundedCornerShape(10.dp))
+                        .clickable(onClick = onToggleSave)
+                        .heightIn(min = 42.dp)
+                        .padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (isSaved) "Saved ✓" else "Save",
+                        color = if (isSaved) colors.jade else colors.text,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "${word.english} · ${word.pos}",
+                    color = colors.text,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f)
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SmallAudioChip("HK", colors.jade, colors.jadeSoft, playingId == "w_hk", onPlayHk)
+                    SmallAudioChip("Mando", colors.amber, colors.amberSoft, playingId == "w_cn", onPlayMando)
+                }
+            }
+
+            val xray = word.xray
+            if (xray != null) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(colors.bg)
+                        .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(xray.classification, color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.jadeSoft)
+                                .padding(10.dp)
+                        ) {
+                            Text(xray.leftComponent, color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                            Text(xray.leftRole, color = colors.muted, fontSize = 12.sp)
+                        }
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.amberSoft)
+                                .padding(10.dp)
+                        ) {
+                            Text(xray.rightComponent, color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                            Text(xray.rightRole, color = colors.muted, fontSize = 12.sp)
+                        }
+                    }
+                    Text("Sound family: ${xray.soundFamily.joinToString(" · ")}", color = colors.muted, fontSize = 12.sp)
+                    Text(xray.deepNote, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
+                }
+            } else {
+                Text(word.note, color = colors.muted, fontSize = 13.sp, lineHeight = 19.sp)
+                if (word.bridgeShift != null) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.jadeSoft)
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
+                        Text(word.bridgeShift, color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallAudioChip(
+    label: String,
+    color: Color,
+    bg: Color,
+    isPlaying: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .clickable(onClick = onClick)
+            .heightIn(min = 38.dp)
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        AudioWaveIcon(isPlaying = isPlaying, color = color)
+        Text(label, color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun <T> SegmentedSettingRow(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.bg)
+                .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            options.forEach { opt ->
+                val active = opt == selected
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (active) colors.surface2 else Color.Transparent)
+                        .clickable { onSelect(opt) }
+                        .heightIn(min = 44.dp)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        label(opt),
+                        color = if (active) colors.text else colors.muted,
+                        fontSize = 12.sp,
+                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}

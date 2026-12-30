@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JadePass (玉通) — Fluid UI Prototype v3</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    /* Calm matte theme tokens inside the phone screen (zero neon glow) */
+    .phone-theme-dark {
+      --jp-bg: #14161B;
+      --jp-surface: #1C1F26;
+      --jp-surface-2: #252933;
+      --jp-border: #303542;
+      --jp-text: #ECE8E1;
+      --jp-muted: #9BA2B0;
+      --jp-disabled: #767D8B;
+      --jp-jade: #3CB592;
+      --jp-jade-soft: rgba(60, 181, 146, 0.14);
+      --jp-amber: #E5AC58;
+      --jp-amber-soft: rgba(229, 172, 88, 0.14);
+      --jp-coral: #E88473;
+      --jp-coral-soft: rgba(232, 132, 115, 0.14);
+      --jp-ink-on-accent: #0E1714;
+      --t-high: #6EC8EB;
+      --t-rise: #58CFA0;
+      --t-mid: #E5C876;
+      --t-low: #F0A166;
+      --t-fall: #F0867D;
+      --t-neut: #A3AAB7;
+    }
+    .phone-theme-dark.cvd-safe {
+      --t-high: #5BB8EE;
+      --t-rise: #18B488;
+      --t-mid: #F0E454;
+      --t-low: #EEA718;
+      --t-fall: #D68BB6;
+      --t-neut: #A7ADB8;
+    }
+
+    .phone-theme-light {
+      --jp-bg: #F6F3EC;
+      --jp-surface: #FFFFFF;
+      --jp-surface-2: #EDE8DC;
+      --jp-border: #DDD5C6;
+      --jp-text: #1B1E23;
+      --jp-muted: #585F6B;
+      --jp-disabled: #6B727E;
+      --jp-jade: #1B6B55;
+      --jp-jade-soft: rgba(27, 107, 85, 0.10);
+      --jp-amber: #875512;
+      --jp-amber-soft: rgba(135, 85, 18, 0.10);
+      --jp-coral: #AD3B2B;
+      --jp-coral-soft: rgba(173, 59, 43, 0.10);
+      --jp-ink-on-accent: #FFFFFF;
+      --t-high: #0B5C92;
+      --t-rise: #0F6648;
+      --t-mid: #73540B;
+      --t-low: #99430B;
+      --t-fall: #9C2620;
+      --t-neut: #4F5663;
+    }
+    .phone-theme-light.cvd-safe {
+      --t-high: #005B91;
+      --t-rise: #00664D;
+      --t-mid: #695600;
+      --t-low: #944F00;
+      --t-fall: #862D60;
+      --t-neut: #4F5663;
+    }
+
+    .font-cjk-hk { font-family: "Noto Sans HK", "PingFang HK", "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+    .font-cjk-sc { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang HK", system-ui, sans-serif; }
+    .font-cjk-tw { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK", system-ui, sans-serif; }
+
+    button { -webkit-tap-highlight-color: transparent; }
+    button:active { transform: scale(0.985); }
+    button:focus-visible { outline: 2px solid var(--jp-jade, var(--primary)); outline-offset: 2px; }
+
+    /* Word-grouped ruby wrapping syllable-level tokens */
+    .word-group {
+      display: inline-flex;
+      align-items: flex-end;
+      border-radius: 8px;
+      padding: 2px 2px;
+      margin: 0 1px 4px 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      vertical-align: bottom;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .word-group.is-interactive {
+      cursor: pointer;
+    }
+    .word-group.is-interactive .ruby-hanzi {
+      text-decoration: underline dotted 1px;
+      text-decoration-color: var(--jp-border);
+      text-underline-offset: 5px;
+    }
+    .word-group.is-interactive:hover { background: var(--jp-surface-2); }
+    .word-group.is-selected { background: var(--jp-jade-soft); }
+
+    .syllable-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 2px;
+    }
+    .ruby-reading {
+      font-size: 12px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+      min-height: 15px;
+      transition: opacity 180ms ease;
+    }
+    .ruby-reading.is-faded { visibility: hidden; }
+    .ruby-hanzi {
+      font-size: 22px;
+      line-height: 1.32;
+      font-weight: 500;
+    }
+    .word-group.sm .ruby-hanzi { font-size: 18px; }
+    .pitch-cue { height: 5px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .tone-high { color: var(--t-high); }
+    .tone-rise { color: var(--t-rise); }
+    .tone-mid  { color: var(--t-mid); }
+    .tone-low  { color: var(--t-low); }
+    .tone-fall { color: var(--t-fall); }
+    .tone-neut { color: var(--t-neut); }
+
+    /* Fluid animations */
+    .fade-in { animation: fadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .msg-in  { animation: msgIn 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet-up { animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .shake { animation: shake 260ms ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes msgIn  { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes sheetUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Typing dots indicator */
+    @keyframes typingDot {
+      0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    .typing-dot {
+      width: 5px; height: 5px; border-radius: 999px; background: var(--jp-muted); display: inline-block;
+      animation: typingDot 1s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Soundwave indicator */
+    @keyframes barPulse { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    .wave-bar { display: inline-block; width: 2px; height: 12px; border-radius: 2px; background: currentColor; }
+    .playing .wave-bar:nth-child(1) { animation: barPulse 0.6s ease-in-out infinite; }
+    .playing .wave-bar:nth-child(2) { animation: barPulse 0.6s ease-in-out 0.15s infinite; }
+    .playing .wave-bar:nth-child(3) { animation: barPulse 0.6s ease-in-out 0.3s infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Desktop phone shell vs true full-bleed mobile */
+    .device-shell {
+      width: 100%;
+      max-width: 390px;
+      height: 760px;
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--jp-bg);
+      color: var(--jp-text);
+      transition: background-color 200ms ease, color 200ms ease;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--jp-border);
+    }
+    @media (max-width: 480px) {
+      .studio-chrome { padding: 10px 12px !important; }
+      .device-shell {
+        max-width: 100%;
+        border-radius: 24px;
+        height: min(82svh, 740px);
+        min-height: 600px;
+      }
+    }
+
+    .sheet-backdrop { background: rgba(8, 10, 14, 0.58); }
+
+    /* Swipeable review card */
+    .swipe-card {
+      touch-action: pan-y;
+      user-select: none;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, border-color 150ms ease;
+    }
+    .swipe-card.is-dragging { transition: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="studio-chrome max-w-5xl mx-auto px-4 py-5 space-y-4">
+
+    <!-- Studio Top Bar -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:#1B6B55;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="7" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+            <rect x="12" y="13.8" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+            <path d="M9.8 8.6L14.2 15.4" stroke="#E2A856" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2">
+            <h1 class="text-base font-semibold tracking-tight">JadePass</h1>
+            <span class="text-xs font-medium text-[var(--muted-foreground)] font-cjk-hk">玉通</span>
+            <span class="text-xs text-[var(--muted-foreground)]">· v3 Fluid Flow</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Multi-turn chat, swipe FSRS, 0.75× slow audio, live Aa preview &amp; session finish</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="App theme">
+          <button id="themeDarkBtn" onclick="setAppTheme('dark')" class="px-2.5 py-1.5 rounded-md font-medium transition-colors">Night Market</button>
+          <button id="themeLightBtn" onclick="setAppTheme('light')" class="px-2.5 py-1.5 rounded-md font-medium transition-colors">Paper Tea</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Screen Switcher Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Prototype screens">
+      <button data-screen-tab="onboarding" onclick="goScreen('onboarding')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors">1. Onboarding</button>
+      <button data-screen-tab="home" onclick="goScreen('home')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors">2. Transit Rail</button>
+      <button data-screen-tab="lesson" onclick="goScreen('lesson')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors">3. Live Chat</button>
+      <button data-screen-tab="review" onclick="goScreen('review')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors">4. Swipe Review</button>
+      <button data-screen-tab="share" onclick="goScreen('share')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors">5. Share Card</button>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Phone Preview Column -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div id="phoneFrame" class="device-shell phone-theme-dark font-cjk-hk">
+
+          <!-- Subtle Top Status Bar (omitted in native Compose edge-to-edge) -->
+          <div class="flex items-center justify-between px-6 pt-3 pb-1 text-xs shrink-0" style="color: var(--jp-muted);">
+            <span class="font-medium tabular-nums">9:41</span>
+            <div class="flex items-center gap-2">
+              <span id="statusQuietBadge" class="hidden px-1.5 py-0.5 rounded text-xs font-medium" style="background:var(--jp-amber-soft); color:var(--jp-amber);">Quiet</span>
+              <span id="statusSpeedBadge" class="hidden px-1.5 py-0.5 rounded text-xs font-medium tabular-nums" style="background:var(--jp-jade-soft); color:var(--jp-jade);">0.75×</span>
+              <span class="inline-block w-3.5 h-2.5 rounded-sm border" style="border-color: var(--jp-muted);"></span>
+            </div>
+          </div>
+
+          <div id="screenBody" class="flex-1 flex flex-col min-h-0 overflow-hidden"></div>
+
+          <!-- Modal Bottom Sheet -->
+          <div id="phoneSheet" class="hidden absolute inset-0 z-30 flex flex-col justify-end sheet-backdrop" role="dialog" aria-modal="true" onclick="closeSheetIfBackdrop(event)">
+            <div id="phoneSheetContent" class="rounded-t-3xl p-5 space-y-4 border-t max-h-[84%] overflow-y-auto no-scrollbar sheet-up" style="background: var(--jp-surface); border-color: var(--jp-border); color: var(--jp-text);" onclick="event.stopPropagation()"></div>
+          </div>
+
+          <!-- Toast with optional Undo -->
+          <div id="phoneToast" role="status" aria-live="polite" class="hidden absolute left-1/2 -translate-x-1/2 bottom-24 z-40 px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap fade-in flex items-center gap-2.5" style="background: var(--jp-text); color: var(--jp-bg);">
+            <span id="phoneToastText"></span>
+            <button id="phoneToastAction" type="button" class="hidden font-semibold underline" style="color: var(--jp-bg);"></button>
+          </div>
+
+          <div class="py-2 flex justify-center shrink-0" style="background: var(--jp-bg);">
+            <div class="w-24 h-1 rounded-full opacity-25" style="background: var(--jp-text);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design Notes Column -->
+      <aside class="lg:col-span-6 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="noteTitle" class="text-sm font-semibold">Screen Notes</h2>
+            <span id="noteBadge" class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">v3 Fluid</span>
+          </div>
+          <p id="noteSummary" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
+          <ul id="noteBullets" class="space-y-1.5 text-xs"></ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-semibold">What's smoother in v3</h3>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">True 2-turn chat:</strong> Reply slides into the thread, Wing types back naturally, gentle inline hint on wrong picks (never clutters chat history!), and a seamless completion card transitions straight to Review.</li>
+            <li><strong class="text-[var(--foreground)]">Swipeable FSRS deck:</strong> Tap to flip, drag left (Again) / right (Good) or use the 4 buttons — with <strong>Undo</strong> and a real <strong>Session Done</strong> finish screen!</li>
+            <li><strong class="text-[var(--foreground)]">0.75× slow audio toggle:</strong> Every screen offers instant slow playback + audio on the Share Card too.</li>
+            <li><strong class="text-[var(--foreground)]">Live Aa preview:</strong> Watch ruby fade, tone colors, and HK/CN/TW scripts update *right inside the sheet* as you tap.</li>
+            <li><strong class="text-[var(--foreground)]">Icon bottom nav + word bookmarks:</strong> Faster thumb scanning and 1-tap Save on any gloss card.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Quick Jump</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Test every flow</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="goScreen('lesson'); setTimeout(()=>openWordSheet('wu'), 60)" class="text-left p-2.5 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] transition-colors">
+              <div class="font-medium">X-Ray Card (湖)</div>
+              <div class="text-[var(--muted-foreground)]">Phono-semantic demo</div>
+            </button>
+            <button onclick="goScreen('lesson'); setTimeout(()=>openAaSheet(), 60)" class="text-left p-2.5 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] transition-colors">
+              <div class="font-medium">Live Aa Sheet</div>
+              <div class="text-[var(--muted-foreground)]">Instant preview strip</div>
+            </button>
+            <button onclick="setPrimaryTrack('mando'); state.onboardStep='try'; goScreen('onboarding')" class="text-left p-2.5 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] transition-colors">
+              <div class="font-medium">Putonghua Café</div>
+              <div class="text-[var(--muted-foreground)]">Track-aware flow</div>
+            </button>
+            <button onclick="goScreen('review'); state.reviewDone=false; state.reviewIndex=0; state.reviewFlipped=false; render();" class="text-left p-2.5 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] transition-colors">
+              <div class="font-medium">Reset Review</div>
+              <div class="text-[var(--muted-foreground)]">Try swipe gestures</div>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Separated State ----------
+    const state = {
+      screen: 'onboarding',
+      appTheme: 'dark',
+      primaryTrack: 'canto',     // Persistent learning track ('canto' | 'mando' | 'bridge')
+      peekLens: 'canto',         // Lesson-local non-destructive lens
+      onboardStep: 'pick',       // 'pick' | 'try'
+      onboardOrdered: false,
+      onboardBridged: false,
+      quietMode: false,
+      slowAudio: false,          // 0.75x toggle for crisp listening
+      rubyMode: 'show',          // 'show' | 'fade' | 'hide'
+      toneMode: 'off',           // 'off' | 'color' | 'cvd'
+      script: 'hk',              // 'hk' | 'sc' | 'tw'
+      // Multi-turn chat state
+      chatTurn: 1,               // 1 (first reply) | 2 (second reply) | 3 (complete)
+      chatTyping: false,
+      chatWrongHint: null,       // gentle inline hint without polluting chat log
+      chatMessages: [],          // [{ role: 'in'|'out', turn, text, reading, lang, note }]
+      chatDoneEp2: false,
+      // Word sheet & bookmarks
+      selectedWordUid: null,
+      savedWords: new Set(),
+      // Review state
+      reviewIndex: 0,
+      reviewFlipped: false,
+      reviewBridgePeek: false,
+      reviewDone: false,
+      reviewHistory: [],         // for Undo!
+      reviewStats: { again: 0, hard: 0, good: 0, easy: 0 },
+      // Share
+      shareIndex: 0,
+      shareStyle: 'dark',
+      playingId: null
+    };
+
+    // ---------- Lexicon (Immutable entry_uid, script ≠ equivalent) ----------
+    const WORDS = {
+      'yue_gam1maan5': {
+        entryUid: 'yue_gam1maan5', hk: '今晚', tw: '今晚', sc: '今晚',
+        jyut: 'gam1 maan5', py: 'jīnwǎn', en: 'tonight', pos: 'Time noun',
+        note: 'Watch the bilabial -m coda in gam1 (lips close fully — not *gan1!). Shared cognate in Putonghua.'
+      },
+      'yue_dak1haan4': {
+        entryUid: 'yue_dak1haan4', hk: '得閒', tw: '得閒', sc: '得闲',
+        mandarinEquiv: { hk: '有空', tw: '有空', sc: '有空' },
+        jyut: 'dak1 haan4', py: 'yǒukòng', en: 'free / have leisure time', pos: 'Stative verb',
+        note: 'A-not-A question: 得唔得閒 (dak1 m4 dak1 haan4, lit. "get-not-get leisure"). 得 is a short high checked tone (-k).',
+        shift: 'Canto 得閒 ↔ Putonghua 有空'
+      },
+      'yue_aa3': {
+        entryUid: 'yue_aa3', hk: '呀', tw: '呀', sc: '呀',
+        mandarinEquiv: { hk: '啊', tw: '啊', sc: '啊' },
+        jyut: 'aa3', py: 'a', en: 'softens question / reply', pos: 'Particle',
+        note: 'In A-not-A questions (得唔得閒呀), 呀 acts like Mandarin 啊 (a) — NOT 吗 (ma).'
+      },
+      'yue_miu6gaai1': {
+        entryUid: 'yue_miu6gaai1', hk: '廟街', tw: '廟街', sc: '庙街',
+        mandarinEquiv: { hk: '廟街', tw: '廟街', sc: '庙街' },
+        jyut: 'miu6 gaai1', py: 'Miàojiē', en: 'Temple Street (Night Market)', pos: 'Place',
+        note: 'Iconic Kowloon night market in Yau Ma Tei — famous for late-night dai pai dong food stalls.'
+      },
+      'yue_gin3': {
+        entryUid: 'yue_gin3', hk: '見', tw: '見', sc: '见',
+        jyut: 'gin3', py: 'jiàn', en: 'to meet / see', pos: 'Verb',
+        note: '一陣見 (jat1 zan6 gin3) = "see you in a bit" — the natural HK sign-off with friends!'
+      },
+      'wu': {
+        entryUid: 'cmn_yue_wu4', hk: '湖', tw: '湖', sc: '湖',
+        jyut: 'wu4', py: 'hú', en: 'lake', pos: 'Character · X-Ray',
+        note: 'Example phono-semantic character showing sound series transfer across both languages.',
+        xray: {
+          type: 'Phono-Semantic (形聲字)',
+          left: '氵', leftRole: 'Meaning: water',
+          right: '胡', rightRole: 'Sound: hú / wu4',
+          family: ['湖 lake (hú/wu4)', '糊 paste (hú/hù · wu4/wu2)', '蝴 butterfly', '葫 gourd'],
+          deepNote: 'Historical note: inside 胡, the right side is ⺼ (flesh/meat radical — ox dewlap), NOT 月 (moon).'
+        }
+      }
+    };
+
+    const CHAT_DATA = {
+      canto: {
+        lang: 'zh-HK',
+        t1Groups: [
+          { wordKey: null, tokens: [{ ch: '你', r: 'nei5', tone: 'rise', m: true }] },
+          { wordKey: 'yue_gam1maan5', tokens: [{ ch: '今', r: 'gam1', tone: 'high' }, { ch: '晚', r: 'maan5', tone: 'rise' }] },
+          { wordKey: 'yue_dak1haan4', tokens: [
+            { ch: '得', r: 'dak1', tone: 'high' }, { ch: '唔', r: 'm4', tone: 'low' },
+            { ch: '得', r: 'dak1', tone: 'high' }, { ch: '閒', r: 'haan4', tone: 'low' }
+          ]},
+          { wordKey: 'yue_aa3', punct: '？', tokens: [{ ch: '呀', r: 'aa3', tone: 'mid' }] }
+        ],
+        t1Tts: '你今晚得唔得閒呀？',
+        t1Reading: 'nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?',
+        t1En: 'Are you free tonight?',
+        t1Opts: [
+          { id: 'laa', hk: '得啦！', sc: '得啦！', reading: 'dak1 laa1', tts: '得啦！', en: 'Sure, I’m free!', ok: true,
+            note: '啦 (laa1) sounds breezy & relaxed — great with friends.' },
+          { id: 'aa', hk: '好呀！', sc: '好呀！', reading: 'hou2 aa3', tts: '好呀！', en: 'Yeah, let’s hang!', ok: true,
+            note: '呀 (aa3) softens short answers so they feel warm.' },
+          { id: 'me', hk: '係咩？', sc: '係咩？', reading: 'hai6 me1', tts: '係咩？', en: 'Really?!', ok: false,
+            hint: '咩 (me1) means “really?!” — try a warmer reply to accept the invite.' }
+        ],
+        t2Groups: [
+          { wordKey: null, punct: '！', tokens: [{ ch: '正', r: 'zeng3', tone: 'mid' }] },
+          { wordKey: null, tokens: [{ ch: '九', r: 'gau2', tone: 'rise' }, { ch: '點', r: 'dim2', tone: 'rise' }] },
+          { wordKey: 'yue_miu6gaai1', tokens: [{ ch: '廟', r: 'miu6', tone: 'low' }, { ch: '街', r: 'gaai1', tone: 'high' }] },
+          { wordKey: 'yue_gin3', punct: '？', tokens: [{ ch: '見', r: 'gin3', tone: 'mid' }] }
+        ],
+        t2Tts: '正！九點廟街見？',
+        t2Reading: 'zeng3! gau2 dim2 miu6 gaai1 gin3?',
+        t2En: 'Awesome! Meet at Temple St. at 9?',
+        t2Opts: [
+          { id: 'yat', hk: '一陣見！', sc: '一陣見！', reading: 'jat1 zan6 gin3', tts: '一陣見！', en: 'See you in a bit!', ok: true,
+            note: 'The classic Hong Kong friend sign-off.' },
+          { id: 'hou', hk: '好，唔該！', sc: '好，唔該！', reading: 'hou2, m4 goi1', tts: '好，唔該！', en: 'Sounds good, thanks!', ok: true,
+            note: 'Polite and natural — even with close friends.' }
+        ],
+        bridgeT1: { zh: '你今晚有空吗？', reading: 'nǐ jīnwǎn yǒukòng ma?', shift: '得唔得閒 ↔ 有空 · 呀 (aa3) ↔ 啊 (a)' },
+        bridgeT2: { zh: '太好了！九点庙街见？', reading: 'tài hǎo le! jiǔ diǎn miàojiē jiàn?', shift: '正 (zeng3) ↔ 太好了 · 點 ↔ 点' }
+      },
+      mando: {
+        lang: 'zh-CN',
+        t1Groups: [
+          { wordKey: null, tokens: [{ ch: '你', r: 'nǐ', tone: 'low', m: true }] },
+          { wordKey: 'yue_gam1maan5', tokens: [{ ch: '今', r: 'jīn', tone: 'high' }, { ch: '晚', r: 'wǎn', tone: 'low' }] },
+          { wordKey: 'yue_dak1haan4', tokens: [{ ch: '有', r: 'yǒu', tone: 'low' }, { ch: '空', r: 'kòng', tone: 'fall' }] },
+          { wordKey: 'yue_aa3', punct: '？', tokens: [{ ch: '吗', sc: '吗', hk: '嗎', tw: '嗎', r: 'ma', tone: 'neut' }] }
+        ],
+        t1Tts: '你今晚有空吗？',
+        t1Reading: 'nǐ jīnwǎn yǒukòng ma?',
+        t1En: 'Are you free tonight?',
+        t1Opts: [
+          { id: 'laa', hk: '好啊！', sc: '好啊！', reading: 'hǎo a!', tts: '好啊！', en: 'Sure, sounds great!', ok: true,
+            note: '啊 (a) keeps short Mandarin replies upbeat and friendly.' },
+          { id: 'aa', hk: '可以呀！', sc: '可以呀！', reading: 'kéyǐ ya!', tts: '可以呀！', en: 'Works for me! (sandhi)', ok: true,
+            note: 'T3+T3 sandhi: kěyǐ surfaces as kéyǐ when spoken.' },
+          { id: 'me', hk: '真的嗎？', sc: '真的吗？', reading: 'zhēn de ma?', tts: '真的吗？', en: 'Really?', ok: false,
+            hint: '真的吗 sounds surprised — try accepting the invite instead.' }
+        ],
+        t2Groups: [
+          { wordKey: null, punct: '！', tokens: [{ ch: '太', r: 'tài', tone: 'fall' }, { ch: '好', r: 'hǎo', tone: 'low' }, { ch: '了', r: 'le', tone: 'neut' }] },
+          { wordKey: null, tokens: [{ ch: '九', r: 'jiǔ', tone: 'low' }, { ch: '点', sc: '点', hk: '點', tw: '點', r: 'diǎn', tone: 'low' }] },
+          { wordKey: 'yue_miu6gaai1', tokens: [{ ch: '庙', sc: '庙', hk: '廟', tw: '廟', r: 'miào', tone: 'fall' }, { ch: '街', r: 'jiē', tone: 'high' }] },
+          { wordKey: 'yue_gin3', punct: '？', tokens: [{ ch: '见', sc: '见', hk: '見', tw: '見', r: 'jiàn', tone: 'fall' }] }
+        ],
+        t2Tts: '太好了！九点庙街见？',
+        t2Reading: 'tài hǎo le! jiǔ diǎn miàojiē jiàn?',
+        t2En: 'Awesome! Meet at Temple St. at 9?',
+        t2Opts: [
+          { id: 'yat', hk: '一會兒見！', sc: '一会儿见！', reading: 'yíhuìr jiàn!', tts: '一会儿见！', en: 'See you in a bit!', ok: true,
+            note: 'Note 一 sandhi (yī → yí) before 4th-tone 会.' },
+          { id: 'hou', hk: '好，不見不散！', sc: '好，不见不散！', reading: 'hǎo, bú jiàn bú sàn!', tts: '好，不见不散！', en: 'It’s a date!', ok: true,
+            note: 'Idiomatic phrase — 不 turns bú before 4th-tone 见 & 散!' }
+        ],
+        bridgeT1: { zh: '你今晚得唔得閒呀？', reading: 'nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?', shift: '有空 ↔ 得唔得閒 · 啊 ↔ 呀' },
+        bridgeT2: { zh: '正！九點廟街見？', reading: 'zeng3! gau2 dim2 miu6 gaai1 gin3?', shift: '太好了 ↔ 正 (zeng3)' }
+      }
+    };
+
+    const REVIEW_CARDS = [
+      {
+        uid: 'rev_mgoi', tag: 'HK Social Essential',
+        canto: {
+          lang: 'zh-HK', readingLabel: 'm4 goi1', tts: '唔該',
+          groups: [{ tokens: [{ ch: '唔', r: 'm4', tone: 'low' }, { ch: '該', r: 'goi1', tone: 'high' }] }]
+        },
+        mando: {
+          lang: 'zh-CN', readingLabel: 'máfan nǐ', tts: '麻烦你',
+          groups: [{ tokens: [
+            { ch: '麻', sc: '麻', hk: '麻', tw: '麻', r: 'má', tone: 'rise' },
+            { ch: '烦', sc: '烦', hk: '煩', tw: '煩', r: 'fan', tone: 'neut' },
+            { ch: '你', sc: '你', hk: '你', tw: '你', r: 'nǐ', tone: 'low' }
+          ]}]
+        },
+        en: 'Excuse me / Thank you (for a service or favor)',
+        nuanceCanto: 'Use 唔該 (m4 goi1) for waiters & favors. Use 多謝 (do1 ze6) for gifts, money, or big favors.',
+        nuanceMando: 'Use 麻烦你 / 不好意思 for requests and 谢谢 for thanks (劳驾 is northern/regional).',
+        bridgeToMando: 'Putonghua: 麻烦你 (máfan nǐ) / 谢谢 (xièxie).',
+        bridgeToCanto: 'HK Canto: 唔該 (m4 goi1) vs. 多謝 (do1 ze6).',
+        intervals: ['10m', '1d', '4d', '9d']
+      },
+      {
+        uid: 'rev_pengdi', tag: 'Reading Split',
+        canto: {
+          lang: 'zh-HK', readingLabel: 'peng4 di1', tts: '平啲',
+          groups: [{ tokens: [{ ch: '平', r: 'peng4', tone: 'low' }, { ch: '啲', r: 'di1', tone: 'high' }] }]
+        },
+        mando: {
+          lang: 'zh-CN', readingLabel: 'piányi diǎn', tts: '便宜点',
+          groups: [{ tokens: [
+            { ch: '便', sc: '便', hk: '便', tw: '便', r: 'pián', tone: 'rise' },
+            { ch: '宜', sc: '宜', hk: '宜', tw: '宜', r: 'yi', tone: 'neut' },
+            { ch: '点', sc: '点', hk: '點', tw: '點', r: 'diǎn', tone: 'low' }
+          ]}]
+        },
+        en: 'A bit cheaper',
+        nuanceCanto: '平 = “cheap” when read peng4 (白讀), vs. “flat/peaceful” when read ping4 (文讀, 平安). 啲 = Mandarin reading dī.',
+        nuanceMando: 'Taiwan Mandarin says piányí (full 2nd tone) and prefers 一點 over bare 点.',
+        bridgeToMando: 'Putonghua: 便宜点 (piányi diǎn).',
+        bridgeToCanto: 'HK Canto: 平啲 (peng4 di1).',
+        intervals: ['10m', '2d', '5d', '11d']
+      },
+      {
+        uid: 'rev_beibunsyu', tag: 'Grammar Flip',
+        canto: {
+          lang: 'zh-HK', readingLabel: 'bei2 bun2 syu1 nei5', tts: '畀本書你',
+          groups: [{ tokens: [
+            { ch: '畀', r: 'bei2', tone: 'rise' },
+            { ch: '本', r: 'bun2', tone: 'rise', m: true },
+            { ch: '書', sc: '书', hk: '書', tw: '書', r: 'syu1', tone: 'high', m: true },
+            { ch: '你', r: 'nei5', tone: 'rise', m: true }
+          ]}]
+        },
+        mando: {
+          lang: 'zh-CN', readingLabel: 'géi nǐ yì běn shū', tts: '给你一本书',
+          groups: [{ tokens: [
+            { ch: '给', sc: '给', hk: '給', tw: '給', r: 'géi', tone: 'rise' },
+            { ch: '你', r: 'nǐ', tone: 'low', m: true },
+            { ch: '一', r: 'yì', tone: 'fall', m: true },
+            { ch: '本', r: 'běn', tone: 'low', m: true },
+            { ch: '书', sc: '书', hk: '書', tw: '書', r: 'shū', tone: 'high', m: true }
+          ]}]
+        },
+        en: 'Give you a book',
+        nuanceCanto: 'Double-object flip: object FIRST (畀 + 書 + 你). 畀 = Mandarin bì. Most HK speakers under ~50 say 你 as lei5 (n→l).',
+        nuanceMando: 'Surface sandhi: 给 gěi → géi (before 你), 一 yī → yì (before 本).',
+        bridgeToMando: 'Putonghua: 给你一本书 (person first).',
+        bridgeToCanto: 'HK Canto: 畀本書你 (object first).',
+        intervals: ['10m', '2d', '6d', '13d']
+      }
+    ];
+
+    const SHARE_CARDS = [
+      {
+        line: 'LINE 01 · MK',
+        canto: '佢食緊嘢', cantoReading: 'keoi5 · sik6 · gan2 · je5',
+        mando: { sc: '他在吃东西', hk: '他在吃東西', tw: '他在吃東西' },
+        mandoReading: 'tā · zài · chī · dōngxi',
+        shifts: ['他/她/它 → 佢', '在 V → V 緊', '东西 → 嘢'],
+        gloss: '“He / she is eating.”'
+      },
+      {
+        line: 'LINE 01 · HK',
+        canto: '畀本書你', cantoReading: 'bei2 · bun2 · syu1 · nei5',
+        mando: { sc: '给你一本书', hk: '給你一本書', tw: '給你一本書' },
+        mandoReading: 'géi · nǐ · yì · běn · shū',
+        shifts: ['給 → 畀', 'Double-object flip', 'gěi → géi sandhi'],
+        gloss: '“Give you a book.”'
+      }
+    ];
+
+    const SCREEN_NOTES = {
+      onboarding: {
+        title: '1. Frictionless 15s Onboarding',
+        badge: 'Zero Wall',
+        summary: 'Tap a track, hear your first real order instantly, watch the waiter reply, peek at Bridge if curious, and jump straight into Line 1.',
+        bullets: [
+          '• Respects HK Cantonese, Putonghua, or Both right away.',
+          '• 0.75× slow button right beside Listen.',
+          '• Clean waiter confirmation adds instant story delight.'
+        ]
+      },
+      home: {
+        title: '2. Scannable Transit Rail',
+        badge: 'Icon Nav',
+        summary: 'Crisp icon bottom nav for effortless thumb switching, live Review count & weekly rhythm that climbs to 4/5 once you finish the deck.',
+        bullets: [
+          '• Tapping Ep. 01 replays the Tea House order; Ep. 02 launches the live chat.',
+          '• Saved word count shows up neatly from gloss bookmarks.',
+          '• High-contrast locked stations with dynamic rail connectors.'
+        ]
+      },
+      lesson: {
+        title: '3. Fluid Multi-Turn Live Chat',
+        badge: 'Zero Dead-Ends',
+        summary: 'Feels like texting a real friend in Mong Kok. Wrong replies nudge gently without cluttering the log; right replies slide in as outgoing bubbles, Wing types back, and Turn 2 flows straight into Review.',
+        bullets: [
+          '• Subtle dotted underline signals which words are tappable.',
+          '• Built-in 0.75× slow toggle & Reset button to replay anytime.',
+          '• Switchboard stays a non-destructive peek lens.'
+        ]
+      },
+      review: {
+        title: '4. Swipeable FSRS-6 Review',
+        badge: 'Gesture + Undo',
+        summary: 'Tap anywhere to flip, drag right (Good) or left (Again), or tap any of the 4 intervals. Mistakes are reversible via the Undo toast — ending in a clean Session Complete card.',
+        bullets: [
+          '• Always locked to primaryTrack (never hijacked by Lesson peek).',
+          '• Real progress bar & session summary stats.',
+          '• True sandhi (给 gěi → géi) & reading-split cues.'
+        ]
+      },
+      share: {
+        title: '5. Audible Bridge Share Card',
+        badge: 'Tap to Hear',
+        summary: 'Now both phrases inside the Share Card are tappable to hear out loud in real HK Cantonese and Putonghua, with instant theme & phrase cycling.',
+        bullets: [
+          '• Crisp #875512 amber contrast in Paper Tea mode.',
+          '• Gender-neutral 他/她/它 → 佢 shift badge.',
+          '• Android exports via GraphicsLayer + FileProvider PNG.'
+        ]
+      }
+    };
+
+    // ---------- Audio Engine (Reused AudioContext, 0.75x Slow Mode, Strict Isolation) ----------
+    let cachedVoices = [];
+    let sharedAudioCtx = null;
+
+    function refreshVoices() {
+      if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+      return cachedVoices;
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBestVoice(langCode) {
+      const voices = refreshVoices();
+      if (langCode === 'zh-HK') {
+        return voices.find(v => /^(yue|zh[-_]hk)/i.test(v.lang))
+          || voices.find(v => /cantonese|hong\s*kong|廣東|广东|粵語|粤语|香港|sin[-_ ]?ji|hiu[-_ ]?(m|g)|wan[-_ ]?l/i.test(v.name));
+      }
+      return voices.find(v => /^(cmn|zh[-_]cn|zh[-_]hans)/i.test(v.lang))
+        || voices.find(v => /mandarin|putonghua|ting[-_ ]?ting|mei[-_ ]?jia|xiao/i.test(v.name))
+        || voices.find(v => /^zh(?![-_](hk|mo))/i.test(v.lang));
+    }
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        const now = sharedAudioCtx.currentTime;
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.25);
+        });
+      } catch (_) {}
+    }
+
+    function stopAudio() {
+      clearTimeout(playAudioCue._t);
+      state.playingId = null;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function playAudioCue(id, label, text, lang) {
+      stopAudio();
+      state.playingId = id;
+      updateWaveButtons();
+
+      const clearPlaying = () => {
+        if (state.playingId === id) {
+          state.playingId = null;
+          updateWaveButtons();
+        }
+      };
+
+      if (!text || !('speechSynthesis' in window)) {
+        playSoftChime();
+        showToast('Audio unavailable in this preview frame');
+        playAudioCue._t = setTimeout(clearPlaying, 900);
+        return;
+      }
+
+      const voice = pickBestVoice(lang);
+      if (!voice) {
+        playSoftChime();
+        showToast(lang === 'zh-HK'
+          ? 'No zh-HK voice installed (native HK Opus ships in app)'
+          : 'No zh-CN voice installed (native Opus ships in app)');
+        playAudioCue._t = setTimeout(clearPlaying, 1200);
+        return;
+      }
+
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = voice.lang || lang;
+        utter.voice = voice;
+        utter.rate = state.slowAudio ? 0.68 : 0.92;
+        utter.onend = clearPlaying;
+        utter.onerror = () => { playSoftChime(); showToast('Speech blocked in preview'); clearPlaying(); };
+        window.speechSynthesis.speak(utter);
+        showToast(`${state.slowAudio ? '0.75× · ' : ''}${label}`);
+        playAudioCue._t = setTimeout(clearPlaying, 4500);
+      } catch (_) {
+        playSoftChime();
+        clearPlaying();
+      }
+    }
+
+    function toggleSlowAudio() {
+      state.slowAudio = !state.slowAudio;
+      showToast(state.slowAudio ? 'Slow playback (0.75×) on' : 'Normal speed');
+      updateOuterChrome();
+      document.querySelectorAll('[data-speed-btn]').forEach(b => {
+        b.textContent = state.slowAudio ? '0.75×' : '1.0×';
+        b.style.color = state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-muted)';
+        b.style.borderColor = state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-border)';
+      });
+    }
+
+    function updateWaveButtons() {
+      document.querySelectorAll('[data-wave-id]').forEach(el => {
+        el.classList.toggle('playing', el.dataset.waveId === state.playingId);
+      });
+    }
+    function waveIcon(id) {
+      return `<span data-wave-id="${id}" class="inline-flex items-center gap-0.5 ${state.playingId === id ? 'playing' : ''}" aria-hidden="true">
+        <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+      </span>`;
+    }
+
+    function showToast(msg, actionLabel = null, actionFn = null) {
+      const wrap = document.getElementById('phoneToast');
+      const txt = document.getElementById('phoneToastText');
+      const act = document.getElementById('phoneToastAction');
+      txt.textContent = msg;
+      if (actionLabel && actionFn) {
+        act.textContent = actionLabel;
+        act.classList.remove('hidden');
+        act.onclick = () => { wrap.classList.add('hidden'); actionFn(); };
+      } else {
+        act.classList.add('hidden');
+        act.onclick = null;
+      }
+      wrap.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => wrap.classList.add('hidden'), actionLabel ? 3200 : 2100);
+    }
+
+    // ---------- Typography & Pitch Micro-Cue Helpers ----------
+    function toneClass(tone) {
+      if (state.toneMode === 'off') return '';
+      return ({ high: 'tone-high', rise: 'tone-rise', mid: 'tone-mid', low: 'tone-low', fall: 'tone-fall', neut: 'tone-neut' })[tone] || '';
+    }
+    function pitchSvg(tone) {
+      if (state.toneMode === 'off') return '';
+      const color = `var(--t-${tone})`;
+      if (tone === 'high') return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><line x1="2" y1="1.5" x2="14" y2="1.5" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+      if (tone === 'rise') return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><line x1="3" y1="4" x2="13" y2="1" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+      if (tone === 'mid')  return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><line x1="3" y1="2.5" x2="13" y2="2.5" stroke="${color}" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+      if (tone === 'low')  return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><polyline points="2,2 8,4.2 14,2" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      if (tone === 'fall') return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><line x1="3" y1="1" x2="13" y2="4" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+      return `<svg width="16" height="5" viewBox="0 0 16 5" aria-hidden="true"><circle cx="8" cy="2.5" r="1.4" fill="${color}"/></svg>`;
+    }
+
+    function resolveChar(tok) {
+      if (state.script === 'sc' && tok.sc) return tok.sc;
+      if (state.script === 'tw' && tok.tw) return tok.tw;
+      if (state.script === 'hk' && tok.hk) return tok.hk;
+      return tok.ch;
+    }
+
+    function renderWordGroups(groups, { lang = 'zh-HK', small = false, interactive = true } = {}) {
+      return groups.map(g => {
+        const isClickable = interactive && Boolean(g.wordKey);
+        const selected = isClickable && state.selectedWordUid === g.wordKey ? 'is-selected' : '';
+        const inner = g.tokens.map(t => {
+          const faded = (state.rubyMode === 'hide') || (state.rubyMode === 'fade' && t.m);
+          return `
+            <span class="syllable-stack">
+              <span class="ruby-reading ${toneClass(t.tone)} ${faded ? 'is-faded' : ''}" ${faded ? 'aria-hidden="true"' : ''}>${t.r}</span>
+              <span class="ruby-hanzi" lang="${lang}">${resolveChar(t)}</span>
+              ${state.toneMode !== 'off' ? `<span class="pitch-cue">${pitchSvg(t.tone)}</span>` : ''}
+            </span>
+          `;
+        }).join('');
+        const punct = g.punct ? `<span class="text-lg leading-none mb-2 opacity-75" aria-hidden="true">${g.punct}</span>` : '';
+        if (isClickable) {
+          const w = WORDS[g.wordKey];
+          return `<button type="button" class="word-group is-interactive ${small ? 'sm' : ''} ${selected}" data-word-key="${g.wordKey}" aria-label="${w ? `${w[state.script] || w.hk}, ${w.en}` : 'Inspect word'}">${inner}</button>${punct}`;
+        }
+        return `<span class="word-group ${small ? 'sm' : ''}">${inner}</span>${punct}`;
+      }).join('');
+    }
+
+    function renderBottomNav(activeKey) {
+      const pending = Math.max(0, REVIEW_CARDS.length - state.reviewHistory.length);
+      const items = [
+        { id: 'home', label: 'Line', svg: '<path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+        { id: 'review', label: 'Review', badge: pending, svg: '<rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' },
+        { id: 'share', label: 'Cards', svg: '<rect x="3" y="6" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3H19a2 2 0 0 1 2 2v9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>' }
+      ];
+      return `
+        <nav class="px-3 pt-1.5 pb-1 border-t grid grid-cols-3 shrink-0" style="background: var(--jp-bg); border-color: var(--jp-border);" aria-label="Main navigation">
+          ${items.map(it => {
+            const active = it.id === activeKey;
+            return `<button type="button" onclick="goScreen('${it.id}')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-${active ? 'semibold' : 'medium'} relative transition-colors"
+              style="color: ${active ? 'var(--jp-jade)' : 'var(--jp-muted)'};" ${active ? 'aria-current="page"' : ''}>
+              <div class="relative inline-flex">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">${it.svg}</svg>
+                ${it.badge ? `<span class="absolute -top-1.5 -right-3 px-1 min-w-[16px] h-4 rounded-full text-xs leading-4 text-center tabular-nums font-semibold" style="background: var(--jp-amber); color: var(--jp-ink-on-accent);">${it.badge}</span>` : ''}
+              </div>
+              <span>${it.label}</span>
+            </button>`;
+          }).join('')}
+        </nav>
+      `;
+    }
+
+    function updateOuterChrome() {
+      document.getElementById('themeDarkBtn').className = state.appTheme === 'dark'
+        ? 'px-2.5 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+        : 'px-2.5 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors';
+      document.getElementById('themeLightBtn').className = state.appTheme === 'light'
+        ? 'px-2.5 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+        : 'px-2.5 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors';
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.screenTab === state.screen;
+        btn.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors';
+      });
+
+      const phone = document.getElementById('phoneFrame');
+      phone.classList.remove('phone-theme-dark', 'phone-theme-light', 'cvd-safe', 'font-cjk-hk', 'font-cjk-sc', 'font-cjk-tw');
+      phone.classList.add(state.appTheme === 'dark' ? 'phone-theme-dark' : 'phone-theme-light');
+      if (state.toneMode === 'cvd') phone.classList.add('cvd-safe');
+      phone.classList.add(state.script === 'sc' ? 'font-cjk-sc' : state.script === 'tw' ? 'font-cjk-tw' : 'font-cjk-hk');
+
+      document.getElementById('statusQuietBadge').classList.toggle('hidden', !state.quietMode);
+      document.getElementById('statusSpeedBadge').classList.toggle('hidden', !state.slowAudio);
+
+      const note = SCREEN_NOTES[state.screen];
+      document.getElementById('noteTitle').textContent = note.title;
+      document.getElementById('noteBadge').textContent = note.badge;
+      document.getElementById('noteSummary').textContent = note.summary;
+      document.getElementById('noteBullets').innerHTML = note.bullets.map(b => `<li class="leading-relaxed">${b}</li>`).join('');
+    }
+
+    // ---------- Screen 1: Onboarding ----------
+    function renderOnboarding() {
+      if (state.onboardStep === 'pick') {
+        const opts = [
+          { id: 'canto', title: 'HK Cantonese', sub: '廣東話 · Real spoken Hong Kong', badge: 'Flagship' },
+          { id: 'mando', title: 'Putonghua', sub: '普通话 · HSK 3.0 aligned' },
+          { id: 'bridge', title: 'Both (Bridge)', sub: 'Shared roots side by side' }
+        ];
+        return `
+          <div class="flex-1 overflow-y-auto no-scrollbar px-6 py-4 flex flex-col justify-between fade-in">
+            <div class="space-y-6 mt-3">
+              <div class="inline-flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: var(--jp-jade);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="7" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+                    <rect x="12" y="13.8" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+                    <path d="M9.8 8.6L14.2 15.4" stroke="#E2A856" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-base font-semibold tracking-tight">JadePass <span style="color: var(--jp-muted);">玉通</span></div>
+                  <div class="text-xs" style="color: var(--jp-muted);">Cantonese &amp; Mandarin</div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <h2 class="text-2xl font-semibold tracking-tight leading-snug">Where should we start?</h2>
+                <p class="text-xs leading-relaxed" style="color: var(--jp-muted);">Switch or peek anytime. No account needed.</p>
+              </div>
+
+              <div class="space-y-2.5" role="radiogroup" aria-label="Primary learning track">
+                ${opts.map(o => {
+                  const sel = state.primaryTrack === o.id;
+                  return `
+                    <button type="button" role="radio" aria-checked="${sel}" onclick="pickOnboardAndGo('${o.id}')"
+                      class="w-full text-left p-4 rounded-2xl border transition-colors flex items-center justify-between"
+                      style="background: ${sel ? 'var(--jp-jade-soft)' : 'var(--jp-surface)'}; border-color: ${sel ? 'var(--jp-jade)' : 'var(--jp-border)'};">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold">${o.title}</span>
+                          ${o.badge ? `<span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background: var(--jp-amber-soft); color: var(--jp-amber);">${o.badge}</span>` : ''}
+                        </div>
+                        <div class="text-xs mt-0.5" style="color: var(--jp-muted);">${o.sub}</div>
+                      </div>
+                      <span class="text-sm font-semibold" style="color: var(--jp-jade);" aria-hidden="true">→</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <p class="text-center text-xs pt-4" style="color: var(--jp-muted);">Tap a track to try your first 15-sec order</p>
+          </div>
+        `;
+      }
+
+      const isMando = state.primaryTrack === 'mando';
+      const primaryGroups = isMando
+        ? [
+            { tokens: [{ ch: '一', r: 'yì', tone: 'fall' }, { ch: '杯', r: 'bēi', tone: 'high' }, { ch: '冰', r: 'bīng', tone: 'high' }, { ch: '柠', sc: '柠', hk: '檸', tw: '檸', r: 'níng', tone: 'rise' }, { ch: '檬', r: 'méng', tone: 'rise' }, { ch: '茶', r: 'chá', tone: 'rise' }], punct: '，' },
+            { tokens: [{ ch: '谢', sc: '谢', hk: '謝', tw: '謝', r: 'xiè', tone: 'fall' }, { ch: '谢', sc: '谢', hk: '謝', tw: '謝', r: 'xie', tone: 'neut' }] }
+          ]
+        : [
+            { tokens: [{ ch: '凍', r: 'dung3', tone: 'mid' }, { ch: '檸', r: 'ling4', tone: 'low' }, { ch: '茶', r: 'caa4', tone: 'low' }], punct: '，' },
+            { tokens: [{ ch: '唔', r: 'm4', tone: 'low' }, { ch: '該', r: 'goi1', tone: 'high' }] }
+          ];
+      const waiter = isMando
+        ? { zh: '好，马上来！', sub: 'Hǎo, mǎshàng lái! — “Coming right up!”', lang: 'zh-CN' }
+        : { zh: '好，凍檸茶一杯！', sub: 'Hou2, dung3 ling4 caa4 jat1 bui1! — “Coming right up!”', lang: 'zh-HK' };
+
+      return `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden px-6 py-3 fade-in">
+          <div class="flex-1 overflow-y-auto no-scrollbar space-y-4">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="state.onboardStep='pick'; state.onboardOrdered=false; state.onboardBridged=false; render();" class="min-h-[44px] pr-3 text-xs font-medium" style="color: var(--jp-muted);">← Tracks</button>
+              <button type="button" data-speed-btn onclick="toggleSlowAudio()" class="min-h-[32px] px-2.5 rounded-lg border text-xs font-medium tabular-nums"
+                style="background: var(--jp-surface); border-color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-border)'}; color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-muted)'};">${state.slowAudio ? '0.75×' : '1.0×'}</button>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-xs font-medium" style="color: var(--jp-amber);">${isMando ? 'Stop 01 · Taipei / Shanghai Café' : 'Stop 01 · HK Cha Chaan Teng'}</div>
+              <h2 class="text-xl font-semibold tracking-tight">Order an iced lemon tea.</h2>
+            </div>
+
+            <button type="button" onclick="orderDrink()" class="w-full text-left p-5 rounded-2xl border space-y-3 transition-colors"
+              style="background: var(--jp-surface); border-color: ${state.onboardOrdered ? 'var(--jp-jade)' : 'var(--jp-border)'};">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium" style="color: var(--jp-muted);">${state.onboardOrdered ? 'Ordered ✓ · Tap to replay' : 'Tap to order & hear'}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium" style="color: var(--jp-jade);">${waveIcon('tea')} Listen</span>
+              </div>
+              <div class="flex flex-wrap items-end">
+                ${renderWordGroups(primaryGroups, { lang: isMando ? 'zh-CN' : 'zh-HK', interactive: false })}
+              </div>
+              <div class="text-xs leading-relaxed" style="color: var(--jp-muted);">
+                ${isMando
+                  ? 'Putonghua uses 一杯 (“one cup”). Sandhi: yī → yì before 杯.'
+                  : 'HK omits 一杯. Tip: 檸 is standard <span class="font-mono">ning4</span>, widely said <span class="font-mono">ling4</span> (n→l).'}
+              </div>
+            </button>
+
+            ${state.onboardOrdered ? `
+              <div class="p-3.5 rounded-2xl msg-in flex items-center justify-between gap-2" style="background: var(--jp-jade-soft);">
+                <div>
+                  <div class="text-sm font-semibold" lang="${waiter.lang}">${waiter.zh}</div>
+                  <div class="text-xs mt-0.5" style="color: var(--jp-muted);">${waiter.sub}</div>
+                </div>
+                <button type="button" onclick="playAudioCue('waiter', 'Coming right up!', '${waiter.zh}', '${waiter.lang}')" class="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center" style="color: var(--jp-jade);" aria-label="Play waiter reply">${waveIcon('waiter')}</button>
+              </div>
+
+              <button type="button" onclick="state.onboardBridged = !state.onboardBridged; render();" class="w-full text-left p-4 rounded-2xl border msg-in transition-colors"
+                style="background: ${state.onboardBridged ? 'var(--jp-surface-2)' : 'var(--jp-surface)'}; border-color: ${state.onboardBridged ? 'var(--jp-amber)' : 'var(--jp-border)'};">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold" style="color: var(--jp-amber);">Bridge Morph</span>
+                  <span class="text-xs" style="color: var(--jp-muted);">${state.onboardBridged ? 'Hide −' : isMando ? 'See HK Canto →' : 'See Putonghua →'}</span>
+                </div>
+                ${state.onboardBridged ? `
+                  <div class="mt-3 pt-3 border-t space-y-2 text-xs" style="border-color: var(--jp-border);">
+                    <div><span style="color: var(--jp-muted);">HK Canto: </span><strong lang="zh-HK">凍檸茶，唔該</strong> <span class="font-mono" style="color: var(--jp-muted);">dung3 ling4 caa4, m4 goi1</span></div>
+                    <div><span style="color: var(--jp-muted);">Putonghua: </span><strong lang="zh-CN">一杯冰柠檬茶，谢谢</strong> <span class="font-mono" style="color: var(--jp-muted);">yì bēi bīng níngméngchá, xièxie</span></div>
+                    <p style="color: var(--jp-muted);"><strong>False friend:</strong> 凍 means “cold / iced” in HK (drinks &amp; weather), vs. “frozen” in Putonghua!</p>
+                  </div>
+                ` : `<div class="text-xs mt-1" style="color: var(--jp-muted);">Compare both languages in 1 tap.</div>`}
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="pt-3 shrink-0 space-y-1.5">
+            <button type="button" onclick="goScreen('home')" class="w-full min-h-[48px] rounded-2xl text-sm font-semibold transition-colors"
+              style="background: ${state.onboardOrdered ? 'var(--jp-jade)' : 'var(--jp-surface-2)'}; color: ${state.onboardOrdered ? 'var(--jp-ink-on-accent)' : 'var(--jp-muted)'};">
+              ${state.onboardOrdered ? 'Continue to Line 1 →' : 'Skip to Line 1 →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Screen 2: Transit Rail Home ----------
+    function renderHome() {
+      const trackLabel = state.primaryTrack === 'mando' ? 'Putonghua' : state.primaryTrack === 'bridge' ? 'Bridge' : 'HK Canto';
+      const weeklyDone = state.reviewDone ? 4 : 3;
+      const dashOffset = (125.6 * (1 - weeklyDone / 5)).toFixed(1);
+      const stops = [
+        { num: '01', title: 'Cha Chaan Teng', zh: '茶餐廳', meta: 'Ep. 1 · Replay 15s order', done: true, go: "state.onboardStep='try'; goScreen('onboarding')" },
+        { num: '02', title: 'Texting a Friend', zh: '約朋友出街', meta: state.chatDoneEp2 ? 'Ep. 2 · Done ✓ · Replay' : 'Ep. 2 · 2-turn chat · 2 min', done: state.chatDoneEp2, active: !state.chatDoneEp2, go: "goScreen('lesson')" },
+        { num: '03', title: 'Wrong Drink Order', zh: '落錯單', meta: state.chatDoneEp2 ? 'Up next · Coming soon' : 'Ep. 3 · Complete Ep. 2', locked: true },
+        { num: '04', title: 'Temple St. Night Walk', zh: '廟街夜市', meta: 'Ep. 4 · Locked', locked: true },
+        { num: '05', title: 'Splitting the Bill', zh: '埋單 AA 制', meta: 'Ep. 5 · Locked', locked: true }
+      ];
+
+      return `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden fade-in">
+          <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-4 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 text-xs font-medium" style="color: var(--jp-muted);">
+                  <span>Line 1</span>
+                  <button type="button" onclick="state.onboardStep='pick'; goScreen('onboarding')" class="px-2 py-0.5 rounded-full text-xs font-medium" style="background: var(--jp-surface-2); color: var(--jp-text);">${trackLabel} ▾</button>
+                </div>
+                <h2 class="text-xl font-semibold tracking-tight mt-0.5">JadePass <span style="color: var(--jp-muted);">玉通</span></h2>
+              </div>
+              <button type="button" onclick="openAaSheet()" class="min-w-[44px] min-h-[44px] rounded-xl border flex items-center justify-center text-xs font-semibold shrink-0"
+                style="background: var(--jp-surface); border-color: var(--jp-border);" aria-label="Reading display settings">Aa</button>
+            </div>
+
+            <!-- Anti-Guilt Weekly Rhythm -->
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--jp-surface); border-color: var(--jp-border);">
+              <div class="flex items-center gap-3.5">
+                <svg width="46" height="46" viewBox="0 0 46 46" class="shrink-0" role="img" aria-label="${weeklyDone} of 5 days this week">
+                  <circle cx="23" cy="23" r="20" fill="none" stroke="var(--jp-surface-2)" stroke-width="4.5"/>
+                  <circle cx="23" cy="23" r="20" fill="none" stroke="var(--jp-jade)" stroke-width="4.5" stroke-linecap="round"
+                    stroke-dasharray="125.6" stroke-dashoffset="${dashOffset}" transform="rotate(-90 23 23)"/>
+                  <text x="23" y="27" text-anchor="middle" font-size="12" font-weight="600" fill="var(--jp-text)">${weeklyDone}/5</text>
+                </svg>
+                <div>
+                  <div class="text-xs font-semibold">${weeklyDone} of 5 this week · 1 rest day</div>
+                  <div class="text-xs mt-0.5" style="color: var(--jp-muted);">6 drinks unlocked${state.savedWords.size ? ` · ${state.savedWords.size} saved` : ''}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <button type="button" onclick="goScreen('lesson')" class="w-full text-left p-4 rounded-2xl border transition-colors flex items-center justify-between gap-3"
+              style="background: var(--jp-jade-soft); border-color: var(--jp-jade);">
+              <div>
+                <div class="text-xs font-medium" style="color: var(--jp-jade);">${state.chatDoneEp2 ? 'Replay Episode 02' : 'Continue Episode 02'}</div>
+                <div class="text-base font-semibold mt-0.5">Texting a Friend <span style="color: var(--jp-muted);" class="font-normal">約朋友</span></div>
+                <div class="text-xs mt-0.5" style="color: var(--jp-muted);">2-turn live chat · Under 2 min</div>
+              </div>
+              <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-sm font-semibold"
+                style="background: var(--jp-jade); color: var(--jp-ink-on-accent);" aria-hidden="true">→</span>
+            </button>
+
+            <!-- Dynamic Per-Station Rail -->
+            <div class="space-y-0.5">
+              <div class="text-xs font-medium px-1 pb-1" style="color: var(--jp-muted);">Route stations</div>
+              ${stops.map((s, i) => {
+                const isFirst = i === 0;
+                const isLast = i === stops.length - 1;
+                const upperColor = s.done || s.active ? 'var(--jp-jade)' : 'var(--jp-border)';
+                const lowerColor = s.done ? 'var(--jp-jade)' : 'var(--jp-border)';
+                return `
+                  <button type="button" ${s.locked ? `onclick="showToast('Ep. 03 unlocks in the next release')"` : `onclick="${s.go}"`}
+                    class="w-full flex items-stretch gap-3 text-left rounded-xl transition-colors">
+                    <div class="w-9 shrink-0 flex flex-col items-center">
+                      <div class="w-0.5 flex-1" style="background: ${isFirst ? 'transparent' : upperColor};"></div>
+                      <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold border-2 shrink-0"
+                        style="
+                          background: ${s.done ? 'var(--jp-jade)' : s.active ? 'var(--jp-surface)' : 'var(--jp-bg)'};
+                          border-color: ${s.done || s.active ? 'var(--jp-jade)' : 'var(--jp-border)'};
+                          color: ${s.done ? 'var(--jp-ink-on-accent)' : s.active ? 'var(--jp-jade)' : 'var(--jp-disabled)'};">
+                        ${s.done ? '✓' : s.num}
+                      </span>
+                      <div class="w-0.5 flex-1" style="background: ${isLast ? 'transparent' : lowerColor};"></div>
+                    </div>
+                    <div class="flex-1 min-w-0 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: ${isLast ? 'transparent' : 'var(--jp-border)'};">
+                      <div class="min-w-0">
+                        <div class="text-sm font-medium leading-snug" style="color: ${s.locked ? 'var(--jp-disabled)' : 'var(--jp-text)'};">${s.title}</div>
+                        <div class="text-xs mt-0.5" style="color: ${s.active ? 'var(--jp-jade)' : 'var(--jp-muted)'};">${s.meta}</div>
+                      </div>
+                      <span class="text-xs shrink-0" style="color: ${s.locked ? 'var(--jp-disabled)' : 'var(--jp-muted)'};" lang="zh-HK">${s.zh}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          ${renderBottomNav('home')}
+        </div>
+      `;
+    }
+
+    // ---------- Screen 3: Fluid Multi-Turn Live Chat ----------
+    function renderLesson() {
+      const isMandoLens = state.peekLens === 'mando';
+      const isBridgeLens = state.peekLens === 'bridge';
+      const data = isMandoLens ? CHAT_DATA.mando : CHAT_DATA.canto;
+      const progress = state.chatTurn === 1 ? 35 : state.chatTurn === 2 ? 72 : 100;
+      const opts = state.chatTurn === 1 ? data.t1Opts : state.chatTurn === 2 ? data.t2Opts : [];
+
+      return `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden fade-in">
+          <!-- Minimal Header -->
+          <div class="px-4 pt-1 pb-2 flex items-center gap-2 shrink-0">
+            <button type="button" onclick="goScreen('home')" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-sm font-medium" style="color: var(--jp-muted);" aria-label="Back to line">←</button>
+            <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--jp-surface-2);" aria-label="Progress ${progress}%">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${progress}%; background: var(--jp-jade);"></div>
+            </div>
+            <button type="button" data-speed-btn onclick="toggleSlowAudio()" class="min-h-[40px] px-2 rounded-xl border text-xs font-medium tabular-nums"
+              style="background: var(--jp-surface); border-color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-border)'}; color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-muted)'};">${state.slowAudio ? '0.75×' : '1.0×'}</button>
+            <button type="button" onclick="openAaSheet()" class="min-w-[44px] min-h-[44px] rounded-xl border text-xs font-semibold"
+              style="background: var(--jp-surface); border-color: var(--jp-border);" aria-label="Reading display settings">Aa</button>
+          </div>
+
+          <!-- Conversation Stream -->
+          <div id="lessonScroll" class="flex-1 overflow-y-auto no-scrollbar px-5 space-y-3 pb-3">
+            <div class="flex items-center justify-between text-xs" style="color: var(--jp-muted);">
+              <span>Wing · Mong Kok · 9:41 pm</span>
+              ${state.chatTurn > 1 ? `<button type="button" onclick="resetChat()" class="font-medium underline">Replay</button>` : `<span>Tap dotted words</span>`}
+            </div>
+
+            <!-- Turn 1 Incoming -->
+            <div class="p-4 rounded-2xl rounded-tl-md border space-y-2 msg-in" style="background: var(--jp-surface); border-color: var(--jp-border);">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium" style="color: var(--jp-muted);">${isMandoLens ? 'Putonghua' : isBridgeLens ? 'HK Canto · Bridge' : 'HK Cantonese'}</span>
+                <button type="button" onclick="playAudioCue('t1', '${data.t1Reading}', '${data.t1Tts}', '${data.lang}')"
+                  class="min-h-[32px] px-2 -mr-2 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium" style="color: var(--jp-jade);">${waveIcon('t1')} Play</button>
+              </div>
+              <div class="flex flex-wrap items-end">${renderWordGroups(data.t1Groups, { lang: data.lang })}</div>
+              ${isBridgeLens ? `
+                <div class="pt-2.5 border-t space-y-1 text-xs fade-in" style="border-color: var(--jp-border);">
+                  <div class="flex items-center justify-between">
+                    <span style="color: var(--jp-amber);" class="font-medium">${data.bridgeT1.zh}</span>
+                    <button type="button" onclick="playAudioCue('b1', '${data.bridgeT1.reading}', '${data.bridgeT1.zh}', '${isMandoLens ? 'zh-HK' : 'zh-CN'}')" style="color: var(--jp-amber);" class="font-medium inline-flex items-center gap-1">${waveIcon('b1')} Hear</button>
+                  </div>
+                  <div style="color: var(--jp-muted);" class="font-mono">${data.bridgeT1.reading}</div>
+                  <div style="color: var(--jp-muted);">${data.bridgeT1.shift}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- History Messages (Turn 1 outgoing + Turn 2 incoming/outgoing) -->
+            ${state.chatMessages.map((m, idx) => m.role === 'out' ? `
+              <div class="flex justify-end msg-in">
+                <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-md space-y-0.5" style="background: var(--jp-jade-soft); border: 1px solid var(--jp-jade);">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-base font-medium" lang="${m.lang}">${m.text}</span>
+                    <button type="button" onclick="playAudioCue('m_${idx}', '${m.reading}', '${m.tts}', '${m.lang}')" class="text-xs" style="color: var(--jp-jade);" aria-label="Replay your message">${waveIcon('m_' + idx)}</button>
+                  </div>
+                  <div class="text-xs" style="color: var(--jp-muted);">${m.note}</div>
+                </div>
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl rounded-tl-md border space-y-2 msg-in" style="background: var(--jp-surface); border-color: var(--jp-border);">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium" style="color: var(--jp-muted);">Wing</span>
+                  <button type="button" onclick="playAudioCue('t2', '${data.t2Reading}', '${data.t2Tts}', '${data.lang}')"
+                    class="min-h-[32px] px-2 -mr-2 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium" style="color: var(--jp-jade);">${waveIcon('t2')} Play</button>
+                </div>
+                <div class="flex flex-wrap items-end">${renderWordGroups(data.t2Groups, { lang: data.lang })}</div>
+                ${isBridgeLens ? `
+                  <div class="pt-2.5 border-t space-y-1 text-xs fade-in" style="border-color: var(--jp-border);">
+                    <div class="flex items-center justify-between">
+                      <span style="color: var(--jp-amber);" class="font-medium">${data.bridgeT2.zh}</span>
+                      <button type="button" onclick="playAudioCue('b2', '${data.bridgeT2.reading}', '${data.bridgeT2.zh}', '${isMandoLens ? 'zh-HK' : 'zh-CN'}')" style="color: var(--jp-amber);" class="font-medium inline-flex items-center gap-1">${waveIcon('b2')} Hear</button>
+                    </div>
+                    <div style="color: var(--jp-muted);">${data.bridgeT2.shift}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+
+            ${state.chatTyping ? `
+              <div class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl rounded-tl-md border msg-in" style="background: var(--jp-surface); border-color: var(--jp-border);" aria-label="Wing is typing">
+                <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+              </div>
+            ` : ''}
+
+            ${state.chatTurn === 3 ? `
+              <div class="p-4 rounded-2xl border space-y-3 msg-in text-center" style="background: var(--jp-jade-soft); border-color: var(--jp-jade);">
+                <div>
+                  <div class="text-sm font-semibold" style="color: var(--jp-jade);">Episode 02 complete</div>
+                  <div class="text-xs mt-0.5" style="color: var(--jp-muted);">3 key phrases queued in your ${state.primaryTrack === 'mando' ? 'Putonghua' : 'HK Canto'} review deck.</div>
+                </div>
+                <button type="button" onclick="goScreen('review')" class="w-full min-h-[46px] rounded-2xl text-sm font-semibold"
+                  style="background: var(--jp-jade); color: var(--jp-ink-on-accent);">Review 3 cards now →</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Quick-Reply Dock + Switchboard -->
+          <div class="px-4 pt-2 pb-2.5 border-t shrink-0 space-y-2" style="background: var(--jp-bg); border-color: var(--jp-border);">
+            ${state.chatWrongHint ? `
+              <div class="px-3 py-2 rounded-xl text-xs font-medium shake" style="background: var(--jp-coral-soft); color: var(--jp-coral);">
+                ${state.chatWrongHint}
+              </div>
+            ` : ''}
+
+            ${!state.chatTyping && opts.length ? `
+              <div class="space-y-1.5 fade-in">
+                ${opts.map(opt => `
+                  <div class="rounded-2xl border flex items-center overflow-hidden" style="background: var(--jp-surface); border-color: var(--jp-border);">
+                    <button type="button" onclick="chooseChatReply('${opt.id}')" class="flex-1 text-left px-3.5 py-2.5 min-h-[48px] flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <span class="text-sm font-medium" lang="${data.lang}">${state.script === 'sc' ? opt.sc : opt.hk}</span>
+                        <span class="text-xs font-mono ml-1.5" style="color: var(--jp-muted);">${opt.reading}</span>
+                      </div>
+                      <span class="text-xs shrink-0" style="color: var(--jp-muted);">${opt.en}</span>
+                    </button>
+                    <button type="button" onclick="playAudioCue('o_${opt.id}', '${opt.reading}', '${opt.tts}', '${data.lang}')"
+                      class="min-w-[44px] min-h-[48px] flex items-center justify-center border-l" style="border-color: var(--jp-border); color: var(--jp-jade);" aria-label="Preview ${opt.reading}">
+                      ${waveIcon('o_' + opt.id)}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Non-Destructive Peek Switchboard -->
+            <div class="grid grid-cols-3 p-1 rounded-2xl border" role="radiogroup" aria-label="Peek lens" style="background: var(--jp-surface); border-color: var(--jp-border);">
+              ${['canto', 'mando', 'bridge'].map(t => {
+                const active = state.peekLens === t;
+                const label = t === 'canto' ? 'Canto' : t === 'mando' ? 'Mando' : 'Bridge';
+                return `<button type="button" role="radio" aria-checked="${active}" onclick="setPeekLens('${t}')" class="min-h-[36px] rounded-xl text-xs font-semibold transition-colors"
+                  style="background: ${active ? (t === 'bridge' ? 'var(--jp-amber)' : 'var(--jp-jade)') : 'transparent'}; color: ${active ? 'var(--jp-ink-on-accent)' : 'var(--jp-muted)'};">${label}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Screen 4: Swipeable FSRS-6 Review ----------
+    function renderReview() {
+      const useMando = state.primaryTrack === 'mando';
+
+      if (state.reviewDone) {
+        return `
+          <div class="flex-1 flex flex-col justify-between overflow-hidden fade-in">
+            <div class="flex-1 flex flex-col items-center justify-center px-6 text-center space-y-5">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-semibold" style="background: var(--jp-jade-soft); color: var(--jp-jade);">✓</div>
+              <div class="space-y-1.5">
+                <h2 class="text-xl font-semibold">Session complete</h2>
+                <p class="text-xs leading-relaxed" style="color: var(--jp-muted);">You hit <strong>4 of 5</strong> days this week. FSRS-6 scheduled your next reviews automatically.</p>
+              </div>
+              <div class="w-full grid grid-cols-4 gap-2 text-xs">
+                <div class="p-3 rounded-2xl border" style="background: var(--jp-surface); border-color: var(--jp-border);"><div class="text-base font-semibold tabular-nums" style="color: var(--jp-coral);">${state.reviewStats.again}</div><div style="color: var(--jp-muted);">Again</div></div>
+                <div class="p-3 rounded-2xl border" style="background: var(--jp-surface); border-color: var(--jp-border);"><div class="text-base font-semibold tabular-nums" style="color: var(--jp-amber);">${state.reviewStats.hard}</div><div style="color: var(--jp-muted);">Hard</div></div>
+                <div class="p-3 rounded-2xl border" style="background: var(--jp-surface); border-color: var(--jp-border);"><div class="text-base font-semibold tabular-nums" style="color: var(--jp-jade);">${state.reviewStats.good}</div><div style="color: var(--jp-muted);">Good</div></div>
+                <div class="p-3 rounded-2xl border" style="background: var(--jp-surface); border-color: var(--jp-border);"><div class="text-base font-semibold tabular-nums">${state.reviewStats.easy}</div><div style="color: var(--jp-muted);">Easy</div></div>
+              </div>
+              <div class="w-full space-y-2 pt-2">
+                <button type="button" onclick="goScreen('home')" class="w-full min-h-[48px] rounded-2xl text-sm font-semibold" style="background: var(--jp-jade); color: var(--jp-ink-on-accent);">Back to Line 1</button>
+                <button type="button" onclick="resetReview()" class="w-full min-h-[44px] rounded-2xl text-xs font-medium border" style="background: var(--jp-surface); border-color: var(--jp-border); color: var(--jp-text);">Review again</button>
+              </div>
+            </div>
+            ${renderBottomNav('review')}
+          </div>
+        `;
+      }
+
+      const card = REVIEW_CARDS[state.reviewIndex];
+      const side = useMando ? card.mando : card.canto;
+      const nuance = useMando ? card.nuanceMando : card.nuanceCanto;
+      const bridgeText = useMando ? card.bridgeToCanto : card.bridgeToMando;
+      const pct = Math.round((state.reviewIndex / REVIEW_CARDS.length) * 100);
+
+      return `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden fade-in">
+          <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-1 pb-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold">${useMando ? 'Putonghua Deck' : 'HK Cantonese Deck'}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-speed-btn onclick="toggleSlowAudio()" class="min-h-[36px] px-2 rounded-xl border text-xs font-medium tabular-nums"
+                    style="background: var(--jp-surface); border-color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-border)'}; color: ${state.slowAudio ? 'var(--jp-jade)' : 'var(--jp-muted)'};">${state.slowAudio ? '0.75×' : '1.0×'}</button>
+                  <button type="button" onclick="openAaSheet()" class="min-w-[40px] min-h-[40px] rounded-xl border text-xs font-semibold" style="background: var(--jp-surface); border-color: var(--jp-border);" aria-label="Reading display settings">Aa</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--jp-surface-2);">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: var(--jp-jade);"></div>
+                </div>
+                <span class="text-xs tabular-nums" style="color: var(--jp-muted);">${state.reviewIndex + 1}/${REVIEW_CARDS.length}</span>
+              </div>
+            </div>
+
+            <div class="my-auto space-y-2">
+              <div id="swipeCard" class="swipe-card p-6 rounded-3xl border min-h-[268px] flex flex-col justify-between text-center"
+                style="background: var(--jp-surface); border-color: var(--jp-border);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs px-2.5 py-0.5 rounded-full font-medium" style="background: var(--jp-amber-soft); color: var(--jp-amber);">${card.tag}</span>
+                  <button type="button" onclick="event.stopPropagation(); playAudioCue('rev', '${side.readingLabel}', '${side.tts}', '${side.lang}')"
+                    class="min-h-[36px] px-2 -mr-2 inline-flex items-center gap-1.5 text-xs font-medium" style="color: var(--jp-jade);">${waveIcon('rev')} Audio</button>
+                </div>
+
+                <div class="py-5 cursor-pointer" onclick="flipCard()" role="button" tabindex="0" aria-label="Tap to flip card">
+                  <div class="flex flex-wrap justify-center items-end">
+                    ${renderWordGroups(side.groups, { lang: side.lang, interactive: false })}
+                  </div>
+                </div>
+
+                ${state.reviewFlipped ? `
+                  <div class="pt-4 border-t space-y-2 fade-in text-left" style="border-color: var(--jp-border);">
+                    <div class="text-sm font-semibold">${card.en}</div>
+                    <p class="text-xs leading-relaxed" style="color: var(--jp-muted);">${nuance}</p>
+                    <button type="button" onclick="state.reviewBridgePeek = !state.reviewBridgePeek; render();"
+                      class="min-h-[34px] text-xs font-medium" style="color: var(--jp-jade);">
+                      ${state.reviewBridgePeek ? 'Hide bridge −' : (useMando ? 'Peek HK Canto +' : 'Peek Putonghua +')}
+                    </button>
+                    ${state.reviewBridgePeek ? `<p class="text-xs p-2.5 rounded-xl fade-in" style="background: var(--jp-surface-2);">${bridgeText}</p>` : ''}
+                  </div>
+                ` : `
+                  <button type="button" onclick="flipCard()" class="w-full min-h-[44px] rounded-2xl text-xs font-semibold border"
+                    style="background: var(--jp-surface-2); border-color: var(--jp-border); color: var(--jp-text);">Tap to reveal</button>
+                `}
+              </div>
+              <div class="text-center text-xs" style="color: var(--jp-muted);">
+                ${state.reviewFlipped ? 'Swipe left (Again) or right (Good)' : 'Recall tone & meaning first'}
+              </div>
+            </div>
+
+            <div>
+              ${state.reviewFlipped ? `
+                <div class="grid grid-cols-4 gap-2 fade-in">
+                  ${[
+                    { key: 'again', label: 'Again', sub: card.intervals[0], color: 'var(--jp-coral)', bg: 'var(--jp-coral-soft)', border: 'transparent' },
+                    { key: 'hard',  label: 'Hard',  sub: card.intervals[1], color: 'var(--jp-amber)', bg: 'var(--jp-amber-soft)', border: 'transparent' },
+                    { key: 'good',  label: 'Good',  sub: card.intervals[2], color: 'var(--jp-jade)',  bg: 'var(--jp-jade-soft)',  border: 'transparent' },
+                    { key: 'easy',  label: 'Easy',  sub: card.intervals[3], color: 'var(--jp-text)',  bg: 'var(--jp-surface-2)',  border: 'var(--jp-border)' }
+                  ].map(r => `
+                    <button type="button" onclick="gradeCard('${r.key}', '${r.label}')" class="min-h-[52px] rounded-2xl border text-center transition-opacity hover:opacity-85"
+                      style="background: ${r.bg}; border-color: ${r.border}; color: ${r.color};">
+                      <div class="text-xs font-semibold">${r.label}</div>
+                      <div class="text-xs tabular-nums">${r.sub}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : `<div class="h-[52px]"></div>`}
+            </div>
+          </div>
+          ${renderBottomNav('review')}
+        </div>
+      `;
+    }
+
+    // ---------- Screen 5: Audible Shareable Bridge Card ----------
+    function renderShare() {
+      const sc = SHARE_CARDS[state.shareIndex % SHARE_CARDS.length];
+      const dark = state.shareStyle === 'dark';
+      const cardBg = dark ? '#181B22' : '#FBF8F2';
+      const cardText = dark ? '#ECE8E1' : '#1B1E23';
+      const cardMuted = dark ? '#9BA2B0' : '#585F6B';
+      const cardBorder = dark ? '#303542' : '#DDD5C6';
+      const jade = dark ? '#3CB592' : '#1B6B55';
+      const amber = dark ? '#E5AC58' : '#875512';
+      const mandoText = sc.mando[state.script] || sc.mando.sc;
+
+      return `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden fade-in">
+          <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-4 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold">Bridge Cards</span>
+              <button type="button" onclick="stopAudio(); state.shareIndex=(state.shareIndex+1)%SHARE_CARDS.length; render();"
+                class="min-h-[38px] px-3 rounded-xl border text-xs font-medium" style="background: var(--jp-surface); border-color: var(--jp-border); color: var(--jp-text);">Next phrase →</button>
+            </div>
+
+            <div class="my-auto">
+              <div class="rounded-3xl p-6 space-y-5 border" style="background: ${cardBg}; color: ${cardText}; border-color: ${cardBorder};">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: ${jade};">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="7" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+                        <rect x="12" y="13.8" width="10" height="3.2" rx="1.6" fill="#F6F3EC"/>
+                        <path d="M9.8 8.6L14.2 15.4" stroke="#E2A856" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <span class="text-xs font-semibold tracking-wide">JadePass · 玉通</span>
+                  </div>
+                  <span class="text-xs font-mono" style="color: ${cardMuted};">${sc.line}</span>
+                </div>
+
+                <div class="space-y-3">
+                  <button type="button" onclick="playAudioCue('sc_hk', '${sc.cantoReading}', '${sc.canto}', 'zh-HK')" class="w-full text-left rounded-xl p-1 -m-1 transition-opacity hover:opacity-85">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-medium" style="color: ${jade};">HK Cantonese</span>
+                      <span class="inline-flex items-center gap-1 text-xs" style="color: ${jade};">${waveIcon('sc_hk')} Hear</span>
+                    </div>
+                    <div class="text-3xl font-semibold tracking-tight" lang="zh-HK">${sc.canto}</div>
+                    <div class="text-xs font-mono mt-1" style="color: ${cardMuted};">${sc.cantoReading}</div>
+                  </button>
+
+                  <div class="flex items-center gap-2" aria-hidden="true">
+                    <div class="w-2 h-2 rounded-full" style="background: ${jade};"></div>
+                    <div class="flex-1 h-px" style="background: ${cardBorder};"></div>
+                    <div class="w-2 h-2 rounded-full" style="background: ${amber};"></div>
+                  </div>
+
+                  <button type="button" onclick="playAudioCue('sc_cn', '${sc.mandoReading}', '${mandoText}', 'zh-CN')" class="w-full text-left rounded-xl p-1 -m-1 transition-opacity hover:opacity-85">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-medium" style="color: ${amber};">Putonghua</span>
+                      <span class="inline-flex items-center gap-1 text-xs" style="color: ${amber};">${waveIcon('sc_cn')} Hear</span>
+                    </div>
+                    <div class="text-3xl font-semibold tracking-tight" lang="zh-CN">${mandoText}</div>
+                    <div class="text-xs font-mono mt-1" style="color: ${cardMuted};">${sc.mandoReading}</div>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${sc.shifts.map((sh, idx) => `
+                    <span class="text-xs px-2.5 py-1 rounded-full font-medium"
+                      style="background: ${idx === 0 ? (dark ? 'rgba(60,181,146,0.14)' : 'rgba(27,107,85,0.09)') : idx === 1 ? (dark ? 'rgba(229,172,88,0.14)' : 'rgba(135,85,18,0.09)') : (dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)')};
+                             color: ${idx === 0 ? jade : idx === 1 ? amber : cardMuted};">${sh}</span>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-xs" style="color: ${cardMuted};">
+                  <span class="font-medium">${sc.gloss}</span>
+                  <span>jadepass.app</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="grid grid-cols-2 p-1 rounded-2xl border" style="background: var(--jp-surface); border-color: var(--jp-border);">
+                <button type="button" onclick="state.shareStyle='dark'; render();" class="min-h-[40px] rounded-xl text-xs font-semibold"
+                  style="background: ${state.shareStyle === 'dark' ? 'var(--jp-surface-2)' : 'transparent'}; color: ${state.shareStyle === 'dark' ? 'var(--jp-text)' : 'var(--jp-muted)'};">Night Market</button>
+                <button type="button" onclick="state.shareStyle='light'; render();" class="min-h-[40px] rounded-xl text-xs font-semibold"
+                  style="background: ${state.shareStyle === 'light' ? 'var(--jp-surface-2)' : 'transparent'}; color: ${state.shareStyle === 'light' ? 'var(--jp-text)' : 'var(--jp-muted)'};">Paper Tea</button>
+              </div>
+              <button type="button" onclick="showToast('PNG export via Compose GraphicsLayer + FileProvider')" class="w-full min-h-[48px] rounded-2xl text-sm font-semibold"
+                style="background: var(--jp-jade); color: var(--jp-ink-on-accent);">Share Card (PNG)</button>
+            </div>
+          </div>
+          ${renderBottomNav('share')}
+        </div>
+      `;
+    }
+
+    // ---------- Sheets (Word Gloss w/ Bookmark + Live Aa Preview) ----------
+    function openWordSheet(key) {
+      const w = WORDS[key];
+      if (!w) return;
+      state.selectedWordUid = key;
+      const sheet = document.getElementById('phoneSheet');
+      const content = document.getElementById('phoneSheetContent');
+      sheet.classList.remove('hidden');
+      const display = w[state.script] || w.hk;
+      const equiv = w.mandarinEquiv ? (w.mandarinEquiv[state.script] || w.mandarinEquiv.sc) : null;
+      const isSaved = state.savedWords.has(key);
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-semibold" lang="zh-HK">${display}</span>
+              ${equiv && equiv !== display ? `<span class="text-sm" style="color: var(--jp-muted);">↔ ${equiv}</span>` : ''}
+            </div>
+            <div class="text-xs mt-1" style="color: var(--jp-muted);">
+              Canto <span class="font-mono" style="color: var(--jp-text);">${w.jyut}</span> · Mando <span class="font-mono" style="color: var(--jp-text);">${w.py}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleSaveWord('${key}')" class="min-h-[40px] px-3 rounded-xl text-xs font-semibold border"
+              style="background: ${isSaved ? 'var(--jp-jade-soft)' : 'var(--jp-bg)'}; border-color: ${isSaved ? 'var(--jp-jade)' : 'var(--jp-border)'}; color: ${isSaved ? 'var(--jp-jade)' : 'var(--jp-text)'};">
+              ${isSaved ? 'Saved ✓' : 'Save'}
+            </button>
+            <button type="button" onclick="closeSheet()" class="min-w-[40px] min-h-[40px] rounded-xl text-xs font-medium" style="background: var(--jp-surface-2);" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-sm font-semibold">${w.en} <span class="text-xs font-normal" style="color: var(--jp-muted);">· ${w.pos}</span></div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="playAudioCue('w_hk', '${w.jyut}', '${w.hk}', 'zh-HK')" class="px-3 min-h-[36px] rounded-lg text-xs font-medium inline-flex items-center gap-1" style="background: var(--jp-jade-soft); color: var(--jp-jade);">${waveIcon('w_hk')} HK</button>
+            <button type="button" onclick="playAudioCue('w_cn', '${w.py}', '${equiv || w.sc}', 'zh-CN')" class="px-3 min-h-[36px] rounded-lg text-xs font-medium inline-flex items-center gap-1" style="background: var(--jp-amber-soft); color: var(--jp-amber);">${waveIcon('w_cn')} Mando</button>
+          </div>
+        </div>
+
+        ${w.xray ? `
+          <div class="p-3.5 rounded-2xl space-y-2.5 border" style="background: var(--jp-bg); border-color: var(--jp-border);">
+            <div class="text-xs font-semibold" style="color: var(--jp-jade);">${w.xray.type}</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl" style="background: var(--jp-jade-soft);"><div class="text-xl font-semibold">${w.xray.left}</div><div style="color: var(--jp-muted);">${w.xray.leftRole}</div></div>
+              <div class="p-2.5 rounded-xl" style="background: var(--jp-amber-soft);"><div class="text-xl font-semibold">${w.xray.right}</div><div style="color: var(--jp-muted);">${w.xray.rightRole}</div></div>
+            </div>
+            <div class="text-xs" style="color: var(--jp-muted);"><strong>Sound family:</strong> ${w.xray.family.join(' · ')}</div>
+            <div class="text-xs leading-relaxed" style="color: var(--jp-muted);">${w.xray.deepNote}</div>
+          </div>
+        ` : `
+          <p class="text-xs leading-relaxed" style="color: var(--jp-muted);">${w.note}</p>
+          ${w.shift ? `<div class="text-xs font-medium px-3 py-2 rounded-xl" style="background: var(--jp-jade-soft); color: var(--jp-jade);">${w.shift}</div>` : ''}
+        `}
+      `;
+    }
+
+    function openAaSheet() {
+      const sheet = document.getElementById('phoneSheet');
+      const content = document.getElementById('phoneSheetContent');
+      sheet.classList.remove('hidden');
+
+      const previewGroups = state.peekLens === 'mando'
+        ? [{ tokens: [{ ch: '今', r: 'jīn', tone: 'high', m: true }, { ch: '晚', r: 'wǎn', tone: 'low' }, { ch: '有', r: 'yǒu', tone: 'low' }, { ch: '空', r: 'kòng', tone: 'fall' }] }]
+        : [{ tokens: [{ ch: '今', r: 'gam1', tone: 'high', m: true }, { ch: '晚', r: 'maan5', tone: 'rise' }, { ch: '得', r: 'dak1', tone: 'high' }, { ch: '閒', r: 'haan4', tone: 'low' }] }];
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Reading Display</h3>
+          <button type="button" onclick="closeSheet()" class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold" style="background: var(--jp-surface-2);">Done</button>
+        </div>
+
+        <!-- Instant Live Preview Strip -->
+        <div class="p-3 rounded-2xl border flex items-center justify-center" style="background: var(--jp-bg); border-color: var(--jp-border);">
+          <div class="flex flex-wrap items-end justify-center">
+            ${renderWordGroups(previewGroups, { lang: state.peekLens === 'mando' ? 'zh-CN' : 'zh-HK', interactive: false })}
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium" style="color: var(--jp-muted);">Romanization</div>
+          <div class="grid grid-cols-3 p-1 rounded-xl border" style="background: var(--jp-bg); border-color: var(--jp-border);">
+            ${[{ id: 'show', label: 'Always' }, { id: 'fade', label: 'FSRS Fade' }, { id: 'hide', label: 'Hidden' }].map(x => `
+              <button type="button" onclick="state.rubyMode='${x.id}'; openAaSheet(); renderPreserveScroll();" class="min-h-[40px] rounded-lg text-xs font-medium"
+                style="background: ${state.rubyMode === x.id ? 'var(--jp-surface-2)' : 'transparent'}; color: ${state.rubyMode === x.id ? 'var(--jp-text)' : 'var(--jp-muted)'};">${x.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium" style="color: var(--jp-muted);">Acoustic Tone Colors (+ 6 contour shapes)</div>
+          <div class="grid grid-cols-3 p-1 rounded-xl border" style="background: var(--jp-bg); border-color: var(--jp-border);">
+            ${[{ id: 'off', label: 'Off' }, { id: 'color', label: 'Color' }, { id: 'cvd', label: 'CVD-Safe' }].map(x => `
+              <button type="button" onclick="state.toneMode='${x.id}'; openAaSheet(); renderPreserveScroll();" class="min-h-[40px] rounded-lg text-xs font-medium"
+                style="background: ${state.toneMode === x.id ? 'var(--jp-surface-2)' : 'transparent'}; color: ${state.toneMode === x.id ? 'var(--jp-text)' : 'var(--jp-muted)'};">${x.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium" style="color: var(--jp-muted);">Script Profile</div>
+          <div class="grid grid-cols-3 p-1 rounded-xl border" style="background: var(--jp-bg); border-color: var(--jp-border);">
+            ${[{ id: 'hk', label: 'HK Trad' }, { id: 'sc', label: 'CN Simp' }, { id: 'tw', label: 'TW Trad' }].map(x => `
+              <button type="button" onclick="state.script='${x.id}'; openAaSheet(); renderPreserveScroll();" class="min-h-[40px] rounded-lg text-xs font-medium"
+                style="background: ${state.script === x.id ? 'var(--jp-surface-2)' : 'transparent'}; color: ${state.script === x.id ? 'var(--jp-text)' : 'var(--jp-muted)'};">${x.label}</button>
+            `).join('')}
+          </div>
+          ${state.script === 'sc' && state.peekLens !== 'mando'
+            ? `<p class="text-xs" style="color: var(--jp-amber);">Colloquial HK glyphs (佢/咗/啲/嘢) stay Traditional.</p>`
+            : ''}
+        </div>
+
+        <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--jp-border);">
+          <div>
+            <div class="text-xs font-medium">Quiet / Ear-Only Mode</div>
+            <div class="text-xs" style="color: var(--jp-muted);">Skip speaking prompts on transit</div>
+          </div>
+          <button type="button" onclick="toggleQuietMode(); openAaSheet();" class="min-h-[40px] px-3.5 rounded-xl border text-xs font-semibold"
+            style="background: ${state.quietMode ? 'var(--jp-amber-soft)' : 'var(--jp-bg)'}; border-color: ${state.quietMode ? 'var(--jp-amber)' : 'var(--jp-border)'}; color: ${state.quietMode ? 'var(--jp-amber)' : 'var(--jp-text)'};">
+            ${state.quietMode ? 'On' : 'Off'}
+          </button>
+        </div>
+      `;
+    }
+
+    function closeSheet() {
+      document.getElementById('phoneSheet').classList.add('hidden');
+      state.selectedWordUid = null;
+      document.querySelectorAll('.word-group.is-selected').forEach(el => el.classList.remove('is-selected'));
+    }
+    function closeSheetIfBackdrop(e) { if (e.target.id === 'phoneSheet') closeSheet(); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('phoneSheet').classList.contains('hidden')) closeSheet();
+    });
+    document.getElementById('screenBody').addEventListener('click', e => {
+      const btn = e.target.closest('[data-word-key]');
+      if (btn) openWordSheet(btn.dataset.wordKey);
+    });
+
+    // ---------- Drag/Swipe Gesture Support on Review Card ----------
+    function attachSwipeHandlers() {
+      const el = document.getElementById('swipeCard');
+      if (!el || !state.reviewFlipped) return;
+      let startX = 0, dx = 0, active = false;
+
+      el.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        startX = e.clientX; dx = 0; active = true;
+        el.classList.add('is-dragging');
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!active) return;
+        dx = e.clientX - startX;
+        el.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+        el.style.borderColor = dx > 45 ? 'var(--jp-jade)' : dx < -45 ? 'var(--jp-coral)' : 'var(--jp-border)';
+      });
+      const finish = () => {
+        if (!active) return;
+        active = false;
+        el.classList.remove('is-dragging');
+        if (dx > 75) gradeCard('good', 'Good');
+        else if (dx < -75) gradeCard('again', 'Again');
+        else { el.style.transform = ''; el.style.borderColor = 'var(--jp-border)'; }
+      };
+      el.addEventListener('pointerup', finish);
+      el.addEventListener('pointercancel', finish);
+    }
+
+    // ---------- Actions ----------
+    function setAppTheme(theme) { state.appTheme = theme; state.shareStyle = theme; renderPreserveScroll(); }
+    function goScreen(name) { stopAudio(); state.screen = name; closeSheet(); render(); }
+    function setPrimaryTrack(id) {
+      state.primaryTrack = id;
+      state.peekLens = id;
+      state.script = id === 'mando' ? 'sc' : 'hk';
+      resetChat();
+    }
+    function pickOnboardAndGo(id) {
+      setPrimaryTrack(id);
+      state.onboardOrdered = false;
+      state.onboardBridged = false;
+      state.onboardStep = 'try';
+      render();
+    }
+    function orderDrink() {
+      state.onboardOrdered = true;
+      render();
+      if (state.primaryTrack === 'mando') {
+        playAudioCue('tea', 'yì bēi bīng níngméngchá, xièxie', '一杯冰柠檬茶，谢谢', 'zh-CN');
+      } else {
+        playAudioCue('tea', 'dung3 ling4 caa4, m4 goi1', '凍檸茶，唔該', 'zh-HK');
+      }
+    }
+    function setPeekLens(t) {
+      stopAudio();
+      state.peekLens = t;
+      resetChat();
+      renderPreserveScroll();
+    }
+    function resetChat() {
+      state.chatTurn = 1;
+      state.chatTyping = false;
+      state.chatWrongHint = null;
+      state.chatMessages = [];
+      if (state.screen === 'lesson') render();
+    }
+    function chooseChatReply(id) {
+      const data = state.peekLens === 'mando' ? CHAT_DATA.mando : CHAT_DATA.canto;
+      const list = state.chatTurn === 1 ? data.t1Opts : data.t2Opts;
+      const opt = list.find(o => o.id === id);
+      if (!opt) return;
+
+      if (!opt.ok) {
+        state.chatWrongHint = opt.hint;
+        renderPreserveScroll();
+        return;
+      }
+
+      state.chatWrongHint = null;
+      state.chatMessages.push({
+        role: 'out', text: state.script === 'sc' ? opt.sc : opt.hk,
+        reading: opt.reading, tts: opt.tts, lang: data.lang, note: opt.note
+      });
+
+      if (state.chatTurn === 1) {
+        state.chatTyping = true;
+        render();
+        scrollChatBottom();
+        setTimeout(() => {
+          state.chatTyping = false;
+          state.chatMessages.push({ role: 'in' });
+          state.chatTurn = 2;
+          render();
+          scrollChatBottom();
+        }, 520);
+      } else {
+        state.chatTurn = 3;
+        state.chatDoneEp2 = true;
+        render();
+        scrollChatBottom();
+      }
+    }
+    function scrollChatBottom() {
+      const s = document.getElementById('lessonScroll');
+      if (s) s.scrollTo({ top: s.scrollHeight, behavior: 'smooth' });
+    }
+    function toggleSaveWord(uid) {
+      if (state.savedWords.has(uid)) { state.savedWords.delete(uid); showToast('Removed from saved'); }
+      else { state.savedWords.add(uid); showToast('Saved to deck'); }
+      openWordSheet(uid);
+    }
+    function toggleQuietMode() {
+      state.quietMode = !state.quietMode;
+      showToast(state.quietMode ? 'Quiet Mode on' : 'Quiet Mode off');
+      updateOuterChrome();
+    }
+    function flipCard() {
+      if (state.reviewFlipped) return;
+      state.reviewFlipped = true;
+      render();
+    }
+    function gradeCard(key, label) {
+      stopAudio();
+      state.reviewHistory.push({ index: state.reviewIndex, key });
+      state.reviewStats[key] += 1;
+      state.reviewFlipped = false;
+      state.reviewBridgePeek = false;
+      if (state.reviewIndex + 1 >= REVIEW_CARDS.length) {
+        state.reviewDone = true;
+      } else {
+        state.reviewIndex += 1;
+      }
+      render();
+      showToast(`Graded ${label}`, 'Undo', undoLastGrade);
+    }
+    function undoLastGrade() {
+      const last = state.reviewHistory.pop();
+      if (!last) return;
+      state.reviewStats[last.key] = Math.max(0, state.reviewStats[last.key] - 1);
+      state.reviewIndex = last.index;
+      state.reviewDone = false;
+      state.reviewFlipped = true;
+      render();
+    }
+    function resetReview() {
+      state.reviewIndex = 0;
+      state.reviewDone = false;
+      state.reviewFlipped = false;
+      state.reviewBridgePeek = false;
+      state.reviewHistory = [];
+      state.reviewStats = { again: 0, hard: 0, good: 0, easy: 0 };
+      render();
+    }
+
+    function renderPreserveScroll() {
+      const scroller = document.getElementById('lessonScroll');
+      const top = scroller ? scroller.scrollTop : 0;
+      render();
+      const next = document.getElementById('lessonScroll');
+      if (next) next.scrollTop = top;
+    }
+
+    function render() {
+      updateOuterChrome();
+      const body = document.getElementById('screenBody');
+      if (state.screen === 'onboarding') body.innerHTML = renderOnboarding();
+      else if (state.screen === 'home') body.innerHTML = renderHome();
+      else if (state.screen === 'lesson') body.innerHTML = renderLesson();
+      else if (state.screen === 'review') body.innerHTML = renderReview();
+      else if (state.screen === 'share') body.innerHTML = renderShare();
+      if (state.screen === 'review') attachSwipeHandlers();
+    }
+
+    render();
+  </script>
+</body>
+</html>

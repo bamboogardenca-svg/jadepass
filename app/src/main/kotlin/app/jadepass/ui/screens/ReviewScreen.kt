@@ -1,0 +1,402 @@
+package app.jadepass.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.SeedContent
+import app.jadepass.data.StudyTrack
+import app.jadepass.srs.FsrsRating
+import app.jadepass.ui.components.AudioWaveIcon
+import app.jadepass.ui.components.RubySentenceFlow
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassUiState
+
+@Composable
+fun ReviewScreen(
+    state: JadePassUiState,
+    onToggleSlow: () -> Unit,
+    onOpenAa: () -> Unit,
+    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onFlip: () -> Unit,
+    onToggleBridge: () -> Unit,
+    onGrade: (FsrsRating) -> Unit,
+    onStartPracticeAhead: () -> Unit,
+    onReset: () -> Unit,
+    onBackHome: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val useMando = state.primaryTrack == StudyTrack.MANDO
+    val cards = state.sessionCards()
+
+    if (cards.isEmpty() || state.reviewDone) {
+        val caughtUpOnly = cards.isEmpty() && !state.reviewDone
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(CircleShape)
+                    .background(colors.jadeSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("✓", color = colors.jade, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                if (caughtUpOnly) "All caught up!" else "Session complete",
+                color = colors.text,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (caughtUpOnly) {
+                    "No FSRS-6 cards are due right now in your ${if (useMando) "Putonghua" else "HK Canto"} deck."
+                } else {
+                    "FSRS-6 scheduled your next due timestamps automatically in UTC."
+                },
+                color = colors.muted,
+                fontSize = 13.sp,
+                textAlign = TextAlign.Center
+            )
+            if (!caughtUpOnly) {
+                Spacer(Modifier.height(20.dp))
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatTile("Again", state.reviewCounts[FsrsRating.AGAIN] ?: 0, colors.coral, Modifier.weight(1f))
+                    StatTile("Hard", state.reviewCounts[FsrsRating.HARD] ?: 0, colors.amber, Modifier.weight(1f))
+                    StatTile("Good", state.reviewCounts[FsrsRating.GOOD] ?: 0, colors.jade, Modifier.weight(1f))
+                    StatTile("Easy", state.reviewCounts[FsrsRating.EASY] ?: 0, colors.text, Modifier.weight(1f))
+                }
+            }
+            Spacer(Modifier.height(22.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(colors.jade)
+                    .clickable(onClick = onBackHome)
+                    .heightIn(min = 50.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Back to Line 1", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(10.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(colors.surface)
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                    .clickable(onClick = if (caughtUpOnly || state.dueCardKeys.isEmpty()) onStartPracticeAhead else onReset)
+                    .heightIn(min = 46.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice all ${SeedContent.reviewCards.size} cards"
+                    else "Review ${state.dueCardKeys.size} due card${if (state.dueCardKeys.size == 1) "" else "s"}",
+                    color = colors.text,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
+        return
+    }
+
+    val safeIndex = state.reviewIndex.coerceIn(0, cards.lastIndex)
+    val card = cards[safeIndex]
+    val side = if (useMando) card.mando else card.canto
+    val nuance = if (useMando) card.nuanceMando else card.nuanceCanto
+    val bridgeText = if (useMando) card.bridgeToCanto else card.bridgeToMando
+    val progress = safeIndex.toFloat() / cards.size.toFloat()
+    val preview = state.currentPreview
+    val fontScale = LocalDensity.current.fontScale
+    val swipeHintPx = with(LocalDensity.current) { 48.dp.toPx() }
+    val swipeCommitPx = with(LocalDensity.current) { 96.dp.toPx() }
+
+    var dragX by remember(safeIndex) { mutableFloatStateOf(0f) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text(
+                        when (state.primaryTrack) {
+                            StudyTrack.MANDO -> "Putonghua Deck"
+                            StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
+                            StudyTrack.CANTO -> "HK Cantonese Deck"
+                        },
+                        color = colors.text,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    if (state.practiceAhead) {
+                        Text("Practice Ahead", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.surface)
+                            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                            .clickable(onClick = onOpenAa),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Aa", color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(colors.surface2)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(progress)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(colors.jade)
+                    )
+                }
+                Text("${safeIndex + 1}/${cards.size}", color = colors.muted, fontSize = 12.sp)
+            }
+        }
+
+        // Swipeable recall card
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 18.dp)) {
+            val borderColor = when {
+                dragX > swipeHintPx -> colors.jade
+                dragX < -swipeHintPx -> colors.coral
+                else -> colors.border
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer {
+                        translationX = dragX
+                        rotationZ = dragX * 0.025f
+                    }
+                    .pointerInput(safeIndex, state.reviewFlipped) {
+                        if (!state.reviewFlipped) return@pointerInput
+                        detectHorizontalDragGestures(
+                            onDragEnd = {
+                                when {
+                                    dragX > swipeCommitPx -> onGrade(FsrsRating.GOOD)
+                                    dragX < -swipeCommitPx -> onGrade(FsrsRating.AGAIN)
+                                }
+                                dragX = 0f
+                            },
+                            onDragCancel = { dragX = 0f },
+                            onHorizontalDrag = { _, delta -> dragX += delta }
+                        )
+                    }
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(colors.surface)
+                    .border(1.dp, borderColor, RoundedCornerShape(24.dp))
+                    .clickable(enabled = !state.reviewFlipped, onClick = onFlip)
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        card.tag,
+                        color = colors.amber,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(colors.amberSoft)
+                            .padding(horizontal = 10.dp, vertical = 3.dp)
+                    )
+                    Row(
+                        modifier = Modifier
+                            .clickable { onPlayAudio("rev", side.ttsText, side.langTag) }
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AudioWaveIcon(isPlaying = state.playingId == "rev", color = colors.jade)
+                        Text("Audio", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+
+                Box(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                    RubySentenceFlow(groups = side.groups, display = state.display, hanziFontSize = 28.sp, centered = true)
+                }
+
+                if (state.reviewFlipped) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        HorizontalDivider(color = colors.border)
+                        Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
+                        Text(
+                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek HK Canto +" else "Peek Putonghua +",
+                            color = colors.jade,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.clickable(onClick = onToggleBridge).padding(vertical = 4.dp)
+                        )
+                        if (state.reviewBridgePeek) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(colors.surface2)
+                                    .padding(10.dp)
+                            ) {
+                                Text(bridgeText, color = colors.text, fontSize = 12.sp)
+                            }
+                        }
+                    }
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(colors.surface2)
+                            .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                            .clickable(onClick = onFlip)
+                            .heightIn(min = 46.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Tap to reveal", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+
+            Text(
+                if (state.reviewFlipped) "Swipe left (Again) or right (Good)" else "Recall tone & meaning first",
+                color = colors.muted,
+                fontSize = 12.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        // FSRS-6 Rating Row (wraps cleanly to 2x2 at large fontScale >= 1.4f!)
+        if (state.reviewFlipped) {
+            val buttons = listOf(
+                Triple(FsrsRating.AGAIN, "Again", preview?.again?.intervalLabel ?: "10m") to Pair(colors.coral, colors.coralSoft),
+                Triple(FsrsRating.HARD, "Hard", preview?.hard?.intervalLabel ?: "12m") to Pair(colors.amber, colors.amberSoft),
+                Triple(FsrsRating.GOOD, "Good", preview?.good?.intervalLabel ?: "2d") to Pair(colors.jade, colors.jadeSoft),
+                Triple(FsrsRating.EASY, "Easy", preview?.easy?.intervalLabel ?: "8d") to Pair(colors.text, colors.surface2)
+            )
+            if (fontScale >= 1.4f) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        buttons.take(2).forEach { (meta, style) -> RatingButton(meta, style, onGrade, Modifier.weight(1f)) }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        buttons.drop(2).forEach { (meta, style) -> RatingButton(meta, style, onGrade, Modifier.weight(1f)) }
+                    }
+                }
+            } else {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    buttons.forEach { (meta, style) -> RatingButton(meta, style, onGrade, Modifier.weight(1f)) }
+                }
+            }
+        } else {
+            Spacer(Modifier.height(54.dp))
+        }
+    }
+}
+
+@Composable
+private fun RatingButton(
+    meta: Triple<FsrsRating, String, String>,
+    style: Pair<Color, Color>,
+    onGrade: (FsrsRating) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(style.second)
+            .border(1.dp, if (meta.first == FsrsRating.EASY) colors.border else Color.Transparent, RoundedCornerShape(16.dp))
+            .clickable { onGrade(meta.first) }
+            .heightIn(min = 54.dp)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(meta.second, color = style.first, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Text(meta.third, color = style.first, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun StatTile(label: String, count: Int, color: Color, modifier: Modifier = Modifier) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("$count", color = color, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text(label, color = colors.muted, fontSize = 12.sp)
+    }
+}

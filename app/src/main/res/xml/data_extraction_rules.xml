@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ data extraction rules: strict allowlist backs up ONLY user_data.db + DataStore prefs.
+     dictionary.db, curriculum.db, models/, and audio_packs/ are excluded automatically. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="user_data.db" />
+        <include domain="database" path="user_data.db-shm" />
+        <include domain="database" path="user_data.db-wal" />
+        <include domain="file" path="datastore/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="user_data.db" />
+        <include domain="database" path="user_data.db-shm" />
+        <include domain="database" path="user_data.db-wal" />
+        <include domain="file" path="datastore/" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,343 @@
+package app.jadepass.ui.screens
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.jadepass.data.SeedContent
+import app.jadepass.data.StudyTrack
+import app.jadepass.ui.components.AudioWaveIcon
+import app.jadepass.ui.components.JadePassLogoBadge
+import app.jadepass.ui.components.RubySentenceFlow
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassUiState
+
+@Composable
+fun OnboardingTrackScreen(
+    state: JadePassUiState,
+    onPickTrack: (StudyTrack) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val tracks = listOf(
+        Triple(StudyTrack.CANTO, "HK Cantonese", "廣東話 · Real spoken Hong Kong"),
+        Triple(StudyTrack.MANDO, "Putonghua", "普通话 · HSK 3.0 aligned"),
+        Triple(StudyTrack.BRIDGE, "Both (Bridge)", "Shared roots side by side")
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.bg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 24.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(22.dp)
+        ) {
+            Spacer(Modifier.height(10.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                JadePassLogoBadge(backgroundColor = colors.jade)
+                Column {
+                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("JadePass", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                        Text("玉通", color = colors.muted, fontSize = 14.sp)
+                    }
+                    Text("Cantonese & Mandarin", color = colors.muted, fontSize = 12.sp)
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "Where should we start?",
+                    color = colors.text,
+                    fontSize = 26.sp,
+                    lineHeight = 32.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    "Switch or peek anytime. No account needed.",
+                    color = colors.muted,
+                    fontSize = 13.sp
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                tracks.forEach { (track, title, sub) ->
+                    val selected = state.primaryTrack == track
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(if (selected) colors.jadeSoft else colors.surface)
+                            .border(1.dp, if (selected) colors.jade else colors.border, RoundedCornerShape(18.dp))
+                            .clickable { onPickTrack(track) }
+                            .padding(18.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(title, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                if (track == StudyTrack.CANTO) {
+                                    Text(
+                                        "Flagship",
+                                        color = colors.amber,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(999.dp))
+                                            .background(colors.amberSoft)
+                                            .padding(horizontal = 8.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
+                            Text(sub, color = colors.muted, fontSize = 12.sp)
+                        }
+                        Text("→", color = colors.jade, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+
+        Text(
+            "Tap a track to try your first 15-sec order",
+            color = colors.muted,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp)
+        )
+    }
+}
+
+@Composable
+fun OnboardingOrderScreen(
+    state: JadePassUiState,
+    onBack: () -> Unit,
+    onToggleSlow: () -> Unit,
+    onOrder: () -> Unit,
+    onPlayWaiter: (String, String) -> Unit,
+    onToggleBridge: () -> Unit,
+    onContinueToHome: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val isMando = state.primaryTrack == StudyTrack.MANDO
+    val orderGroups = if (isMando) SeedContent.onboardMandoOrder else SeedContent.onboardCantoOrder
+    val waiterZh = if (isMando) "好，马上来！" else "好，凍檸茶一杯！"
+    val waiterSub = if (isMando) "Hǎo, mǎshàng lái! — “Coming right up!”" else "Hou2, dung3 ling4 caa4 jat1 bui1! — “Coming right up!”"
+    val waiterLang = if (isMando) "zh-CN" else "zh-HK"
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.bg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 24.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClick = onBack)
+                        .padding(end = 12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text("← Tracks", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                }
+                SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    if (isMando) "Stop 01 · Taipei / Shanghai Café" else "Stop 01 · HK Cha Chaan Teng",
+                    color = colors.amber,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                Text("Order an iced lemon tea.", color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+            }
+
+            // Playable drink card
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(colors.surface)
+                    .border(1.dp, if (state.onboardOrdered) colors.jade else colors.border, RoundedCornerShape(20.dp))
+                    .clickable(onClick = onOrder)
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (state.onboardOrdered) "Ordered ✓ · Tap to replay" else "Tap to order & hear",
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        AudioWaveIcon(isPlaying = state.playingId == "tea", color = colors.jade)
+                        Text("Listen", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                RubySentenceFlow(groups = orderGroups, display = state.display)
+                Text(
+                    if (isMando) "Putonghua uses 一杯 (“one cup”). Sandhi: yī → yì before 杯."
+                    else "HK omits 一杯. Speech tip: 檸 is standard ning4, widely pronounced ling4 (n→l).",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp
+                )
+            }
+
+            AnimatedVisibility(visible = state.onboardOrdered) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Waiter reply
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.jadeSoft)
+                            .clickable { onPlayWaiter(waiterZh, waiterLang) }
+                            .padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(waiterZh, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text(waiterSub, color = colors.muted, fontSize = 12.sp)
+                        }
+                        Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                            AudioWaveIcon(isPlaying = state.playingId == "waiter", color = colors.jade)
+                        }
+                    }
+
+                    // Optional Bridge Morph
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(if (state.onboardBridged) colors.surface2 else colors.surface)
+                            .border(1.dp, if (state.onboardBridged) colors.amber else colors.border, RoundedCornerShape(18.dp))
+                            .clickable(onClick = onToggleBridge)
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text("Bridge Morph", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                if (state.onboardBridged) "Hide −" else if (isMando) "See HK Canto →" else "See Putonghua →",
+                                color = colors.muted,
+                                fontSize = 12.sp
+                            )
+                        }
+                        if (state.onboardBridged) {
+                            HorizontalDivider(color = colors.border)
+                            Text("HK Canto: 凍檸茶，唔該  dung3 ling4 caa4, m4 goi1", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("Putonghua: 一杯冰柠檬茶，谢谢  yì bēi bīng níngméngchá, xièxie", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("False friend: 凍 means “cold / iced” in general in HK, vs. “frozen” in Putonghua!", color = colors.muted, fontSize = 12.sp)
+                        } else {
+                            Text("Compare both languages in 1 tap.", color = colors.muted, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (state.onboardOrdered) colors.jade else colors.surface2)
+                .clickable(onClick = onContinueToHome)
+                .heightIn(min = 50.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                if (state.onboardOrdered) "Continue to Line 1 →" else "Skip to Line 1 →",
+                color = if (state.onboardOrdered) colors.inkOnAccent else colors.muted,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}
+
+@Composable
+fun SpeedChip(slow: Boolean, onClick: () -> Unit) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(colors.surface)
+            .border(1.dp, if (slow) colors.jade else colors.border, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .heightIn(min = 38.dp)
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            if (slow) "0.75×" else "1.0×",
+            color = if (slow) colors.jade else colors.muted,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}

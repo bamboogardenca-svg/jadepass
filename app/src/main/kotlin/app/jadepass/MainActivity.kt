@@ -1,0 +1,530 @@
+package app.jadepass
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.jadepass.data.SeedContent
+import app.jadepass.data.StoryContent
+import app.jadepass.ui.components.AaReadingSettingsSheet
+import app.jadepass.ui.components.PassSettingsSheet
+import app.jadepass.ui.components.WordGlossSheet
+import app.jadepass.ui.screens.CompanionPassScreen
+import app.jadepass.ui.screens.DictionarySearchScreen
+import app.jadepass.ui.screens.LessonChatScreen
+import app.jadepass.ui.screens.OnboardingOrderScreen
+import app.jadepass.ui.screens.OnboardingTrackScreen
+import app.jadepass.ui.screens.PocketCinemaShelfScreen
+import app.jadepass.ui.screens.RailHomeScreen
+import app.jadepass.ui.screens.ReviewScreen
+import app.jadepass.ui.screens.ShareCardScreen
+import app.jadepass.ui.screens.SoundLabScreen
+import app.jadepass.ui.screens.StoryReaderScreen
+import app.jadepass.ui.screens.ToneDuelScreen
+import app.jadepass.ui.screens.XRayLabScreen
+import app.jadepass.ui.theme.JadePassTheme
+import app.jadepass.ui.theme.LocalJadePassColors
+import app.jadepass.vm.JadePassViewModel
+
+private enum class Route {
+    ONBOARD_PICK,
+    ONBOARD_ORDER,
+    HOME,
+    CINEMA,
+    READER,
+    XRAY_LAB,
+    SEARCH,
+    LESSON,
+    SOUND_LAB,
+    TONE_DUEL,
+    COMPANION,
+    REVIEW,
+    SHARE
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val vm: JadePassViewModel = viewModel()
+            JadePassApp(vm)
+        }
+    }
+}
+
+@Composable
+private fun JadePassApp(vm: JadePassViewModel) {
+    val state by vm.uiState.collectAsStateWithLifecycle()
+    var route by remember { mutableStateOf(Route.ONBOARD_PICK) }
+    var activeStoryId by remember { mutableStateOf(StoryContent.stories.first().storyId) }
+    var initialRouteResolved by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Skip onboarding automatically for returning users once DataStore loads
+    LaunchedEffect(state.prefsLoaded) {
+        if (state.prefsLoaded && !initialRouteResolved) {
+            route = if (state.hasOnboarded) Route.HOME else Route.ONBOARD_PICK
+            initialRouteResolved = true
+        }
+    }
+
+    // Proper Android hardware/gesture Back navigation across all routes
+    BackHandler(enabled = initialRouteResolved && route != Route.HOME && route != Route.ONBOARD_PICK) {
+        vm.stopAudio()
+        route = when (route) {
+            Route.READER, Route.XRAY_LAB -> Route.CINEMA
+            Route.ONBOARD_ORDER -> if (state.hasOnboarded) Route.HOME else Route.ONBOARD_PICK
+            else -> Route.HOME
+        }
+    }
+
+    // Zero-permission SAF JSON backup launchers
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) vm.exportBackup(uri)
+    }
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) vm.importBackup(uri)
+    }
+
+    // Cancel active speech when leaving foreground
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) vm.stopAudio()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(state.toastMessage) {
+        val msg = state.toastMessage ?: return@LaunchedEffect
+        val actionLabel = if (state.lastUndo != null && msg.startsWith("Graded")) "Undo" else null
+        val res = snackbarHostState.showSnackbar(msg, actionLabel = actionLabel)
+        if (res == SnackbarResult.ActionPerformed) vm.undoLastGrade()
+        else vm.dismissToast()
+    }
+
+    JadePassTheme(themeMode = state.display.themeMode, toneMode = state.display.toneMode) {
+        val colors = LocalJadePassColors.current
+        if (!initialRouteResolved) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(colors.bg)
+            )
+            return@JadePassTheme
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colors.bg)
+        ) {
+            when (route) {
+                Route.ONBOARD_PICK -> OnboardingTrackScreen(
+                    state = state,
+                    onPickTrack = { track ->
+                        vm.selectPrimaryTrack(track)
+                        route = if (state.hasOnboarded) Route.HOME else Route.ONBOARD_ORDER
+                    }
+                )
+                Route.ONBOARD_ORDER -> OnboardingOrderScreen(
+                    state = state,
+                    onBack = { route = if (state.hasOnboarded) Route.HOME else Route.ONBOARD_PICK },
+                    onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
+                    onOrder = { vm.markOnboardOrdered() },
+                    onPlayWaiter = { text, lang -> vm.playSpeech("waiter", text, lang) },
+                    onToggleBridge = { vm.toggleOnboardBridge() },
+                    onContinueToHome = {
+                        vm.stopAudio()
+                        vm.completeOnboarding()
+                        route = Route.HOME
+                    }
+                )
+                Route.LESSON -> LessonChatScreen(
+                    state = state,
+                    onBack = {
+                        vm.stopAudio()
+                        route = Route.HOME
+                    },
+                    onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
+                    onOpenAa = { vm.setAaSheetOpen(true) },
+                    onWordTap = { uid -> vm.openWordSheet(uid) },
+                    onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                    onChooseReply = { id -> vm.chooseChatReply(id) },
+                    onResetChat = { vm.resetChat() },
+                    onSetPeekLens = { lens -> vm.setPeekLens(lens) },
+                    onGoReview = {
+                        vm.stopAudio()
+                        vm.prepareReviewTab()
+                        route = Route.REVIEW
+                    }
+                )
+                Route.READER -> {
+                    val story = StoryContent.stories.firstOrNull { it.storyId == activeStoryId }
+                        ?: StoryContent.stories.first()
+                    StoryReaderScreen(
+                        story = story,
+                        state = state,
+                        onBack = {
+                            vm.stopAudio()
+                            route = Route.CINEMA
+                        },
+                        onOpenAa = { vm.setAaSheetOpen(true) },
+                        onWordTap = { uid -> vm.openWordSheet(uid) },
+                        onPlayAudio = { id, text, lang, spd ->
+                            vm.playSpeech(id, text, lang, speedOverride = spd)
+                        },
+                        onSetPeekLens = { lens -> vm.setPeekLens(lens) },
+                        onMarkComplete = { sid -> vm.markStoryDone(sid) }
+                    )
+                }
+                Route.XRAY_LAB -> XRayLabScreen(
+                    state = state,
+                    onBack = {
+                        vm.stopAudio()
+                        route = Route.CINEMA
+                    },
+                    onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) }
+                )
+                Route.SOUND_LAB -> SoundLabScreen(
+                    state = state,
+                    onBack = {
+                        vm.stopAudio()
+                        route = Route.HOME
+                    },
+                    onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
+                    onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                    onCompleteLab = { vm.markSoundLabDone() }
+                )
+                Route.TONE_DUEL -> ToneDuelScreen(
+                    state = state,
+                    onBack = {
+                        vm.stopAudio()
+                        route = Route.HOME
+                    },
+                    onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                    onToneDuelPassed = { targetId ->
+                        vm.recordToneDuelPass(targetId)
+                        vm.showToast("Tone target passed! +15 Mastery pts")
+                    },
+                    onQuietBypass = {
+                        vm.updateDisplay { it.copy(quietMode = true) }
+                        vm.showToast("Quiet Mode enabled — zero speaking penalty!")
+                        route = Route.HOME
+                    },
+                    onShowNotice = { msg -> vm.showToast(msg) }
+                )
+                Route.COMPANION -> CompanionPassScreen(
+                    state = state,
+                    onBack = { route = Route.HOME },
+                    onSelectCompanion = { c -> vm.selectCompanion(c) },
+                    onToggleCosmetic = { id -> vm.toggleCosmetic(id) },
+                    onToggleHideRankings = { vm.toggleHideRankings() }
+                )
+                Route.HOME, Route.CINEMA, Route.SEARCH, Route.REVIEW, Route.SHARE -> Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
+                ) {
+                    Box(modifier = Modifier.weight(1f)) {
+                        when (route) {
+                            Route.HOME -> RailHomeScreen(
+                                state = state,
+                                onOpenTracks = { route = Route.ONBOARD_PICK },
+                                onOpenAa = { vm.setAaSheetOpen(true) },
+                                onOpenPass = { vm.setPassSheetOpen(true) },
+                                onOpenSoundLab = {
+                                    vm.stopAudio()
+                                    route = Route.SOUND_LAB
+                                },
+                                onOpenToneDuel = {
+                                    vm.stopAudio()
+                                    route = Route.TONE_DUEL
+                                },
+                                onOpenCompanion = {
+                                    vm.stopAudio()
+                                    route = Route.COMPANION
+                                },
+                                onReplayEp1 = { route = Route.ONBOARD_ORDER },
+                                onOpenEpisode = { episodeId ->
+                                    vm.openEpisode(episodeId)
+                                    route = Route.LESSON
+                                },
+                                onLockedTap = { msg -> vm.showToast(msg) }
+                            )
+                            Route.CINEMA -> PocketCinemaShelfScreen(
+                                state = state,
+                                onOpenAa = { vm.setAaSheetOpen(true) },
+                                onOpenStory = { sid ->
+                                    activeStoryId = sid
+                                    vm.setPeekLens(state.primaryTrack)
+                                    route = Route.READER
+                                },
+                                onOpenXRayLab = {
+                                    vm.stopAudio()
+                                    route = Route.XRAY_LAB
+                                }
+                            )
+                            Route.SEARCH -> DictionarySearchScreen(
+                                state = state,
+                                onQueryChange = { q -> vm.updateSearchQuery(q) },
+                                onFilterChange = { f -> vm.updateSearchFilter(f) },
+                                onOpenEntry = { entry -> vm.openDictEntry(entry) },
+                                onToggleSave = { uid -> vm.toggleSaveWord(uid) },
+                                onOpenAa = { vm.setAaSheetOpen(true) }
+                            )
+                            Route.REVIEW -> ReviewScreen(
+                                state = state,
+                                onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
+                                onOpenAa = { vm.setAaSheetOpen(true) },
+                                onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                                onFlip = { vm.flipReviewCard() },
+                                onToggleBridge = { vm.toggleReviewBridgePeek() },
+                                onGrade = { rating -> vm.gradeReviewCard(rating) },
+                                onStartPracticeAhead = { vm.startPracticeAhead() },
+                                onReset = { vm.resetReviewSession() },
+                                onBackHome = { route = Route.HOME }
+                            )
+                            Route.SHARE -> ShareCardScreen(
+                                state = state,
+                                onNextCard = { vm.nextShareCard() },
+                                onSetCardDark = { dark -> vm.setShareDark(dark) },
+                                onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                                onExportBitmap = { bmp -> vm.exportShareCard(bmp) }
+                            )
+                            else -> Unit
+                        }
+                    }
+
+                    MainBottomNav(
+                        active = route,
+                        pendingReviewCount = state.dueCardKeys.size,
+                        onNavigate = { target ->
+                            vm.stopAudio()
+                            if (target == Route.REVIEW) vm.prepareReviewTab()
+                            route = target
+                        }
+                    )
+                }
+            }
+
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = if (route == Route.LESSON || route == Route.SOUND_LAB || route == Route.READER) 118.dp else 76.dp)
+            )
+
+            // Live Aa Settings Sheet (uses peekLens inside lessons/stories, primaryTrack elsewhere!)
+            if (state.showAaSheet) {
+                val previewTrack = if (route == Route.LESSON || route == Route.READER) state.peekLens else state.primaryTrack
+                AaReadingSettingsSheet(
+                    display = state.display,
+                    peekLens = previewTrack,
+                    onUpdate = { transform -> vm.updateDisplay(transform) },
+                    onDismiss = { vm.setAaSheetOpen(false) }
+                )
+            }
+
+            // Passport Stamps / Jade Companion / SAF JSON Backup / Credits Sheet
+            if (state.showPassSheet) {
+                PassSettingsSheet(
+                    stamps = state.stamps(),
+                    savedCount = state.savedWordUids.size,
+                    dictMeta = state.dictMeta,
+                    onOpenCompanion = {
+                        vm.stopAudio()
+                        vm.setPassSheetOpen(false)
+                        route = Route.COMPANION
+                    },
+                    onExportBackup = {
+                        vm.setPassSheetOpen(false)
+                        exportBackupLauncher.launch("jadepass-backup.json")
+                    },
+                    onImportBackup = {
+                        vm.setPassSheetOpen(false)
+                        importBackupLauncher.launch(arrayOf("application/json", "text/*"))
+                    },
+                    onOpenTracks = {
+                        vm.setPassSheetOpen(false)
+                        route = Route.ONBOARD_PICK
+                    },
+                    onDismiss = { vm.setPassSheetOpen(false) }
+                )
+            }
+
+            // Word Gloss / X-Ray Sheet (backed by SeedContent + isolated dictionary.db!)
+            val selectedWord = state.selectedWordEntry ?: state.selectedWordUid?.let { SeedContent.words[it] }
+            if (selectedWord != null) {
+                WordGlossSheet(
+                    word = selectedWord,
+                    display = state.display,
+                    isSaved = selectedWord.entryUid in state.savedWordUids,
+                    playingId = state.playingId,
+                    onToggleSave = { vm.toggleSaveWord(selectedWord.entryUid) },
+                    onPlayHk = { vm.playSpeech("w_hk", selectedWord.hk, "zh-HK") },
+                    onPlayMando = {
+                        vm.playSpeech(
+                            "w_cn",
+                            selectedWord.mandarinEquivSc ?: selectedWord.sc,
+                            "zh-CN"
+                        )
+                    },
+                    onDismiss = { vm.closeWordSheet() }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MainBottomNav(
+    active: Route,
+    pendingReviewCount: Int,
+    onNavigate: (Route) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Column(modifier = Modifier.fillMaxWidth().background(colors.bg)) {
+        HorizontalDivider(color = colors.border)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 4.dp)
+        ) {
+            NavTabItem("Line", active == Route.HOME, null, Modifier.weight(1f), {
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
+            }) { onNavigate(Route.HOME) }
+            NavTabItem("Read", active == Route.CINEMA, null, Modifier.weight(1f), {
+                Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = null)
+            }) { onNavigate(Route.CINEMA) }
+            NavTabItem("Search", active == Route.SEARCH, null, Modifier.weight(1f), {
+                Icon(Icons.Rounded.Search, contentDescription = null)
+            }) { onNavigate(Route.SEARCH) }
+            NavTabItem("Review", active == Route.REVIEW, pendingReviewCount.takeIf { it > 0 }, Modifier.weight(1f), {
+                Icon(Icons.Rounded.Layers, contentDescription = null)
+            }) { onNavigate(Route.REVIEW) }
+            NavTabItem("Cards", active == Route.SHARE, null, Modifier.weight(1f), {
+                Icon(Icons.Rounded.Style, contentDescription = null)
+            }) { onNavigate(Route.SHARE) }
+        }
+    }
+}
+
+@Composable
+private fun NavTabItem(
+    label: String,
+    active: Boolean,
+    badge: Int?,
+    modifier: Modifier = Modifier,
+    icon: @Composable () -> Unit,
+    onClick: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val tint = if (active) colors.jade else colors.muted
+    val a11yDesc = if (badge != null) "$label, $badge due" else label
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Tab, onClick = onClick)
+            .heightIn(min = 50.dp)
+            .padding(vertical = 4.dp, horizontal = 2.dp)
+            .semantics {
+                selected = active
+                contentDescription = a11yDesc
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box {
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.material3.LocalContentColor provides tint
+            ) {
+                icon()
+            }
+            if (badge != null) {
+                Text(
+                    "$badge",
+                    color = colors.inkOnAccent,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 8.dp, y = (-4).dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(colors.amber)
+                        .padding(horizontal = 4.dp)
+                )
+            }
+        }
+        Text(
+            label,
+            color = tint,
+            fontSize = 11.sp,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}

@@ -1,0 +1,54 @@
+package app.jadepass.social
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MasteryIncentivesTest {
+
+    @Test
+    fun masteryScoreCapsDailyReviewsToPreventGrinding() {
+        val thirty = MasterySnapshot(
+            completedEpisodes = 2, completedStories = 1, soundLabDone = true,
+            toneDuelPasses = 0, quietModeSessions = 0, stableCards = 5,
+            bridgeCards = 0, savedWords = 2, weeklyActiveDays = 3,
+            totalGoodReviewsToday = 30, newCardsToday = 2
+        )
+        val hundred = thirty.copy(totalGoodReviewsToday = 100)
+        assertEquals(
+            MasteryIncentives.computeMasteryScore(thirty),
+            MasteryIncentives.computeMasteryScore(hundred)
+        )
+    }
+
+    @Test
+    fun evolutionStageReflectsRealMasteryMilestones() {
+        val tourist = MasterySnapshot(1, 0, false, 0, 0, 0, 0, 0, 1, 0, 0)
+        val commuter = tourist.copy(completedEpisodes = 4)
+        val local = commuter.copy(completedStories = 2, soundLabDone = true)
+        val bridge = local.copy(stableCards = 650, bridgeCards = 60)
+        val master = bridge.copy(stableCards = 1250, completedStories = 12)
+
+        assertEquals(EvolutionStage.TOURIST, MasteryIncentives.computeStage(tourist))
+        assertEquals(EvolutionStage.COMMUTER, MasteryIncentives.computeStage(commuter))
+        assertEquals(EvolutionStage.LOCAL, MasteryIncentives.computeStage(local))
+        assertEquals(EvolutionStage.BRIDGE_WALKER, MasteryIncentives.computeStage(bridge))
+        assertEquals(EvolutionStage.MASTER, MasteryIncentives.computeStage(master))
+    }
+
+    @Test
+    fun quietCommuterBadgeNeverPenalizesQuietUsers() {
+        val quietUser = MasterySnapshot(1, 0, false, 0, quietModeSessions = 2, 0, 0, 0, 1, 0, 0)
+        assertTrue("b_quiet" in MasteryIncentives.earnedBadgeIds(quietUser))
+    }
+
+    @Test
+    fun localSocialRepoRespectsHideRankingsFocusMode() {
+        val repo = LocalOnlySocialBoardRepository()
+        assertEquals(false, repo.isOnlineEnabled)
+        assertTrue(repo.getWeeklyBoard(100, CompanionType.TRAM_CAT, EvolutionStage.COMMUTER, hideRankings = true).isEmpty())
+        val board = repo.getWeeklyBoard(100, CompanionType.TRAM_CAT, EvolutionStage.COMMUTER, hideRankings = false)
+        assertEquals(3, board.size)
+        assertTrue(board.any { it.isSelf })
+    }
+}

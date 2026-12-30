@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "built_utc": "2026-12-30T15:06:25Z",
+  "db_file": "dictionary.db",
+  "db_sha256": "c2c930e4ae0f492337b7c6b8d5cccb0fa200c9c632df87780330fd0e4a26cd79",
+  "db_bytes": 86982656,
+  "row_count": 151023,
+  "sources": [
+    "cc-cedict:cedict_1_0_ts_utf-8_mdbg.txt",
+    "cc-canto:cccanto-webdist.txt"
+  ],
+  "licenses": {
+    "cc-cedict": "CC BY-SA 4.0",
+    "cc-canto": "CC BY-SA 3.0",
+    "overrides": "CC BY 4.0",
+    "excluded": "words.hk (Non-Commercial Open Data License — strictly forbidden)"
+  }
+}

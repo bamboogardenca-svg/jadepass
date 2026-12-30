@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.JadePass" parent="android:Theme.Material.NoActionBar" />
+</resources>
