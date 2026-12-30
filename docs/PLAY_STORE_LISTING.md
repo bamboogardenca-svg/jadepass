@@ -59,4 +59,4 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
   - [x] Feature graphic: `docs/play_store/feature_graphic_1024x500.png` (`1024×500` RGB PNG)
   - [x] 8 framed phone screenshots (`1080×1920` `9:16` RGB PNGs) in `docs/play_store/screenshots/`
 - [x] Add public repository / `dictionary.db` build-script URL (`https://github.com/bamboogardenca-svg/jadepass`) to `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance
-- [ ] *(Recommended before public launch)* Record & encode the 32 native `.ogg` clips via `tools/build_audio/RECORDING_SHEET.md` and `tools/build_audio/encode_audio_pack.ps1`, then rebuild `app-release.aab`
+- [x] Record & encode all 32 native `.ogg` clips (`16` HK Cantonese + `16` Putonghua, `238.0 KB` total) via `part_a.m4a` / `part_b.m4a` matching `tools/build_audio/audio_manifest.json` and rebuilt `app-release.aab`
