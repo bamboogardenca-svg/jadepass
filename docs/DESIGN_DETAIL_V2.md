@@ -28,7 +28,7 @@ Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX &
 
 ### Line 1 — Hong Kong (`SeedContent.kt` & `StoryContent.kt`)
 - **[P0] Share Card #4 (`BILL`):** `"埋單，多謝晒！"` → **`"埋單，唔該晒！"`** (`m4 · goi1 · saai3`, service vs gift rule!).
-- **[P0] `ep_03` Turn 2 Alignment:** Align Cantonese (`加一碟燒賣？`) and Mandarin (`少冰还是去冰？`) so both tracks share the same Turn 2 meaning (recommended: keep **`一碟燒賣`** hook on both tracks + update `ep03.canto.turn2Options[0]` to reply directly!).
+- **[P0] `ep_03` Turn 2 Alignment:** Align Cantonese (`加一碟燒賣？`) and Mandarin (**`一笼烧卖`** — dim sum steamer basket, NOT `一盘`!) so both tracks share the same Turn 2 meaning + update `ep03.canto.turn2Options[0]` to reply directly.
 - **[P0] `ep_04` `宜` Reading:** Mirror `citationReading = "yí", surfaceReading = "yi"` (matching `rev_pengdi`).
 - **[P0] Missing `wordId` Keys:** Verify or seed `cmn_ma5`, `yue_siu2bing1`, `yue_jat1dip2`, `yue_mou5`, `yue_m4goi1`, `cmn_xie4xie5`, `yue_keoi5`, `yue_hai2`, `yue_tai2`.
 - **[P1] Framing Fix:** Change `ep_01` Mandarin label `"Taipei / Shanghai Café"` → **`"HK Café (Mandarin lens)"`** (`RailHomeScreen.kt:71`, `OnboardingScreen.kt:183`).
@@ -56,7 +56,7 @@ Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX &
 ### Line 4 — Taipei (`CONTENT_PLAN_LINE_4_TW.md`)
 - **[P0] `ep_17` Mistranslation:** `電子飛 / 對飛` (*ticket*!) → **`電子單 / 電子收據`** and **`對單 / 對發票`**.
 - **[P0] `ep_19` Classifier:** `一份胡椒餅` → **`一個胡椒餅`**.
-- **[P1] Cultural & Voice Polish:** Anchor prompt `哦！` → **`喔！`**; `ep_19` realistic pairing **`要不要吃這家滷土豆，再買個胡椒餅？`**; `ep_20` Canto `影條片` → **`拍條片`**, Mando `深圳和香港` → **`深圳跟香港`** (or `hàn`); `story_night_market_rain` `借我靠一下` → **`借我躲一下雨`** / **`避一避雨`**; mention **`要統編嗎？` & `有會員嗎？`** in 7-11 pill; add visual **boba sugar ladder** (`全 100% · 少 70% · 半 50% · 微 30% · 一分 10% · 無 0%`)!
+- **[P1] Cultural & Voice Polish:** Anchor prompt `哦！` → **`喔！`**; `ep_19` realistic pairing **`要不要吃這家滷土豆，再買個胡椒餅？`** (note in `DidYouKnow` that Taipei menus use both `土豆` and `花生` for peanuts); `ep_20` Canto `影條片` → **`拍條片`**, Mando `深圳和香港` → **`深圳跟香港`** (or `{han4}`); `story_night_market_rain` `借我靠一下` → **`借我躲一下雨`** / **`避一避雨`**; mention **`要統編嗎？` & `有會員嗎？`** in 7-11 pill; add visual **boba sugar ladder** (`全 100% · 少 70% · 半 50% · 微 30% · 一分 10% · 無 0%`)!
 - **[P2] Dual/Tri-Bridge Cards:** Add `TriBridgeSharePayload` for **`土豆`** (`TW peanut` | `CN potato` | `HK 薯仔`) + `regionalBadge` on `rev_tudou` so review cards clearly tell users *which* city's meaning is quizzed!
 
 ### Line 5 — Cross-Border & Slang (`CONTENT_PLAN_LINE_5_SLANG.md`)
@@ -114,7 +114,8 @@ Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX &
 ### Hybrid Strategy (Compile-Time Safety + Zero Drift)
 - **App runtime:** Split Kotlin seed files (`Line1Content.kt`..`Line5Content.kt`, aggregated via `ContentRegistry.kt` / `SeedContent.kt` facade) — zero runtime JSON parsing, full R8/Compose `@Immutable` safety, fast incremental compiles!
 - **Audio pipeline:** `tools/content_factory/packs/line_0X_<city>.json` (strict naming: `line_01_hk.json` .. `line_05_slang.json`) holds synth specs ONLY.
-- **Sync gate:** `tools/content_factory/verify_kotlin_sync.py` (~60 lines) extracts every `turn*Tts`, `bridgeTurn*`, `cantoTts`, `mandoTts`, and `clipId` from Kotlin and **fails `preflight_check.sh`** if any clip is missing!
+- **Sync gate (`verify_kotlin_sync.py`):** Matches strictly by **`clipId`** (never raw text equality — lets `Line4Content.kt` keep Traditional TW display while `packs/line_04_tw.json` uses Simplified + `{pinyin}` `synth_text`!). Includes **reverse check:** assert `turn1ClipId != null && turn2ClipId != null` for every `ChatEpisode` in `line_gz..line_slang`, and **fail `preflight_check.sh`** if any active line's clip is missing from `audio_manifest.json`.
+- **Feature-flag gating:** Keep unfinished lines out of `ContentRegistry.activeLines` until their `.ogg` pack merges (prevents silent-audio release bundles AND lets `verify_kotlin_sync.py` stay permanently enforced!).
 
 ### Model Extensions (`Models.kt` — Backward-Compatible Defaults, Zero Room Migration)
 - **`CityLine`**: `lineId`, `lineNumber`, `cityEn`, `cityZh`, `subtitle`, `primaryLangTag`, `defaultLens`, `guestSpeakerId`, `episodeIds`, `masterStampLabel`, `masterStampGlyph`.
@@ -125,46 +126,56 @@ Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX &
 - **`ReviewCardItem`**: `+ lineId`, `unlockEpisodeId`, `regionalBadge`.
 - **`PocketStory`**: `+ lineId`, `didYouKnow`.
 - **`BridgeSharePayload`**: `+ lineId`, `category`, optional 3rd row (`TriBridgeSharePayload`).
-- **`PrefsStore` & `BackupManager`**: add `autoPlayAudio`, `activeLineId`, `hasUsedDictLongPress`, `hasUsedSlowLongPress` — and patch pre-existing `BackupManager` omission (`companionName`, `equippedAccessoryId`, `equippedSkinId`, `hideRankings`).
-- **`AudioPlayer.kt`**:
-  1. Add `zh-tw`/`zh-hant-tw` to `AudioLocale.isMandarin()` + `"cmn-tw"` sub-bucket.
-  2. 3-tier `AudioClipCatalog` (`clipId` → `(bucket, speakerId, text)` → legacy `(bucket, text)`).
-  3. Add `endedClipId: SharedFlow<String>` (`extraBufferCapacity = 1`).
-  4. Expose `clipCount: Int` & delete unused `soundPoolInstance`.
+- **`PrefsStore` & `BackupManager`**: add `autoPlayAudio`, `activeLineId`, `hasUsedDictLongPress`, `hasUsedSlowLongPress`, AND daily review cap persistence (**`newCardQuotaDate`, `newCardsStudiedToday`, `extraNewCardsGranted`** — keeps Room at `version = 1` across app restarts!) — plus patch pre-existing `BackupManager` omission (`companionName`, `equippedAccessoryId`, `equippedSkinId`, `hideRankings`).
+- **Cross-lens `trackId` safety (`JadePassViewModel`):** If a `CANTO`-primary user jumps into Line 4 (`Taipei`) and enrolls `rev_tudou`, resolve review audio from the card's explicit `langTag`/`clipId` (`cmn-tw` / `cmn-cn`), never a missing Cantonese key.
+- **Auto-play rotation guard (`JadePassViewModel`):** Track `lastAutoPlayedTurnKey` in the ViewModel (not just a Compose `LaunchedEffect`) so screen rotation or theme toggles never replay incoming turns, and cancel the `400ms` pending coroutine immediately if the user manually taps any bubble.
+- **`AudioPlayer.kt` (must remain Media3 / ExoPlayer-backed!):**
+  1. Media3 `OggExtractor` + platform Opus decoder works down to **API 21** — never delegate `.ogg` Opus playback to native `MediaPlayer`/`SoundPool` (API 29+ only!).
+  2. Add `zh-tw`/`zh-hant-tw` to `AudioLocale.isMandarin()` + `"cmn-tw"` sub-bucket.
+  3. 3-tier `AudioClipCatalog` (`clipId` → `(bucket, speakerId, text)` → legacy `(bucket, text)`).
+  4. Replace `endedClipId: SharedFlow<String>` with **`PlaybackEndedEvent(clipId: String, token: Long)`** (`BufferOverflow.DROP_OLDEST`, `extraBufferCapacity = 1`). `PocketCinemaScreen` Play All advances **only when `event.token == activeQueueToken`** (prevents double-advancing on manual taps or rapid pause/resume!).
+  5. Expose `clipCount: Int` & delete unused `soundPoolInstance`.
 
 ---
 
 ## 5. VoxCPM2 Content Factory Hardening
 
-### Canonical Encoding Spec (Resolve Current Drift!)
+### Canonical Encoding Spec (DSP-Hardened — Resolve Current Drift!)
 Align `audio_manifest.json`, `encode_audio_pack.ps1`, and `CONTENT_FACTORY_SCHEMA.md` to **one single standard**:
-> **Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR, smart leading trim (`-35 dB`, skip `60 ms` pop, `40 ms` pre-pad / `80 ms` post-pad, `5 ms` fade-in), speaker-level uniform gain (`-18 dBFS` RMS target, `-1 dBTP` hard cap).**
+> **Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR; leading trim threshold **`-48 dB`** (protects quiet voiceless fricatives `s-/sh-/f-/x-/h-`) with **`25 ms` pre-onset collar** (no blind `60 ms` pop skip — only trim a detected DC/impulse transient in `0–15 ms` + **`5–10 ms` cosine fade-in**); **`120–150 ms` post-pad** (Bluetooth A2DP/LE Audio safe for abrupt `-p/-t/-k` stops); **gated integrated loudness (`-16` to `-18 LUFS`, ITU-R BS.1770)** across voice-active segments per speaker + `-1 dBTP` hard limiter.**
 
-### Guest Anchor Hardening & Smoke Tests (Before Full Batch!)
-- **`G1_uncle_bo` (GZ elderly male, `zh-HK`):** Pure Cantonese prompt (**remove `普洱`**, zero `你好`, no space after `)`). **3-clip smoke test first** (`-t/-k` stop, `搭檯 toi2`, `平 peng4`). Allow `0.42 s/cjk` duration cap.
-- **`B1_auntie_zhang` (Beijing *erhua*, `zh-CN`):** Moderately Beijing-warm (1–2 mild *erhua* words max, NOT caricatured). Smoke test `哪儿`/`玩儿`/`这儿` (`normalize=True` vs `{pinyin}`).
-- **`T1_xiao_lin` (Taiwan *Guoyu*, `zh-TW`):** Smoke test **Traditional vs Simplified `synth_text`** + maintain **`tw_reading_overrides`** (`微糖`, `客氣`, `便當`, `垃圾`, `星期`, `品質`, `研究`, `法國`, `和` → `跟`/`hàn`).
+### Regional Dialect Reality & Guest Anchor Plan B (Before Burning Colab Hours!)
+VoxCPM2's **9 official named dialects** include Cantonese (`粤语`) but do **NOT** officially list **Taiwanese Mandarin (`台湾国语`)** or **Beijing dialect (`北京话`)** — and external Cantonese benchmarks put VoxCPM2's WER higher than FishAudio S2 / Minimax even though its entering-tone preservation is strong. Treat **native-listener pass/fail** (not duration!) as the real gate:
+- **`G1_uncle_bo` (GZ elderly male, `zh-HK`) — Wave 7b OPENING GATE:** Pure Cantonese prompt (zero `你好`, no space after `)`, no polyphones). Run **3-clip smoke test FIRST** (`-t/-k` stop, `搭檯 toi2`, `平 peng4`). Treat `0.42 s/cjk` as an **anomaly warning only**. **Plan B if failed:** paid Azure `zh-HK`, direct human recording, or FishAudio S2 for Cantonese only.
+- **`B1_auntie_zhang` (Beijing *erhua*, `zh-CN`):** Moderately Beijing-warm (1–2 mild *erhua* words max). Smoke test `哪儿`/`玩儿`/`这儿` (`normalize` is **strictly per-clip**, NEVER global!).
+- **`T1_xiao_lin` (Taiwan *Guoyu*, `zh-TW`) — Highest Dialect Risk:** Test Trad vs Simp `synth_text` on 3 sentences + explicit **`tw_reading_overrides`**: `垃圾 → {le4}{se4}`, `法國 → {fa4}{guo2}`, `星期 → {xing1}{qi2}`, `微糖 → {wei2}{tang2}`, `載具 → {zai4}{ju4}`, `和 → 跟 / {han4}`. **Pre-approved Plan B:** consented 10 s native Taiwanese reference anchor OR static Azure Neural TTS (`zh-TW-HsiaoChenNeural` / `zh-TW-YunJheNeural`, pennies for ~43 clips).
 
-### Executable `lexicon_rules.json` Pre-Flight Linter
+### Executable `lexicon_rules.json` & `anchors.json` Pre-Flight Linter
 Run locally before firing any GPU batch:
-- Reject `你好` in `zh-HK` anchor prompts or stray space after `)`.
-- Reject **stage directions** (`（輕輕叩檯兩下）`) — never send to VoxCPM2!
-- Require `"normalize": false` whenever `synth_text` contains `{...}`.
-- Warn on numbers/acronyms (`666`, `88`, `1%`, `14`, `yyds`, `KTV`) and strip inner quotes (`「」`/`“”`) in `synth_text`.
+- **`anchors.json` polyphone deny-list:** Fail anchor generation if any anchor prompt contains known polyphones (`普洱`, `長`, `行`, `重`, `樂`, `還`, `得`, `著`, `為`, `相`, `正`, `平`, `中`, `傳`, `調`), `你好` in `zh-HK`, or a stray space after `)`.
+- **Reject stage directions** (`（輕輕叩檯兩下）`) — never send to VoxCPM2!
+- **Per-clip `normalize` rule:** Require `"normalize": false` whenever `synth_text` contains `{...}` (never flip `normalize` globally!).
+- **Explicit `synth_text` expansions:** `八一二四` → **`{ba1}{yao1}{er4}{si4}`** (`normalize=False`, proves `1 = yāo`!), `666` → `六六六`, `886` → `八八六`, `1%` → `百分之一`; smoke-test `yyds` (English letters vs `歪歪滴艾斯` / `永远的神`), strip inner quotes (`「」`/`“”`). Verify `wǒ` in `我扫你` is half-third `21` (note rapid `wó sáo nǐ`).
 - Flag known Cantonese homographs (`正`, `平`, `廟街`, `一碟`, `燒賣`, `相`, `屋企`, `檯`, `瞓覺`, `行唔郁`, `兩下`, `中大獎`, `罰錢`, `撈埋`, `啱啱`, `係咩/係囉/係㗎`, `辛苦喇`, `乾杯`) & Mandarin homographs (`得了`, `系好`, `回不了`, `差点儿`, `调整`, `載具`, `中了`, `傳到`, `便宜`, `萝卜糕`, `结账`).
 
-### `check_audio_pack.py --strict` + Incremental Colab Checkpointing
-- Stay on **Colab T4** (~20 min total GPU time across ALL remaining waves!) with **incremental Google Drive checkpointing** (`manifest_partial.jsonl` + `--only-ids` retry flag).
-- Enforce: unique `clip_id`, unique `(lang, speaker, text)`, SHA-256 check against sorted `docs/provenance/audio_build_manifest.json`, zero orphan `.ogg` files, hard size cap `4 MB` (warn `> 2.5 MB`).
-- **AAB Budget:** Current `47.74 MiB` → projected 5-line AAB **`~49.1 MiB`** (Play base limit `200 MB` = **~25% used!**).
+### Colab T4 Hardware Reality, Checkpointing & AAB Budget
+- **T4 constraints:** Turing SM 7.5 has **no native `bfloat16`** — pin **`float16` or `float32`**, pass **`optimize=False`** (disables `torch._dynamo` stalls) and **`load_denoiser=False`**.
+- **Realistic wall-clock budget:** Plan for **`60–90 min` total Colab wall-clock** across ~180–200 remaining clips (multi-take QA + ~4.6 GB model loads). Incremental **Google Drive checkpointing (`manifest_partial.jsonl`) + `--only-ids`** retry flag are **mandatory**.
+- **`check_audio_pack.py --strict`:** Unique `clip_id`, unique `(lang, speaker, text)`, SHA-256 vs sorted `docs/provenance/audio_build_manifest.json` (with **per-clip engine & consent field** if any fallback voice is mixed in!), zero orphan `.ogg` files, hard size cap `4 MB` (warn `> 2.5 MB`).
+- **Verified AAB Size Breakdown (no mystery bloat!):** Current `47.71 MiB` compressed = **`dictionary.db` (`39.62 MiB`, `82.95 MiB` raw)** + `libsqliteJni.so` (`3.20 MiB` total across 4 ABIs, **`~0.80 MiB` delivered per device**) + code/Media3/32 clips/resources (`~4.89 MiB`). Projected 5-line AAB **`~49.1 MiB`** vs Google Play's **500 MB** base compressed download limit (**~10% used**!).
+
+### Google Play AI-Content & Compliance Clarity
+- **Play Console AI declaration:** Static pre-rendered audio ships with **no runtime generative AI** — generally **not required** (confirm against Play Console questionnaire at submission time).
+- **In-app attribution & consent:** Keep concise Apache-2.0 VoxCPM2 disclosure (dynamic `audioPlayer.clipCount`) inside `SettingsAttributionSheet.kt`. Record per-clip engine & consent provenance in `docs/provenance/audio_build_manifest.json` if any human anchor or Azure fallback is ever added.
+- **Wave 9 release gate compliance items:** Public Privacy Policy HTTPS URL, Data Safety answers (zero collection), **target age `13+ / 18+`** declaration, and store graphic audit.
 
 ---
 
-## 6. Final Batch-First Wave Plan (1 Compile Per Wave!)
+## 6. Final Batch-First Wave Plan (Reordered & De-Risked!)
 
-| Wave | Exact Batched Scope | Compile Gate |
+| Wave | Exact Batched Scope | Compile / Release Gate |
 | :--- | :--- | :---: |
-| **Wave 7b** *(Foundation + Line 1 Polish + Line 2 GZ)* | 1. All P0/P1 fixes in `Models.kt`, `AudioPlayer.kt` (`zh-TW`, 3-tier `clipId`, `endedClipId`, `clipCount`), `PrefsStore.kt`, `BackupManager.kt`.<br>2. Multi-line `CityLine` refactor across `RailHomeScreen`, `LessonChatScreen`, `CompanionPassScreen`, `ReviewScreen`, `SoundLabScreen`, `ShareCardScreen` (capsule bar + live `fontScale` fix + `TriBridgeSharePayload`), `PocketCinemaScreen`, `ToneDuelScreen`, `SettingsAttributionSheet`.<br>3. Accessibility (`CustomAccessibilityAction`, persistent gesture hints, `48dp` targets, scrollable chat dock, `1.5×` Home/Nav).<br>4. **Line 1 errata fixes** + 5 `didYouKnow` pills + `ep_05` Mando 2nd option.<br>5. **`Line2Content.kt`** (`ep_06–10`, 2 stories, 6 Share Cards, 6 X-Ray families, 13 Review cards incl. high-value gaps) with **pre-assigned `clipId`s** (zero Kotlin edits needed in Wave 7c!).<br>6. JVM unit tests (`AudioClipCatalog` collision/`zh-TW`, `unlockedReviewCards`, `CityLine` stamp grouping). | **1 compile** (`preflight_check.sh` + `:app:testDebugUnitTest` + `:app:bundleRelease`) |
-| **Wave 7c** *(Content Factory v1 + L1 Gaps + L2 Audio)* | 1. Build `tools/content_factory/` (`anchors.json`, executable `lexicon_rules.json`, `packs/line_01_gaps.json` + `packs/line_02_gz.json`, `verify_kotlin_sync.py`, `voxcpm2_factory_run.ipynb` w/ Drive checkpointing).<br>2. Standardize canonical encoding spec.<br>3. 3-clip `G1_uncle_bo` smoke test → generate **Line 1 gaps** (`ep_03` bridges + 2 stories + 4 share cards) + **Line 2 (`~45` clips)** → HTML A/B QA → slice & bundle.<br>4. Update `audio_manifest.json` + sorted `audio_build_manifest.json`. | **1 compile** (`verify_kotlin_sync.py` + `check_audio_pack.py --strict` + `preflight_check.sh` + `:app:bundleRelease` — zero Kotlin edits!) |
-| **Wave 8** *(Lines 3 BJ + 4 TW Combined)* | 1. `Line3Content.kt` & `Line4Content.kt` with ALL P0/P1 linguistics fixes & pre-assigned `clipId`s + Track Flip intro card + X-Ray glyphs (`您`, `票/豆/餅`).<br>2. 3-clip smoke tests for `B1_auntie_zhang` (*erhua*) & `T1_xiao_lin` (*TW tones*) → 1 Colab batch (`~86` clips) → QA → bundle. | **1 compile** (`verify_kotlin_sync.py` + `check_audio_pack.py --strict` + `preflight_check.sh` + `:app:bundleRelease`) |
-| **Wave 9** *(Line 5 Slang + Cinema Play All + QA)* | 1. `Line5Content.kt` with ALL P0/P1 fixes (`gwong2 dung1 waa2`, `游水`, HK `+1/俾個 Like`, `視像`, `協音`) + 4 X-Ray families.<br>2. Combined sticky **Play All + Switchboard** dock in `PocketCinemaScreen.kt` (uses `endedClipId` shipped in 7b!).<br>3. ~42-clip batch → QA → bundle.<br>4. Full physical-device QA (`360dp`, `1.5×`, Airplane Mode, TalkBack, `zh-HK`/`zh-CN`/`zh-TW` clip verification). | **1 compile** (final signed Play Store release!) |
+| **Wave 7b** *(Gate 0 Smoke Test + Foundation + Line 1 Fixes + Line 2 Flagged)* | **0. Opening Go/No-Go Gate (BEFORE refactoring!):** Run `G1_uncle_bo` **3-clip Cantonese smoke test** (`-t/-k` stop, `搭檯 toi2`, `平 peng4`) — native-listener pass/fail! If No-Go, lock Plan B (Azure `zh-HK` / human / FishAudio S2) before writing Line 2.<br>1. All P0/P1 fixes in `Models.kt`, `AudioPlayer.kt` (Media3 `OggExtractor`, `zh-TW`, 3-tier `clipId`, `PlaybackEndedEvent(clipId, token)`, `clipCount`), `PrefsStore.kt` & `BackupManager.kt` (`newCardQuotaDate`, `newCardsStudiedToday`, `extraNewCardsGranted`, `autoPlayAudio`, `activeLineId`, hint flags), `JadePassViewModel` (`lastAutoPlayedTurnKey`, cross-lens `trackId`).<br>2. Multi-line `CityLine` refactor across 9 screens + `ShareCardScreen` (capsule bar, live `fontScale` fix, `TriBridgeSharePayload`) + accessibility (`CustomAccessibilityAction`, `48dp` targets, scrollable chat dock, `1.5×` Home/Nav).<br>3. **Line 1 errata fixes** + 5 `didYouKnow` pills + `ep_05` Mando 2nd option.<br>4. **`Line2Content.kt`** with pre-assigned `clipId`s — **kept behind `ContentRegistry.activeLines` feature toggle until Wave 7c merges `.ogg` pack** (no silent-audio release bundle!).<br>5. JVM unit tests (`AudioClipCatalog` collision/`zh-TW`, `unlockedReviewCards` + daily cap persistence, `CityLine` stamp grouping). | Up to 2 fast `:app:compileDebugKotlin` checkpoints mid-wave + **1 release gate** (`preflight_check.sh` + `:app:testDebugUnitTest` + `:app:bundleRelease`) |
+| **Wave 7c** *(Content Factory v1 + L1 Gaps + L2 Audio)* | 1. Build `tools/content_factory/` (`anchors.json` w/ polyphone deny-list, executable `lexicon_rules.json`, `packs/line_01_gaps.json` + `packs/line_02_gz.json`, `verify_kotlin_sync.py` w/ null-`clipId` reverse check, `voxcpm2_factory_run.ipynb` w/ `float16/32`, `optimize=False`, Drive checkpointing, `--only-ids`).<br>2. Apply DSP-hardened encoding spec (`-48 dB` trim + `25 ms` collar, `120–150 ms` post-pad, gated `-16/-18 LUFS`).<br>3. Generate **Line 1 gaps** (`ep_03` bridges + 2 stories + 4 share cards) + **Line 2 (`~45` clips)** → HTML A/B QA → slice & bundle.<br>4. Flip `line_gz` ON in `ContentRegistry.activeLines`, update `audio_manifest.json` + sorted `audio_build_manifest.json` (per-clip engine provenance). | **1 release gate** (`verify_kotlin_sync.py` + `check_audio_pack.py --strict` + `preflight_check.sh` + `:app:bundleRelease`) |
+| **Wave 8** *(Lines 3 BJ + 4 TW — Audio First!)* | 1. 3-clip smoke tests FIRST for `B1_auntie_zhang` (*erhua* + `八一二四`) & **`T1_xiao_lin` (`zh-TW` tones — activate Plan B native/Azure if VoxCPM2 drifts!)**.<br>2. Generate & QA ~86 clips (`Line 3 + Line 4`) → update manifests.<br>3. Land `Line3Content.kt` & `Line4Content.kt` (ALL P0/P1 fixes, `clipId`s, Track Flip intro card, X-Ray `您`/`票/豆/餅`) + enable in `ContentRegistry.activeLines`. | **1 release gate** (`verify_kotlin_sync.py` + `check_audio_pack.py --strict` + `preflight_check.sh` + `:app:bundleRelease`) |
+| **Wave 9** *(Line 5 + Cinema Play All + Play Store Compliance)* | 1. Generate & QA ~42 clips for `Line 5` (w/ `666`/`886`/`yyds` expansions).<br>2. Land `Line5Content.kt` + 4 X-Ray families + sticky **Play All + Switchboard** dock in `PocketCinemaScreen.kt` (uses `PlaybackEndedEvent` + `token`!).<br>3. Full physical-device QA (`360dp`, `1.5×`, Airplane Mode, TalkBack, `zh-HK`/`zh-CN`/`zh-TW` audio, BT headphone stop tails).<br>4. **Play Store Release Compliance Check:** Privacy Policy URL live, Data Safety (zero collection), target age **`13+ / 18+`**, static-audio declaration verified, mixed-engine provenance audited. | **1 release gate** (final signed Play Store release!) |
