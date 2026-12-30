@@ -713,6 +713,13 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         _uiState.update { it.copy(shareIndex = (it.shareIndex + 1) % SeedContent.shareCards.size) }
     }
 
+    fun setShareIndex(index: Int) {
+        val safe = index.coerceIn(0, SeedContent.shareCards.lastIndex)
+        if (safe == _uiState.value.shareIndex) return
+        audioPlayer.stop()
+        _uiState.update { it.copy(shareIndex = safe) }
+    }
+
     fun setShareDark(dark: Boolean) {
         _uiState.update { it.copy(shareDarkOverride = dark) }
     }

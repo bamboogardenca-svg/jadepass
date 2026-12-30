@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +27,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +41,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,13 +56,21 @@ import kotlinx.coroutines.launch
 @Composable
 fun ShareCardScreen(
     state: JadePassUiState,
-    onNextCard: () -> Unit,
+    onPageChanged: (Int) -> Unit,
     onSetCardDark: (Boolean) -> Unit,
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
     onExportBitmap: (Bitmap) -> Unit
 ) {
     val colors = LocalJadePassColors.current
-    val payload = SeedContent.shareCards[state.shareIndex % SeedContent.shareCards.size]
+    val cards = SeedContent.shareCards
+    val pagerState = rememberPagerState(
+        initialPage = state.shareIndex.coerceIn(0, cards.lastIndex),
+        pageCount = { cards.size }
+    )
+    LaunchedEffect(pagerState.currentPage) {
+        onPageChanged(pagerState.currentPage)
+    }
+
     val dark = state.shareDarkOverride ?: colors.isDark
     val cardBg = if (dark) Color(0xFF181B22) else Color(0xFFFBF8F2)
     val cardText = if (dark) Color(0xFFECE8E1) else Color(0xFF1B1E23)
@@ -64,7 +78,6 @@ fun ShareCardScreen(
     val cardBorder = if (dark) Color(0xFF303542) else Color(0xFFDDD5C6)
     val jade = if (dark) Color(0xFF3CB592) else Color(0xFF1B6B55)
     val amber = if (dark) Color(0xFFE5AC58) else Color(0xFF875512)
-    val mandoText = payload.resolveMando(state.display.script)
 
     val graphicsLayer = rememberGraphicsLayer()
     val scope = rememberCoroutineScope()
@@ -74,128 +87,178 @@ fun ShareCardScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(vertical = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("Bridge Cards", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(10.dp))
-                    .clickable(onClick = onNextCard)
-                    .heightIn(min = 40.dp)
-                    .padding(horizontal = 12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Next phrase →", color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-            }
+            Text(
+                "${pagerState.currentPage + 1} / ${cards.size}",
+                color = colors.muted,
+                fontSize = 12.sp,
+                fontFamily = FontFamily.Monospace
+            )
         }
 
-        // Fixed fontScale = 1f wrapper so PNG exports stay crisp regardless of accessibility scaling
-        CompositionLocalProvider(LocalDensity provides Density(currentDensity.density, fontScale = 1f)) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 18.dp)
-                    .drawWithContent {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxWidth(),
+                pageSpacing = 12.dp
+            ) { page ->
+                val payload = cards[page]
+                val mandoText = payload.resolveMando(state.display.script)
+                val isCurrentPage = page == pagerState.currentPage
+                val captureModifier = if (isCurrentPage) {
+                    Modifier.drawWithContent {
                         graphicsLayer.record { this@drawWithContent.drawContent() }
                         drawLayer(graphicsLayer)
                     }
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(cardBg)
-                    .border(1.dp, cardBorder, RoundedCornerShape(24.dp))
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp)
+                } else {
+                    Modifier
+                }
+
+                // Fixed fontScale = 1f wrapper so PNG exports stay crisp regardless of accessibility scaling
+                CompositionLocalProvider(LocalDensity provides Density(currentDensity.density, fontScale = 1f)) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
+                            .then(captureModifier)
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(cardBg)
+                            .border(1.dp, cardBorder, RoundedCornerShape(24.dp))
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                JadePassLogoBadge(backgroundColor = jade, modifier = Modifier.size(28.dp))
+                                Text("JadePass · 玉通", color = cardText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                            Text(payload.lineLabel, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                        }
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK") },
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                Text("HK Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    AudioWaveIcon(isPlaying = state.playingId == "sc_hk_$page", color = jade)
+                                    Text("Hear", color = jade, fontSize = 12.sp)
+                                }
+                            }
+                            Text(payload.cantoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+                            Text(payload.cantoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                        }
+
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(jade))
+                            Box(Modifier.weight(1f).height(1.dp).background(cardBorder))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
+                        }
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onPlayAudio("sc_cn_$page", mandoText, "zh-CN") },
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                Text("Putonghua", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    AudioWaveIcon(isPlaying = state.playingId == "sc_cn_$page", color = amber)
+                                    Text("Hear", color = amber, fontSize = 12.sp)
+                                }
+                            }
+                            Text(mandoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+                            Text(payload.mandoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                        }
+
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            payload.shifts.forEachIndexed { idx, shift ->
+                                val chipBg = when (idx) {
+                                    0 -> if (dark) Color(0x243CB592) else Color(0x171B6B55)
+                                    1 -> if (dark) Color(0x24E5AC58) else Color(0x17875512)
+                                    else -> if (dark) Color(0x14FFFFFF) else Color(0x0F000000)
+                                }
+                                val chipColor = when (idx) {
+                                    0 -> jade; 1 -> amber; else -> cardMuted
+                                }
+                                Text(
+                                    shift,
+                                    color = chipColor,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(chipBg)
+                                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(payload.gloss, color = cardMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                            Text("jadepass.app", color = cardMuted, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+
+            // Pager dot indicator + gesture cue
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        JadePassLogoBadge(backgroundColor = jade, modifier = Modifier.size(28.dp))
-                        Text("JadePass · 玉通", color = cardText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                    Text(payload.lineLabel, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onPlayAudio("sc_hk", payload.cantoText, "zh-HK") },
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("HK Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            AudioWaveIcon(isPlaying = state.playingId == "sc_hk", color = jade)
-                            Text("Hear", color = jade, fontSize = 12.sp)
-                        }
-                    }
-                    Text(payload.cantoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-                    Text(payload.cantoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                }
-
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(jade))
-                    Box(Modifier.weight(1f).height(1.dp).background(cardBorder))
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onPlayAudio("sc_cn", mandoText, "zh-CN") },
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("Putonghua", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            AudioWaveIcon(isPlaying = state.playingId == "sc_cn", color = amber)
-                            Text("Hear", color = amber, fontSize = 12.sp)
-                        }
-                    }
-                    Text(mandoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-                    Text(payload.mandoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                }
-
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    payload.shifts.forEachIndexed { idx, shift ->
-                        val chipBg = when (idx) {
-                            0 -> if (dark) Color(0x243CB592) else Color(0x171B6B55)
-                            1 -> if (dark) Color(0x24E5AC58) else Color(0x17875512)
-                            else -> if (dark) Color(0x14FFFFFF) else Color(0x0F000000)
-                        }
-                        val chipColor = when (idx) {
-                            0 -> jade; 1 -> amber; else -> cardMuted
-                        }
-                        Text(
-                            shift,
-                            color = chipColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
+                    repeat(cards.size) { idx ->
+                        val active = idx == pagerState.currentPage
+                        Box(
                             modifier = Modifier
+                                .height(6.dp)
+                                .width(if (active) 20.dp else 6.dp)
                                 .clip(RoundedCornerShape(999.dp))
-                                .background(chipBg)
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                .background(if (active) colors.jade else colors.border)
                         )
                     }
                 }
-
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(payload.gloss, color = cardMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                    Text("jadepass.app", color = cardMuted, fontSize = 12.sp)
-                }
+                Text(
+                    "Swipe left or right for more cards",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center
+                )
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

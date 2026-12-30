@@ -62,10 +62,13 @@ fun LessonChatScreen(
     onChooseReply: (String) -> Unit,
     onResetChat: () -> Unit,
     onSetPeekLens: (StudyTrack) -> Unit,
+    onNextEpisode: (String) -> Unit,
     onGoReview: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
-    val episode = SeedContent.episodesById[state.activeEpisodeId] ?: SeedContent.episodes.first()
+    val episodeIdx = SeedContent.episodes.indexOfFirst { it.episodeId == state.activeEpisodeId }.coerceAtLeast(0)
+    val episode = SeedContent.episodes[episodeIdx]
+    val nextEpisode = SeedContent.episodes.getOrNull(episodeIdx + 1)
     val isMandoLens = state.peekLens == StudyTrack.MANDO
     val isBridgeLens = state.peekLens == StudyTrack.BRIDGE
     val data = if (isMandoLens) episode.mando else episode.canto
@@ -167,6 +170,7 @@ fun LessonChatScreen(
                     else -> "${episode.senderName} · HK Canto"
                 },
                 groups = data.turn1Groups,
+                english = data.turn1English,
                 display = state.display,
                 selectedEntryUid = state.selectedWordUid,
                 isPlaying = state.playingId == "t1",
@@ -205,6 +209,7 @@ fun LessonChatScreen(
                     IncomingMessageBubble(
                         senderLabel = episode.senderName,
                         groups = data.turn2Groups,
+                        english = data.turn2English,
                         display = state.display,
                         selectedEntryUid = state.selectedWordUid,
                         isPlaying = state.playingId == "t2",
@@ -247,16 +252,45 @@ fun LessonChatScreen(
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center
                     )
+                    if (nextEpisode != null) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(colors.jade)
+                                .clickable { onNextEpisode(nextEpisode.episodeId) }
+                                .heightIn(min = 48.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "Continue to Episode ${nextEpisode.num}: ${nextEpisode.title} →",
+                                color = colors.inkOnAccent,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(colors.jade)
+                            .background(if (nextEpisode != null) colors.surface else colors.jade)
+                            .border(
+                                1.dp,
+                                if (nextEpisode != null) colors.border else Color.Transparent,
+                                RoundedCornerShape(14.dp)
+                            )
                             .clickable(onClick = onGoReview)
                             .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Open Review Deck →", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "Open Review Deck →",
+                            color = if (nextEpisode != null) colors.text else colors.inkOnAccent,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
                 }
             }
@@ -368,6 +402,7 @@ fun LessonChatScreen(
 private fun IncomingMessageBubble(
     senderLabel: String,
     groups: List<app.jadepass.data.WordGroup>,
+    english: String = "",
     display: app.jadepass.data.DisplaySettings,
     selectedEntryUid: String?,
     isPlaying: Boolean,
@@ -412,6 +447,15 @@ private fun IncomingMessageBubble(
             selectedEntryUid = selectedEntryUid,
             onWordTap = onWordTap
         )
+
+        if (english.isNotBlank()) {
+            Text(
+                english,
+                color = colors.muted,
+                fontSize = 13.sp,
+                lineHeight = 18.sp
+            )
+        }
 
         if (bridge != null) {
             HorizontalDivider(color = colors.border)

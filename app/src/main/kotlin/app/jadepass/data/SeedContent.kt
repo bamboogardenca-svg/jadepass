@@ -158,6 +158,7 @@ object SeedContent {
                 WordGroup("yue_aa3", listOf(RubySyllable("呀", citationReading = "aa3", tone = AcousticTone.MID)), "？")
             ),
             turn1Tts = "你今晚得唔得閒呀？", turn1Reading = "nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?",
+            turn1English = "Are you free tonight?",
             turn1Options = listOf(
                 ChatReplyOption("laa", "得啦！", "得啦！", "dak1 laa1", "得啦！", "Sure, I'm free!", true, "啦 (laa1) sounds breezy & relaxed — great with friends."),
                 ChatReplyOption("aa", "好呀！", "好呀！", "hou2 aa3", "好呀！", "Yeah, let's hang!", true, "呀 (aa3) softens short answers so they feel warm."),
@@ -176,6 +177,7 @@ object SeedContent {
                 WordGroup("yue_gin3", listOf(RubySyllable("見", hanziSc = "见", citationReading = "gin3", tone = AcousticTone.MID)), "？")
             ),
             turn2Tts = "正！九點廟街見？", turn2Reading = "zeng3! gau2 dim2 miu6 gaai1 gin3?",
+            turn2English = "Awesome! Meet at Temple Street at 9?",
             turn2Options = listOf(
                 ChatReplyOption("yat", "一陣見！", "一阵见！", "jat1 zan6 gin3", "一陣見！", "See you in a bit!", true, "The classic Hong Kong friend sign-off."),
                 ChatReplyOption("hou", "好呀，陣間見！", "好呀，阵间见！", "hou2 aa3, zan6 gaan1 gin3", "好呀，陣間見！", "Sounds good, see you soon!", true, "Natural & warm with close friends — save 唔該 for favors & service.")
@@ -198,6 +200,7 @@ object SeedContent {
                 WordGroup("cmn_ma5", listOf(RubySyllable("嗎", "嗎", "吗", "ma", "ma", AcousticTone.NEUTRAL)), "？")
             ),
             turn1Tts = "你今晚有空吗？", turn1Reading = "nǐ jīnwǎn yǒukòng ma?",
+            turn1English = "Are you free tonight?",
             turn1Options = listOf(
                 ChatReplyOption("laa", "好啊！", "好啊！", "hǎo a!", "好啊！", "Sure, sounds great!", true, "啊 (a) keeps short Mandarin replies upbeat."),
                 ChatReplyOption("aa", "可以呀！", "可以呀！", "kéyǐ ya!", "可以呀！", "Works for me!", true, "T3+T3 sandhi: kěyǐ surfaces as kéyǐ."),
@@ -220,6 +223,7 @@ object SeedContent {
                 WordGroup("yue_gin3", listOf(RubySyllable("見", "見", "见", "jiàn", "jiàn", AcousticTone.FALL)), "？")
             ),
             turn2Tts = "太好了！九点庙街见？", turn2Reading = "tài hǎo le! jiú diǎn miàojiē jiàn?",
+            turn2English = "Great! Meet at Temple Street at 9?",
             turn2Options = listOf(
                 ChatReplyOption("yat", "一會兒見！", "一会儿见！", "yíhuìr jiàn!", "一会儿见！", "See you in a bit!", true, "一 sandhi (yī → yí) before 4th-tone 会."),
                 ChatReplyOption("hou", "好，不見不散！", "好，不见不散！", "hǎo, bú jiàn bú sàn!", "好，不见不散！", "It's a date!", true, "不 turns bú before 4th-tone 见 & 散!")
@@ -248,6 +252,7 @@ object SeedContent {
                 ), trailingPunctuation = "？")
             ),
             turn1Tts = "熱檸茶，係唔係？", turn1Reading = "jit6 ling4 caa4, hai6 m4 hai6?",
+            turn1English = "Hot lemon tea, right?",
             turn1Options = listOf(
                 ChatReplyOption("fix", "唔係，我叫凍嘅！", "唔系，我叫冻嘅！", "m4 hai6, ngo5 giu3 dung3 ge3!", "唔係，我叫凍嘅！", "No, I ordered iced!", true, "Polite & clear! 叫 (giu3) = order food/drinks in HK."),
                 ChatReplyOption("wrong", "係呀，唔該！", "系呀，唔该！", "hai6 aa3, m4 goi1!", "係呀，唔該！", "Yes, thanks!", false, "Wait — you wanted iced, not hot! Try correcting politely.")
@@ -270,6 +275,7 @@ object SeedContent {
                 ), "？")
             ),
             turn2Tts = "唔好意思！加一碟燒賣？", turn2Reading = "m4 hou2 ji3 si1! gaa1 jat1 dip2 siu1 maai2?",
+            turn2English = "Sorry about that! Add a plate of siu mai?",
             turn2Options = listOf(
                 ChatReplyOption("zb", "好呀，凍檸茶走冰！", "好呀，冻柠茶走冰！", "hou2 aa3, dung3 ling4 caa4 zau2 bing1!", "好呀，凍檸茶走冰！", "Sure, iced lemon tea no ice!", true, "Bonus: 走冰 (zau2 bing1) = “hold the ice” — and notice 變調 on 碟 dip2 & 賣 maai2!"),
                 ChatReplyOption("ok", "唔該晒！", "唔该晒！", "m4 goi1 saai3!", "唔該晒！", "Thanks a lot!", true, "晒 (saai3) intensifies thanks — super idiomatic HK.")
@@ -292,6 +298,7 @@ object SeedContent {
                 ), trailingPunctuation = "？")
             ),
             turn1Tts = "热柠檬茶，对吗？", turn1Reading = "rè níngméngchá, duì ma?",
+            turn1English = "Hot lemon tea, right?",
             turn1Options = listOf(
                 ChatReplyOption("fix", "不是，我點的是冰的！", "不是，我点的是冰的！", "bú shì, wó diǎn de shì bīng de!", "不是，我点的是冰的！", "No, I ordered iced!", true, "Notice 不 sandhi (bù → bú) & T3+T3 (wǒ diǎn → wó diǎn)!"),
                 ChatReplyOption("wrong", "對，謝謝！", "对，谢谢！", "duì, xièxie!", "对，谢谢！", "Yes, thanks!", false, "That confirms the wrong hot drink — try correcting politely.")
@@ -317,6 +324,7 @@ object SeedContent {
                 ), trailingPunctuation = "？")
             ),
             turn2Tts = "不好意思！少冰还是去冰？", turn2Reading = "bù hǎoyìsi! shǎobīng háishi qùbīng?",
+            turn2English = "Sorry! Less ice or no ice?",
             turn2Options = listOf(
                 ChatReplyOption("zb", "去冰，謝謝！", "去冰，谢谢！", "qùbīng, xièxie!", "去冰，谢谢！", "No ice, thanks!", true, "去冰 (qùbīng) = HK Cantonese 走冰 (zau2 bing1)."),
                 ChatReplyOption("sb", "少冰就好！", "少冰就好！", "shǎobīng jiù hǎo!", "少冰就好！", "Less ice is fine!", true, "Natural cafe phrasing across CN & TW.")
@@ -348,6 +356,7 @@ object SeedContent {
                 ), trailingPunctuation = "！")
             ),
             turn1Tts = "呢間好平呀！", turn1Reading = "ni1 gaan1 hou2 peng4 aa3!",
+            turn1English = "This place is so cheap!",
             turn1Options = listOf(
                 ChatReplyOption("go", "真係平啲喎！", "真系平啲喎！", "zan1 hai6 peng4 di1 wo3!", "真係平啲喎！", "Yeah, it's cheaper!", true, "平 (peng4) = cheap (false friend vs Mandarin píng = flat!). 喎 (wo3) adds warm surprise."),
                 ChatReplyOption("flat", "平？路好平？", "平？路好平？", "peng4? lou6 hou2 ping4?", "平？路好平？", "Wait, the road is flat?", false, "Trap! peng4 means \"cheap\" here — ping4 means \"flat\".")
@@ -367,6 +376,7 @@ object SeedContent {
                 ), trailingPunctuation = "？")
             ),
             turn2Tts = "叫細份定大份？", turn2Reading = "giu3 sai3 fan6 ding6 daai6 fan6?",
+            turn2English = "Should we order a small or large portion?",
             turn2Options = listOf(
                 ChatReplyOption("small", "細份夠喇！", "细份够喇！", "sai3 fan6 gau3 laa3!", "細份夠喇！", "Small portion is enough!", true, "False friend nailed: 細 (sai3) = small! 喇 (laa3) marks sufficiency/update."),
                 ChatReplyOption("big", "大份啦！", "大份啦！", "daai6 fan6 laa1!", "大份啦！", "Let's get large!", true, "Go big! 啦 (laa1) makes suggestions fun & casual.")
@@ -389,6 +399,7 @@ object SeedContent {
                 WordGroup(syllables = listOf(RubySyllable("啊", citationReading = "a", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "！")
             ),
             turn1Tts = "这家好便宜啊！", turn1Reading = "zhè jiā hǎo piányi a!",
+            turn1English = "This place is so cheap!",
             turn1Options = listOf(
                 ChatReplyOption("go", "真的便宜一點！", "真的便宜一点！", "zhēn de piányi yìdiǎn!", "真的便宜一点！", "Really is a bit cheaper!", true, "Remember Cantonese says 平啲 (peng4 di1) for this!"),
                 ChatReplyOption("flat", "便宜？是平的？", "便宜？是平的？", "piányi? shì píng de?", "便宜？是平的？", "Wait, it's flat?", false, "Don't mix piányi (cheap) with píng (flat)!")
@@ -409,6 +420,7 @@ object SeedContent {
                 ), trailingPunctuation = "？")
             ),
             turn2Tts = "点小份还是大份？", turn2Reading = "dián xiǎofèn háishi dàfèn?",
+            turn2English = "Order a small or large portion?",
             turn2Options = listOf(
                 ChatReplyOption("small", "小份就夠了！", "小份就够了！", "xiǎofèn jiù gòu le!", "小份就够了！", "Small is enough!", true, "Cantonese calls 小份 → 細份 (sai3 fan6)."),
                 ChatReplyOption("big", "大份吧！", "大份吧！", "dàfèn ba!", "大份吧！", "Large then!", true, "吧 (ba) mirrors Cantonese suggestion 啦 (laa1)!")
@@ -436,6 +448,7 @@ object SeedContent {
                 ), trailingPunctuation = "！")
             ),
             turn1Tts = "埋單，我請你！", turn1Reading = "maai4 daan1, ngo5 ceng2 nei5!",
+            turn1English = "Check please, it's on me!",
             turn1Options = listOf(
                 ChatReplyOption("doze", "多謝晒！", "多谢晒！", "do1 ze6 saai3!", "多謝晒！", "Thanks so much (for the treat)!", true, "Perfect! Gifts & treats take 多謝 (do1 ze6), NOT 唔該!"),
                 ChatReplyOption("mgoi", "唔該！", "唔该！", "m4 goi1!", "唔該！", "Thanks (for a small service)", false, "Careful! Wing is treating you to dinner — use 多謝 (do1 ze6) for gifts/treats!")
@@ -453,6 +466,7 @@ object SeedContent {
                 ), trailingPunctuation = "！")
             ),
             turn2Tts = "下次你請！拜拜！", turn2Reading = "haa6 ci3 nei5 ceng2! baai1 baai3!",
+            turn2English = "Next time it's your treat! Bye-bye!",
             turn2Options = listOf(
                 ChatReplyOption("aa", "好，下次我請，或者 AA 制！", "好，下次我请，或者 AA 制！", "hou2, haa6 ci3 ngo5 ceng2, waak6 ze2 AA zai3!", "好，下次我請，或者 AA 制！", "Next time my treat or we split!", true, "Line 1 complete! AA 制 = splitting the bill evenly in HK & CN."),
                 ChatReplyOption("next", "得啦，返屋企小心！", "得啦，返屋企小心！", "dak1 laa1, faan1 uk1 kei2 siu2 sam1!", "得啦，返屋企小心！", "Sure, get home safe!", true, "Line 1 complete! 返屋企 = go home in HK Cantonese.")
@@ -474,6 +488,7 @@ object SeedContent {
                 ), trailingPunctuation = "！")
             ),
             turn1Tts = "买单，我请你！", turn1Reading = "mǎidān, wǒ qíng nǐ!",
+            turn1English = "Check please, it's on me!",
             turn1Options = listOf(
                 ChatReplyOption("doze", "謝謝你！", "谢谢你！", "xièxie nǐ!", "谢谢你！", "Thank you!", true, "In HK Cantonese, a treat requires 多謝 (do1 ze6) rather than 唔該!"),
                 ChatReplyOption("aa", "我們 AA 吧！", "我们 AA 吧！", "wǒmen AA ba!", "我们 AA 吧！", "Let's split the bill!", true, "AA 制 is universally understood in CN & HK.")
@@ -487,6 +502,7 @@ object SeedContent {
                 ), trailingPunctuation = "！")
             ),
             turn2Tts = "下次你请！", turn2Reading = "xià cì ní qǐng!",
+            turn2English = "Next time it's your treat!",
             turn2Options = listOf(
                 ChatReplyOption("deal", "沒問題，路上小心！", "没问题，路上小心！", "méi wèntí, lùshang xiǎoxīn!", "没问题，路上小心！", "Deal, get home safe!", true, "Line 1 complete! 路上小心 = take care on the way home.")
             ),

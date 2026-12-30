@@ -139,10 +139,12 @@ data class ChatLessonData(
     val turn1Groups: List<WordGroup>,
     val turn1Tts: String,
     val turn1Reading: String,
+    val turn1English: String = "",
     val turn1Options: List<ChatReplyOption>,
     val turn2Groups: List<WordGroup>,
     val turn2Tts: String,
     val turn2Reading: String,
+    val turn2English: String = "",
     val turn2Options: List<ChatReplyOption>,
     val bridgeTurn1: BridgePreview,
     val bridgeTurn2: BridgePreview

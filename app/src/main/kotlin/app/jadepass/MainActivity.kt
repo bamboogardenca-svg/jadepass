@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -164,8 +165,13 @@ private fun JadePassApp(vm: JadePassViewModel) {
 
     LaunchedEffect(state.toastMessage) {
         val msg = state.toastMessage ?: return@LaunchedEffect
+        snackbarHostState.currentSnackbarData?.dismiss()
         val actionLabel = if (state.lastUndo != null && msg.startsWith("Graded")) "Undo" else null
-        val res = snackbarHostState.showSnackbar(msg, actionLabel = actionLabel)
+        val res = snackbarHostState.showSnackbar(
+            message = msg,
+            actionLabel = actionLabel,
+            duration = SnackbarDuration.Short
+        )
         if (res == SnackbarResult.ActionPerformed) vm.undoLastGrade()
         else vm.dismissToast()
     }
@@ -232,6 +238,10 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     onChooseReply = { id -> vm.chooseChatReply(id) },
                     onResetChat = { vm.resetChat() },
                     onSetPeekLens = { lens -> vm.setPeekLens(lens) },
+                    onNextEpisode = { nextId ->
+                        vm.stopAudio()
+                        vm.openEpisode(nextId)
+                    },
                     onGoReview = {
                         vm.stopAudio()
                         vm.prepareReviewTab()
@@ -367,7 +377,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                             )
                             Route.SHARE -> ShareCardScreen(
                                 state = state,
-                                onNextCard = { vm.nextShareCard() },
+                                onPageChanged = { idx -> vm.setShareIndex(idx) },
                                 onSetCardDark = { dark -> vm.setShareDark(dark) },
                                 onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
                                 onExportBitmap = { bmp -> vm.exportShareCard(bmp) }
@@ -393,7 +403,11 @@ private fun JadePassApp(vm: JadePassViewModel) {
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = if (route == Route.LESSON || route == Route.SOUND_LAB || route == Route.READER) 118.dp else 76.dp)
+                    .padding(bottom = when (route) {
+                        Route.LESSON, Route.SOUND_LAB, Route.READER -> 118.dp
+                        Route.REVIEW -> 148.dp
+                        else -> 76.dp
+                    })
             )
 
             // Live Aa Settings Sheet (uses peekLens inside lessons/stories, primaryTrack elsewhere!)
