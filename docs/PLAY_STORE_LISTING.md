@@ -54,9 +54,9 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 - [x] Emulator QA verified (`API 37`, `16 KB` page size, Airplane Mode, `360dp` + `1.5x` font scale, Night Market & Paper Tea themes)
 - [ ] Enable **Play App Signing** in Google Play Console and upload `app-release.aab` to **Internal Testing**
 - [ ] Host `docs/PRIVACY_POLICY.md` at a public HTTPS URL and paste into Play Console
-- [ ] Export Play Store visual assets:
-  - App icon: `512×512` PNG (from `docs/jadepass_icon_v2.jpg` or `ic_jadepass_logo.xml`)
-  - Feature graphic: `1024×500` PNG/JPEG
-  - 2–8 phone screenshots (`1080×2400` PNGs already verified cleanly in emulator QA)
+- [x] Export Play Store visual assets (generated via `tools/build_store_assets.py` into `docs/play_store/`):
+  - [x] App icon: `docs/play_store/icon_512x512.png` (`512×512` RGB PNG)
+  - [x] Feature graphic: `docs/play_store/feature_graphic_1024x500.png` (`1024×500` RGB PNG)
+  - [x] 8 framed phone screenshots (`1080×1920` `9:16` RGB PNGs) in `docs/play_store/screenshots/`
 - [ ] Add public repository / `dictionary.db` download URL to `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance before public rollout
 - [ ] *(Recommended before public launch)* Record & encode the 32 native `.ogg` clips via `tools/build_audio/RECORDING_SHEET.md` and `tools/build_audio/encode_audio_pack.ps1`, then rebuild `app-release.aab`
