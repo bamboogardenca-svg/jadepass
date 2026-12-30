@@ -20,7 +20,7 @@
 
 | Screen | File | Planned Interaction | Notes / Open Decision |
 | :--- | :--- | :--- | :--- |
-| **Lesson Chat** | `LessonChatScreen.kt` | • Tap bubble → play `1.0×`<br>• Long-press (or double-tap) → play `0.75×`<br>• Tap Bridge strip → play companion language (`Mandarin` ↔ `Cantonese`)<br>• Optional **Auto-play** on incoming partner reply (voice-note feel) | **Open choice (tap conflict w/ word dictionary popup):**<br>**Option A (Dict-first):** Tap word = dictionary popup; tap bubble margin / double-tap = play line.<br>**Option B (Audio-first):** Single-tap word = play line; long-press word = dictionary popup.<br>**Option C (Mode pill):** Quick `Listen` / `Inspect` chip. |
+| **Lesson Chat** | `LessonChatScreen.kt` | • Tap word or bubble → play `1.0×`<br>• **Long-press word** → dictionary popup<br>• **Long-press bubble margin** → play `0.75×` slow<br>• Tap Bridge strip → play companion language (`Mandarin` ↔ `Cantonese`)<br>• Optional **Auto-play** on incoming partner reply (voice-note feel) | **Locked:** Audio-first (`tap=play`, `long-press word=dict`). |
 | **Review Cards** | `ReviewScreen.kt` | • Auto-play front audio when card appears (if Auto-play on & not Quiet Mode)<br>• Tap big Hanzi/card face → replay `1.0×`<br>• Long-press card face → `0.75×` slow<br>• Tap Bridge row on back → play companion language | Keep **Swipe up / Show Answer** (or single-tap reveal vs double-tap audio—confirm during Wave 7a). |
 | **Bridge Cards** | `ShareCardScreen.kt` | • **Tap top half (Cantonese)** → play Cantonese<br>• **Tap bottom half (Mandarin)** → play Mandarin<br>• Horizontal swipe keeps changing cards | Massive natural targets; zero tiny play buttons needed. |
 | **Sound Lab & Tone Duel** | `SoundLabScreen.kt`<br>`ToneDuelScreen.kt` | • Auto-play prompt on new round (respects Quiet Mode)<br>• Tap the big syllable/target card itself → replay `1.0×`<br>• Long-press → `0.75×` slow (ideal for checked stops `-t`/`-k`) | Keep existing post-answer A/B replay. |
@@ -148,8 +148,8 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
 
 ---
 
-## 7. Open Questions to Decide When Starting Wave 7a / 7b
-- [ ] **Lesson Chat tap rule:** Audio-first (`tap=play`, `long-press=dict`) vs Dictionary-first (`tap=dict`, `double-tap/margin=play`)?
-- [ ] **Line 2 priority:** Start with **Guangzhou (`Cantonese` main, HK vs GZ contrasts)** or **Taipei (`Mandarin` Guoyu main, Mainland vs TW contrasts)** first?
-- [ ] **Voice cast per city:** Reuse `A1`/`A2` & `M1`/`M2` for brand familiarity, or design distinct host voices per city line (e.g., warmer Guangzhou uncle, upbeat Taipei host)?
-- [ ] **Story characters:** Bring back **A-Mei** across every city (shared travel friend arc) or introduce a local friend per city?
+## 7. Locked Decisions (Wave 7a & 7b)
+- [x] **Lesson Chat tap rule:** **Audio-first** — tap word/bubble plays `1.0×` line; **long-press word** opens dictionary popup; **long-press bubble margin** replays `0.75×` slow.
+- [x] **Line 2 priority:** **Guangzhou (`廣州` theme)** — `Cantonese` main, `Mandarin` bridge, featuring **HK vs GZ wording contrasts & yum cha culture/lore**.
+- [x] **Voice cast per city:** Keep **`A1`/`A2` & `M1`/`M2`** as recurring core narrators + add **1 local guest voice per city** (Guangzhou guest: warm teahouse host **Uncle Bo `波叔`**).
+- [x] **Story characters:** Bring back **A-Mei** across every city (shared travel friend arc) + introduce **1 local friend per city**.

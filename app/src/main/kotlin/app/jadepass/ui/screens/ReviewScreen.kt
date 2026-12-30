@@ -1,9 +1,11 @@
 package app.jadepass.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -52,12 +55,14 @@ import app.jadepass.ui.components.RubySentenceFlow
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ReviewScreen(
     state: JadePassUiState,
     onToggleSlow: () -> Unit,
     onOpenAa: () -> Unit,
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
     onFlip: () -> Unit,
     onToggleBridge: () -> Unit,
     onGrade: (FsrsRating) -> Unit,
@@ -164,6 +169,13 @@ fun ReviewScreen(
     val animatedDragX by animateFloatAsState(targetValue = dragX, label = "review_drag")
     val haptics = LocalHapticFeedback.current
     var hapticFired by remember(safeIndex) { mutableStateOf(false) }
+    val isRevPlaying = state.playingId == "rev"
+
+    LaunchedEffect(card.cardKey, state.primaryTrack, state.display.quietMode) {
+        if (!state.display.quietMode) {
+            onPlayAudio("rev", side.ttsText, side.langTag)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -239,6 +251,7 @@ fun ReviewScreen(
             val borderColor = when {
                 dragX > swipeHintPx -> colors.jade
                 dragX < -swipeHintPx -> colors.coral
+                isRevPlaying -> colors.jade
                 else -> colors.border
             }
             Column(
@@ -278,7 +291,7 @@ fun ReviewScreen(
                     }
                     .clip(RoundedCornerShape(24.dp))
                     .background(colors.surface)
-                    .border(1.dp, borderColor, RoundedCornerShape(24.dp))
+                    .border(if (isRevPlaying) 1.5.dp else 1.dp, borderColor, RoundedCornerShape(24.dp))
                     .clickable(
                         enabled = !state.reviewFlipped,
                         onClickLabel = "Reveal answer",
@@ -314,7 +327,22 @@ fun ReviewScreen(
                     }
                 }
 
-                Box(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .combinedClickable(
+                            onClickLabel = "Play audio",
+                            onLongClickLabel = "Play slowly",
+                            onLongClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onPlaySlow("rev", side.ttsText, side.langTag)
+                            },
+                            onClick = { onPlayAudio("rev", side.ttsText, side.langTag) }
+                        )
+                        .padding(vertical = 12.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     RubySentenceFlow(groups = side.groups, display = state.display, hanziFontSize = 28.sp, centered = true)
                 }
 

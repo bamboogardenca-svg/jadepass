@@ -1,9 +1,11 @@
 package app.jadepass.ui.screens
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +40,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,16 +56,18 @@ import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun ShareCardScreen(
     state: JadePassUiState,
     onPageChanged: (Int) -> Unit,
     onSetCardDark: (Boolean) -> Unit,
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
     onExportBitmap: (Bitmap) -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val haptics = LocalHapticFeedback.current
     val cards = SeedContent.shareCards
     val pagerState = rememberPagerState(
         initialPage = state.shareIndex.coerceIn(0, cards.lastIndex),
@@ -159,18 +165,27 @@ fun ShareCardScreen(
                             Text(payload.lineLabel, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                         }
 
+                        val hkPlaying = state.playingId == "sc_hk_$page"
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK") },
+                                .clip(RoundedCornerShape(14.dp))
+                                .border(if (hkPlaying) 1.5.dp else 0.dp, if (hkPlaying) jade else Color.Transparent, RoundedCornerShape(14.dp))
+                                .padding(horizontal = 8.dp, vertical = 6.dp)
+                                .combinedClickable(
+                                    onClickLabel = "Play Cantonese audio",
+                                    onLongClickLabel = "Play Cantonese slowly",
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onPlaySlow("sc_hk_$page", payload.cantoText, "zh-HK")
+                                    },
+                                    onClick = { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK") }
+                                ),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 Text("Cantonese", color = jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    AudioWaveIcon(isPlaying = state.playingId == "sc_hk_$page", color = jade)
-                                    Text("Hear", color = jade, fontSize = 12.sp)
-                                }
+                                AudioWaveIcon(isPlaying = hkPlaying, color = jade)
                             }
                             Text(payload.cantoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
                             Text(payload.cantoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
@@ -182,18 +197,27 @@ fun ShareCardScreen(
                             Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
                         }
 
+                        val cnPlaying = state.playingId == "sc_cn_$page"
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onPlayAudio("sc_cn_$page", mandoText, "zh-CN") },
+                                .clip(RoundedCornerShape(14.dp))
+                                .border(if (cnPlaying) 1.5.dp else 0.dp, if (cnPlaying) amber else Color.Transparent, RoundedCornerShape(14.dp))
+                                .padding(horizontal = 8.dp, vertical = 6.dp)
+                                .combinedClickable(
+                                    onClickLabel = "Play Mandarin audio",
+                                    onLongClickLabel = "Play Mandarin slowly",
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onPlaySlow("sc_cn_$page", mandoText, "zh-CN")
+                                    },
+                                    onClick = { onPlayAudio("sc_cn_$page", mandoText, "zh-CN") }
+                                ),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 Text("Mandarin", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    AudioWaveIcon(isPlaying = state.playingId == "sc_cn_$page", color = amber)
-                                    Text("Hear", color = amber, fontSize = 12.sp)
-                                }
+                                AudioWaveIcon(isPlaying = cnPlaying, color = amber)
                             }
                             Text(mandoText, color = cardText, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
                             Text(payload.mandoReading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)

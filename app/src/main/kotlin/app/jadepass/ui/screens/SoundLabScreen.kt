@@ -1,8 +1,10 @@
 package app.jadepass.ui.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -50,15 +54,18 @@ import app.jadepass.vm.JadePassUiState
  * L0 Sound Lab: focused ear-training drills for Cantonese checked tones (-p/-t/-k),
  * changed tones (變調), HK 懶音 awareness, and Mandarin sandhi (3+3, 不, 一, half-third).
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SoundLabScreen(
     state: JadePassUiState,
     onBack: () -> Unit,
     onToggleSlow: () -> Unit,
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
     onCompleteLab: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val haptics = LocalHapticFeedback.current
     val isMando = state.primaryTrack == StudyTrack.MANDO
     val drills = if (isMando) SeedContent.soundDrillsMando else SeedContent.soundDrillsCanto
 
@@ -149,6 +156,13 @@ fun SoundLabScreen(
 
         val drill = drills[index]
         val picked = drill.options.firstOrNull { it.id == pickedId }
+        val isPromptPlaying = state.playingId == "sl_${drill.drillId}"
+
+        LaunchedEffect(drill.drillId, state.display.quietMode) {
+            if (!state.display.quietMode) {
+                onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag)
+            }
+        }
 
         Column(
             modifier = Modifier
@@ -183,8 +197,16 @@ fun SoundLabScreen(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(24.dp))
                     .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(24.dp))
-                    .clickable { onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag) }
+                    .border(if (isPromptPlaying) 1.5.dp else 1.dp, if (isPromptPlaying) colors.jade else colors.border, RoundedCornerShape(24.dp))
+                    .combinedClickable(
+                        onClickLabel = "Play prompt",
+                        onLongClickLabel = "Play prompt slowly",
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onPlaySlow("sl_${drill.drillId}", drill.promptTts, drill.langTag)
+                        },
+                        onClick = { onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag) }
+                    )
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -208,8 +230,8 @@ fun SoundLabScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AudioWaveIcon(isPlaying = state.playingId == "sl_${drill.drillId}", color = colors.jade)
-                    Text("Tap to hear", color = colors.jade, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    AudioWaveIcon(isPlaying = isPromptPlaying, color = colors.jade)
+                    Text("Tap = hear · Hold = slow", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 

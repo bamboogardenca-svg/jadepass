@@ -238,6 +238,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     onOpenAa = { vm.setAaSheetOpen(true) },
                     onWordTap = { uid -> vm.openWordSheet(uid) },
                     onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                    onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
                     onChooseReply = { id -> vm.chooseChatReply(id) },
                     onResetChat = { vm.resetChat() },
                     onSetPeekLens = { lens -> vm.setPeekLens(lens) },
@@ -286,6 +287,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     },
                     onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
                     onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                    onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
                     onCompleteLab = { vm.markSoundLabDone() }
                 )
                 Route.TONE_DUEL -> ToneDuelScreen(
@@ -374,6 +376,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                                 onToggleSlow = { vm.updateDisplay { it.copy(slowAudio = !it.slowAudio) } },
                                 onOpenAa = { vm.setAaSheetOpen(true) },
                                 onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                                onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
                                 onFlip = { vm.flipReviewCard() },
                                 onToggleBridge = { vm.toggleReviewBridgePeek() },
                                 onGrade = { rating -> vm.gradeReviewCard(rating) },
@@ -386,6 +389,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                                 onPageChanged = { idx -> vm.setShareIndex(idx) },
                                 onSetCardDark = { dark -> vm.setShareDark(dark) },
                                 onPlayAudio = { id, text, lang -> vm.playSpeech(id, text, lang) },
+                                onPlaySlow = { id, text, lang -> vm.playSpeech(id, text, lang, speedOverride = 0.75f) },
                                 onExportBitmap = { bmp -> vm.exportShareCard(bmp) }
                             )
                             else -> Unit

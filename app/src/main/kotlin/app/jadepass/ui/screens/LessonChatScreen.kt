@@ -1,9 +1,11 @@
 package app.jadepass.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +38,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -61,7 +65,7 @@ import app.jadepass.vm.JadePassUiState
  * - typing indicator beat between Turn 1 & Turn 2
  * - non-destructive bottom thumb-zone Switchboard (peekLens != primaryTrack!)
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun LessonChatScreen(
     state: JadePassUiState,
@@ -70,6 +74,7 @@ fun LessonChatScreen(
     onOpenAa: () -> Unit,
     onWordTap: (String) -> Unit,
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
     onChooseReply: (String) -> Unit,
     onResetChat: () -> Unit,
     onSetPeekLens: (StudyTrack) -> Unit,
@@ -77,6 +82,7 @@ fun LessonChatScreen(
     onGoReview: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val haptics = LocalHapticFeedback.current
     val episodeIdx = SeedContent.episodes.indexOfFirst { it.episodeId == state.activeEpisodeId }.coerceAtLeast(0)
     val episode = SeedContent.episodes[episodeIdx]
     val nextEpisode = SeedContent.episodes.getOrNull(episodeIdx + 1)
@@ -196,22 +202,34 @@ fun LessonChatScreen(
                 isPlaying = state.playingId == "t1",
                 onWordTap = onWordTap,
                 onPlay = { onPlayAudio("t1", data.turn1Tts, data.langTag) },
+                onPlaySlow = { onPlaySlow("t1", data.turn1Tts, data.langTag) },
+                showGestureHint = state.chatTurn == 1,
                 bridge = if (isBridgeLens) data.bridgeTurn1 else null,
                 isBridgePlaying = state.playingId == "b1",
-                onPlayBridge = { onPlayAudio("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag) }
+                onPlayBridge = { onPlayAudio("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag) },
+                onPlayBridgeSlow = { onPlaySlow("b1", data.bridgeTurn1.text, data.bridgeTurn1.langTag) }
             )
 
             // Subsequent turns
             state.chatHistory.forEachIndexed { idx, item ->
                 if (item.isOutgoing) {
+                    val outPlaying = state.playingId == "m_$idx"
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                         Column(
                             modifier = Modifier
                                 .widthIn(max = 290.dp)
                                 .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomStart = 18.dp, bottomEnd = 18.dp))
                                 .background(colors.jadeSoft)
-                                .border(1.dp, colors.jade, RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomStart = 18.dp, bottomEnd = 18.dp))
-                                .clickable { onPlayAudio("m_$idx", item.ttsText, item.langTag) }
+                                .border(if (outPlaying) 1.5.dp else 1.dp, colors.jade, RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomStart = 18.dp, bottomEnd = 18.dp))
+                                .combinedClickable(
+                                    onClickLabel = "Play audio",
+                                    onLongClickLabel = "Play slowly",
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onPlaySlow("m_$idx", item.ttsText, item.langTag)
+                                    },
+                                    onClick = { onPlayAudio("m_$idx", item.ttsText, item.langTag) }
+                                )
                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
@@ -220,7 +238,7 @@ fun LessonChatScreen(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(item.text, color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                                AudioWaveIcon(isPlaying = state.playingId == "m_$idx", color = colors.jade)
+                                AudioWaveIcon(isPlaying = outPlaying, color = colors.jade)
                             }
                             Text(item.note, color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                         }
@@ -235,9 +253,11 @@ fun LessonChatScreen(
                         isPlaying = state.playingId == "t2",
                         onWordTap = onWordTap,
                         onPlay = { onPlayAudio("t2", data.turn2Tts, data.langTag) },
+                        onPlaySlow = { onPlaySlow("t2", data.turn2Tts, data.langTag) },
                         bridge = if (isBridgeLens) data.bridgeTurn2 else null,
                         isBridgePlaying = state.playingId == "b2",
-                        onPlayBridge = { onPlayAudio("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag) }
+                        onPlayBridge = { onPlayAudio("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag) },
+                        onPlayBridgeSlow = { onPlaySlow("b2", data.bridgeTurn2.text, data.bridgeTurn2.langTag) }
                     )
                 }
             }
@@ -424,6 +444,7 @@ fun LessonChatScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun IncomingMessageBubble(
     senderLabel: String,
@@ -434,17 +455,35 @@ private fun IncomingMessageBubble(
     isPlaying: Boolean,
     onWordTap: (String) -> Unit,
     onPlay: () -> Unit,
+    onPlaySlow: () -> Unit = onPlay,
+    showGestureHint: Boolean = false,
     bridge: BridgePreview?,
     isBridgePlaying: Boolean,
-    onPlayBridge: () -> Unit
+    onPlayBridge: () -> Unit,
+    onPlayBridgeSlow: () -> Unit = onPlayBridge
 ) {
     val colors = LocalJadePassColors.current
+    val haptics = LocalHapticFeedback.current
+    val bubbleShape = RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp))
+            .clip(bubbleShape)
             .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp))
+            .border(
+                width = if (isPlaying) 1.5.dp else 1.dp,
+                color = if (isPlaying) colors.jade else colors.border,
+                shape = bubbleShape
+            )
+            .combinedClickable(
+                onClickLabel = "Play audio",
+                onLongClickLabel = "Play slowly",
+                onLongClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onPlaySlow()
+                },
+                onClick = onPlay
+            )
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -455,23 +494,25 @@ private fun IncomingMessageBubble(
         ) {
             Text(senderLabel, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable(onClick = onPlay)
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AudioWaveIcon(isPlaying = isPlaying, color = colors.jade)
-                Text("Play", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                if (isPlaying) {
+                    Text("Playing", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
 
+        // Audio-first: tap word plays line; long-press word opens dictionary gloss
         RubySentenceFlow(
             groups = groups,
             display = display,
             selectedEntryUid = selectedEntryUid,
-            onWordTap = onWordTap
+            wordClickLabel = "Play line audio",
+            onWordLongPress = onWordTap,
+            onWordTap = { onPlay() }
         )
 
         if (english.isNotBlank()) {
@@ -483,25 +524,40 @@ private fun IncomingMessageBubble(
             )
         }
 
+        if (showGestureHint) {
+            Text(
+                "Tap = hear · Hold word = dict · Hold bubble = slow",
+                color = colors.muted.copy(alpha = 0.78f),
+                fontSize = 10.sp
+            )
+        }
+
         if (bridge != null) {
             HorizontalDivider(color = colors.border)
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (isBridgePlaying) colors.amberSoft else Color.Transparent)
+                    .combinedClickable(
+                        onClickLabel = "Play bridge audio",
+                        onLongClickLabel = "Play bridge slowly",
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onPlayBridgeSlow()
+                        },
+                        onClick = onPlayBridge
+                    )
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(bridge.text, color = colors.amber, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                    Row(
-                        modifier = Modifier
-                            .clickable(onClick = onPlayBridge)
-                            .padding(horizontal = 4.dp, vertical = 2.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AudioWaveIcon(isPlaying = isBridgePlaying, color = colors.amber)
-                        Text("Hear", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                    }
+                    AudioWaveIcon(isPlaying = isBridgePlaying, color = colors.amber)
                 }
                 Text(bridge.reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                 Text(bridge.shiftSummary, color = colors.muted, fontSize = 12.sp)

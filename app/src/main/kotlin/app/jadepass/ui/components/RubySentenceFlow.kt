@@ -1,8 +1,10 @@
 package app.jadepass.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +31,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -57,7 +61,7 @@ import app.jadepass.ui.theme.LocalJadePassColors
  * GPU-only alpha fading (zero relayout jump & hidden from TalkBack),
  * and bound trailing punctuation so '？'/'，' never orphan-wrap.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun RubySentenceFlow(
     groups: List<WordGroup>,
@@ -67,10 +71,13 @@ fun RubySentenceFlow(
     readingFontSize: TextUnit = 12.sp,
     selectedEntryUid: String? = null,
     centered: Boolean = false,
+    wordClickLabel: String = "Show gloss",
+    onWordLongPress: ((String) -> Unit)? = null,
     onWordTap: ((String) -> Unit)? = null
 ) {
     val colors = LocalJadePassColors.current
     val localeList = LocaleList(display.script.localeTag)
+    val haptics = LocalHapticFeedback.current
 
     FlowRow(
         modifier = modifier,
@@ -97,10 +104,21 @@ fun RubySentenceFlow(
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (isSelected) colors.jadeSoft else Color.Transparent)
                         .then(
-                            if (interactive) {
+                            if (interactive && onWordLongPress != null) {
+                                Modifier.combinedClickable(
+                                    role = Role.Button,
+                                    onClickLabel = wordClickLabel,
+                                    onLongClickLabel = "Show gloss",
+                                    onLongClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        onWordLongPress.invoke(key!!)
+                                    },
+                                    onClick = { onWordTap?.invoke(key!!) }
+                                )
+                            } else if (interactive) {
                                 Modifier.clickable(
                                     role = Role.Button,
-                                    onClickLabel = "Show gloss"
+                                    onClickLabel = wordClickLabel
                                 ) { onWordTap?.invoke(key!!) }
                             } else Modifier
                         )
