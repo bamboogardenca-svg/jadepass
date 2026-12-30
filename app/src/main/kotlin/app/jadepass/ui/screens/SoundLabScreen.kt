@@ -99,7 +99,7 @@ fun SoundLabScreen(
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text("L0 Sound Lab", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text(if (isMando) "Putonghua Sandhi & Tones" else "HK Checked, 變調 & 懶音", color = colors.muted, fontSize = 12.sp)
+                Text(if (isMando) "Mandarin Sandhi & Tones" else "HK Checked, 變調 & 懶音", color = colors.muted, fontSize = 12.sp)
             }
             SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
         }

@@ -15,7 +15,7 @@ enum class DictFilter(val label: String) {
     ALL("All"),
     SAVED("Saved"),
     HK("Cantonese"),
-    MANDO("Putonghua"),
+    MANDO("Mandarin"),
     BRIDGE("Bridge Splits")
 }
 

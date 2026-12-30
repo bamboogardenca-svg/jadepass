@@ -185,7 +185,7 @@ fun LessonChatScreen(
             // Turn 1 Incoming Bubble
             IncomingMessageBubble(
                 senderLabel = when {
-                    isMandoLens -> "${episode.senderName} · Putonghua"
+                    isMandoLens -> "${episode.senderName} · Mandarin"
                     isBridgeLens -> "${episode.senderName} · Bridge"
                     else -> "${episode.senderName} · Cantonese"
                 },
@@ -267,7 +267,7 @@ fun LessonChatScreen(
                 ) {
                     Text("Episode ${episode.num} complete · ${episode.stampLabel}", color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Text(
-                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} ready in your ${if (state.primaryTrack == StudyTrack.MANDO) "Putonghua" else "Cantonese"} review deck.",
+                        "${state.dueCardKeys.size.coerceAtLeast(0)} card${if (state.dueCardKeys.size == 1) "" else "s"} ready in your ${if (state.primaryTrack == StudyTrack.MANDO) "Mandarin" else "Cantonese"} review deck.",
                         color = colors.muted,
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center

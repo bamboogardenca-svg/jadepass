@@ -3,16 +3,16 @@
 ## 1. Store Listing Copy
 
 - **App Name (≤ 30 chars):** `JadePass: Canto & Mandarin` *(26 chars)*
-- **Short Description (≤ 80 chars):** `Offline Cantonese & Putonghua bridge: 151K dictionary, FSRS-6 & stories.` *(75 chars)*
+- **Short Description (≤ 80 chars):** `Offline Cantonese & Mandarin bridge: 151K dictionary, FSRS-6 & stories.` *(75 chars)*
 - **Category:** Education
 - **Tags / Keywords:** Cantonese, Mandarin, Putonghua, Jyutping, Pinyin, Hong Kong, Chinese dictionary, flashcards, offline
 - **Full Description:**
 
 ```text
-JadePass (玉通) helps you learn real spoken Cantonese (Guangzhou & Hong Kong) and Putonghua (Mandarin) — individually or side by side — completely offline with no account required.
+JadePass (玉通) helps you learn real spoken Cantonese (Guangzhou & Hong Kong) and Mandarin (Mainland & Taiwan themes) — individually or side by side — completely offline with no account required.
 
 KEY FEATURES
-• Spoken Cantonese & Putonghua: Start with Line 1 (Hong Kong theme: Cha Chaan Teng, texting a friend, wrong drink order, Temple Street night walk, splitting the bill) and peek between Cantonese, Putonghua, and Bridge comparisons in one tap.
+• Spoken Cantonese & Mandarin: Start with Line 1 (Hong Kong theme: Cha Chaan Teng, texting a friend, wrong drink order, Temple Street night walk, splitting the bill) and peek between Cantonese, Mandarin, and Bridge comparisons in one tap.
 • 151,023-Entry Offline Dictionary (FTS5): Instant search by Traditional/Simplified Hanzi, toneless Jyutping or Pinyin, and English — zero network needed.
 • Pocket Cinema Graded Stories (L1–L3): Short Hong Kong stories with tappable words, ruby annotations, and speed-adjustable playback.
 • X-Ray Character Lab: Explore phono-semantic families (形聲字) with clear Real Etymology vs. Memory Hook labels plus an interactive trace pad.
@@ -28,7 +28,7 @@ Offline dictionary adapted from CC-CEDICT (CC BY-SA 4.0), CC-Canto & CC-CEDICT C
 ## 2. Release Notes (`1.0.0-rc1`, Internal Testing)
 ```text
 Initial release candidate (1.0.0-rc1):
-• Complete Line 1 (Episodes 01–05, Hong Kong theme) in Cantonese, Putonghua, and Bridge modes
+• Complete Line 1 (Episodes 01–05, Hong Kong theme) in Cantonese, Mandarin, and Bridge modes
 • Bundled 151,023-entry offline FTS5 dictionary (CC-CEDICT + CC-Canto)
 • Pocket Cinema stories (L1–L3), X-Ray Character Lab, L0 Sound Lab, and Tone Duel
 • FSRS-6 spaced-repetition review with Undo, Acoustic Tone Colors & Paper Tea light mode

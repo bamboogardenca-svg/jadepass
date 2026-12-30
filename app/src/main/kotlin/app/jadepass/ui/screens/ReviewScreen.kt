@@ -97,7 +97,7 @@ fun ReviewScreen(
             Spacer(Modifier.height(6.dp))
             Text(
                 if (caughtUpOnly) {
-                    "No FSRS-6 cards are due right now in your ${if (useMando) "Putonghua" else "Cantonese"} deck."
+                    "No FSRS-6 cards are due right now in your ${if (useMando) "Mandarin" else "Cantonese"} deck."
                 } else {
                     "Smart spaced repetition scheduled your next review automatically."
                 },
@@ -186,7 +186,7 @@ fun ReviewScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Text(
                         when (state.primaryTrack) {
-                            StudyTrack.MANDO -> "Putonghua Deck"
+                            StudyTrack.MANDO -> "Mandarin Deck"
                             StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
                             StudyTrack.CANTO -> "Cantonese Deck"
                         },
@@ -324,7 +324,7 @@ fun ReviewScreen(
                         Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
                         Text(
-                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Putonghua +",
+                            if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Mandarin +",
                             color = colors.jade,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,

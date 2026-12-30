@@ -13,14 +13,14 @@ object SeedContent {
         "yue_gam1maan5" to WordEntry(
             entryUid = "yue_gam1maan5", hk = "今晚", tw = "今晚", sc = "今晚",
             jyutping = "gam1 maan5", pinyin = "jīnwǎn", english = "tonight", pos = "Time noun",
-            note = "Watch the bilabial -m coda in gam1 (lips close fully — not *gan1!). Shared cognate in Putonghua."
+            note = "Watch the bilabial -m coda in gam1 (lips close fully — not *gan1!). Shared cognate in Mandarin."
         ),
         "yue_dak1haan4" to WordEntry(
             entryUid = "yue_dak1haan4", hk = "得閒", tw = "得閒", sc = "得闲",
             mandarinEquivHk = "有空", mandarinEquivSc = "有空",
             jyutping = "dak1 haan4", pinyin = "yǒukòng", english = "free / have leisure time", pos = "Stative verb",
             note = "A-not-A question: 得唔得閒 (dak1 m4 dak1 haan4, lit. \"get-not-get leisure\"). 得 is a short high checked tone (-k).",
-            bridgeShift = "Canto 得閒 ↔ Putonghua 有空"
+            bridgeShift = "Canto 得閒 ↔ Mandarin 有空"
         ),
         "yue_aa3" to WordEntry(
             entryUid = "yue_aa3", hk = "呀", tw = "呀", sc = "呀",
@@ -44,7 +44,7 @@ object SeedContent {
             mandarinEquivHk = "去冰", mandarinEquivSc = "去冰",
             jyutping = "zau2 bing1", pinyin = "qùbīng", english = "no ice", pos = "Café phrase",
             note = "In HK eateries, 走 means \"leave out / hold\" (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
-            bridgeShift = "Canto 走冰 ↔ Putonghua 去冰 / 少冰"
+            bridgeShift = "Canto 走冰 ↔ Mandarin 去冰 / 少冰"
         ),
         "yue_siu1maai2" to WordEntry(
             entryUid = "yue_siu1maai2", hk = "燒賣", tw = "燒賣", sc = "烧卖",
@@ -57,34 +57,34 @@ object SeedContent {
             mandarinEquivHk = "盤子", mandarinEquivSc = "盘子",
             jyutping = "dip6*2", pinyin = "dié", english = "plate / dish", pos = "Noun / CL",
             note = "Classic changed tone (變調): citation dip6 → colloquial dip2 (一碟燒賣 jat1 dip2 siu1 maai2).",
-            bridgeShift = "Canto 一碟 ↔ Putonghua 一盘"
+            bridgeShift = "Canto 一碟 ↔ Mandarin 一盘"
         ),
         "yue_peng4" to WordEntry(
             entryUid = "yue_peng4", hk = "平", tw = "平", sc = "平",
             mandarinEquivHk = "便宜", mandarinEquivSc = "便宜",
             jyutping = "peng4", pinyin = "piányi", english = "cheap / affordable", pos = "Adjective",
             note = "Reading split! 白讀 peng4 = \"cheap\"; 文讀 ping4 = \"flat / peaceful\" (平安 ping4 on1).",
-            bridgeShift = "Canto 平 (peng4) ↔ Putonghua 便宜 (piányi)"
+            bridgeShift = "Canto 平 (peng4) ↔ Mandarin 便宜 (piányi)"
         ),
         "yue_sai3" to WordEntry(
             entryUid = "yue_sai3", hk = "細", tw = "細", sc = "细",
             mandarinEquivHk = "小", mandarinEquivSc = "小",
             jyutping = "sai3", pinyin = "xiǎo", english = "small", pos = "Adjective",
-            note = "False friend! 細 means \"small\" in Cantonese (細份 small portion), vs. \"thin/fine\" in Putonghua.",
-            bridgeShift = "Canto 細 ↔ Putonghua 小"
+            note = "False friend! 細 means \"small\" in Cantonese (細份 small portion), vs. \"thin/fine\" in Mandarin.",
+            bridgeShift = "Canto 細 ↔ Mandarin 小"
         ),
         "yue_maai4daan1" to WordEntry(
             entryUid = "yue_maai4daan1", hk = "埋單", tw = "結帳", sc = "买单",
             mandarinEquivHk = "結帳 / 買單", mandarinEquivSc = "买单 / 结账",
             jyutping = "maai4 daan1", pinyin = "mǎidān", english = "check please / pay the bill", pos = "Verb phrase",
-            note = "Written 埋單 in HK (埋 maai4 means \"bury\" in standard Chinese, colloquially \"close/settle\" in Cantonese); Putonghua writes 买单 or 结账 (TW: 結帳)."
+            note = "Written 埋單 in HK (埋 maai4 means \"bury\" in standard Chinese, colloquially \"close/settle\" in Cantonese); Mandarin writes 买单 or 结账 (TW: 結帳)."
         ),
         "yue_do1ze6" to WordEntry(
             entryUid = "yue_do1ze6", hk = "多謝", tw = "多謝", sc = "多谢",
             mandarinEquivHk = "謝謝", mandarinEquivSc = "谢谢",
             jyutping = "do1 ze6", pinyin = "xièxie", english = "thank you (gifts, money, big favors)", pos = "Social phrase",
             note = "Use 多謝 for gifts/treats/big favors; use 唔該 (m4 goi1) for everyday service & waiters.",
-            bridgeShift = "Canto splits 唔該 vs 多謝 ↔ Putonghua 谢谢"
+            bridgeShift = "Canto splits 唔該 vs 多謝 ↔ Mandarin 谢谢"
         ),
         "yue_wu4" to WordEntry(
             entryUid = "yue_wu4", hk = "湖", tw = "湖", sc = "湖",
@@ -636,7 +636,7 @@ object SeedContent {
             english = "Excuse me / Thanks for a service (HK); Trouble you / Excuse me (CN)",
             nuanceCanto = "Use 唔該 (m4 goi1) for waiters & favors. Use 多謝 (do1 ze6) for gifts, money, or big favors.",
             nuanceMando = "Use 麻烦你 / 不好意思 for requests and 谢谢 for thanks (劳驾 is northern/regional).",
-            bridgeToMando = "Putonghua: 麻烦你 (máfan nǐ) / 谢谢 (xièxie).",
+            bridgeToMando = "Mandarin: 麻烦你 (máfan nǐ) / 谢谢 (xièxie).",
             bridgeToCanto = "Cantonese: 唔該 (m4 goi1) vs. 多謝 (do1 ze6)."
         ),
         ReviewCardItem(
@@ -651,9 +651,9 @@ object SeedContent {
                 RubySyllable("點", "點", "点", "diǎn", "diǎn", AcousticTone.LOW)
             )))),
             english = "A bit cheaper",
-            nuanceCanto = "平 = \"cheap\" when read peng4 (白讀), vs. \"flat/peaceful\" when read ping4 (文讀, 平安). 啲 (di1) is Cantonese-only for \"a bit / some\" (Putonghua equiv. 点 diǎn).",
+            nuanceCanto = "平 = \"cheap\" when read peng4 (白讀), vs. \"flat/peaceful\" when read ping4 (文讀, 平安). 啲 (di1) is Cantonese-only for \"a bit / some\" (Mandarin equiv. 点 diǎn).",
             nuanceMando = "Taiwan Mandarin says piányí (full 2nd tone) and prefers 一點 over bare 点.",
-            bridgeToMando = "Putonghua: 便宜点 (piányi diǎn).",
+            bridgeToMando = "Mandarin: 便宜点 (piányi diǎn).",
             bridgeToCanto = "Cantonese: 平啲 (peng4 di1)."
         ),
         ReviewCardItem(
@@ -674,7 +674,7 @@ object SeedContent {
             english = "Give you a book",
             nuanceCanto = "Double-object flip: object FIRST (畀 + 書 + 你). 畀 (bì in Mandarin dictionaries; equiv. 给 gěi). Most HK speakers under ~50 say 你 as lei5 (n→l).",
             nuanceMando = "Surface sandhi: 给 gěi → géi (before 你), 一 yī → yì (before 本).",
-            bridgeToMando = "Putonghua: 给你一本书 (person first).",
+            bridgeToMando = "Mandarin: 给你一本书 (person first).",
             bridgeToCanto = "Cantonese: 畀本書你 (object first)."
         ),
         ReviewCardItem(
@@ -690,7 +690,7 @@ object SeedContent {
             english = "No ice (hold the ice)",
             nuanceCanto = "走 means \"hold / leave out\" in HK orders (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
             nuanceMando = "Use 去冰 (no ice) or 少冰 (less ice) across Mainland & Taiwan.",
-            bridgeToMando = "Putonghua: 去冰 (qùbīng).",
+            bridgeToMando = "Mandarin: 去冰 (qùbīng).",
             bridgeToCanto = "Cantonese: 走冰 (zau2 bing1)."
         ),
         ReviewCardItem(
@@ -705,8 +705,8 @@ object SeedContent {
             )))),
             english = "Siu mai (dumplings)",
             nuanceCanto = "Changed tone (變調): citation maai6 rises to maai2 in everyday speech!",
-            nuanceMando = "Same characters, falling 4th tone mài in Putonghua.",
-            bridgeToMando = "Putonghua: 烧卖 (shāomài).",
+            nuanceMando = "Same characters, falling 4th tone mài in Mandarin.",
+            bridgeToMando = "Mandarin: 烧卖 (shāomài).",
             bridgeToCanto = "Cantonese: 燒賣 (siu1 maai6*2)."
         ),
         ReviewCardItem(
@@ -721,8 +721,8 @@ object SeedContent {
             )))),
             english = "Small portion",
             nuanceCanto = "細 (sai3) means \"small\" in HK (細佬 little brother, 細份 small portion).",
-            nuanceMando = "Putonghua uses 小 (xiǎo); 细 (xì) means \"thin / fine\".",
-            bridgeToMando = "Putonghua: 小份 (xiǎofèn).",
+            nuanceMando = "Mandarin uses 小 (xiǎo); 细 (xì) means \"thin / fine\".",
+            bridgeToMando = "Mandarin: 小份 (xiǎofèn).",
             bridgeToCanto = "Cantonese: 細份 (sai3 fan6)."
         ),
         ReviewCardItem(
@@ -737,8 +737,8 @@ object SeedContent {
             )))),
             english = "Thank you (for a gift, treat, or big favor)",
             nuanceCanto = "Use 多謝 for gifts, treats, and big favors — use 唔該 for service!",
-            nuanceMando = "Putonghua uses 谢谢 across both gifts and everyday favors.",
-            bridgeToMando = "Putonghua: 谢谢 (xièxie).",
+            nuanceMando = "Mandarin uses 谢谢 across both gifts and everyday favors.",
+            bridgeToMando = "Mandarin: 谢谢 (xièxie).",
             bridgeToCanto = "Cantonese splits 多謝 (gifts) vs 唔該 (service)."
         )
     )

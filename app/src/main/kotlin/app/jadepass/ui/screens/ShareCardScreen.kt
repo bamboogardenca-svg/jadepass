@@ -189,7 +189,7 @@ fun ShareCardScreen(
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("Putonghua", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text("Mandarin", color = amber, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                     AudioWaveIcon(isPlaying = state.playingId == "sc_cn_$page", color = amber)
                                     Text("Hear", color = amber, fontSize = 12.sp)

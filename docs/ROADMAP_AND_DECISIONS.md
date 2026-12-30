@@ -25,7 +25,7 @@
 | Decision Area | Locked Choice | Rationale / Notes |
 | :--- | :--- | :--- |
 | **Brand Name** | **JadePass (`玉通`)** | Clean, memorable transit-card metaphor matching the UI. |
-| **Mandarin Label & Default** | **Putonghua (`普通话`)** | Matches HK/Cantonese bridge framing cleanly; HK Cantonese is paired side by side. |
+| **Language Labels** | **`Cantonese` (`廣東話`)** & **`Mandarin` (`普通话`)** | Updated for broader clarity: regional differences (HK vs Guangzhou, Mainland vs Taiwan) are framed inside theme scenarios instead of locking language labels to one region. |
 | **Database Isolation** | Strictly separate `user_data.db` vs read-only `dictionary.db` (zero SQLite `ATTACH`) | Protects Android's 25 MB Auto Backup quota & keeps CC BY-SA 4.0 data cleanly isolated from user progress. |
 | **Dictionary Licensing** | `CC-CEDICT` (CC BY-SA 4.0) + `CC-Canto` & `CC-CEDICT Canto Readings` (CC BY-SA 3.0) + editorial overrides (CC BY 4.0). **`words.hk` & `espeak-ng` strictly excluded.** | Automated gate in `tools/preflight_check.sh` enforces `0` `words.hk` leaks. See `tools/build_dicts/ATTRIBUTION_AND_SOURCES.md`. |
 | **Dictionary Packaging (v1.0)** | **Keep `dictionary.db` bundled inside base APK/AAB** (`~39.59 MiB` compressed; total AAB `47.37 MiB`) | Guarantees 100% offline day-1 & simple sideloading for v1.0. Revisit on-demand Play Asset Delivery later only if large audio/regional packs are added. |

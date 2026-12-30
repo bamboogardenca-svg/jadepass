@@ -49,7 +49,7 @@ fun OnboardingTrackScreen(
     val colors = LocalJadePassColors.current
     val tracks = listOf(
         Triple(StudyTrack.CANTO, "Cantonese", "廣東話 · Spoken Guangzhou & Hong Kong"),
-        Triple(StudyTrack.MANDO, "Putonghua", "普通话 · HSK 3.0 aligned"),
+        Triple(StudyTrack.MANDO, "Mandarin", "普通话 · Mainland & Taiwan themes"),
         Triple(StudyTrack.BRIDGE, "Both (Bridge)", "Shared roots side by side")
     )
 
@@ -248,7 +248,7 @@ fun OnboardingOrderScreen(
                 }
                 RubySentenceFlow(groups = orderGroups, display = state.display)
                 Text(
-                    if (isMando) "Putonghua uses 一杯 (“one cup”). Sandhi: yī → yì before 杯."
+                    if (isMando) "Mandarin uses 一杯 (“one cup”). Sandhi: yī → yì before 杯."
                     else "HK omits 一杯. Speech tip: 檸 is standard ning4, widely pronounced ling4 (n→l).",
                     color = colors.muted,
                     fontSize = 12.sp,
@@ -295,7 +295,7 @@ fun OnboardingOrderScreen(
                         ) {
                             Text("Bridge Morph", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             Text(
-                                if (state.onboardBridged) "Hide −" else if (isMando) "See Cantonese →" else "See Putonghua →",
+                                if (state.onboardBridged) "Hide −" else if (isMando) "See Cantonese →" else "See Mandarin →",
                                 color = colors.muted,
                                 fontSize = 12.sp
                             )
@@ -303,8 +303,8 @@ fun OnboardingOrderScreen(
                         if (state.onboardBridged) {
                             HorizontalDivider(color = colors.border)
                             Text("Cantonese: 凍檸茶，唔該  dung3 ling4 caa4, m4 goi1", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("Putonghua: 一杯冰柠檬茶，谢谢  yì bēi bīng níngméngchá, xièxie", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("False friend: 凍 means “cold / iced” in general in HK, vs. “frozen” in Putonghua!", color = colors.muted, fontSize = 12.sp)
+                            Text("Mandarin: 一杯冰柠檬茶，谢谢  yì bēi bīng níngméngchá, xièxie", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("False friend: 凍 means “cold / iced” in general in HK, vs. “frozen” in Mandarin!", color = colors.muted, fontSize = 12.sp)
                         } else {
                             Text("Compare both languages in 1 tap.", color = colors.muted, fontSize = 12.sp)
                         }

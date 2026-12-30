@@ -57,7 +57,7 @@ fun RailHomeScreen(
 ) {
     val colors = LocalJadePassColors.current
     val trackLabel = when (state.primaryTrack) {
-        StudyTrack.MANDO -> "Putonghua ▾"
+        StudyTrack.MANDO -> "Mandarin ▾"
         StudyTrack.BRIDGE -> "Bridge ▾"
         StudyTrack.CANTO -> "Cantonese ▾"
     }

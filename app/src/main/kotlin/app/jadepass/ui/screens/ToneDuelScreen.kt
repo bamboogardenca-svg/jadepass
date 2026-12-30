@@ -160,7 +160,7 @@ fun ToneDuelScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text("Tone Duel", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (isMando) "Putonghua · 4 Tones" else "Cantonese · 6 Tones + Checked",
+                    if (isMando) "Mandarin · 4 Tones" else "Cantonese · 6 Tones + Checked",
                     color = colors.muted,
                     fontSize = 12.sp,
                     maxLines = 1,
@@ -496,12 +496,12 @@ fun ToneDuelScreen(
                     onClick = { onShowNotice("Offline dictionary is active with zero network access.") }
                 )
                 PackRow(
-                    title = "Native HK & Putonghua Voice Pack",
+                    title = "Native Cantonese & Mandarin Voice Pack",
                     subtitle = "32 human-recorded clips · 0.75× slow playback",
                     sizeLabel = "242 KB",
                     actionLabel = "Active",
                     isInstalled = true,
-                    onClick = { onShowNotice("All 32 native HK & Putonghua audio clips are bundled offline.") }
+                    onClick = { onShowNotice("All 32 native Cantonese & Mandarin audio clips are bundled offline.") }
                 )
                 PackRow(
                     title = "Live Mic Pitch Coach",
