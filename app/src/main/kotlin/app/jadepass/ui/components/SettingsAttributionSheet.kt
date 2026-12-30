@@ -233,6 +233,7 @@ fun PassSettingsSheet(
                     lineHeight = 16.sp
                 )
                 Text("• Source & build script (CC BY-SA 4.0): github.com/bamboogardenca-svg/jadepass", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                Text("• Audio Pack (32 clips): AI-generated offline speech synthesized with openbmb/VoxCPM2 (Apache 2.0) using synthetic Voice Design anchors (no third-party voice cloning).", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 Text("• Licenses: creativecommons.org/licenses/by-sa/4.0/ · by-sa/3.0/ · by/4.0/", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 Text("• Privacy: 100% offline. No accounts, no tracking, zero bundled words.hk data (Non-Commercial excluded). Policy: bamboogardenca-svg.github.io/jadepass/privacy-policy.html", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
             }
