@@ -160,7 +160,11 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
 
 *(Logged 2026-12-30 after launching `1.0.0-rc2` (`versionCode = 2`, API 36, 130 offline VoxCPM2 clips) to Google Play Internal Testing.)*
 
-### A. Read Tab & Filter UX
+### A. Read Tab, X-Ray Lab & Filter UX
+- [ ] **Wire all 16 X-Ray characters in `XRayLabScreen.kt:71`:** Switch `StoryContent.xrayLabItems` (6 items) → `ContentRegistry.allXRayItems` (16 items — unlocks `Line2Content` `x_ma`/`x_baau`/`x_fong`/`x_ho`/`x_gung`/`x_gaau` + `Line5Content` `x_zung`/`x_zyu`/`x_baa`/`x_nin`).
+- [ ] **X-Ray Lab 2-Tier Hybrid Architecture (Future Expansion):**
+  - **Tier 1 — Curated Hero Families (~30–40 total):** Hand-crafted curiosity cards with honest **Real Etymology** vs. **Memory Hook** badges tied to city lines. Next 10 planned: `票`, `白`, `口`, `皮`, `台`, `分`, `丁`, `同`, `司`, and false-friend spotlight `走`.
+  - **Tier 2 — Scalable `char_xray.db` (~1–2 MB, 3,500–9,000 chars):** Companion read-only SQLite built offline from open-license data (verify commercial license of Unicode Unihan + IDS decomposition + stroke-order graphics before bundling — never attach to `user_data.db`). Tap any single character in dictionary/lessons/stories to open an **X-Ray** tab in `WordGlossSheet` showing component split, live "shared sound core" cross-query into `dictionary.db` (Jyutping + Pinyin), stroke count + animated trace pad, with Tier 1 curiosity card pinned on top when available.
 - [ ] **Rename `L1 / L2 / L3` → `Easy / Mid / Challenging`** (`StoryLevel` labels) so difficulty is unmistakable and never confused with Metro Line 1/2/3 (`HK`, `GZ`, `BJ`).
 - [ ] **Separate Difficulty vs. City filters visually** in `PocketCinemaScreen.kt` (subtle vertical divider or two compact labeled rows instead of one unseparated chip strip).
 - [ ] **Resolve `story_receipt_fortune` city placement:** Decide whether to move *The Two-Dollar Receipt Fortune* (`cityTag = "TW"`, `lineId = "line_gz"`) under `TW` or tag it clearly as a `GZ → TW` teaser.
