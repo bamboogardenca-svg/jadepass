@@ -14,7 +14,7 @@
 | **Target Age Group** | **13+** (single locked choice — NOT child-directed; store copy & screenshots audited) | Locked |
 | **Google Play AI Declaration** | Not triggered by static pre-rendered offline assets (no dynamic runtime generation). Re-verify current questionnaire wording at submission and log below! | Verify at submission |
 | **In-App AI Attribution** | `SettingsAttributionSheet.kt`: *"Pronunciation audio synthesized with VoxCPM2, Apache-2.0"* + dynamic `clipCount` | Implemented ✅ |
-| **Base Module Size Budget** | **`49.40 MiB`** (`dictionary.db` `39.62 MiB` compressed / `82.95 MiB` raw, `libsqliteJni.so` `3.20 MiB` across 4 ABIs / `~0.80 MiB` per device, **`130` `.ogg` clips = `1.763 MiB`**, code/Media3 `~4.8 MiB`) vs **500 MB** Play base download limit (~10% used) | Verified ✅ |
+| **Base Module Size Budget** | **`50.75 MiB`** (`dictionary.db` `39.62 MiB` compressed / `82.95 MiB` raw, `libsqliteJni.so` `3.20 MiB` across 4 ABIs / `~0.80 MiB` per device, **`280` unique `.ogg` files / `306` clip IDs = `~3.06 MiB`**, code/Media3 `~4.8 MiB`) vs Play base download limit (verify against current Play Console policy — safe under both 200 MB and 500 MB) | Verified ✅ |
 
 ### AI-Content Questionnaire Review Log
 | Date | Reviewer | Play Console Questionnaire Version | Static Pre-Rendered Field Present? | Outcome / Action |
@@ -56,3 +56,5 @@
 | `line_03_bj` (20 clips) | `openbmb/VoxCPM2 @ 7936080b…` (Mode 2) | `B1_auntie_zhang`, `A1`, `A2` | Acoustic audit OK (pending native ear) | 2026-12-30 | **MERGED** (all 20 clips clean, 0 duration/gap outliers) |
 | `line_04_tw` (23 clips) | `openbmb/VoxCPM2 @ 7936080b…` (Mode 2) | `T1_xiao_lin`, `A1`, `A2`, `M1` | Acoustic audit OK (pending native ear) | 2026-12-30 | **MERGED** (incl. 3 `土豆` Tri-Bridge clips; `ep18_t2_tw` re-taken to `3.51s`) |
 | `line_05_slang` (20 clips) | `openbmb/VoxCPM2 @ 7936080b…` (Mode 2) | `A1`, `A2`, `M1`, `M2` | Acoustic audit OK (pending native ear) | 2026-12-30 | **MERGED** (`ep21_t2_cmn`/`ep24_t1_cmn` re-taken; `ep25_t1_cmn` trimmed to `3.04s`, `ep24_t1_yue` trimmed to `2.76s`) |
+| `rc4` (`line_01_story_fix` + `batch_reviews/stories/cards_2to5`, 169 clips) | `openbmb/VoxCPM2 @ 7936080b…` (Mode 2) | `A1`, `A2`, `G1`, `B1`, `T1`, `M1`, `M2` | Acoustic audit OK (pending native ear) | 2026-12-31 | **MERGED** (re-ran 8 silent/truncated clips + trimmed lead gaps + deduped 20 shared files) |
+| `rc5` (`polish_rc5`, 57 clips + 105 local `ffmpeg` polishes) | `openbmb/VoxCPM2 @ 7936080b…` (Mode 2) | `A1`, `A2`, `G1`, `B1`, `T1`, `M1`, `M2` | Acoustic audit OK (pending native ear) | 2026-12-31 | **MERGED** (fixed truncated `story_lf_2_cmn`, recast `ep_18`→`T1_xiao_lin`, 5 Line-4 Tri-Bridge cards, muffled CN re-takes, Line-1 7 review cards; removed dead `ep03_t2_cmn` → **`306` clip IDs / `280` `.ogg` files**) |

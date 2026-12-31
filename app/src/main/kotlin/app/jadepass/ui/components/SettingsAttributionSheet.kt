@@ -57,7 +57,7 @@ fun PassSettingsSheet(
     stamps: List<PassportStamp>,
     savedCount: Int,
     dictMeta: DictionaryMeta = DictionaryMeta(),
-    clipCount: Int = 130,
+    clipCount: Int = 306,
     completedEpisodeIds: Set<String> = emptySet(),
     onOpenCompanion: () -> Unit = {},
     onExportBackup: () -> Unit,

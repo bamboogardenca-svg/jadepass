@@ -351,9 +351,10 @@ fun CompanionPassScreen(
             // 5-Axis Progress Radar (derived honestly from completed milestones — zero fake baseline)
             val totalStories = ContentRegistry.activeStories.size.coerceAtLeast(1)
             val totalEpisodes = ContentRegistry.activeEpisodeIds.size.coerceAtLeast(1)
+            val duelTargets = if (state.primaryTrack == StudyTrack.MANDO) 4f else 7f
             val radarValues = listOf(
                 if (state.soundLabCompleted) 1.0f else 0f,
-                (state.toneDuelPasses / 6f).coerceIn(0f, 1f),
+                (state.toneDuelPasses / duelTargets).coerceIn(0f, 1f),
                 (storiesDone.toFloat() / totalStories.toFloat()).coerceIn(0f, 1f),
                 (state.savedWordUids.size / 15f).coerceIn(0f, 1f),
                 (episodesDone.toFloat() / totalEpisodes.toFloat()).coerceIn(0f, 1f)

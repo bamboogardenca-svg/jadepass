@@ -772,9 +772,10 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                 val result = scheduler.schedule(prevModel, rating, now)
                 dao.upsertCard(result.nextState.toEntity(key, card.entryUid, tid))
                 if (wasNew) {
+                    val fresh = _uiState.value
                     val today = todayIso()
-                    val used = (if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0) + 1
-                    val extra = if (state.newCardQuotaDate == today) state.extraNewCardsGranted else 0
+                    val used = (if (fresh.newCardQuotaDate == today) fresh.newCardsStudiedToday else 0) + 1
+                    val extra = if (fresh.newCardQuotaDate == today) fresh.extraNewCardsGranted else 0
                     prefsStore.setNewCardQuota(today, used, extra)
                     _uiState.update { it.copy(newCardQuotaDate = today, newCardsStudiedToday = used, extraNewCardsGranted = extra) }
                 }
@@ -812,52 +813,58 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun undoLastGrade() {
+        if (isGrading) return
         val snap = _uiState.value.lastUndo ?: return
         if (trackId(_uiState.value.primaryTrack) != snap.trackId) {
             showToast("Switch back to original track to undo")
             return
         }
 
+        isGrading = true
         viewModelScope.launch {
-            if (snap.prevEntity != null) {
-                dao.upsertCard(snap.prevEntity)
-                cachedCardEntities = cachedCardEntities + (snap.entityKey to snap.prevEntity)
-            } else {
-                dao.deleteCard(snap.entityKey)
-                cachedCardEntities = cachedCardEntities - snap.entityKey
-            }
-            dao.deleteReviewLogById(snap.logId)
-
-            val state = _uiState.value
-            val (nextDate, nextUsed, nextExtra) = rollbackNewCardQuota(
-                today = todayIso(),
-                quotaDate = state.newCardQuotaDate,
-                studiedToday = state.newCardsStudiedToday,
-                extraGranted = state.extraNewCardsGranted,
-                wasNew = snap.prevEntity == null
-            )
-            if (snap.prevEntity == null && nextUsed != state.newCardsStudiedToday) {
-                prefsStore.setNewCardQuota(nextDate, nextUsed, nextExtra)
-            }
-
-            _uiState.update {
-                val counts = it.reviewCounts.toMutableMap().apply {
-                    put(snap.rating, ((get(snap.rating) ?: 1) - 1).coerceAtLeast(0))
+            try {
+                if (snap.prevEntity != null) {
+                    dao.upsertCard(snap.prevEntity)
+                    cachedCardEntities = cachedCardEntities + (snap.entityKey to snap.prevEntity)
+                } else {
+                    dao.deleteCard(snap.entityKey)
+                    cachedCardEntities = cachedCardEntities - snap.entityKey
                 }
-                it.copy(
-                    newCardQuotaDate = nextDate,
-                    newCardsStudiedToday = nextUsed,
-                    extraNewCardsGranted = nextExtra,
-                    reviewIndex = snap.cardIndex.coerceIn(0, (it.sessionCardKeys.size - 1).coerceAtLeast(0)),
-                    reviewDone = false,
-                    reviewFlipped = true,
-                    reviewCounts = counts,
-                    lastUndo = null,
-                    toastMessage = null
+                dao.deleteReviewLogById(snap.logId)
+
+                val state = _uiState.value
+                val (nextDate, nextUsed, nextExtra) = rollbackNewCardQuota(
+                    today = todayIso(),
+                    quotaDate = state.newCardQuotaDate,
+                    studiedToday = state.newCardsStudiedToday,
+                    extraGranted = state.extraNewCardsGranted,
+                    wasNew = snap.prevEntity == null
                 )
+                if (snap.prevEntity == null && nextUsed != state.newCardsStudiedToday) {
+                    prefsStore.setNewCardQuota(nextDate, nextUsed, nextExtra)
+                }
+
+                _uiState.update {
+                    val counts = it.reviewCounts.toMutableMap().apply {
+                        put(snap.rating, ((get(snap.rating) ?: 1) - 1).coerceAtLeast(0))
+                    }
+                    it.copy(
+                        newCardQuotaDate = nextDate,
+                        newCardsStudiedToday = nextUsed,
+                        extraNewCardsGranted = nextExtra,
+                        reviewIndex = snap.cardIndex.coerceIn(0, (it.sessionCardKeys.size - 1).coerceAtLeast(0)),
+                        reviewDone = false,
+                        reviewFlipped = true,
+                        reviewCounts = counts,
+                        lastUndo = null,
+                        toastMessage = null
+                    )
+                }
+                recomputeDueQueue(resetSession = false)
+                refreshCurrentReviewPreview()
+            } finally {
+                isGrading = false
             }
-            recomputeDueQueue(resetSession = false)
-            refreshCurrentReviewPreview()
         }
     }
 

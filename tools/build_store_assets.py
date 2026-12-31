@@ -220,6 +220,7 @@ def build_framed_screenshot(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--captures", required=True, help="Directory containing emulator QA PNG screenshots")
+    parser.add_argument("--allow-partial", action="store_true", help="Skip missing captures instead of failing")
     args = parser.parse_args()
     cap = Path(args.captures)
 
@@ -240,13 +241,17 @@ def main() -> int:
         ("rc3_08_tribridge.png", "08_bridge_cards.png", "Tri-Bridge Share Cards", "HK · Mainland · Taiwan", "Export crisp PNG cards · 100% offline", False, 110, 56),
     ]
 
+    missing = 0
     for src_name, dst_name, badge, headline, sub, light, ct, cb in specs:
         src_file = cap / src_name
         if not src_file.exists():
-            print(f"WARN: Missing {src_file}, skipping")
+            print(f"ERROR: Missing {src_file}")
+            missing += 1
             continue
         build_framed_screenshot(src_file, SHOTS_DIR / dst_name, badge, headline, sub, light, ct, cb)
 
+    if missing and not args.allow_partial:
+        return 1
     return 0
 
 

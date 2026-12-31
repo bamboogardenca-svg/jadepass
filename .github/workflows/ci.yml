@@ -33,7 +33,7 @@ jobs:
         run: |
           python3 tools/build_audio/check_audio_pack.py --strict
           python3 tools/content_factory/lint_content_factory.py
-          python3 tools/content_factory/verify_kotlin_sync.py
+          python3 tools/content_factory/verify_kotlin_sync.py --strict-assets
 
       - name: Build dictionary.db & enforce zero words.hk gate
         run: |

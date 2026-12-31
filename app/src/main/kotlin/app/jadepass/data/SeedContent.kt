@@ -663,7 +663,7 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "m4 goi1", "唔該", listOf(WordGroup(syllables = listOf(
                 RubySyllable("唔", citationReading = "m4", tone = AcousticTone.LOW),
                 RubySyllable("該", hanziSc = "该", citationReading = "goi1", tone = AcousticTone.HIGH)
-            )))),
+            ))), clipId = "rev_mgoi_yue"),
             mando = ReviewCardSide("zh-CN", "máfan nǐ", "麻烦你", listOf(WordGroup(syllables = listOf(
                 RubySyllable("麻", citationReading = "má", tone = AcousticTone.RISE),
                 RubySyllable("煩", "煩", "烦", "fán", "fan", AcousticTone.NEUTRAL),
@@ -681,12 +681,12 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "peng4 di1", "平啲", listOf(WordGroup(syllables = listOf(
                 RubySyllable("平", citationReading = "peng4", tone = AcousticTone.LOW),
                 RubySyllable("啲", citationReading = "di1", tone = AcousticTone.HIGH)
-            )))),
+            ))), clipId = "rev_pengdi_yue"),
             mando = ReviewCardSide("zh-CN", "piányi diǎn", "便宜点", listOf(WordGroup(syllables = listOf(
                 RubySyllable("便", citationReading = "pián", tone = AcousticTone.RISE),
                 RubySyllable("宜", citationReading = "yí", surfaceReading = "yi", tone = AcousticTone.NEUTRAL),
                 RubySyllable("點", "點", "点", "diǎn", "diǎn", AcousticTone.LOW)
-            )))),
+            ))), clipId = "rev_pengdi_cmn"),
             english = "A bit cheaper",
             nuanceCanto = "平 = \"cheap\" when read peng4 (白讀), vs. \"flat/peaceful\" when read ping4 (文讀, 平安). 啲 (di1) is Cantonese-only for \"a bit / some\" (Mandarin equiv. 点 diǎn).",
             nuanceMando = "Taiwan Mandarin says piányí (full 2nd tone) and prefers 一點 over bare 点.",
@@ -701,14 +701,14 @@ object SeedContent {
                 RubySyllable("本", citationReading = "bun2", tone = AcousticTone.RISE, isMasteredDemo = true),
                 RubySyllable("書", "書", "书", "syu1", "syu1", AcousticTone.HIGH, isMasteredDemo = true),
                 RubySyllable("你", citationReading = "nei5", tone = AcousticTone.RISE, isMasteredDemo = true)
-            )))),
+            ))), clipId = "rev_beibunsyu_yue"),
             mando = ReviewCardSide("zh-CN", "géi nǐ yì běn shū", "给你一本书", listOf(WordGroup(syllables = listOf(
                 RubySyllable("給", "給", "给", "gěi", "géi", AcousticTone.RISE),
                 RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW, isMasteredDemo = true),
                 RubySyllable("一", citationReading = "yī", surfaceReading = "yì", tone = AcousticTone.FALL, isMasteredDemo = true),
                 RubySyllable("本", citationReading = "běn", tone = AcousticTone.LOW, isMasteredDemo = true),
                 RubySyllable("書", "書", "书", "shū", "shū", AcousticTone.HIGH, isMasteredDemo = true)
-            )))),
+            ))), clipId = "rev_beibunsyu_cmn"),
             english = "Give you a book",
             nuanceCanto = "Double-object flip: object FIRST (畀 + 書 + 你). 畀 (bì in Mandarin dictionaries; equiv. 给 gěi). Most HK speakers under ~50 say 你 as lei5 (n→l).",
             nuanceMando = "Surface sandhi: 给 gěi → géi (before 你), 一 yī → yì (before 本).",
@@ -721,11 +721,11 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "zau2 bing1", "走冰", listOf(WordGroup(syllables = listOf(
                 RubySyllable("走", citationReading = "zau2", tone = AcousticTone.RISE),
                 RubySyllable("冰", citationReading = "bing1", tone = AcousticTone.HIGH)
-            )))),
+            ))), clipId = "rev_zaubing_yue"),
             mando = ReviewCardSide("zh-CN", "qùbīng", "去冰", listOf(WordGroup(syllables = listOf(
                 RubySyllable("去", citationReading = "qù", tone = AcousticTone.FALL),
                 RubySyllable("冰", citationReading = "bīng", tone = AcousticTone.HIGH)
-            )))),
+            ))), clipId = "rev_zaubing_cmn"),
             english = "No ice (hold the ice)",
             nuanceCanto = "走 means \"hold / leave out\" in HK orders (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
             nuanceMando = "Use 去冰 (no ice) or 少冰 (less ice) across Mainland & Taiwan.",
@@ -738,11 +738,11 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "siu1 maai2", "燒賣", listOf(WordGroup(syllables = listOf(
                 RubySyllable("燒", hanziSc = "烧", citationReading = "siu1", tone = AcousticTone.HIGH),
                 RubySyllable("賣", hanziSc = "卖", citationReading = "maai6", surfaceReading = "maai2", tone = AcousticTone.RISE)
-            )))),
+            ))), clipId = "rev_siumaai_yue"),
             mando = ReviewCardSide("zh-CN", "shāomài", "烧卖", listOf(WordGroup(syllables = listOf(
                 RubySyllable("燒", "燒", "烧", "shāo", "shāo", AcousticTone.HIGH),
                 RubySyllable("賣", "賣", "卖", "mài", "mài", AcousticTone.FALL)
-            )))),
+            ))), clipId = "rev_siumaai_cmn"),
             english = "Siu mai (dumplings)",
             nuanceCanto = "Changed tone (變調): citation maai6 rises to maai2 in everyday speech!",
             nuanceMando = "Same characters, falling 4th tone mài in Mandarin.",
@@ -755,11 +755,11 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "sai3 fan6", "細份", listOf(WordGroup(syllables = listOf(
                 RubySyllable("細", hanziSc = "细", citationReading = "sai3", tone = AcousticTone.MID),
                 RubySyllable("份", citationReading = "fan6", tone = AcousticTone.LOW)
-            )))),
+            ))), clipId = "rev_saifan_yue"),
             mando = ReviewCardSide("zh-CN", "xiǎofèn", "小份", listOf(WordGroup(syllables = listOf(
                 RubySyllable("小", citationReading = "xiǎo", tone = AcousticTone.LOW),
                 RubySyllable("份", citationReading = "fèn", tone = AcousticTone.FALL)
-            )))),
+            ))), clipId = "rev_saifan_cmn"),
             english = "Small portion",
             nuanceCanto = "細 (sai3) means \"small\" in HK (細佬 little brother, 細份 small portion).",
             nuanceMando = "Mandarin uses 小 (xiǎo); 细 (xì) means \"thin / fine\".",
@@ -772,11 +772,11 @@ object SeedContent {
             canto = ReviewCardSide("zh-HK", "do1 ze6", "多謝", listOf(WordGroup(syllables = listOf(
                 RubySyllable("多", citationReading = "do1", tone = AcousticTone.HIGH),
                 RubySyllable("謝", hanziSc = "谢", citationReading = "ze6", tone = AcousticTone.LOW)
-            )))),
+            ))), clipId = "rev_doze_yue"),
             mando = ReviewCardSide("zh-CN", "xièxie", "谢谢", listOf(WordGroup(syllables = listOf(
                 RubySyllable("謝", "謝", "谢", "xiè", "xiè", AcousticTone.FALL),
                 RubySyllable("謝", "謝", "谢", "xiè", "xie", AcousticTone.NEUTRAL)
-            )))),
+            ))), clipId = "rev_doze_cmn"),
             english = "Thank you (for a gift, treat, or big favor)",
             nuanceCanto = "Use 多謝 for gifts, treats, and big favors — use 唔該 for service!",
             nuanceMando = "Mandarin uses 谢谢 across both gifts and everyday favors.",

@@ -11,7 +11,7 @@ An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning a
   - **5-Tab Navigation:** `Line` (5 city lines: Hong Kong, Guangzhou, Beijing, Taipei & Cross-Border Slang — 25 episodes + L0 Sound Lab + 16-character X-Ray Lab), `Read` (Pocket Cinema `Easy` / `Mid` / `Challenging` stories), `Search` (offline 151,023-entry FTS5 dictionary), `Review` (FSRS-6 swipe cards + Undo quota restore + Practice Ahead), and `Cards` (28 Bridge Cards + Companion Pass).
   - **Tone Duel:** All 6 Cantonese tones (`T1–T6`) + checked `-t` contour practice.
   - **Strictly Isolated Databases:** `user_data.db` (Room 2.7 + `BundledSQLiteDriver`, backed up via Auto Backup allowlist & SAF JSON export/import) stays completely separate from read-only `dictionary.db` (`noBackupFilesDir`, `SQLITE_OPEN_READONLY`, zero `ATTACH`).
-  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (`307/307` clip IDs / `281` unique VoxCPM2 `.ogg` files, `3.07 MiB`) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering every episode, story, all 39 review cards, and all 28 share cards (incl. 6 Tri-Bridge cards).
+  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (`306/306` clip IDs / `280` unique VoxCPM2 `.ogg` files, `~3.06 MiB`) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering all 25 episodes, 11 stories, 39 review cards (`77/78` sides; `rev_mgoi` Mandarin uses TTS fallback), and `25/28` share cards (`3` Line-1 cards use TTS fallback).
 
 ## Build & Verify
 ```bash

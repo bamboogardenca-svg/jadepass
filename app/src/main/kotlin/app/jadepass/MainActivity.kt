@@ -433,7 +433,14 @@ private fun JadePassApp(vm: JadePassViewModel) {
                         Route.REVIEW -> 148.dp
                         else -> 76.dp
                     })
-            )
+            ) { data ->
+                androidx.compose.material3.Snackbar(
+                    snackbarData = data,
+                    containerColor = colors.surface2,
+                    contentColor = colors.text,
+                    actionColor = colors.jade
+                )
+            }
 
             // Live Aa Settings Sheet (uses peekLens inside lessons/stories, primaryTrack elsewhere!)
             if (state.showAaSheet) {
