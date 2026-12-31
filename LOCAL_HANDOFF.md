@@ -29,13 +29,12 @@ keytool -genkeypair -v \
 2. Copy `keystore.properties.example` → `keystore.properties` at the project root and set **absolute** `storeFile` plus `storePassword`, `keyAlias`, `keyPassword`.
    *(Tip: Later, when setting up CI/CD, switch to `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, and `JADEPASS_KEY_PASSWORD` env vars — they automatically take precedence over `keystore.properties`.)*
 
-## 4. Bundled Opus Audio Pack (`130` Clips Ready; Optional Expansion)
-- **Already bundled:** `130` offline mono Ogg/Opus clips (`1,848,839` bytes / `~1.76 MiB`) in `app/src/main/assets/audio/` covering all 25 episode turns across 5 city lines, L0 Sound Lab, `story_rt_1..3`, `ep_01` waiter, bill card, and `土豆` Tri-Bridge.
-- **Optional future Colab batch:** `tools/content_factory/packs/line_01_story_fix.json` (`10` `story_np`/`story_lf` clips + optional male `ep09_t2_cmn`) and remaining Lines 2–5 story/review/card clips (currently locale-verified TTS fallback).
+## 4. Bundled Opus Audio Pack (`288/288` Clips Bundled Offline)
+- **Already bundled:** **`288/288`** clip IDs (`268` unique mono Ogg/Opus files, `3,256.9 KB` / `3.18 MiB` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all 39 FSRS-6 review cards, and all 28 Bridge Share Cards.
 - Verify anytime with:
   ```bash
   python3 tools/build_audio/check_audio_pack.py --strict
-  python3 tools/content_factory/verify_kotlin_sync.py
+  python3 tools/content_factory/verify_kotlin_sync.py --strict-assets
   ```
 
 ## 5. Final Verification & Signed Google Play Build
@@ -51,4 +50,4 @@ Upload `app/build/outputs/bundle/release/app-release.aab` to **Google Play Conso
 ## 6. Store & Licensing Checklist
 - Public repository & CC BY-SA 4.0 build script live at `https://github.com/bamboogardenca-svg/jadepass` (linked in `SettingsAttributionSheet.kt`).
 - Public privacy policy live at `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`.
-- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the `98` newly generated clips) before promoting from Internal Testing to Public Production.
+- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the bundled VoxCPM2 clips) before promoting from Internal Testing to Public Production.

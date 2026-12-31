@@ -22,17 +22,15 @@ KEY FEATURES
 • Privacy-First & Zero Permissions: No accounts, no ads, no analytics, and zero runtime or network permissions. Export or import your progress anytime as JSON.
 
 OPEN DATA & AUDIO ATTRIBUTION
-Offline dictionary adapted from CC-CEDICT (CC BY-SA 4.0), CC-Canto & CC-CEDICT Canto Readings (CC BY-SA 3.0), and JadePass editorial overrides (CC BY 4.0). Pronunciation audio (130 offline Opus clips) synthesized with openbmb/VoxCPM2 (Apache-2.0). words.hk, espeak-ng, and edge-tts are strictly excluded.
+Offline dictionary adapted from CC-CEDICT (CC BY-SA 4.0), CC-Canto & CC-CEDICT Canto Readings (CC BY-SA 3.0), and JadePass editorial overrides (CC BY 4.0). Pronunciation audio (288 offline Opus clip slots across 268 files) synthesized with openbmb/VoxCPM2 (Apache-2.0). words.hk, espeak-ng, and edge-tts are strictly excluded.
 ```
 
-## 2. Release Notes (`1.0.0-rc3`, Internal Testing)
+## 2. Release Notes (`1.0.0-rc4`, Internal Testing)
 ```text
-JadePass 1.0.0-rc3 (versionCode 3):
-• Fixed Share Card (PNG) export opening the Android Share Sheet reliably
-• Fixed Undo restoring the daily 8/day new-card quota and due queue
-• Unlocked all 16 X-Ray Character Lab entries (up from 6) across Hong Kong, Guangzhou & Slang
-• Updated Companion Pass to show accurate next-stage goals and honest progress metrics
-• Renamed story difficulty filters to Easy / Mid / Challenging with a city divider, added thousands separator in Dictionary, removed unused Wi-Fi toggle, and refreshed Store screenshots for all 5 cities
+JadePass 1.0.0-rc4 (versionCode 4):
+• 100% offline VoxCPM2 audio pack: 288/288 clips bundled (268 unique Opus files, 3.18 MiB) covering all 25 episodes, 11 Pocket Cinema stories, 39 FSRS-6 review cards, and 28 Bridge Share Cards
+• Fixed Share Card (PNG) export, Undo daily quota restore, all 16 X-Ray characters, and honest Companion Pass goals
+• Easy / Mid / Challenging story filters, 151,023-entry formatting, and clean male speaker match on Episode 09
 ```
 
 ## 3. Google Play Data Safety Form Answers
@@ -45,11 +43,11 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 ## 4. Content Rating & Audience
 - **Contains ads:** No
 - **Target audience:** **13+** (single locked choice: `13–15`, `16–17`, `18 and over` — NOT child-directed)
-- **Violence / Sexual / Profanity / Gambling / User-generated social content:** None (no online chat or public feeds in `1.0.0-rc3`)
+- **Violence / Sexual / Profanity / Gambling / User-generated social content:** None (no online chat or public feeds in `1.0.0-rc4`)
 
 ## 5. Play Console Pre-Upload Checklist
-- [x] Signed `.aab` built & verified (`versionCode = 3`, `1.0.0-rc3`, `targetSdk = 36`, `130` `.ogg` clips + `dictionary.db`)
-- [x] Strict Python gates passing (`0` `words.hk` leaks, `130/130` Opus clips, `0` orphans, `0` SHA-256 mismatches, `83/83` Lines 2–5 named episode `clipId`s synced)
+- [x] Signed `.aab` built & verified (`versionCode = 4`, `1.0.0-rc4`, `targetSdk = 36`, `288/288` clipIds / `268` unique `.ogg` files + `dictionary.db`)
+- [x] Strict Python gates passing (`0` `words.hk` leaks, `288/288` Opus clips, `0` orphans, `0` SHA-256 mismatches, `verify_kotlin_sync.py --strict-assets` exit `0`)
 - [x] Emulator QA verified (`API 37`, `16 KB` page size, Airplane Mode, Share Card PNG Share Sheet, X-Ray 16 chars, 5-city Metro Strip, Review empty-city fix, `土豆` Tri-Bridge)
 - [x] **Play App Signing** enabled in Google Play Console (`app.jadepass` Internal Testing active)
 - [x] Host `docs/privacy-policy.html` at a public HTTPS URL (`https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`, verified `HTTP 200`)
