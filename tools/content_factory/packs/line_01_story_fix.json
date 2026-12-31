@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "line_id": "line_hk_story_fix",
+  "theme_id": "hk_story_alignment_fix",
+  "primary_track": "canto",
+  "clips": [
+    {
+      "clip_id": "story_np_1_yue",
+      "file": "yue_story_np_1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "佢喺廟街搵到張舊相。",
+      "synth_text": "佢喺廟街搵到張舊相。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_1 cantoTts."
+    },
+    {
+      "clip_id": "story_np_1_cmn",
+      "file": "cmn_story_np_1.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "他在庙街找到一张旧照片。",
+      "synth_text": "他在庙街找到一张旧照片。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_1 mandoTts."
+    },
+    {
+      "clip_id": "story_np_2_yue",
+      "file": "yue_story_np_2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "呢張好平，睇後面！",
+      "synth_text": "呢張好平，睇後面！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_2 cantoTts. Verify peng4 (cheap)."
+    },
+    {
+      "clip_id": "story_np_2_cmn",
+      "file": "cmn_story_np_2.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "这张很便宜，看后面！",
+      "synth_text": "这张很便宜，看后面！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_2 mandoTts."
+    },
+    {
+      "clip_id": "story_np_3_yue",
+      "file": "yue_story_np_3.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "背面寫住：今晚見。",
+      "synth_text": "背面寫住：今晚見。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_3 cantoTts."
+    },
+    {
+      "clip_id": "story_np_3_cmn",
+      "file": "cmn_story_np_3.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "背面写着：今晚见。",
+      "synth_text": "背面写着：今晚见。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt np_3 mandoTts."
+    },
+    {
+      "clip_id": "story_lf_1_yue",
+      "file": "yue_story_lf_1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "條船過海嗰陣，收到兩個訊息。",
+      "synth_text": "條船過海嗰陣，收到兩個訊息。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt lf_1 cantoTts."
+    },
+    {
+      "clip_id": "story_lf_1_cmn",
+      "file": "cmn_story_lf_1.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "这班船过海时，收到两条消息。",
+      "synth_text": "这班船过海时，收到两条消息。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt lf_1 mandoTts."
+    },
+    {
+      "clip_id": "story_lf_2_yue",
+      "file": "yue_story_lf_2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "記住多謝聽日嘅你。",
+      "synth_text": "記住多謝聽日嘅你。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt lf_2 cantoTts."
+    },
+    {
+      "clip_id": "story_lf_2_cmn",
+      "file": "cmn_story_lf_2.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "记得谢谢明天的你。",
+      "synth_text": "记得谢谢明天的你。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Matches StoryContent.kt lf_2 mandoTts."
+    },
+    {
+      "clip_id": "ep09_t2_cmn",
+      "file": "cmn_ep09_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "没问题，算你十八块吧，谢谢惠顾。",
+      "synth_text": "没问题，算你十八块吧，谢谢惠顾。",
+      "normalize": true,
+      "cfg_value": 1.7,
+      "carrier_target": null,
+      "qa_note": "Optional male M2_male_clear re-take to match ep_09 turn 1 speaker."
+    }
+  ]
+}
