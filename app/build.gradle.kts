@@ -35,15 +35,15 @@ val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
 
 android {
     namespace = "app.jadepass"
-    compileSdk = 35
-    buildToolsVersion = "35.0.0"
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "app.jadepass"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0-rc1"
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.0.0-rc2"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -65,6 +65,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

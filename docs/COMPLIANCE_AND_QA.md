@@ -19,7 +19,7 @@
 ### AI-Content Questionnaire Review Log
 | Date | Reviewer | Play Console Questionnaire Version | Static Pre-Rendered Field Present? | Outcome / Action |
 | :--- | :--- | :--- | :--- | :--- |
-| *TBD at Wave 9 submission* | `bamboogarden` | *record version/date* | *Yes / No* | *Log response* |
+| 2026-12-30 | `bamboogarden` | Store Listing Review → **"AI asset declaration"** (*"Regulations require that content that uses AI-generated assets be labeled under certain circumstances."*) | **No** (store listing assets only: `Don't label assets` vs `Label assets as created or edited using AI`) | Selected **`Don't label assets`** — icon, feature graphic, and 8 screenshots are Pillow/vector & real emulator captures (not AI-generated imagery/video); in-app VoxCPM2 audio disclosed in Full Description & `SettingsAttributionSheet.kt`. |
 
 ---
 
