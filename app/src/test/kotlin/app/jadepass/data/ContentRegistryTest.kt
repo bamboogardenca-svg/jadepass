@@ -9,9 +9,12 @@ import org.junit.Test
 class ContentRegistryTest {
 
     @Test
-    fun releaseActiveLineDefaultsToOnlyVerifiedLine1() {
-        assertEquals(setOf("line_hk"), ContentRegistry.activeLineIds)
-        assertEquals(1, ContentRegistry.activeLines.size)
+    fun allFiveLinesAreActiveWithConsistentMetadata() {
+        assertEquals(
+            setOf("line_hk", "line_gz", "line_bj", "line_tw", "line_slang"),
+            ContentRegistry.activeLineIds
+        )
+        assertEquals(5, ContentRegistry.activeLines.size)
         assertEquals(5, ContentRegistry.allLines.size)
     }
 

@@ -244,7 +244,7 @@ object Line2Content {
                 ),
                 bridgeTurn1 = BridgePreview("呢碟蘿蔔糕新鮮煎好，廿蚊一份！", "ni1 dip2 lo4 baak6 gou1, jaa6 man1 jat1 fan6!", "二十块 ↔ 廿蚊 · 一份 ↔ 一碟", "zh-HK"),
                 bridgeTurn2 = BridgePreview("算你十八蚊啦！多謝幫襯！", "syun3 nei5 sap6 baat3 man1 laa1! do1 ze6 bong1 can3!", "惠顾 ↔ 幫襯", "zh-HK"),
-                turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
+                turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep09_t1_cmn", turn2ClipId = "ep09_t2_cmn",
                 bridgeTurn1ClipId = "ep09_t1_yue", bridgeTurn2ClipId = "ep09_t2_yue"
             )

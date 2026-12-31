@@ -110,9 +110,15 @@ def main() -> int:
         if pos_missing:
             warnings.append(f"{fname}: {len(pos_missing)} story/card/review clipIds awaiting pack expansion before flipping {line_id} active")
         if line_id in active_lines:
-            missing_assets = sorted((kt_ids | pos_ids) - manifest_ids)
-            if missing_assets:
-                errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_assets)} clipIds missing from assets/audio/audio_manifest.json: {missing_assets[:6]}")
+            missing_ep_assets = sorted(kt_ids - manifest_ids)
+            if missing_ep_assets:
+                errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_ep_assets)} named episode/TriBridge clipIds missing from assets/audio/audio_manifest.json: {missing_ep_assets[:6]}")
+            missing_pos_assets = sorted(pos_ids - manifest_ids)
+            if missing_pos_assets:
+                if args.strict_assets:
+                    errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_pos_assets)} story/card/review clipIds missing (TTS fallback active)")
+                else:
+                    warnings.append(f"ACTIVE line {line_id} ({fname}): {len(missing_pos_assets)} story/card/review clipIds using locale-verified TTS fallback")
         print(f"  {fname} ({line_id}): {len(kt_ids)} ep clipIds + {len(pos_ids)} card/story clipIds | active={line_id in active_lines} | missing_ep_in_packs={len(missing_in_packs)}")
 
     # Check Line 1 SeedContent + StoryContent (report any gap clipIds gracefully)

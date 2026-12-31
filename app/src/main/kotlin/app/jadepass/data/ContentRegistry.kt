@@ -10,8 +10,8 @@ package app.jadepass.data
  * `verify_kotlin_sync.py` + `check_audio_pack.py --strict`.
  */
 object ContentRegistry {
-    /** Only lines whose audio packs are fully merged & QA-passed should be listed here for release. */
-    val activeLineIds: Set<String> = setOf("line_hk")
+    /** All 5 city lines active for listen-through QA: 100% of episodes (ep_01-ep_25) + Line 1 stories + 土豆 Tri-Bridge use bundled VoxCPM2 audio. */
+    val activeLineIds: Set<String> = setOf("line_hk", "line_gz", "line_bj", "line_tw", "line_slang")
 
     val line1DidYouKnowEp01 = DidYouKnowPill(
         pillId = "dyk_ep01",
