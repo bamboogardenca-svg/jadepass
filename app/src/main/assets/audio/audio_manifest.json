@@ -3,37 +3,883 @@
   "format": "ogg/opus mono 48 kHz 48 kbps VBR, speaker-level ITU-R BS.1770 -16 to -18 LUFS / -1 dBTP cap",
   "assets_dir": "app/src/main/assets/audio",
   "clips": [
-    {"id": "ep01_tea_yue", "file": "yue_ep01_tea.ogg", "lang": "zh-HK", "text": "凍檸茶，唔該"},
-    {"id": "ep01_tea_cmn", "file": "cmn_ep01_tea.ogg", "lang": "zh-CN", "text": "一杯冰柠檬茶，谢谢"},
-    {"id": "ep02_t1_yue", "file": "yue_ep02_t1.ogg", "lang": "zh-HK", "text": "你今晚得唔得閒呀？"},
-    {"id": "ep02_t2_yue", "file": "yue_ep02_t2.ogg", "lang": "zh-HK", "text": "正！九點廟街見？"},
-    {"id": "ep02_t1_cmn", "file": "cmn_ep02_t1.ogg", "lang": "zh-CN", "text": "你今晚有空吗？"},
-    {"id": "ep02_t2_cmn", "file": "cmn_ep02_t2.ogg", "lang": "zh-CN", "text": "太好了！九点庙街见？"},
-    {"id": "ep03_t1_yue", "file": "yue_ep03_t1.ogg", "lang": "zh-HK", "text": "熱檸茶，係唔係？"},
-    {"id": "ep03_t2_yue", "file": "yue_ep03_t2.ogg", "lang": "zh-HK", "text": "唔好意思！加一碟燒賣？"},
-    {"id": "ep03_t1_cmn", "file": "cmn_ep03_t1.ogg", "lang": "zh-CN", "text": "热柠檬茶，对吗？"},
-    {"id": "ep03_t2_cmn", "file": "cmn_ep03_t2.ogg", "lang": "zh-CN", "text": "不好意思！少冰还是去冰？"},
-    {"id": "ep04_t1_yue", "file": "yue_ep04_t1.ogg", "lang": "zh-HK", "text": "呢間好平呀！"},
-    {"id": "ep04_t2_yue", "file": "yue_ep04_t2.ogg", "lang": "zh-HK", "text": "叫細份定大份？"},
-    {"id": "ep04_t1_cmn", "file": "cmn_ep04_t1.ogg", "lang": "zh-CN", "text": "这家好便宜啊！"},
-    {"id": "ep04_t2_cmn", "file": "cmn_ep04_t2.ogg", "lang": "zh-CN", "text": "点小份还是大份？"},
-    {"id": "ep05_t1_yue", "file": "yue_ep05_t1.ogg", "lang": "zh-HK", "text": "埋單，我請你！"},
-    {"id": "ep05_t2_yue", "file": "yue_ep05_t2.ogg", "lang": "zh-HK", "text": "下次你請！拜拜！"},
-    {"id": "ep05_t1_cmn", "file": "cmn_ep05_t1.ogg", "lang": "zh-CN", "text": "买单，我请你！"},
-    {"id": "ep05_t2_cmn", "file": "cmn_ep05_t2.ogg", "lang": "zh-CN", "text": "下次你请！"},
-    {"id": "l0_baat3", "file": "yue_l0_baat3.ogg", "lang": "zh-HK", "text": "八"},
-    {"id": "l0_sik6", "file": "yue_l0_sik6.ogg", "lang": "zh-HK", "text": "食"},
-    {"id": "l0_dip2", "file": "yue_l0_dip2.ogg", "lang": "zh-HK", "text": "一碟"},
-    {"id": "l0_nei5", "file": "yue_l0_nei5.ogg", "lang": "zh-HK", "text": "你"},
-    {"id": "l0_nihao", "file": "cmn_l0_nihao.ogg", "lang": "zh-CN", "text": "你好"},
-    {"id": "l0_bushi", "file": "cmn_l0_bushi.ogg", "lang": "zh-CN", "text": "不是"},
-    {"id": "l0_yibei", "file": "cmn_l0_yibei.ogg", "lang": "zh-CN", "text": "一杯"},
-    {"id": "l0_beijing", "file": "cmn_l0_beijing.ogg", "lang": "zh-CN", "text": "北京"},
-    {"id": "story_rt_1_yue", "file": "yue_story_rt_1.ogg", "lang": "zh-HK", "text": "今晚落雨，電車好慢。"},
-    {"id": "story_rt_2_yue", "file": "yue_story_rt_2.ogg", "lang": "zh-HK", "text": "你冇帶遮呀？"},
-    {"id": "story_rt_3_yue", "file": "yue_story_rt_3.ogg", "lang": "zh-HK", "text": "唔該，我返屋企好近！"},
-    {"id": "story_rt_1_cmn", "file": "cmn_story_rt_1.ogg", "lang": "zh-CN", "text": "今晚下雨，电车很慢。"},
-    {"id": "story_rt_2_cmn", "file": "cmn_story_rt_2.ogg", "lang": "zh-CN", "text": "你没带伞吗？"},
-    {"id": "story_rt_3_cmn", "file": "cmn_story_rt_3.ogg", "lang": "zh-CN", "text": "谢谢，我回家很近！"}
+    {
+      "id": "ep01_tea_yue",
+      "file": "yue_ep01_tea.ogg",
+      "lang": "zh-HK",
+      "text": "凍檸茶，唔該"
+    },
+    {
+      "id": "ep01_tea_cmn",
+      "file": "cmn_ep01_tea.ogg",
+      "lang": "zh-CN",
+      "text": "一杯冰柠檬茶，谢谢"
+    },
+    {
+      "id": "ep02_t1_yue",
+      "file": "yue_ep02_t1.ogg",
+      "lang": "zh-HK",
+      "text": "你今晚得唔得閒呀？"
+    },
+    {
+      "id": "ep02_t2_yue",
+      "file": "yue_ep02_t2.ogg",
+      "lang": "zh-HK",
+      "text": "正！九點廟街見？"
+    },
+    {
+      "id": "ep02_t1_cmn",
+      "file": "cmn_ep02_t1.ogg",
+      "lang": "zh-CN",
+      "text": "你今晚有空吗？"
+    },
+    {
+      "id": "ep02_t2_cmn",
+      "file": "cmn_ep02_t2.ogg",
+      "lang": "zh-CN",
+      "text": "太好了！九点庙街见？"
+    },
+    {
+      "id": "ep03_t1_yue",
+      "file": "yue_ep03_t1.ogg",
+      "lang": "zh-HK",
+      "text": "熱檸茶，係唔係？"
+    },
+    {
+      "id": "ep03_t2_yue",
+      "file": "yue_ep03_t2.ogg",
+      "lang": "zh-HK",
+      "text": "唔好意思！加一碟燒賣？"
+    },
+    {
+      "id": "ep03_t1_cmn",
+      "file": "cmn_ep03_t1.ogg",
+      "lang": "zh-CN",
+      "text": "热柠檬茶，对吗？"
+    },
+    {
+      "id": "ep03_t2_cmn",
+      "file": "cmn_ep03_t2.ogg",
+      "lang": "zh-CN",
+      "text": "不好意思！少冰还是去冰？"
+    },
+    {
+      "id": "ep04_t1_yue",
+      "file": "yue_ep04_t1.ogg",
+      "lang": "zh-HK",
+      "text": "呢間好平呀！"
+    },
+    {
+      "id": "ep04_t2_yue",
+      "file": "yue_ep04_t2.ogg",
+      "lang": "zh-HK",
+      "text": "叫細份定大份？"
+    },
+    {
+      "id": "ep04_t1_cmn",
+      "file": "cmn_ep04_t1.ogg",
+      "lang": "zh-CN",
+      "text": "这家好便宜啊！"
+    },
+    {
+      "id": "ep04_t2_cmn",
+      "file": "cmn_ep04_t2.ogg",
+      "lang": "zh-CN",
+      "text": "点小份还是大份？"
+    },
+    {
+      "id": "ep05_t1_yue",
+      "file": "yue_ep05_t1.ogg",
+      "lang": "zh-HK",
+      "text": "埋單，我請你！"
+    },
+    {
+      "id": "ep05_t2_yue",
+      "file": "yue_ep05_t2.ogg",
+      "lang": "zh-HK",
+      "text": "下次你請！拜拜！"
+    },
+    {
+      "id": "ep05_t1_cmn",
+      "file": "cmn_ep05_t1.ogg",
+      "lang": "zh-CN",
+      "text": "买单，我请你！"
+    },
+    {
+      "id": "ep05_t2_cmn",
+      "file": "cmn_ep05_t2.ogg",
+      "lang": "zh-CN",
+      "text": "下次你请！"
+    },
+    {
+      "id": "l0_baat3",
+      "file": "yue_l0_baat3.ogg",
+      "lang": "zh-HK",
+      "text": "八"
+    },
+    {
+      "id": "l0_sik6",
+      "file": "yue_l0_sik6.ogg",
+      "lang": "zh-HK",
+      "text": "食"
+    },
+    {
+      "id": "l0_dip2",
+      "file": "yue_l0_dip2.ogg",
+      "lang": "zh-HK",
+      "text": "一碟"
+    },
+    {
+      "id": "l0_nei5",
+      "file": "yue_l0_nei5.ogg",
+      "lang": "zh-HK",
+      "text": "你"
+    },
+    {
+      "id": "l0_nihao",
+      "file": "cmn_l0_nihao.ogg",
+      "lang": "zh-CN",
+      "text": "你好"
+    },
+    {
+      "id": "l0_bushi",
+      "file": "cmn_l0_bushi.ogg",
+      "lang": "zh-CN",
+      "text": "不是"
+    },
+    {
+      "id": "l0_yibei",
+      "file": "cmn_l0_yibei.ogg",
+      "lang": "zh-CN",
+      "text": "一杯"
+    },
+    {
+      "id": "l0_beijing",
+      "file": "cmn_l0_beijing.ogg",
+      "lang": "zh-CN",
+      "text": "北京"
+    },
+    {
+      "id": "story_rt_1_yue",
+      "file": "yue_story_rt_1.ogg",
+      "lang": "zh-HK",
+      "text": "今晚落雨，電車好慢。"
+    },
+    {
+      "id": "story_rt_2_yue",
+      "file": "yue_story_rt_2.ogg",
+      "lang": "zh-HK",
+      "text": "你冇帶遮呀？"
+    },
+    {
+      "id": "story_rt_3_yue",
+      "file": "yue_story_rt_3.ogg",
+      "lang": "zh-HK",
+      "text": "唔該，我返屋企好近！"
+    },
+    {
+      "id": "story_rt_1_cmn",
+      "file": "cmn_story_rt_1.ogg",
+      "lang": "zh-CN",
+      "text": "今晚下雨，电车很慢。"
+    },
+    {
+      "id": "story_rt_2_cmn",
+      "file": "cmn_story_rt_2.ogg",
+      "lang": "zh-CN",
+      "text": "你没带伞吗？"
+    },
+    {
+      "id": "story_rt_3_cmn",
+      "file": "cmn_story_rt_3.ogg",
+      "lang": "zh-CN",
+      "text": "谢谢，我回家很近！"
+    },
+    {
+      "id": "ep01_waiter_cmn",
+      "file": "cmn_ep01_waiter.ogg",
+      "lang": "zh-CN",
+      "text": "好，马上来！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep01_waiter_yue",
+      "file": "yue_ep01_waiter.ogg",
+      "lang": "zh-HK",
+      "text": "好，凍檸茶一杯！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep03_t2_cmn_bridge",
+      "file": "cmn_ep03_t2_bridge.ogg",
+      "lang": "zh-CN",
+      "text": "不好意思！加一笼烧卖吗？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep06_t1_cmn",
+      "file": "cmn_ep06_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "这里坐满了，拼桌行吗？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep06_t1_yue",
+      "file": "yue_ep06_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "呢度滿晒，搭檯得唔得？",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep06_t2_cmn",
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "爽快！先点一笼虾饺还是烧卖？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep06_t2_yue",
+      "file": "yue_ep06_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "爽快！叫一籠蝦餃定燒賣先？",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep07_t1_cmn",
+      "file": "cmn_ep07_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "先喝杯普洱吧，小心烫！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep07_t1_yue",
+      "file": "yue_ep07_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "飲杯普洱先啦，小心燙呀！",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep07_t2_cmn",
+      "file": "cmn_ep07_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "哇，你懂叩指礼啊？真地道！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep07_t2_yue",
+      "file": "yue_ep07_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "嘩，你識叩檯呀？夠晒老廣！",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep08_t1_cmn",
+      "file": "cmn_ep08_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "广州的骑楼好漂亮，我们找间小卖部买水？",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep08_t1_yue",
+      "file": "yue_ep08_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "廣州嘅騎樓好靚呀，我哋搵間士多買水？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep08_t2_cmn",
+      "file": "cmn_ep08_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "对啊！就像雪柜和冰箱，意思一样说法不同！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep08_t2_yue",
+      "file": "yue_ep08_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep09_t1_cmn",
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "这盘萝卜糕刚煎好，二十块一份！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep09_t1_yue",
+      "file": "yue_ep09_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "呢碟蘿蔔糕新鮮煎好，廿蚊一份！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep09_t2_cmn",
+      "file": "cmn_ep09_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "算你十八块吧！谢谢惠顾！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep09_t2_yue",
+      "file": "yue_ep09_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "算你十八蚊啦！多謝幫襯！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep10_t1_cmn",
+      "file": "cmn_ep10_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "吃饱了吗？在广州和香港说买单或结账都行！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep10_t1_yue",
+      "file": "yue_ep10_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "食飽未呀？喺廣州同香港，叫埋單或者結賬都得！",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep10_t2_cmn",
+      "file": "cmn_ep10_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "下一站去北京？记得带厚衣服啊！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep10_t2_yue",
+      "file": "yue_ep10_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "下站去北京？記得帶厚衫呀！",
+      "speaker_id": "G1_uncle_bo"
+    },
+    {
+      "id": "ep11_t1_cmn",
+      "file": "cmn_ep11_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "您好，今天吃点儿啥？",
+      "speaker_id": "B1_auntie_zhang"
+    },
+    {
+      "id": "ep11_t1_yue",
+      "file": "yue_ep11_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "你好，今日食啲咩？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep11_t2_cmn",
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "得了！要试试豆汁儿吗？",
+      "speaker_id": "B1_auntie_zhang"
+    },
+    {
+      "id": "ep11_t2_yue",
+      "file": "yue_ep11_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "得喇！試唔試下豆汁呀？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep12_t1_cmn",
+      "file": "cmn_ep12_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "您好，请问手机尾号多少？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep12_t1_yue",
+      "file": "yue_ep12_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "你好，請問電話尾數幾多號？",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep12_t2_cmn",
+      "file": "cmn_ep12_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "好嘞，您系好安全带，咱们走啦！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep12_t2_yue",
+      "file": "yue_ep12_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "好啦，扣好安全帶，出發啦！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep13_t1_cmn",
+      "file": "cmn_ep13_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "麻烦让一下儿，我要下车！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep13_t1_yue",
+      "file": "yue_ep13_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "唔該借借，我要落車！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep13_t2_cmn",
+      "file": "cmn_ep13_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "谢谢啊，今天地铁真挤！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep13_t2_yue",
+      "file": "yue_ep13_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "唔該晒，今日地鐵真係逼！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep14_t1_cmn",
+      "file": "cmn_ep14_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "这家饺子绝了！咱们加个微信吧？",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep14_t1_yue",
+      "file": "yue_ep14_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "呢間餃子好正！不如加個微信啦？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep14_t2_cmn",
+      "file": "cmn_ep14_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "行！发个表情包打个招呼！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep14_t2_yue",
+      "file": "yue_ep14_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "得！發個貼圖打聲招呼！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep15_t1_cmn",
+      "file": "cmn_ep15_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "惨了，手机快没电了！附近有充电宝吗？",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep15_t1_yue",
+      "file": "yue_ep15_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "死啦，電話就嚟冇電！附近有冇尿袋呀？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep15_t2_cmn",
+      "file": "cmn_ep15_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "救大命了！下一站飞台北喝珍珠奶茶！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep15_t2_yue",
+      "file": "yue_ep15_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "救返一命！下一站飛台北飲珍珠奶茶！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep16_t1_tw",
+      "file": "tw_ep16_t1_tw.ogg",
+      "lang": "zh-TW",
+      "text": "歡迎光臨！請問甜度冰塊怎麼調整？",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep16_t1_yue",
+      "file": "yue_ep16_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "歡迎光臨！請問要幾甜幾凍呀？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep16_t2_tw",
+      "file": "tw_ep16_t2_tw.ogg",
+      "lang": "zh-TW",
+      "text": "好喔！請問需要袋子嗎？",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep16_t2_yue",
+      "file": "yue_ep16_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "好呀！請問要唔要膠袋呀？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep17_t1_tw",
+      "file": "tw_ep17_t1_tw.ogg",
+      "lang": "zh-TW",
+      "text": "不好意思，發票要存載具嗎？",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep17_t1_yue",
+      "file": "yue_ep17_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "唔好意思，張單要唔要儲電子單？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep17_t2_tw",
+      "file": "tw_ep17_t2_tw.ogg",
+      "lang": "zh-TW",
+      "text": "沒問題！祝你對獎中大獎喔！",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep17_t2_yue",
+      "file": "yue_ep17_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "冇問題！祝你對發票中大獎呀！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep18_t1_tw",
+      "file": "tw_ep18_t1_tw.ogg",
+      "lang": "zh-TW",
+      "text": "請問一下，捷運站怎麼走？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep18_t1_yue",
+      "file": "yue_ep18_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "請問地鐵站點行呀？",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep18_t2_tw",
+      "file": "tw_ep18_t2_tw.ogg",
+      "lang": "zh-TW",
+      "text": "真的嗎？謝謝提醒，差點被罰錢！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep18_t2_yue",
+      "file": "yue_ep18_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "真㗎？唔該提我，爭啲畀人罰錢！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep19_t1_tw",
+      "file": "tw_ep19_t1_tw.ogg",
+      "lang": "zh-TW",
+      "text": "要不要吃這家滷土豆，再買個胡椒餅？",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep19_t1_yue",
+      "file": "yue_ep19_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "食唔食呢間滷花生，再買個胡椒餅？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep19_t2_tw",
+      "file": "tw_ep19_t2_tw.ogg",
+      "lang": "zh-TW",
+      "text": "對啊！在大陸馬鈴薯才叫土豆喔！",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep19_t2_yue",
+      "file": "yue_ep19_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "係呀！喺內地薯仔先叫土豆！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep20_t1_tw",
+      "file": "tw_ep20_t1_tw.ogg",
+      "lang": "zh-TW",
+      "text": "這個夜景超讚，要不要拍個影片？",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep20_t1_yue",
+      "file": "yue_ep20_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "呢個夜景超正，拍唔拍條片？",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep20_t2_tw",
+      "file": "tw_ep20_t2_tw.ogg",
+      "lang": "zh-TW",
+      "text": "不會！下次一起去深圳跟香港跨城玩！",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "ep20_t2_yue",
+      "file": "yue_ep20_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "唔使！下次一齊去深圳同香港跨城玩！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep21_t1_cmn",
+      "file": "cmn_ep21_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "坐高铁去深圳，十四分钟就到！证件带齐了吗？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep21_t1_yue",
+      "file": "yue_ep21_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "搭高鐵去深圳，十四分鐘就到！帶齊證件未？",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep21_t2_cmn",
+      "file": "cmn_ep21_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "过了关还可以广东话普通话切换着聊！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep21_t2_yue",
+      "file": "yue_ep21_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "過咗關仲可以廣東話同普通話撈埋講！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep22_t1_cmn",
+      "file": "cmn_ep22_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "这家奶茶yyds！大家快刷666！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep22_t1_yue",
+      "file": "yue_ep22_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "呢間奶茶世一！大家快啲加一俾個 Like！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep22_t2_cmn",
+      "file": "cmn_ep22_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "今晚约吗？行就扣1，88！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep22_t2_yue",
+      "file": "yue_ep22_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "今晚約唔約？得就覆加一，拜拜！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "ep23_t1_cmn",
+      "file": "cmn_ep23_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "你知道吗，一个是换个语气词，感觉差好远！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep23_t1_yue",
+      "file": "yue_ep23_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "你知唔知，一個係字換個尾音，語氣差好遠？",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep23_t2_cmn",
+      "file": "cmn_ep23_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "你学得好快啊！再来句收尾就满分！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep23_t2_yue",
+      "file": "yue_ep23_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "你學得好快㗎！再講句係啦收尾就滿分！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep24_t1_cmn",
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "朋友，要不要办张健身卡？今天打折！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep24_t1_yue",
+      "file": "yue_ep24_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "朋友，要唔要開張健身卡？今日有折！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep24_t2_cmn",
+      "file": "cmn_ep24_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "没关系！随时欢迎来参观，有空常来！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep24_t2_yue",
+      "file": "yue_ep24_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "冇問題！隨時歡迎嚟參觀，祝你玩得開心！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep25_t1_cmn",
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "ep25_t1_yue",
+      "file": "yue_ep25_t1_yue.ogg",
+      "lang": "zh-HK",
+      "text": "最後一首啦！你唱廣東歌定普通話歌？",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "ep25_t2_cmn",
+      "file": "cmn_ep25_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "全场大合唱！谢谢你陪我们走完五站！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "ep25_t2_yue",
+      "file": "yue_ep25_t2_yue.ogg",
+      "lang": "zh-HK",
+      "text": "全場大合唱！多謝你陪我哋行完五站！",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "sc_cn_bill",
+      "file": "cmn_sc_bill.ogg",
+      "lang": "zh-CN",
+      "text": "买单，谢谢！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "sc_cn_tudou_cmn",
+      "file": "cmn_sc_cn_tudou.ogg",
+      "lang": "zh-CN",
+      "text": "土豆",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "sc_hk_bill",
+      "file": "yue_sc_bill.ogg",
+      "lang": "zh-HK",
+      "text": "埋單，唔該晒！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "sc_tw_tudou_tw",
+      "file": "tw_sc_tw_tudou.ogg",
+      "lang": "zh-TW",
+      "text": "土豆",
+      "speaker_id": "T1_xiao_lin"
+    },
+    {
+      "id": "sc_tw_tudou_yue",
+      "file": "yue_sc_tw_tudou.ogg",
+      "lang": "zh-HK",
+      "text": "薯仔",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "story_lf_1_cmn",
+      "file": "cmn_story_lf_1.ogg",
+      "lang": "zh-CN",
+      "text": "这班船是末班船。",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "story_lf_1_yue",
+      "file": "yue_story_lf_1.ogg",
+      "lang": "zh-HK",
+      "text": "呢班船係尾班船。",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "story_lf_2_cmn",
+      "file": "cmn_story_lf_2.ogg",
+      "lang": "zh-CN",
+      "text": "维港风很凉，慢慢走。",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "story_lf_2_yue",
+      "file": "yue_story_lf_2.ogg",
+      "lang": "zh-HK",
+      "text": "維港風好涼，慢慢行。",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "story_np_1_cmn",
+      "file": "cmn_story_np_1.ogg",
+      "lang": "zh-CN",
+      "text": "旺角今晚好多灯。",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "story_np_1_yue",
+      "file": "yue_story_np_1.ogg",
+      "lang": "zh-HK",
+      "text": "旺角今晚好多燈。",
+      "speaker_id": "A2_female_news"
+    },
+    {
+      "id": "story_np_2_cmn",
+      "file": "cmn_story_np_2.ogg",
+      "lang": "zh-CN",
+      "text": "站在这儿别动，拍照啦！",
+      "speaker_id": "M2_male_clear"
+    },
+    {
+      "id": "story_np_2_yue",
+      "file": "yue_story_np_2.ogg",
+      "lang": "zh-HK",
+      "text": "企喺度唔好郁，影相啦！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "story_np_3_cmn",
+      "file": "cmn_story_np_3.ogg",
+      "lang": "zh-CN",
+      "text": "这张真好看！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "story_np_3_yue",
+      "file": "yue_story_np_3.ogg",
+      "lang": "zh-HK",
+      "text": "呢張好靚喎！",
+      "speaker_id": "A2_female_news"
+    }
   ]
 }
