@@ -45,15 +45,15 @@ object StoryContent {
                         WordGroup(syllables = listOf(RubySyllable("帶", hanziSc = "带", citationReading = "daai3", tone = AcousticTone.MID), RubySyllable("遮", citationReading = "ze1", tone = AcousticTone.HIGH))),
                         WordGroup("yue_aa3", listOf(RubySyllable("呀", citationReading = "aa3", tone = AcousticTone.MID)), trailingPunctuation = "？")
                     ),
-                    cantoTts = "你冇帶遮呀？",
+                    cantoTts = "你冇帶遮呀？要唔要一齊遮？",
                     mandoGroups = listOf(
                         WordGroup(syllables = listOf(RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW))),
                         WordGroup("yue_mou5", listOf(RubySyllable("沒", "沒", "没", "méi", "méi", AcousticTone.RISE))),
                         WordGroup(syllables = listOf(RubySyllable("帶", "帶", "带", "dài", "dài", AcousticTone.FALL), RubySyllable("傘", "傘", "伞", "sǎn", "sǎn", AcousticTone.LOW))),
                         WordGroup(syllables = listOf(RubySyllable("嗎", "嗎", "吗", "ma", "ma", AcousticTone.NEUTRAL)), trailingPunctuation = "？")
                     ),
-                    mandoTts = "你没带伞吗？",
-                    english = "You didn't bring an umbrella?",
+                    mandoTts = "你没带伞吗？一起打吧？",
+                    english = "You didn't bring an umbrella? Want to share?",
                     bridgeNote = "冇 (mou5) ↔ 没 · 遮 (ze1, HK umbrella) ↔ 伞 (sǎn)"
                 ),
                 StoryParagraph(
@@ -121,7 +121,7 @@ object StoryContent {
                     mandoGroups = listOf(
                         WordGroup(syllables = listOf(RubySyllable("這", "這", "这", "zhè", "zhè", AcousticTone.FALL), RubySyllable("張", "張", "张", "zhāng", "zhāng", AcousticTone.HIGH))),
                         WordGroup(syllables = listOf(RubySyllable("很", citationReading = "hěn", tone = AcousticTone.LOW))),
-                        WordGroup("yue_peng4", listOf(RubySyllable("便", citationReading = "pián", tone = AcousticTone.RISE), RubySyllable("宜", citationReading = "yi", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "，"),
+                        WordGroup("yue_peng4", listOf(RubySyllable("便", citationReading = "pián", tone = AcousticTone.RISE), RubySyllable("宜", citationReading = "yí", surfaceReading = "yi", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "，"),
                         WordGroup("yue_tai2", listOf(RubySyllable("看", citationReading = "kàn", tone = AcousticTone.FALL))),
                         WordGroup(syllables = listOf(RubySyllable("後", "後", "后", "hòu", "hòu", AcousticTone.FALL), RubySyllable("面", citationReading = "miàn", surfaceReading = "mian", tone = AcousticTone.NEUTRAL)), trailingPunctuation = "！")
                     ),
@@ -191,7 +191,7 @@ object StoryContent {
                     ),
                     cantoTts = "記住多謝聽日嘅你。",
                     mandoGroups = listOf(
-                        WordGroup(syllables = listOf(RubySyllable("記", "記", "记", "jì", "jì", AcousticTone.FALL), RubySyllable("得", citationReading = "de", tone = AcousticTone.NEUTRAL))),
+                        WordGroup(syllables = listOf(RubySyllable("記", "記", "记", "jì", "jì", AcousticTone.FALL), RubySyllable("得", citationReading = "dé", surfaceReading = "de", tone = AcousticTone.NEUTRAL))),
                         WordGroup("yue_do1ze6", listOf(RubySyllable("謝", "謝", "谢", "xiè", "xiè", AcousticTone.FALL), RubySyllable("謝", "謝", "谢", "xiè", "xie", AcousticTone.NEUTRAL))),
                         WordGroup(syllables = listOf(RubySyllable("明", citationReading = "míng", tone = AcousticTone.RISE), RubySyllable("天", citationReading = "tiān", tone = AcousticTone.HIGH))),
                         WordGroup(syllables = listOf(RubySyllable("的", citationReading = "de", tone = AcousticTone.NEUTRAL), RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW)), trailingPunctuation = "。")

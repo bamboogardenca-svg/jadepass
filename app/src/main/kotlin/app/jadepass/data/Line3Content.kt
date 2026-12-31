@@ -20,8 +20,8 @@ object Line3Content {
             didYouKnow = DidYouKnowPill("dyk_ep11", "Track Flip: Mandarin First + polite 您 (nín)", "In Beijing, 您 isn't just for elders — locals use it with drivers, cashiers, and strangers to sound warm and respectful. Cantonese Bridge stays one tap away!", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
-                turn1Groups = simpleLine("你好，今日食啲咩？", "你好，今日食啲咩？", "nei5 hou2, gam1 jat6 sik6 di1 me1?"),
-                turn1Tts = "你好，今日食啲咩？", turn1Reading = "nei5 hou2, gam1 jat6 sik6 di1 me1?",
+                turn1Groups = simpleLine("你好，今日想食啲咩呀？", "你好，今日想食啲咩呀？", "nei5 hou2, gam1 jat6 soeng2 sik6 di1 me1 aa3?"),
+                turn1Tts = "你好，今日想食啲咩呀？", turn1Reading = "nei5 hou2, gam1 jat6 soeng2 sik6 di1 me1 aa3?",
                 turn1English = "Hello, what are you eating today?",
                 turn1Options = listOf(
                     ChatReplyOption("jb", "要一份煎餅果子！", "要一份煎饼果子！", "jiu3 jat1 fan6 zin1 beng2 gwo2 zi2!", "要一份煎餅果子！", "One jianbing please!", true, "Classic Beijing street breakfast!"),
@@ -36,7 +36,7 @@ object Line3Content {
                     ChatReplyOption("next", "哈哈，下次再講啦！", "哈哈，下次再讲啦！", "haa1 haa1, haa6 ci3 zoi3 gong2 laa1!", "哈哈，下次再講啦！", "Haha, maybe next time!", true, "Friendly dodge!")
                 ),
                 bridgeTurn1 = BridgePreview("您好，今天吃点儿啥？", "nín hǎo, jīntiān chī diǎnr shá?", "您 (polite) · 啥 ↔ 什么 ↔ 咩", "zh-CN"),
-                bridgeTurn2 = BridgePreview("得了！要试试豆汁儿吗？", "dé le! yào shìshi dòuzhīr ma?", "得了 (got it!) ↔ 得喇", "zh-CN"),
+                bridgeTurn2 = BridgePreview("得嘞！要试试豆汁儿吗？", "délei! yào shìshi dòuzhīr ma?", "得嘞 (gotcha!) ↔ 得喇", "zh-CN"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep11_t1_yue", turn2ClipId = "ep11_t2_yue",
                 bridgeTurn1ClipId = "ep11_t1_cmn", bridgeTurn2ClipId = "ep11_t2_cmn"
@@ -51,15 +51,15 @@ object Line3Content {
                     ChatReplyOption("no", "不要香菜，謝謝您！", "不要香菜，谢谢您！", "búyào xiāngcài, xièxie nín!", "不要香菜，谢谢您！", "No cilantro, thank you!", true, "不 → bú before 4th-tone 要."),
                     ChatReplyOption("late", "我晚上吃。", "我晚上吃。", "wǒ wǎnshang chī.", "我晚上吃。", "I'll eat tonight.", false, "Breakfast is sizzling right now!")
                 ),
-                turn2Groups = simpleLine("得了！要試試豆汁兒嗎？", "得了！要试试豆汁儿吗？", "dé le! yào shìshi dòuzhīr ma?"),
-                turn2Tts = "得了！要试试豆汁儿吗？", turn2Reading = "dé le! yào shìshi dòuzhīr ma?",
+                turn2Groups = simpleLine("得嘞！要試試豆汁兒嗎？", "得嘞！要试试豆汁儿吗？", "délei! yào shìshi dòuzhīr ma?"),
+                turn2Tts = "得嘞！要试试豆汁儿吗？", turn2Reading = "délei! yào shìshi dòuzhīr ma?",
                 turn2English = "Got it! Brave enough to try fermented bean juice?",
                 turn2Options = listOf(
-                    ChatReplyOption("try", "行，我敢試試！", "行，我敢试试！", "xíng, wǒ gǎn shìshi!", "行，我敢试试！", "Deal — I dare try it!", true, "行 (xíng) = Beijing's go-to OK!"),
+                    ChatReplyOption("try", "行，我敢試試！", "行，我敢试试！", "xíng, wó gǎn shìshi!", "行，我敢试试！", "Deal — I dare try it!", true, "行 (xíng) = Beijing's go-to OK!"),
                     ChatReplyOption("next", "哈哈，下次再說吧！", "哈哈，下次再说吧！", "hāha, xiàcì zài shuō ba!", "哈哈，下次再说吧！", "Haha, maybe next time!", true, "Warm northern dodge!")
                 ),
-                bridgeTurn1 = BridgePreview("你好，今日食啲咩？", "nei5 hou2, gam1 jat6 sik6 di1 me1?", "点儿啥 ↔ 啲咩 · 您 ↔ 你", "zh-HK"),
-                bridgeTurn2 = BridgePreview("得喇！試唔試下豆汁呀？", "dak1 laa3! si3 m4 si3 haa5 dau6 zap1 aa3?", "得了 ↔ 得喇", "zh-HK"),
+                bridgeTurn1 = BridgePreview("你好，今日想食啲咩呀？", "nei5 hou2, gam1 jat6 soeng2 sik6 di1 me1 aa3?", "点儿啥 ↔ 啲咩 · 您 ↔ 你", "zh-HK"),
+                bridgeTurn2 = BridgePreview("得喇！試唔試下豆汁呀？", "dak1 laa3! si3 m4 si3 haa5 dau6 zap1 aa3?", "得嘞 ↔ 得喇", "zh-HK"),
                 turn1SpeakerId = "B1_auntie_zhang", turn2SpeakerId = "B1_auntie_zhang",
                 turn1ClipId = "ep11_t1_cmn", turn2ClipId = "ep11_t2_cmn",
                 bridgeTurn1ClipId = "ep11_t1_yue", bridgeTurn2ClipId = "ep11_t2_yue"
@@ -100,7 +100,7 @@ object Line3Content {
                 turn1English = "Hi, what are the last 4 digits of your phone?",
                 turn1Options = listOf(
                     ChatReplyOption("num", "尾號八一二四！", "尾号八一二四！", "wěihào bā yāo èr sì!", "尾号八一二四！", "Last four: 8-1-2-4!", true, "Notice 1 is read yāo in phone digits!"),
-                    ChatReplyOption("sec", "馬上就到，等我一下兒！", "马上就到，等我一下儿！", "mǎshàng jiù dào, děng wǒ yíxiàr!", "马上就到，等我一下儿！", "Right there, give me a sec!", true, "一 → yí before 4th-tone 下."),
+                    ChatReplyOption("sec", "馬上就到，等我一下兒！", "马上就到，等我一下儿！", "mǎshàng jiù dào, déng wǒ yíxiàr!", "马上就到，等我一下儿！", "Right there, give me a sec!", true, "一 → yí before 4th-tone 下."),
                     ChatReplyOption("off", "我要下車。", "我要下车。", "wǒ yào xiàchē.", "我要下车。", "I want to get off.", false, "Give your last 4 digits first!")
                 ),
                 turn2Groups = simpleLine("好嘞，您系好安全帶，咱們走啦！", "好嘞，您系好安全带，咱们走啦！", "hǎo lei, nín jì hǎo ānquándài, zánmen zǒu la!"),
@@ -110,7 +110,7 @@ object Line3Content {
                     ChatReplyOption("ok", "系好了，謝謝師傅！", "系好了，谢谢师傅！", "jì hǎo le, xièxie shīfu!", "系好了，谢谢师傅！", "Buckled up, thanks driver!", true, "师傅 (shīfu) = respectful term for drivers!"),
                     ChatReplyOption("ac", "麻煩開空調，有點兒熱！", "麻烦开空调，有点儿热！", "máfan kāi kōngtiáo, yǒudiǎnr rè!", "麻烦开空调，有点儿热！", "Mind turning on the AC?", true, "Mild Beijing erhua!")
                 ),
-                bridgeTurn1 = BridgePreview("你好，請問電話尾數幾多號？", "nei5 hou2, din6 waa2 mei5 sou3 gei2 do1 hou6?", "尾号 ↔ 尾數", "zh-HK"),
+                bridgeTurn1 = BridgePreview("你好，請問電話尾數幾多號？", "nei5 hou2, cing2 man6 din6 waa2 mei5 sou3 gei2 do1 hou6?", "尾号 ↔ 尾數", "zh-HK"),
                 bridgeTurn2 = BridgePreview("好啦，扣好安全帶，出發啦！", "hou2 laa1, kau3 hou2 on1 cyun4 daai3, ceot1 faat3 laa1!", "好嘞/咱们 ↔ 好啦/我哋", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep12_t1_cmn", turn2ClipId = "ep12_t2_cmn",
@@ -211,10 +211,10 @@ object Line3Content {
                 turn2Tts = "行！发个表情包打个招呼！", turn2Reading = "xíng! fā ge biǎoqíngbāo dǎ ge zhāohu!",
                 turn2English = "Deal! Send a sticker to say hi!",
                 turn2Options = listOf(
-                    ChatReplyOption("sent", "哈哈，發過去了！", "哈哈，发过去了！", "hāha, fā guòqù le!", "哈哈，发过去了！", "Haha, just sent it!", true, "Natural chat reply."),
+                    ChatReplyOption("sent", "哈哈，發過去了！", "哈哈，发过去了！", "hāha, fā guòqu le!", "哈哈，发过去了！", "Haha, just sent it!", true, "Natural chat reply."),
                     ChatReplyOption("got", "收到！明天去哪兒玩兒？", "收到！明天去哪儿玩儿？", "shōudào! míngtiān qù nǎr wánr?", "收到！明天去哪儿玩儿？", "Got it! Where to tomorrow?", true, "Northern erhua combo: 哪儿玩儿.")
                 ),
-                bridgeTurn1 = BridgePreview("呢間餃子好正！不如加個微信啦？", "ni1 gaan1 gaau2 zi2 hou2 zeng3!", "绝了 ↔ 好正 (zeng3)", "zh-HK"),
+                bridgeTurn1 = BridgePreview("呢間餃子好正！不如加個微信啦？", "ni1 gaan1 gaau2 zi2 hou2 zeng3! bat1 jyu4 gaa1 go3 mei4 seon3 laa1?", "绝了 ↔ 好正 (zeng3)", "zh-HK"),
                 bridgeTurn2 = BridgePreview("得！發個貼圖打聲招呼！", "dak1! faat3 go3 tip3 tou4 daa2 seng1 ziu1 fu1!", "表情包 ↔ 貼圖", "zh-HK"),
                 turn1SpeakerId = "M1_approved", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep14_t1_cmn", turn2ClipId = "ep14_t2_cmn",
@@ -266,8 +266,8 @@ object Line3Content {
                     ChatReplyOption("go", "太期待了，出發！", "太期待了，出发！", "tài qīdài le, chūfā!", "太期待了，出发！", "Can't wait — let's go!", true, "Line 3 complete!"),
                     ChatReplyOption("lotto", "記得去對發票抽獎！", "记得去对发票抽奖！", "jìde qù duì fāpiào chōujiǎng!", "记得去对发票抽奖！", "Remember the receipt lottery!", true, "On to Line 4 Taipei!")
                 ),
-                bridgeTurn1 = BridgePreview("死啦，電話就嚟冇電！附近有冇尿袋呀？", "sei2 laa1, jau5 mou5 niu6 doi2 aa3?", "充电宝 ↔ 尿袋 (HK slang!)", "zh-HK"),
-                bridgeTurn2 = BridgePreview("救返一命！下一站飛台北飲珍珠奶茶！", "gau3 faan1 jat1 meng6! haa6 jat1 zaam6 fei1 toi4 bak1!", "Teases Line 4 Taipei!", "zh-HK"),
+                bridgeTurn1 = BridgePreview("死啦，電話就嚟冇電！附近有冇尿袋呀？", "sei2 laa1, din6 waa2 zau6 lai4 mou5 din6! fu6 gan6 jau5 mou5 niu6 doi2 aa3?", "充电宝 ↔ 尿袋 (HK slang!)", "zh-HK"),
+                bridgeTurn2 = BridgePreview("救返一命！下一站飛台北飲珍珠奶茶！", "gau3 faan1 jat1 meng6! haa6 jat1 zaam6 fei1 toi4 bak1 jam2 zan1 zyu1 naai5 caa4!", "Teases Line 4 Taipei!", "zh-HK"),
                 turn1SpeakerId = "M1_approved", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep15_t1_cmn", turn2ClipId = "ep15_t2_cmn",
                 bridgeTurn1ClipId = "ep15_t1_yue", bridgeTurn2ClipId = "ep15_t2_yue"
@@ -283,7 +283,7 @@ object Line3Content {
             hook = "A wrong turn down a quiet hutong leads straight to grandma's sizzling pan of dumplings.",
             paragraphs = listOf(
                 StoryParagraph("wg_1", null, simpleLine("夜晚八點，阿美喺胡同入面蕩失路。", "夜晚八点，阿美喺胡同入面荡失路。", "je6 maan5 baat3 dim2, aa3 mei5 hai2 wu4 tung4 jap6 min6 dong6 sat1 lou6."), "夜晚八點，阿美喺胡同入面蕩失路。", simpleLine("晚上八點，阿美在胡同裡迷路了。", "晚上八点，阿美在胡同里迷路了。", "wǎnshang bā diǎn, Āměi zài hútòng lǐ mílù le."), "晚上八点，阿美在胡同里迷路了。", "At 8 pm, A-Mei got lost inside a hutong.", "蕩失路 ↔ 迷路", "wg_1_yue", "wg_1_cmn"),
-                StoryParagraph("wg_2", "Auntie Zhang", simpleLine("妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？", "妹妹，唔使惊！前面转右就系地铁站，食碟饺子顶住先？", "mui4 mui2, m4 sai2 geng1! cin4 min6 zyun3 jau6 zau6 hai6 dei6 tit3 zaam6."), "妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？", simpleLine("姑娘，別慌！前面右拐就是地鐵站，先來盤餃子墊墊肚子？", "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？", "gūniang, bié huāng! qiánmiàn yòuguǎi jiù shì dìtiězhàn, xiān lái pán jiǎozi diàndian dùzi?"), "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？", "Don't panic! Turn right ahead for the subway — want a plate of dumplings first?", "頂住先 ↔ 垫垫肚子", "wg_2_yue", "wg_2_cmn"),
+                StoryParagraph("wg_2", "Auntie Zhang", simpleLine("妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？", "妹妹，唔使惊！前面转右就系地铁站，食碟饺子顶住先？", "mui4 mui2, m4 sai2 geng1! cin4 min6 zyun3 jau6 zau6 hai6 dei6 tit3 zaam6, sik6 dip2 gaau2 zi2 ding2 zyu6 sin1?"), "妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？", simpleLine("姑娘，別慌！前面右拐就是地鐵站，先來盤餃子墊墊肚子？", "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？", "gūniang, bié huāng! qiánmiàn yòuguǎi jiù shì dìtiězhàn, xiān lái pán jiǎozi diàndian dùzi?"), "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？", "Don't panic! Turn right ahead for the subway — want a plate of dumplings first?", "頂住先 ↔ 垫垫肚子", "wg_2_yue", "wg_2_cmn"),
                 StoryParagraph("wg_3", "A-Mei", simpleLine("呢個先係北京最好食嘅驚喜！", "呢个先系北京最好食嘅惊喜！", "ni1 go3 sin1 hai6 bak1 ging1 zeoi3 hou2 sik6 ge3 ging1 hei2!"), "呢個先係北京最好食嘅驚喜！", simpleLine("這才是北京最好吃的驚喜！", "这才是北京最好吃的惊喜！", "zhè cái shì Běijīng zuì hǎochī de jīngxǐ!"), "这才是北京最好吃的惊喜！", "Turns out getting lost was Beijing's best surprise!", "先係 ↔ 才是", "wg_3_yue", "wg_3_cmn")
             )
         ),
@@ -293,9 +293,9 @@ object Line3Content {
             setting = "Wangfujing · Beijing", readTimeMin = 2, lineId = "line_bj", cityTag = "BJ",
             hook = "One percent left — then the map goes dark right outside the exit.",
             paragraphs = listOf(
-                StoryParagraph("pb_1", null, simpleLine("手機得返百分之一，地圖突然黑咗屏。", "手机得返百分之一，地图突然黑咗屏。", "sau2 gei1 dak1 faan1 baak3 fan6 zi1 jat1, dei6 tou4 dak6 jin4 hak1 zo2 ping4."), "手機得返百分之一，地圖突然黑咗屏。", simpleLine("手機只剩百分之一，地圖突然黑屏。", "手机只剩百分之一，地图突然黑屏。", "shǒujī zhǐ shèng bǎifēn zhī yī, dìtú tūrán hēipíng."), "手机只剩百分之一，地图突然黑屏。", "One percent left — then the map went black.", "得返 ↔ 只剩", "pb_1_yue", "pb_1_cmn"),
-                StoryParagraph("pb_2", "Clerk", simpleLine("掃呢度借尿袋，一個鐘三蚊。", "扫呢度借尿袋，一个钟三蚊。", "sou3 ni1 dou6 ze3 niu6 doi2, jat1 go3 zung1 saam1 man1."), "掃呢度借尿袋，一個鐘三蚊。", simpleLine("掃這兒借充電寶，一小時三塊錢。", "扫这儿借充电宝，一小时三块钱。", "sǎo zhèr jiè chōngdiànbǎo, yì xiǎoshí sān kuài qián."), "扫这儿借充电宝，一小时三块钱。", "Scan here to borrow a power bank — three yuan an hour.", "一個鐘 ↔ 一小时 · 尿袋 (HK) ↔ 充电宝", "pb_2_yue", "pb_2_cmn"),
-                StoryParagraph("pb_3", "A-Mei", simpleLine("嘩，爭啲返唔到酒店，真係唔該晒！", "哗，争啲返唔到酒店，真系唔该晒！", "waa3, zaang1 di1 faan1 m4 dou3 zau2 dim3, zan1 hai6 m4 goi1 saai3!"), "嘩，爭啲返唔到酒店，真係唔該晒！", simpleLine("哇，差點兒回不了酒店，太感謝了！", "哇，差点儿回不了酒店，太感谢了！", "wa, chàdiǎnr huí bù liǎo jiǔdiàn, tài gǎnxiè le!"), "哇，差点儿回不了酒店，太感谢了！", "Whoa, almost couldn't get back — life saved!", "爭啲 ↔ 差点儿 · 不了 = bù liǎo", "pb_3_yue", "pb_3_cmn")
+                StoryParagraph("pb_1", null, simpleLine("手機得返百分之一，地圖突然黑咗屏。", "手机得返百分之一，地图突然黑咗屏。", "sau2 gei1 dak1 faan1 baak3 fan6 zi1 jat1, dei6 tou4 dak6 jin4 hak1 zo2 ping4."), "手機得返百分之一，地圖突然黑咗屏。", simpleLine("手機只剩百分之一，地圖突然黑屏了。", "手机只剩百分之一，地图突然黑屏了。", "shǒujī zhǐ shèng bǎifēn zhī yī, dìtú tūrán hēipíng le."), "手机只剩百分之一，地图突然黑屏了。", "One percent left — then the map went black.", "得返 ↔ 只剩", "pb_1_yue", "pb_1_cmn"),
+                StoryParagraph("pb_2", "Clerk", simpleLine("掃呢度借尿袋，一個鐘三蚊。", "扫呢度借尿袋，一个钟三蚊。", "sou3 ni1 dou6 ze3 niu6 doi2, jat1 go3 zung1 saam1 man1."), "掃呢度借尿袋，一個鐘三蚊。", simpleLine("掃這兒借充電寶，一小時三塊錢。", "扫这儿借充电宝，一小时三块钱。", "sǎo zhèr jiè chōngdiànbǎo, yì xiǎoshí sān kuài qián."), "扫这儿借充电宝，一小时三块钱。", "Scan here to borrow a power bank — three yuan an hour.", "一個鐘 ↔ 一小时 · 尿袋 (HK slang!) ↔ 充电宝", "pb_2_yue", "pb_2_cmn"),
+                StoryParagraph("pb_3", "A-Mei", simpleLine("嘩，爭啲返唔到酒店，真係唔該晒！", "哗，争啲返唔到酒店，真系唔该晒！", "waa3, zaang1 di1 faan1 m4 dou3 zau2 dim3, zan1 hai6 m4 goi1 saai3!"), "嘩，爭啲返唔到酒店，真係唔該晒！", simpleLine("哇，差點兒回不了酒店，太感謝了！", "哇，差点儿回不了酒店，太感谢了！", "wa, chàdiǎnr huí bu liǎo jiǔdiàn, tài gǎnxiè le!"), "哇，差点儿回不了酒店，太感谢了！", "Whoa, almost couldn't get back — life saved!", "爭啲 ↔ 差点儿 · 不了 = bu liǎo", "pb_3_yue", "pb_3_cmn")
             )
         )
     )

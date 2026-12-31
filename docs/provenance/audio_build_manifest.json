@@ -59,8 +59,8 @@
       "cloning_mode": "ultimate_cloning_prompt_wav_and_text"
     }
   },
-  "total_clips": 268,
-  "total_bytes": 3335057,
+  "total_clips": 267,
+  "total_bytes": 3158083,
   "clips": {
     "cmn_ep01_waiter.ogg": {
       "clip_id": "ep01_waiter_cmn",
@@ -111,22 +111,28 @@
       "lang": "zh-HK",
       "speaker_id": "G1_uncle_bo",
       "dur_s": 1.75,
-      "sha256": "c37753e5c838e05cd09d635da6b3582720b48857dba067d1470ff316c72c56e0",
+      "sha256": "9eeaf9c5f0a23f5416e14f0ceea4d55f94ed043d2a37ddbf2c464c5c126ad651",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 9930,
+      "duration_s": 1.596,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep06_t2_cmn.ogg": {
       "clip_id": "ep06_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 3.09,
-      "sha256": "8f7032710f6c7e2c51704bbdd62e70ff554d69dd7d4afe3ae7f63270854d417c",
+      "sha256": "d37419da7d3b464415850508905578eb4d9d37e2a7b20311b1486e857a8018a9",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 16787,
+      "duration_s": 2.796,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep06_t2_yue.ogg": {
       "clip_id": "ep06_t2_yue",
@@ -155,22 +161,28 @@
       "lang": "zh-HK",
       "speaker_id": "G1_uncle_bo",
       "dur_s": 3.0,
-      "sha256": "97717161c8d51e1e1bc38a07caa79e3264a9f350765b16f7f774fb4c0d754740",
+      "sha256": "6f509a4d8e273bd0f208fdcebc7af60e688deb07677c33d62ddec964507659bb",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 16821,
+      "duration_s": 2.683,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep07_t2_cmn.ogg": {
       "clip_id": "ep07_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 1.83,
-      "sha256": "90e292d2e5bcd843c73ca8b15eb8df85ae5a4a5240242c71c7074c0c2a90cda0",
+      "sha256": "a4d90ef36b13911647d4470e3e2e1b0d2d936ec18a667f09fdc0d31d0eeabfff",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 10936,
+      "duration_s": 1.827,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep07_t2_yue.ogg": {
       "clip_id": "ep07_t2_yue",
@@ -199,11 +211,14 @@
       "lang": "zh-HK",
       "speaker_id": "A2_female_news",
       "dur_s": 3.68,
-      "sha256": "ecc680c8691be1c78f4a7e5be7903990fcca15962ea2500e7f869b16bd9febb5",
+      "sha256": "dedc97e0c7984bb8fe863348475caf4d5646f213f78dc85b2c43f526da0b25d4",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 21295,
+      "duration_s": 3.446,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep08_t2_cmn.ogg": {
       "clip_id": "ep08_t2_cmn",
@@ -232,11 +247,14 @@
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 2.77,
-      "sha256": "24753edc52918e05cfe0bebd2d43509bf23ad6fda263af565fee6d8de7beb399",
+      "sha256": "fa1f28bc5af88aa5b4a2e6a2437b706cea519b616a434effe4b61f1d0991d452",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 14435,
+      "duration_s": 2.381,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep09_t1_yue.ogg": {
       "clip_id": "ep09_t1_yue",
@@ -255,11 +273,12 @@
       "speaker_id": "M2_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 15269,
-      "duration_s": 2.54,
-      "sha256": "9bae16bc8dacd1d91dc5027e2e83428823af6232ba354868f5c69e0528b42dc0",
+      "bytes": 14041,
+      "duration_s": 2.333,
+      "sha256": "89fac5145cfc0c632e3fe6e05c0e9966ae3e435a8ad4ab224f918adf4faac69d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "pack": "line_01_story_fix.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep09_t2_yue.ogg": {
       "clip_id": "ep09_t2_yue",
@@ -288,33 +307,42 @@
       "lang": "zh-HK",
       "speaker_id": "G1_uncle_bo",
       "dur_s": 4.64,
-      "sha256": "39e47b4f878cec80b6bcfaff80f064e40ed2788f0c188e286b44681e9b8fe8c6",
+      "sha256": "25c7979d6c16e32d24baab2bdc87887053e51622decdf1410c60bed1320547d1",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 28432,
+      "duration_s": 4.638,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep10_t2_cmn.ogg": {
       "clip_id": "ep10_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 3.13,
-      "sha256": "10572f01de45360f9b52ec63e569a90fb8f5a667f46762da1664a5b6ce28fe68",
+      "sha256": "b2132c2a74f13a48e26a05f91aef601ede3e43b93b0a405478ca35173e470bc2",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 15376,
+      "duration_s": 2.616,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep10_t2_yue.ogg": {
       "clip_id": "ep10_t2_yue",
       "lang": "zh-HK",
       "speaker_id": "G1_uncle_bo",
       "dur_s": 3.11,
-      "sha256": "b58ab510ba1e8e79ba939a85408e3a9cea3b959a201e3a0a11439ccccef4b90c",
+      "sha256": "5d8f96e5ffbe6f88109c22d91335e9e24c3d8258d5beaab19739d8c7a977022a",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 18338,
+      "duration_s": 2.788,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep11_t1_cmn.ogg": {
       "clip_id": "ep11_t1_cmn",
@@ -332,11 +360,14 @@
       "lang": "zh-HK",
       "speaker_id": "A2_female_news",
       "dur_s": 1.31,
-      "sha256": "4283eba6e08b83de5f7415db3664ec8a4c763d1d83e3d5c9e6343d0fecbfbe26",
+      "sha256": "b2a5fbe23604e05a17020fb06c998533da5e6028ca4101a33e1d7c10a422a63c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 7019,
+      "duration_s": 1.101,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep11_t2_cmn.ogg": {
       "clip_id": "ep11_t2_cmn",
@@ -376,11 +407,14 @@
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "dur_s": 3.21,
-      "sha256": "10c1f96f920215ce355cf05056853f12be94b23e19f534c9b8d2486d756980a7",
+      "sha256": "a44bb13bce2e9fd73b509c895a3ee0af523376e6f451a1d68e04dc157a52b3bc",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 13188,
+      "duration_s": 2.17,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep12_t2_cmn.ogg": {
       "clip_id": "ep12_t2_cmn",
@@ -541,11 +575,14 @@
       "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "dur_s": 3.55,
-      "sha256": "e9372417cf339901a51e60458b47ae1c4f73a2381cc26d703056502b14e68a6d",
+      "sha256": "edf72eb7c41de4cf69d8fe70965e484af56f7f64b6e9d2c08b015fb0946a5e36",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 21636,
+      "duration_s": 3.546,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep16_t1_yue.ogg": {
       "clip_id": "ep16_t1_yue",
@@ -651,11 +688,14 @@
       "lang": "zh-TW",
       "speaker_id": "M2_male_clear",
       "dur_s": 3.52,
-      "sha256": "fd03c47e47be128f6c965fa99f9ada5e71871c3b54eba8dc6ee63ae58d913eca",
+      "sha256": "e869116162020c5dc0784d3c1776127cb9e386cc0bcf6aa7256f89f1509356c0",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 16306,
+      "duration_s": 2.672,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep18_t2_yue.ogg": {
       "clip_id": "ep18_t2_yue",
@@ -673,11 +713,14 @@
       "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "dur_s": 2.98,
-      "sha256": "07f148a0eece0fe512a830197260a1df6d3e1470120b1685135b5230f9868ae8",
+      "sha256": "134f230f81592b48ef4a9a80d01c9abec382a8b0f09494c1bbd3603725d2d9b4",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 18102,
+      "duration_s": 2.97,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep19_t1_yue.ogg": {
       "clip_id": "ep19_t1_yue",
@@ -739,11 +782,14 @@
       "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "dur_s": 4.71,
-      "sha256": "ae6ea672339d3d1ce29f17ae13a36fd2af9d7455e33be89e6226f7b0a84a2a13",
+      "sha256": "2222a02ec2c47c9f8633a46a37b13f5f1af4dacef95e43898b03a3af302f0384",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 24520,
+      "duration_s": 4.039,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep20_t2_yue.ogg": {
       "clip_id": "ep20_t2_yue",
@@ -772,11 +818,14 @@
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "dur_s": 4.81,
-      "sha256": "b5473f75a8cb20c88ffa161fce1095d061e8a3329f4b6bddf1227d3aef4d9dbf",
+      "sha256": "4c144e2c1473e385f6bc232d6d20469e0eae4b0e026456e27127025759ffe555",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 26160,
+      "duration_s": 4.28,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep21_t2_cmn.ogg": {
       "clip_id": "ep21_t2_cmn",
@@ -794,11 +843,14 @@
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "dur_s": 3.69,
-      "sha256": "bb63ff016537be950854ddaf54c4a5add007a9c90d249c3b3df113703a99513d",
+      "sha256": "229cc918fea71c2311b5698435da625b7613010872b22d0f51b92666ba7682b0",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 19883,
+      "duration_s": 3.3,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep22_t1_cmn.ogg": {
       "clip_id": "ep22_t1_cmn",
@@ -860,22 +912,28 @@
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "dur_s": 4.49,
-      "sha256": "33c47b25558b177d0836d16665febfd0e6ef2ead432d6227bd8fa4f5390eae8a",
+      "sha256": "903e8f04736fff3f2f9944012da0e8c2209fc98ce3d0389f8bbd402411dc6b99",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 22738,
+      "duration_s": 3.79,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep23_t2_cmn.ogg": {
       "clip_id": "ep23_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 2.85,
-      "sha256": "5b7cf4a9f8e062cc63b514a745f796f3065164af65f4c58fecac6c8ccaf90972",
+      "sha256": "8d3cd362b6632467a7cc404ee6be63d175c5fc89e393f4264d771214efb4567a",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 15004,
+      "duration_s": 2.52,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep23_t2_yue.ogg": {
       "clip_id": "ep23_t2_yue",
@@ -893,11 +951,14 @@
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 3.54,
-      "sha256": "183b04458e32b94d8db47457a756248a0de024a8ae442618f067a67be9f64a42",
+      "sha256": "c9ca64cf8706dd07108863b0ae30844e270d24a451d672b54bc4e973e48f68bd",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 18961,
+      "duration_s": 3.243,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep24_t1_yue.ogg": {
       "clip_id": "ep24_t1_yue",
@@ -915,11 +976,14 @@
       "lang": "zh-CN",
       "speaker_id": "M2_male_clear",
       "dur_s": 2.78,
-      "sha256": "bd875d65e67dd771ce6543b0d764b9085e11800617d258b0a3ec6cbfdb3536d9",
+      "sha256": "2230f85eec1aa15d54f54c19190974d562ace177bf8eaf3e26233811f45200fd",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "bytes": 16250,
+      "duration_s": 2.64,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep24_t2_yue.ogg": {
       "clip_id": "ep24_t2_yue",
@@ -1015,11 +1079,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4181,
-      "duration_s": 0.71,
-      "sha256": "235de998cff81d281ad760b8badedec975021683892c77078f84aa668b1ddc91",
+      "bytes": 4108,
+      "duration_s": 0.708,
+      "sha256": "286e68d41fc5dee640ada7e90172cdff85f30439527465b891647c7832b2b4ee",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_sc_tw_tudou.ogg": {
       "clip_id": "rev_td_yue",
@@ -1027,11 +1092,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 9442,
-      "duration_s": 1.61,
-      "sha256": "72c170bed4e1e9459bef427aef8aeba183f0353908227d2154a3434933a46760",
+      "bytes": 5881,
+      "duration_s": 1.01,
+      "sha256": "347d38c4933aa1a06f8dc5dfb8658aef97d97722ae8c6cfe47672c552a7aa504",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_lf_1.ogg": {
       "clip_id": "story_lf_1_cmn",
@@ -1075,11 +1141,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 12389,
-      "duration_s": 2.09,
-      "sha256": "910a712fee5efa0757ec6669e0df86be765575b6a12ee04a64fa72131e7f760b",
+      "bytes": 9474,
+      "duration_s": 1.59,
+      "sha256": "acb04a328300212cd24282058d8d4b27dd3f0b4e7e9deb151972611bb8a32526",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "pack": "line_01_story_fix.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_np_1.ogg": {
       "clip_id": "story_np_1_cmn",
@@ -1099,11 +1166,12 @@
       "speaker_id": "A2_female_news",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 11538,
-      "duration_s": 1.92,
-      "sha256": "bb06fba8a315a1e5614ab13af79f01a35f05b784034e42c8055c78c3952a0622",
+      "bytes": 10600,
+      "duration_s": 1.734,
+      "sha256": "1ab4ea65c09bf786e53250b3932cb39c309cc31f11b8b8db9c0ee79be7e01532",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "pack": "line_01_story_fix.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_np_2.ogg": {
       "clip_id": "story_np_2_cmn",
@@ -1123,11 +1191,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 12659,
-      "duration_s": 2.09,
-      "sha256": "198ccb1023930b6a53772ebd523372f56ccd24c9ca5479828a9162af7c7dc9fb",
+      "bytes": 10997,
+      "duration_s": 1.79,
+      "sha256": "13d2c53295fe3cdb9588372bafbf7fc8b0730c5f183ff6afc27e795dcedfe11d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "pack": "line_01_story_fix.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_np_3.ogg": {
       "clip_id": "story_np_3_cmn",
@@ -1169,11 +1238,14 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 2.08,
-      "sha256": "0b005346938c3e0be566c2bdd682f1f119f952700f71f29f7636a8ae04445032",
+      "sha256": "03f3308bcaf921a045c1751ea9f710380cceec737651bc2113d090999546e2de",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 10333,
+      "duration_s": 1.8,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep02_t1.ogg": {
       "clip_id": "ep02_t1_yue",
@@ -1202,22 +1274,28 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.1,
-      "sha256": "535e850c611a47dd8863f6afd9606d7860fd8bce0482bbb2f3ab69b6ada8bb93",
+      "sha256": "f9a84f2230124ba88dcbc98dbe504968c55f165635162c4d0cfa4bd860ef6342",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 5769,
+      "duration_s": 0.95,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep02_t2.ogg": {
       "clip_id": "ep02_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 2.02,
-      "sha256": "d02830972826f468e302ccc871102b41e467e9114fdbbcec556167d4284c8ace",
+      "sha256": "df20d92341a069bc9be0dabbc0d1dd7891af0b63562c51b5a8fce76c204ee148",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 10557,
+      "duration_s": 1.8,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep03_t1.ogg": {
       "clip_id": "ep03_t1_yue",
@@ -1246,22 +1324,28 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.66,
-      "sha256": "e137dab28f23ce48e920fb8aa9e11ac001ceaee0468d7e2a64287d4912f75623",
+      "sha256": "0a3d81805a8ec8496faae700e3b66c88286910c204f8b67d80e48175d5a3c5e8",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 8293,
+      "duration_s": 1.47,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep03_t2.ogg": {
       "clip_id": "ep03_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 2.45,
-      "sha256": "c1760984beabf351c7c79fe02000467e12c45f18a521252bce76de24069a364c",
+      "sha256": "7e452b4759e2de63ef6d1a771507f74944a62d22092ff349a350f07f4c5c7379",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 12389,
+      "duration_s": 2.132,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep04_t1.ogg": {
       "clip_id": "ep04_t1_yue",
@@ -1290,22 +1374,28 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.29,
-      "sha256": "c195545360abe3c83f5d6c649cd01b4fbdeaf7d5c48183dc1b0bc6c6e5036edf",
+      "sha256": "74e6d5d55a9d0b3eb7d6104bb67401921dbb8e665e2bc3abe61cda02eababf4c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 6671,
+      "duration_s": 1.08,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_ep04_t2.ogg": {
       "clip_id": "ep04_t2_cmn",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.63,
-      "sha256": "714abdc607dca84b9bcbb9fa5925060188e16455d15f56664b3869ffddb53ca2",
+      "sha256": "41cc69f509b28f657c263c47e812651a0eb75c60d84447f40aa9ddaf37153dfe",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 8053,
+      "duration_s": 1.35,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_ep05_t1.ogg": {
       "clip_id": "ep05_t1_yue",
@@ -1345,11 +1435,14 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.12,
-      "sha256": "c0f1f22a3b4341c7806b01a5af162b4716bac746d2d5febded7c9e67532bd52d",
+      "sha256": "1e947b12b1e87dbce4d2179eaa4a87f84124178667f15a4a53d11d378a437a63",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 5723,
+      "duration_s": 0.96,
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_l0_baat3.ogg": {
       "clip_id": "l0_baat3",
@@ -1400,33 +1493,42 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 0.72,
-      "sha256": "b3665bab16fd599f5657bc4b4e2f37dbf0241fe6f4ed578f1fe630a6fe9e96d3",
+      "sha256": "f98bc3b8e9ff18508d93920e92d2ea931f905cc4e02c375a6d5912e478abb7e7",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 3268,
+      "duration_s": 0.55,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_l0_bushi.ogg": {
       "clip_id": "l0_bushi",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 0.85,
-      "sha256": "3c6d11eb90b8b2615dc6df1db4e48a942e9122a7a9e56650e50786b5ff7694ae",
+      "sha256": "e11dafb1c6f56ece0affc91ef30565a37863bc7bec5782aeea2629b1181b5cd5",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 3256,
+      "duration_s": 0.55,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_l0_yibei.ogg": {
       "clip_id": "l0_yibei",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 0.79,
-      "sha256": "bd680c6407d8d5d8a18a42bb168175d86b6eef59a7a38422c4a7b4f3cbda1937",
+      "sha256": "e7e29b9b2ae8cbdf352763014afb88da4af1dfe8c774862fb0ecde990e442c3c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 3036,
+      "duration_s": 0.55,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_l0_beijing.ogg": {
       "clip_id": "l0_beijing",
@@ -1477,22 +1579,28 @@
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 2.06,
-      "sha256": "f97c3759f3dc05327369ffd29e48457c5803b54779a0b5ae2b017dae337160ea",
+      "sha256": "54334c987da828c06481982af57cbf9e94fa3ccdbe97fb2e1f7723e6358b4906",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 10434,
+      "duration_s": 1.79,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_rt_2.ogg": {
       "clip_id": "story_rt_2_cmn",
       "lang": "zh-CN",
       "speaker_id": "legacy_v1_1",
       "dur_s": 1.17,
-      "sha256": "ad19ce7316a76cc1767abb942000b90f8ccc6032545917ee57ee9ee7fe36757a",
+      "sha256": "778686b18a3d3f63a502f54238ff8d79cd3ccaf8c201c946f087ea9fad07fb73",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "bytes": 5594,
+      "duration_s": 0.94,
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_story_rt_3.ogg": {
       "clip_id": "story_rt_3_cmn",
@@ -1511,11 +1619,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 8239,
-      "duration_s": 1.33,
-      "sha256": "addf840d23a22ad7674770d848431829404c284b8f0a4c9afc557474ac51b74b",
+      "bytes": 4250,
+      "duration_s": 0.589,
+      "sha256": "d9535a030826b0fddc4695494258b20c9377681f1030be1af0fa2798fb7c26d4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_daaptoi_cmn.ogg": {
       "clip_id": "rev_daaptoi_cmn",
@@ -1535,11 +1644,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6569,
-      "duration_s": 1.08,
-      "sha256": "03afa8421bfe0aa4b7e3e6036b0a54baaee9e58e356c9948cac5d6bb6a01da2a",
+      "bytes": 5410,
+      "duration_s": 0.869,
+      "sha256": "be2df839c7bee0b541c609a6775f27cb177987bfbaecae952208712f8b8ac1b3",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_kautzi_cmn.ogg": {
       "clip_id": "rev_kautzi_cmn",
@@ -1559,11 +1669,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 5734,
-      "duration_s": 0.88,
-      "sha256": "933c4c2c47b2c1f3ca478d2ba58a32c1e95e539a87f0804117ffcd9b2ffda803",
+      "bytes": 3717,
+      "duration_s": 0.571,
+      "sha256": "2696defa471e7cd33bef48c4d94dbfe1861afd04834d05131bc90872039b8d0f",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_syutgwai_cmn.ogg": {
       "clip_id": "sc_gz_fridge_cmn",
@@ -1583,11 +1694,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 2336,
-      "duration_s": 0.37,
-      "sha256": "558667122a092d1c8d91f372901b872c4e07b21a9e70b963a7600bd9497707e8",
+      "bytes": 2346,
+      "duration_s": 0.36,
+      "sha256": "b6ea3d396cdba63b8f442e588bd4c9b5c46787c7dc02f512786cc7f1cc96acd2",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_wan_cmn.ogg": {
       "clip_id": "rev_wan_cmn",
@@ -1595,11 +1707,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 2630,
-      "duration_s": 0.46,
-      "sha256": "a40689fb9ea2046675f1b8f2998715e3d157b8a0169a94e7f095a8778c44776c",
+      "bytes": 2549,
+      "duration_s": 0.458,
+      "sha256": "bbfa45a42e38bc0ff35f2e475c12c627ea6149418eb4ae246d9814bd4fdaf11a",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_zaulaat_yue.ogg": {
       "clip_id": "rev_zaulaat_yue",
@@ -1619,11 +1732,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 2868,
-      "duration_s": 0.49,
-      "sha256": "de7a6d37c8fee6855b00246c5734108cbca27ac5ae870a0409b27dd5ec868693",
+      "bytes": 2797,
+      "duration_s": 0.482,
+      "sha256": "8457eb2527881b767841a7e3aed0ba16ddc184f6cfd28d7f6096c858625cb6c0",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_gitzoeng_yue.ogg": {
       "clip_id": "rev_gitzoeng_yue",
@@ -1679,11 +1793,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 5538,
-      "duration_s": 0.9,
-      "sha256": "911de0156c0b56153be47f2cb83512cb6b7d03af826189e8261d0f741b281a57",
+      "bytes": 2679,
+      "duration_s": 0.398,
+      "sha256": "abe6df029d2d1bde3fe6b1c56f00f784469990854bf42c2dd497c881b382af40",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_haagaau_cmn.ogg": {
       "clip_id": "rev_haagaau_cmn",
@@ -1703,11 +1818,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 3947,
-      "duration_s": 0.65,
-      "sha256": "5e81e06363ef23bef47be727289240ab9880223845ae065b54932c23a18582bf",
+      "bytes": 3874,
+      "duration_s": 0.64,
+      "sha256": "78175423c9399ace2724de0251c348afca33510bc3dc5cb736e776dca195249f",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_nin_cmn.ogg": {
       "clip_id": "sc_bj_nin_cmn",
@@ -1727,11 +1843,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 3770,
-      "duration_s": 0.64,
-      "sha256": "9644150039e7b63872660ef765dd0ec99cc8b3391b571d32ba91f4dc09f9fba2",
+      "bytes": 3722,
+      "duration_s": 0.633,
+      "sha256": "af37a2d6be21195039a372411cd662139bf1f7036558822953ec26287d3d3ad0",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_xing_cmn.ogg": {
       "clip_id": "rev_xing_cmn",
@@ -1751,11 +1868,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4533,
-      "duration_s": 0.83,
-      "sha256": "f50e4f0e4e06bbe95f6ad0ec632905eee3e6000145f8cca0c1ca95e187036def",
+      "bytes": 3006,
+      "duration_s": 0.565,
+      "sha256": "f50ecb50dd83f88320ded35abfe934d631e0f73ba6b3f98cab93d3ad193b58fe",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_zanmen_cmn.ogg": {
       "clip_id": "sc_bj_zan_cmn",
@@ -1787,11 +1905,12 @@
       "speaker_id": "B1_auntie_zhang",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6122,
-      "duration_s": 0.96,
-      "sha256": "8433470fa53421015d79d3d093a6ec46c889f70b51ce8cb8bc15bce73b61f7fb",
+      "bytes": 6378,
+      "duration_s": 0.958,
+      "sha256": "5d977ca0cd7650dadfddc8249b5acca21214bf0ca7a49d9dd63740f8d35c6986",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_meishir_yue.ogg": {
       "clip_id": "rev_meishir_yue",
@@ -1799,11 +1918,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4098,
-      "duration_s": 0.65,
-      "sha256": "2525ec1bd06f04d8f24c3cad01edb2b39c28a9c8c7f2d80465306c0cb0979093",
+      "bytes": 4112,
+      "duration_s": 0.64,
+      "sha256": "505f75230adc7d139c6ccf8fe7ae48ead3f8cfe65503ff797a95db73506d317d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_meishir_cmn.ogg": {
       "clip_id": "rev_meishir_cmn",
@@ -1847,11 +1967,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 9688,
-      "duration_s": 1.69,
-      "sha256": "025247a2bc4a45df1d15f37fe7215a51835a7254323b4765c34e5a5f119eb264",
+      "bytes": 5725,
+      "duration_s": 0.995,
+      "sha256": "5d80cc44c68e6107124104803bbadae4cefc50cf5779709f9fc7c29bc1b1dbd7",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_pb_cmn.ogg": {
       "clip_id": "sc_bj_pb_cmn",
@@ -1907,11 +2028,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6907,
-      "duration_s": 1.11,
-      "sha256": "505b6edffbf49a9efe50c6de36b2f4866326709f63c6214ce2c049dfdf9d03d3",
+      "bytes": 6887,
+      "duration_s": 1.102,
+      "sha256": "b0e25ca58a874837500068239851500b236761004df041e185b34d3c28427f5a",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_fp_yue.ogg": {
       "clip_id": "rev_fp_yue",
@@ -1943,11 +2065,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 11769,
-      "duration_s": 2.09,
-      "sha256": "8c3364b2aac5362067a332a859ae94130552642be184975b9c8731ef41f5b43b",
+      "bytes": 6161,
+      "duration_s": 1.05,
+      "sha256": "7cd9985b0d98d5987419f933f61495617901606775611a3a1347ce30c59b2641",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_rev_zj_tw.ogg": {
       "clip_id": "rev_zj_tw",
@@ -1955,11 +2078,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4771,
-      "duration_s": 0.74,
-      "sha256": "04587fb5a91129113923d68aae760fd55a1d1d2efbcf20ef4ae4014133180646",
+      "bytes": 4887,
+      "duration_s": 0.736,
+      "sha256": "0774ad3649abb6f40ecfe8f545d773fb89df2873f7cd445b7c57686321c5c32a",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_jy_yue.ogg": {
       "clip_id": "sc_tw_mrt_yue",
@@ -2003,11 +2127,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6907,
-      "duration_s": 1.34,
-      "sha256": "039ae170631657c477783565959d4fee5a4be830d49954b470674d68faf99a99",
+      "bytes": 4697,
+      "duration_s": 0.75,
+      "sha256": "e33408317dd9d336d222501590a0c4be8dd30d3c87c157478361fe8d92dca182",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_bd_yue.ogg": {
       "clip_id": "sc_tw_box_yue",
@@ -2015,11 +2140,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 5096,
-      "duration_s": 0.91,
-      "sha256": "df19ff710bab801efdb209880972bca7e0b137f880c469e182c2fa328a17e323",
+      "bytes": 3408,
+      "duration_s": 0.535,
+      "sha256": "3eab903c71c8706d6bd233c41bb9cdda7512a4e57b68860e9bbbff368ed10db4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_rev_bd_tw.ogg": {
       "clip_id": "rev_bd_tw",
@@ -2039,11 +2165,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 8338,
-      "duration_s": 1.45,
-      "sha256": "8874c16486f985d72720b5bae2904bcd020465043be8d7e347192cf1f13b8f4c",
+      "bytes": 4278,
+      "duration_s": 0.72,
+      "sha256": "d3a182aea92d825ce3664a402233c3f287e7248b8645ada81193aa23b807b2fc",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_rev_yp_tw.ogg": {
       "clip_id": "rev_yp_tw",
@@ -2051,11 +2178,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 5295,
-      "duration_s": 0.85,
-      "sha256": "7930ec970ff44d0a6f09a1a5453d5d376dbb37654adbcd0e45efc07e1dc822c5",
+      "bytes": 5275,
+      "duration_s": 0.843,
+      "sha256": "49e9938336be1801648ff5107c8243388751132ac20cf942efaf6b0428c0489c",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_gt_yue.ogg": {
       "clip_id": "rev_gt_yue",
@@ -2063,11 +2191,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 3791,
-      "duration_s": 0.65,
-      "sha256": "0b273e03511dc88df59f581f8f41f3c26412fcb8433844a87a8cedf0ce049210",
+      "bytes": 2508,
+      "duration_s": 0.425,
+      "sha256": "d48d2523758d5100c2162e5f9a6de33d8e941b4135d7d9bc877eef454fa75767",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_gt_cmn.ogg": {
       "clip_id": "rev_gt_cmn",
@@ -2087,11 +2216,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 7440,
-      "duration_s": 1.29,
-      "sha256": "47b1840343150ce99e4756b2fb19dbd54dd65ff63b5e170992bc3058e7149540",
+      "bytes": 5322,
+      "duration_s": 0.92,
+      "sha256": "c7778fd7e8528f61fba57ab264986b9a6de7836122ad2f340ccdd68d6bba0b45",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_sj_cmn.ogg": {
       "clip_id": "sc_sl_sai_cmn",
@@ -2099,11 +2229,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6731,
-      "duration_s": 1.09,
-      "sha256": "78cb2a43677e81046279f0fdfc18a91a620de5d14a8ffa6f7c608d2fd5964ca4",
+      "bytes": 5807,
+      "duration_s": 0.948,
+      "sha256": "a0006135068ee3fdb54de0d1d4a1e14f016be62ba18034909c0169e7628911f2",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_ss_yue.ogg": {
       "clip_id": "rev_ss_yue",
@@ -2135,11 +2266,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 10163,
-      "duration_s": 1.61,
-      "sha256": "ab9ad9665198528ff1287dcd909ea40c911fa1e718c90b7942360b4d35bfb8a1",
+      "bytes": 5847,
+      "duration_s": 1.05,
+      "sha256": "e8ed57a8f6a39ce95bf8dce4dcdc153d966672b1c827909fbcd61c96de98b0ab",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_hm_cmn.ogg": {
       "clip_id": "rev_hm_cmn",
@@ -2159,11 +2291,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 8738,
-      "duration_s": 1.45,
-      "sha256": "7bfc7f0c173b7c729ef6068099de2753080c2a31399cbac449aae483b6cc7c4e",
+      "bytes": 8590,
+      "duration_s": 1.44,
+      "sha256": "98327edba969e343d7e277a22542ccdd4c278644ca9635d9b93a9dd840c84de3",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_hl_cmn.ogg": {
       "clip_id": "rev_hl_cmn",
@@ -2183,11 +2316,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 8630,
-      "duration_s": 1.45,
-      "sha256": "d3c3052cb2d462d9a2654f6eb6d5f660eacea452ee26a34f380bb676b5a02783",
+      "bytes": 6862,
+      "duration_s": 1.14,
+      "sha256": "22047331d09228bb96844fa2c164496c8accf47d035b96fdc1be51cecba29e7c",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_hg_cmn.ogg": {
       "clip_id": "rev_hg_cmn",
@@ -2207,11 +2341,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 11245,
-      "duration_s": 1.93,
-      "sha256": "9f5152767bc9c2744a74f654917eb00e884a91a5a8c431b7b9e18e2cc1110154",
+      "bytes": 8788,
+      "duration_s": 1.5,
+      "sha256": "9b30b9322d2bf1062ded29d1aed0a45bd09d47a284bcf5173f5a3b02e1332e42",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_sf_cmn.ogg": {
       "clip_id": "sc_sl_sf_cmn",
@@ -2219,11 +2354,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6288,
-      "duration_s": 1.05,
-      "sha256": "dd169b62ac6d27d2eb71ed3eba017b4ad1c12ae67b8d57cfb0a5ec120225dff9",
+      "bytes": 5245,
+      "duration_s": 0.863,
+      "sha256": "0a665de6e0b7405c9cbc29e5ec7f3c1687fa05e3f706bf01c5419b72d65c3799",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_rev_gb_yue.ogg": {
       "clip_id": "rev_gb_yue",
@@ -2231,11 +2367,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6018,
-      "duration_s": 1.08,
-      "sha256": "8d8745a3ba9e0a5385693860e09f635ddf24e71608a517ce326dd8eff5e4862b",
+      "bytes": 5381,
+      "duration_s": 0.91,
+      "sha256": "a1bc0d78914662a2b9165bbb84c49701ace9e7550621137802d3df039008db6a",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rev_gb_cmn.ogg": {
       "clip_id": "rev_gb_cmn",
@@ -2243,11 +2380,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4031,
-      "duration_s": 0.69,
-      "sha256": "18dafeda8247b1a109c985bfb67179a8ad7bd5ab8d2f4c2bd6b45aa689a99e68",
+      "bytes": 3595,
+      "duration_s": 0.683,
+      "sha256": "709b3355b0833dad3754da53538b629098e9d23a099ba0242a1989877a0f4d0d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "pack": "batch_reviews_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_tt_1_yue.ogg": {
       "clip_id": "tt_1_yue",
@@ -2255,11 +2393,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 18459,
-      "duration_s": 2.61,
-      "sha256": "6235045e0c7f2a4e8bce975bd772662c8107eb40dade824cd01668dac47ad5ac",
+      "bytes": 17102,
+      "duration_s": 2.484,
+      "sha256": "4c1755ff77497c68e1cf93bf63c0d12ae52d5c2a09f0d36e7ca7a1553fce3879",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_tt_1_cmn.ogg": {
       "clip_id": "tt_1_cmn",
@@ -2303,11 +2442,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 16751,
-      "duration_s": 2.78,
-      "sha256": "1a184963c54513c713bc9b4dd1ed91a7401f7bbb2da58b3395b5199384d5a697",
+      "bytes": 15745,
+      "duration_s": 2.2,
+      "sha256": "80bf69c23052372e1c36fd280f6505366affc2a765fee47ba0162ee648711f2d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_tt_3_cmn.ogg": {
       "clip_id": "tt_3_cmn",
@@ -2327,11 +2467,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 16104,
-      "duration_s": 2.63,
-      "sha256": "5187f96f501e21c8ab8c337a904fddc56ce95e458d6a273b71354078031e6e37",
+      "bytes": 14848,
+      "duration_s": 2.403,
+      "sha256": "a94840814f3b9fdbb2f9e7d4ca8e9797e4e5d45d5f5e80db0e58a9ad9d5c7a46",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rf_1_cmn.ogg": {
       "clip_id": "rf_1_cmn",
@@ -2351,11 +2492,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 14487,
-      "duration_s": 2.34,
-      "sha256": "fcfe10696e075cf2d4e4b556cfacbf81a148a16446f6351b5ae8c63bdc48454f",
+      "bytes": 13918,
+      "duration_s": 2.063,
+      "sha256": "0e797f455de95ffe74eba13589aeb82b62d36e19076df2f2c5574340ef055799",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rf_2_cmn.ogg": {
       "clip_id": "rf_2_cmn",
@@ -2375,11 +2517,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 17502,
-      "duration_s": 2.89,
-      "sha256": "8aa25ad2836363310dae20682e48754365c6ed4493e6effa96db6f36bb600c31",
+      "bytes": 15399,
+      "duration_s": 2.525,
+      "sha256": "d6aad084a09efa83f691edc822e1d00443223ccdada3cef2bcf69b0cb7c3bc97",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_rf_3_cmn.ogg": {
       "clip_id": "rf_3_cmn",
@@ -2399,11 +2542,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 19548,
-      "duration_s": 3.21,
-      "sha256": "d927eb78bb02c67807ec1946c4653bd5499362e6461d8fd35fd8f324d6f2e70e",
+      "bytes": 17729,
+      "duration_s": 2.9,
+      "sha256": "f15b5fdfa481ce57de34665ce1a96280ebf5ef680bffb9130b4d17ec02c29856",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_wg_1_cmn.ogg": {
       "clip_id": "wg_1_cmn",
@@ -2423,11 +2567,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 26310,
-      "duration_s": 4.33,
-      "sha256": "60115a8e8c9f6449bd9187371b1fad3d59472038315bed3d1586f758aae1615d",
+      "bytes": 24245,
+      "duration_s": 3.975,
+      "sha256": "0fcadbf397b7bd1ebaf5f2a73327be7df3548e73ca8051abef52e5d65b2dd823",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_wg_2_cmn.ogg": {
       "clip_id": "wg_2_cmn",
@@ -2519,11 +2664,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 21942,
-      "duration_s": 3.82,
-      "sha256": "b00382d719c9584dd5984fc19c5e596714f1479abfa6e3e2c4fad4e0a7c14379",
+      "bytes": 16994,
+      "duration_s": 2.841,
+      "sha256": "f00f0e343f517be61c3f5e9e726564622907bd9116d7b59ccd5924cb6296d0c2",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_pb_3_cmn.ogg": {
       "clip_id": "pb_3_cmn",
@@ -2531,11 +2677,12 @@
       "speaker_id": "B1_auntie_zhang",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 20645,
-      "duration_s": 3.31,
-      "sha256": "b33fb48f7f89ebbc7c72fee7e4610fb732dfd7b1fee403b609b8fa894c0ea28f",
+      "bytes": 19749,
+      "duration_s": 3.193,
+      "sha256": "914410d6a7e14c50763953ed587c49b9f8cec4adc55daa4effe4dd803ff611cb",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_nm_1_yue.ogg": {
       "clip_id": "nm_1_yue",
@@ -2543,11 +2690,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 20115,
-      "duration_s": 3.37,
-      "sha256": "59b37d8e9969b42fe45545e6fe8198d98706ba9825e3102c39c5c911f5d3c031",
+      "bytes": 17561,
+      "duration_s": 2.94,
+      "sha256": "b1b06de9d30a9f29da328d5694e517c2b47074bd05a99a37d108b5c316df6e8e",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_nm_1_cmn.ogg": {
       "clip_id": "nm_1_cmn",
@@ -2555,11 +2703,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 21816,
-      "duration_s": 3.54,
-      "sha256": "873615ce1bee7f3a27b83b61f6b8dfdb3fce709c15462ce6619c91d930b58deb",
+      "bytes": 21678,
+      "duration_s": 3.536,
+      "sha256": "fd77bf2a960dc77f05f8087f69e24ad963be2fb89274768a7345a2f78f12465f",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_nm_2_yue.ogg": {
       "clip_id": "nm_2_yue",
@@ -2579,11 +2728,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 26842,
-      "duration_s": 4.42,
-      "sha256": "7642ba07de2e581b0d5bb5431cc6260b8df57294ef525a2f6dafc897e986de99",
+      "bytes": 26787,
+      "duration_s": 4.415,
+      "sha256": "dbf3d82a39faa5ae37c8d918159dfe873674d85848c59e3b14febc0ab65c4ea4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_nm_3_yue.ogg": {
       "clip_id": "nm_3_yue",
@@ -2603,11 +2753,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 26829,
-      "duration_s": 4.38,
-      "sha256": "cf7a291e6e00db2311f349706cff77e02d1fcaed49537b0fa19a44de46b90b30",
+      "bytes": 25165,
+      "duration_s": 4.15,
+      "sha256": "2dd99b126814bc648f3ba4e8f20f5b2538806aacd24fc54c6742e919786f2642",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_m7_1_yue.ogg": {
       "clip_id": "m7_1_yue",
@@ -2627,11 +2778,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 23687,
-      "duration_s": 3.87,
-      "sha256": "634722f0064ceff37ec2f21736ad47823b92d48f5e6f63cbb5ede972f06aa4d0",
+      "bytes": 23644,
+      "duration_s": 3.865,
+      "sha256": "602f16d973519c7924c861beabffc0d49a2426d1a69456ca65ef19f7d4d4a1d4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_m7_2_yue.ogg": {
       "clip_id": "m7_2_yue",
@@ -2663,11 +2815,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 12660,
-      "duration_s": 2.09,
-      "sha256": "ee5d3cf12d0415eb78081ae7546f0345393a7413f9dc2f9b12e8509179c7cbb7",
+      "bytes": 10733,
+      "duration_s": 1.76,
+      "sha256": "9487e8d2beb4f004e3b1acfe28e094bc048f9bad16554395be88fa4189a04c55",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_m7_3_cmn.ogg": {
       "clip_id": "m7_3_cmn",
@@ -2759,11 +2912,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 26030,
-      "duration_s": 4.33,
-      "sha256": "835cd3d2859a24b63ae5b9ad33cc38ff675f353d25059e99c917551750a4bfa2",
+      "bytes": 21174,
+      "duration_s": 3.48,
+      "sha256": "7ea9f46fc53bed79121919b2d1591bf839e46c4fb0426dcc07479ef91510b75d",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_kf_1_cmn.ogg": {
       "clip_id": "kf_1_cmn",
@@ -2783,11 +2937,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 28767,
-      "duration_s": 4.81,
-      "sha256": "57e9ee753d2afefb25e3274a86646e54d3f8df323301a67951667a242792a847",
+      "bytes": 24918,
+      "duration_s": 4.16,
+      "sha256": "3e24deb76ece7994dc92ff8978cd0a74e7ce71fa05b660f0e6d6d449027d270b",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_kf_2_cmn.ogg": {
       "clip_id": "kf_2_cmn",
@@ -2795,11 +2950,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 25693,
-      "duration_s": 4.3,
-      "sha256": "c6be6208faa4f2d63736cec593dc80ffa5803a9e434f202abc87a070ccbff121",
+      "bytes": 21795,
+      "duration_s": 3.767,
+      "sha256": "9bce72ef8fdd7f63b457b2bf58507fa02b12dc92d276e517153151b740803c40",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "pack": "batch_stories_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_kf_3_yue.ogg": {
       "clip_id": "kf_3_yue",
@@ -2831,11 +2987,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 11803,
-      "duration_s": 1.76,
-      "sha256": "6e8dbcd36b8d203c351fec31057b8e49a70f8f32953d978127db510f3cce8cf0",
+      "bytes": 9159,
+      "duration_s": 1.373,
+      "sha256": "1b8b140356560141fe1046a0ee7175421b1b8c8497c57a51de779506c252ac4b",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_gz_zau_cmn.ogg": {
       "clip_id": "sc_gz_zau_cmn",
@@ -2855,11 +3012,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6470,
-      "duration_s": 1.09,
-      "sha256": "2a8ccc018865dd2ad36fa01c01dd14a378ed50a85f3534c5602b8b83695cc295",
+      "bytes": 5677,
+      "duration_s": 0.816,
+      "sha256": "e4c164927a6b71653ce1492516a0e7b4215daa97111f1a19cd13a2a6b08e2eef",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_gz_wan_cmn.ogg": {
       "clip_id": "sc_gz_wan_cmn",
@@ -2867,11 +3025,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6230,
-      "duration_s": 0.84,
-      "sha256": "274c93e31b43fb5fa8accd202bf5d38f4c055e8e65a947b610f24d755082fb30",
+      "bytes": 6193,
+      "duration_s": 0.835,
+      "sha256": "274abf03107151ff688fb34efec9adcfdc3d89c400e17348200b8cdb560a351e",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_sc_gz_thanks_yue.ogg": {
       "clip_id": "sc_gz_thanks_yue",
@@ -2903,11 +3062,12 @@
       "speaker_id": "G1_uncle_bo",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 12862,
-      "duration_s": 1.86,
-      "sha256": "a03904cd74d2f50985c254145aad225fb15dc5ba59536fb331cb220f22365879",
+      "bytes": 10023,
+      "duration_s": 1.474,
+      "sha256": "ba034fc4591eff60e42a9a3749dfa9bb6a9e3165c4e94c1e077f7f2e31104dba",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_gz_sin_cmn.ogg": {
       "clip_id": "sc_gz_sin_cmn",
@@ -2921,29 +3081,18 @@
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
       "pack": "batch_cards_2to5.json"
     },
-    "yue_sc_bj_pb_yue.ogg": {
-      "clip_id": "sc_bj_pb_yue",
-      "lang": "zh-HK",
-      "speaker_id": "A1_male_clear",
-      "engine": "openbmb/VoxCPM2",
-      "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 7359,
-      "duration_s": 1.29,
-      "sha256": "b003b365d4849c062568359f63f60667fb750cb71f3b5882b60298062261718a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
-    },
     "yue_sc_bj_ok_yue.ogg": {
       "clip_id": "sc_bj_ok_yue",
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 3064,
-      "duration_s": 0.59,
-      "sha256": "0fb0a61ac95d5f487dea4eae15a8b2635ed0095d772215b86088ada3083040c4",
+      "bytes": 2468,
+      "duration_s": 0.43,
+      "sha256": "66725a86167c6f49a808021321e94d33855805b85eee6190afd298b43dff6e52",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_bj_ok_cmn.ogg": {
       "clip_id": "sc_bj_ok_cmn",
@@ -2963,11 +3112,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 7461,
-      "duration_s": 1.29,
-      "sha256": "dd2de5b086f9a3ea29e183a47e83118b3400246ffe9ac363015e0ff52296e0b6",
+      "bytes": 5514,
+      "duration_s": 0.96,
+      "sha256": "ff716a8e612157761043ea40f9782206774034da47de6cb69f6000918e76c7b4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_bj_jue_cmn.ogg": {
       "clip_id": "sc_bj_jue_cmn",
@@ -2987,11 +3137,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 4678,
-      "duration_s": 0.73,
-      "sha256": "84b269e046ecf8eb9e5787c24586f0fb4a296672f28ae104e6aea624aa72bb09",
+      "bytes": 4754,
+      "duration_s": 0.721,
+      "sha256": "960a81b58f04596058fe5b656b4b4d3d339a9324a9091b0d3ab5343898ecc6c9",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_sc_tw_yw_yue.ogg": {
       "clip_id": "sc_tw_yw_yue",
@@ -2999,11 +3150,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 13238,
-      "duration_s": 2.25,
-      "sha256": "df5a73133ce0d191ddd06a7a643825fdf1ef32edfe9e640276cc599d32756896",
+      "bytes": 9343,
+      "duration_s": 1.56,
+      "sha256": "0747f5b375402458e5e73848449e8de77d64207a08f6b56919fb9363ec788f3e",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_sc_tw_yw_tw.ogg": {
       "clip_id": "sc_tw_yw_tw",
@@ -3023,11 +3175,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 2827,
-      "duration_s": 0.43,
-      "sha256": "e9613899db4e95f11a162c348b31d72a064403e7560f1ffde1e380f78fdac7d6",
+      "bytes": 2847,
+      "duration_s": 0.419,
+      "sha256": "0a672b2684ce006bbdd85d0783fbde9959c4bba0f0eecef1fe4f46b9f02dff4e",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_sc_tw_card_yue.ogg": {
       "clip_id": "sc_tw_card_yue",
@@ -3035,11 +3188,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 9490,
-      "duration_s": 1.61,
-      "sha256": "a688814a4999b36fc423045dceef0e646607941fd4d369955db8cde59cc9483f",
+      "bytes": 5706,
+      "duration_s": 0.93,
+      "sha256": "88871d7afd54b5c639b52fe6ca86017eadce949770af780957c407765c7eaa74",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_sc_tw_card_tw.ogg": {
       "clip_id": "sc_tw_card_tw",
@@ -3047,11 +3201,12 @@
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6351,
-      "duration_s": 1.04,
-      "sha256": "7a5aaaf0fe8c1a196221f3aa6495d6b865431602daf9afdb1c0a3bb72b78bfcf",
+      "bytes": 6425,
+      "duration_s": 1.032,
+      "sha256": "2297e6a8fbbb207c7a97dcee3e3c6fcbb5a28e6d563c4e232fcb232b6e5e355b",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "tw_sc_tw_box_tw.ogg": {
       "clip_id": "sc_tw_box_tw",
@@ -3071,11 +3226,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 15412,
-      "duration_s": 2.57,
-      "sha256": "7540a1dadfd2a5893d6a811661432869629a0fcf14cde58e22af767a1de67b8e",
+      "bytes": 11151,
+      "duration_s": 1.83,
+      "sha256": "62f30c955185e028f8e597b83504a5f45891e45e42e411369e2b9b2226b5b06f",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_sl_part_cmn.ogg": {
       "clip_id": "sc_sl_part_cmn",
@@ -3095,11 +3251,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 7274,
-      "duration_s": 1.01,
-      "sha256": "67338ae5b03ef0e54a6227dbf28889d4654f1360829412a26def48dc0c9f8bea",
+      "bytes": 7040,
+      "duration_s": 1.0,
+      "sha256": "0bc23815496cb8009423c46dd4f21f99e82d784b315af7f308989aef6ed6f73b",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_sl_num_cmn.ogg": {
       "clip_id": "sc_sl_num_cmn",
@@ -3107,11 +3264,12 @@
       "speaker_id": "M1_approved",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 6723,
-      "duration_s": 1.0,
-      "sha256": "5b7f4703793b4fcc4632d22004a841963f565ae19f4eb665fe3c22069a4638b7",
+      "bytes": 6453,
+      "duration_s": 0.998,
+      "sha256": "26359c08f64ce9329f726f7f55b90887d69af3983e810712670cdb1e5b1973d4",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "yue_sc_sl_no_yue.ogg": {
       "clip_id": "sc_sl_no_yue",
@@ -3119,11 +3277,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 8742,
-      "duration_s": 1.45,
-      "sha256": "d752377ff127b2a488ad95181de199d23de90175e6798f466952991f3c12c92f",
+      "bytes": 8626,
+      "duration_s": 1.44,
+      "sha256": "e0e5dac103341fee6ae27b572a072c96661c57614c9e118dbf04d333b1e46309",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_sl_no_cmn.ogg": {
       "clip_id": "sc_sl_no_cmn",
@@ -3143,11 +3302,12 @@
       "speaker_id": "A1_male_clear",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "bytes": 11480,
-      "duration_s": 1.93,
-      "sha256": "a93773332f3c6bca2504a64b0a2affe562b79153ce5fc12a8c282f8128a2615a",
+      "bytes": 8642,
+      "duration_s": 1.44,
+      "sha256": "1135ac25e53a8fc04e9ef978f37b3053d6ad522665d0538bc00fc5905ef44350",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "pack": "batch_cards_2to5.json",
+      "local_polish": "trim+gap+level_rc5"
     },
     "cmn_sc_sl_hsr_cmn.ogg": {
       "clip_id": "sc_sl_hsr_cmn",
@@ -3164,5 +3324,5 @@
   },
   "updated_utc": "2026-12-31T05:34:56Z",
   "total_clip_ids": 288,
-  "total_files": 268
+  "total_files": 267
 }

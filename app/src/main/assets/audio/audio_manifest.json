@@ -827,7 +827,7 @@
     {
       "id": "m7_1_cmn",
       "file": "cmn_m7_1_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "半夜十二點，台北的便利商店還亮著燈。",
       "speaker_id": "T1_xiao_lin"
     },
@@ -841,7 +841,7 @@
     {
       "id": "m7_2_cmn",
       "file": "cmn_m7_2_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "可以寄包裹、印文件、繳電費，還能買宵夜！",
       "speaker_id": "T1_xiao_lin"
     },
@@ -855,7 +855,7 @@
     {
       "id": "m7_3_cmn",
       "file": "cmn_m7_3_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "簡直是萬能基地啊！",
       "speaker_id": "T1_xiao_lin"
     },
@@ -869,7 +869,7 @@
     {
       "id": "nm_1_cmn",
       "file": "cmn_nm_1_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "突然飄小雨，夜市裡大家都撐起傘。",
       "speaker_id": "T1_xiao_lin"
     },
@@ -883,7 +883,7 @@
     {
       "id": "nm_2_cmn",
       "file": "cmn_nm_2_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "不好意思，借我躲一下雨，這攤便當超好吃！",
       "speaker_id": "T1_xiao_lin"
     },
@@ -897,7 +897,7 @@
     {
       "id": "nm_3_cmn",
       "file": "cmn_nm_3_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "text": "雨停前先吃一口，旅行就是要這樣！",
       "speaker_id": "T1_xiao_lin"
     },
@@ -1491,9 +1491,9 @@
     },
     {
       "id": "sc_bj_pb_yue",
-      "file": "yue_sc_bj_pb_yue.ogg",
+      "file": "yue_rev_pb_yue.ogg",
       "lang": "zh-HK",
-      "text": "尿袋 (HK slang)",
+      "text": "尿袋",
       "speaker_id": "A1_male_clear"
     },
     {
@@ -1591,7 +1591,7 @@
       "id": "sc_gz_thanks_yue",
       "file": "yue_sc_gz_thanks_yue.ogg",
       "lang": "zh-HK",
-      "text": "唔該 vs 多謝",
+      "text": "唔該，多謝",
       "speaker_id": "G1_uncle_bo"
     },
     {
@@ -1612,14 +1612,14 @@
       "id": "sc_gz_zau_cmn",
       "file": "cmn_sc_gz_zau_cmn.ogg",
       "lang": "zh-CN",
-      "text": "不要辣 / 不加糖",
+      "text": "不要辣，不加糖",
       "speaker_id": "M1_approved"
     },
     {
       "id": "sc_gz_zau_yue",
       "file": "yue_sc_gz_zau_yue.ogg",
       "lang": "zh-HK",
-      "text": "走辣 / 走甜",
+      "text": "走辣，走甜",
       "speaker_id": "G1_uncle_bo"
     },
     {
@@ -1661,7 +1661,7 @@
       "id": "sc_sl_num_cmn",
       "file": "cmn_sc_sl_num_cmn.ogg",
       "lang": "zh-CN",
-      "text": "88 / 666",
+      "text": "八八，六六六",
       "speaker_id": "M1_approved"
     },
     {
@@ -1675,14 +1675,14 @@
       "id": "sc_sl_part_cmn",
       "file": "cmn_sc_sl_part_cmn.ogg",
       "lang": "zh-CN",
-      "text": "是吗 / 是啊",
+      "text": "是吗，是啊",
       "speaker_id": "M1_approved"
     },
     {
       "id": "sc_sl_part_yue",
       "file": "yue_sc_sl_part_yue.ogg",
       "lang": "zh-HK",
-      "text": "係咩？/ 係囉",
+      "text": "係咩？係囉",
       "speaker_id": "A1_male_clear"
     },
     {

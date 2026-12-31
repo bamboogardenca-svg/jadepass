@@ -105,7 +105,7 @@ object Line2Content {
                     ChatReplyOption("you", "跟住你學囉！", "跟住你学啰！", "gan1 zyu6 nei5 hok6 lo1!", "跟住你學囉！", "I'm learning from you!", true, "囉 (lo1) sounds friendly and playful.")
                 ),
                 bridgeTurn1 = BridgePreview("先喝杯普洱吧，小心烫！", "xiān hē bēi pǔ'ěr ba, xiǎoxīn tàng!", "飲 ↔ 喝 · 燙 ↔ 烫", "zh-CN"),
-                bridgeTurn2 = BridgePreview("哇，你懂叩指礼啊？真地道！", "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdào!", "識 ↔ 懂 · 夠晒老廣 ↔ 真地道", "zh-CN"),
+                bridgeTurn2 = BridgePreview("哇，你懂叩指礼啊？真地道！", "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdao!", "識 ↔ 懂 · 夠晒老廣 ↔ 真地道", "zh-CN"),
                 turn1SpeakerId = "G1_uncle_bo", turn2SpeakerId = "G1_uncle_bo",
                 turn1ClipId = "ep07_t1_yue", turn2ClipId = "ep07_t2_yue",
                 bridgeTurn1ClipId = "ep07_t1_cmn", bridgeTurn2ClipId = "ep07_t2_cmn"
@@ -120,8 +120,8 @@ object Line2Content {
                     ChatReplyOption("tap", "輕敲兩下桌面！", "轻敲两下桌面！", "qīng qiāo liǎng xià zhuōmiàn!", "轻敲两下桌面！", "Tap the table twice!", true, "叩指礼 (kòu zhí lǐ — 3+3 sandhi!)."),
                     ChatReplyOption("bye", "再見！", "再见！", "zàijiàn!", "再见！", "Goodbye!", false, "Try thanking Uncle Bo first!")
                 ),
-                turn2Groups = simpleLine("哇，你懂叩指禮啊？真地道！", "哇，你懂叩指礼啊？真地道！", "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdào!", true),
-                turn2Tts = "哇，你懂叩指礼啊？真地道！", turn2Reading = "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdào!",
+                turn2Groups = simpleLine("哇，你懂叩指禮啊？真地道！", "哇，你懂叩指礼啊？真地道！", "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdao!", true),
+                turn2Tts = "哇，你懂叩指礼啊？真地道！", turn2Reading = "wa, nǐ dǒng kòuzhílǐ a? zhēn dìdao!",
                 turn2English = "Whoa, you know the finger tap? So authentic!",
                 turn2Options = listOf(
                     ChatReplyOption("amei", "阿美教我的！", "阿美教我的！", "Āměi jiāo wǒ de!", "阿美教我的！", "A-Mei taught me!", true, "Great casual reply."),
@@ -141,17 +141,17 @@ object Line2Content {
             didYouKnow = DidYouKnowPill(
                 "dyk_ep08",
                 "Same Cantonese, different everyday nouns",
-                "Hong Kong loves English-inspired gems like 巴士 (bus), 芝士 (cheese), and 的士 (taxi). Guangzhou shares core Cantonese yet blends in Mainland nouns like 冰箱 and 小賣部!",
+                "Hong Kong loves English-inspired gems like 巴士 (bus) and 士多 (store). Guangzhou shares core Cantonese yet blends in Mainland nouns like 冰箱 (vs HK 雪櫃) and 小賣部 (vs HK 士多)!",
                 "Culture"
             ),
             canto = ChatLessonData(
                 langTag = "zh-HK",
-                turn1Groups = simpleLine("廣州嘅騎樓好靚呀，我哋搵間士多買水？", "广州嘅骑楼好靓呀，我哋搵间士多买水？", "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 si6 do1 maai5 seoi2?", false),
-                turn1Tts = "廣州嘅騎樓好靚呀，我哋搵間士多買水？", turn1Reading = "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 si6 do1 maai5 seoi2?",
+                turn1Groups = simpleLine("廣州嘅騎樓好靚呀，我哋搵間小賣部買水？", "广州嘅骑楼好靓呀，我哋搵间小卖部买水？", "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 siu2 maai6 bou6 maai5 seoi2?", false),
+                turn1Tts = "廣州嘅騎樓好靚呀，我哋搵間小賣部買水？", turn1Reading = "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 siu2 maai6 bou6 maai5 seoi2?",
                 turn1English = "Guangzhou's arcades are gorgeous — find a shop for water?",
                 turn1Options = listOf(
                     ChatReplyOption("ac", "好呀，入去涼冷氣！", "好呀，入去凉冷气！", "hou2 aa3, jap6 heoi3 loeng4 laang5 hei3!", "好呀，入去涼冷氣！", "Yes, cool off in the AC!", true, "Classic humid-summer survival line."),
-                    ChatReplyOption("swap", "香港叫士多，呢度叫小賣部！", "香港叫士多，呢度叫小卖部！", "hoeng1 gong2 giu3 si6 do1, ni1 dou6 giu3 siu2 maai6 bou6!", "香港叫士多，呢度叫小賣部！", "HK says 士多, GZ also says 小賣部!", true, "You spotted the HK vs GZ swap!"),
+                    ChatReplyOption("swap", "香港叫士多，廣州仲叫小賣部！", "香港叫士多，广州仲叫小卖部！", "hoeng1 gong2 giu3 si6 do1, gwong2 zau1 zung6 giu3 siu2 maai6 bou6!", "香港叫士多，廣州仲叫小賣部！", "HK says 士多, GZ also says 小賣部!", true, "You spotted the HK vs GZ swap!"),
                     ChatReplyOption("swim", "我唔識游水。", "我唔识游水。", "ngo5 m4 sik1 jau4 seoi2.", "我唔識游水。", "I can't swim.", false, "買水 means buy water, not swimming!")
                 ),
                 turn2Groups = simpleLine("係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！", "系呀！好似雪柜同冰箱，意思一样，叫法唔同！", "hai6 aa3! hou2 ci5 syut3 gwai6 tung4 bing1 soeng1, ji3 si1 jat1 joeng6, giu3 faat3 m4 tung4!", false),
@@ -181,11 +181,11 @@ object Line2Content {
                 turn2Tts = "对啊！就像雪柜和冰箱，意思一样说法不同！", turn2Reading = "duì a! jiù xiàng xuěguì hé bīngxiāng, yìsi yíyàng shuōfǎ bùtóng!",
                 turn2English = "Right! Like 雪櫃 and 冰箱 — same meaning, different words!",
                 turn2Options = listOf(
-                    ChatReplyOption("fun", "真有趣！", "真有趣！", "zhēn yǒuqù!", "真有趣！", "So interesting!", true, "Cantonese says 好過癮!"),
-                    ChatReplyOption("more", "下次再多發現！", "下次再多发现！", "xiàcì zài duō fāxiàn!", "下次再多发现！", "Let's find more next time!", true, "Keep spotting regional gems.")
+                    ChatReplyOption("fun", "真有意思！", "真有意思！", "zhēn yǒuyìsi!", "真有意思！", "So interesting!", true, "Cantonese says 好過癮!"),
+                    ChatReplyOption("more", "下次再多發現幾個！", "下次再多发现几个！", "xiàcì zài duō fāxiàn jǐ gè!", "下次再多发现几个！", "Let's spot more next time!", true, "Keep spotting regional gems.")
                 ),
-                bridgeTurn1 = BridgePreview("廣州嘅騎樓好靚呀，我哋搵間士多買水？", "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 si6 do1 maai5 seoi2?", "找 ↔ 搵 · 骑楼 = ke4 lau4", "zh-HK"),
-                bridgeTurn2 = BridgePreview("係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！", "hai6 aa3! hou2 ci5 syut3 gwai6 tung4 bing1 soeng1!", "冰箱 ↔ 雪櫃", "zh-HK"),
+                bridgeTurn1 = BridgePreview("廣州嘅騎樓好靚呀，我哋搵間小賣部買水？", "gwong2 zau1 ge3 ke4 lau4 hou2 leng3 aa3, ngo5 dei6 wan2 gaan1 siu2 maai6 bou6 maai5 seoi2?", "找 ↔ 搵 · 骑楼 = ke4 lau4", "zh-HK"),
+                bridgeTurn2 = BridgePreview("係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！", "hai6 aa3! hou2 ci5 syut3 gwai6 tung4 bing1 soeng1, ji3 si1 jat1 joeng6, giu3 faat3 m4 tung4!", "冰箱 ↔ 雪櫃", "zh-HK"),
                 turn1SpeakerId = "M1_approved", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep08_t1_cmn", turn2ClipId = "ep08_t2_cmn",
                 bridgeTurn1ClipId = "ep08_t1_yue", bridgeTurn2ClipId = "ep08_t2_yue"
@@ -232,18 +232,18 @@ object Line2Content {
                 turn1Options = listOf(
                     ChatReplyOption("deal", "能便宜一點嗎？", "能便宜一点吗？", "néng piányi yìdiǎn ma?", "能便宜一点吗？", "Could it be a bit cheaper?", true, "便宜 = piányi (NOT biànyí)."),
                     ChatReplyOption("spicy", "來一份，不要辣！", "来一份，不要辣！", "lái yí fèn, búyào là!", "来一份，不要辣！", "One plate — no chili!", true, "Cantonese calls 不要辣 → 走辣!"),
-                    ChatReplyOption("drink", "我要冰飲！", "我要冰饮！", "wǒ yào bīngyǐn!", "我要冰饮！", "I want an iced drink!", false, "Try ordering the radish cake!")
+                    ChatReplyOption("drink", "我要冰飲料！", "我要冰饮料！", "wǒ yào bīng yǐnliào!", "我要冰饮料！", "I want an iced drink!", false, "Try ordering the radish cake!")
                 ),
-                turn2Groups = simpleLine("沒問題，算你十八塊吧，謝謝惠顧。", "没问题，算你十八块吧，谢谢惠顾。", "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.", true),
-                turn2Tts = "没问题，算你十八块吧，谢谢惠顾。", turn2Reading = "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.",
-                turn2English = "Let's call it eighteen! Thanks for stopping by!",
+                turn2Groups = simpleLine("行，算你十八塊吧，拿好啊！", "行，算你十八块吧，拿好啊！", "xíng, suàn nǐ shíbā kuài ba, ná hǎo a!", true),
+                turn2Tts = "行，算你十八块吧，拿好啊！", turn2Reading = "xíng, suàn nǐ shíbā kuài ba, ná hǎo a!",
+                turn2English = "Deal, let's call it eighteen — here you go!",
                 turn2Options = listOf(
                     ChatReplyOption("yummy", "謝謝，真好吃！", "谢谢，真好吃！", "xièxie, zhēn hǎochī!", "谢谢，真好吃！", "Thanks, so tasty!", true, "Warm foodie reply."),
                     ChatReplyOption("again", "下次再來！", "下次再来！", "xiàcì zài lái!", "下次再来！", "I'll come back next time!", true, "Friendly neighborhood vibe.")
                 ),
-                bridgeTurn1 = BridgePreview("呢碟蘿蔔糕新鮮煎好，廿蚊一份！", "ni1 dip2 lo4 baak6 gou1, jaa6 man1 jat1 fan6!", "二十块 ↔ 廿蚊 · 一份 ↔ 一碟", "zh-HK"),
-                bridgeTurn2 = BridgePreview("算你十八蚊啦！多謝幫襯！", "syun3 nei5 sap6 baat3 man1 laa1! do1 ze6 bong1 can3!", "惠顾 ↔ 幫襯", "zh-HK"),
-                turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M1_approved",
+                bridgeTurn1 = BridgePreview("呢碟蘿蔔糕新鮮煎好，廿蚊一份！", "ni1 dip2 lo4 baak6 gou1 san1 sin1 zin1 hou2, jaa6 man1 jat1 fan6!", "二十块 ↔ 廿蚊 · 一份 ↔ 一碟", "zh-HK"),
+                bridgeTurn2 = BridgePreview("算你十八蚊啦！多謝幫襯！", "syun3 nei5 sap6 baat3 man1 laa1! do1 ze6 bong1 can3!", "拿好 ↔ 多謝幫襯", "zh-HK"),
+                turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep09_t1_cmn", turn2ClipId = "ep09_t2_cmn",
                 bridgeTurn1ClipId = "ep09_t1_yue", bridgeTurn2ClipId = "ep09_t2_yue"
             )
@@ -262,7 +262,7 @@ object Line2Content {
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("食飽未呀？喺廣州同香港，叫埋單或者結賬都得！", "食饱未呀？喺广州同香港，叫埋单或者结账都得！", "sik6 baau2 mei6 aa3? hai2 gwong2 zau1 tung4 hoeng1 gong2, giu3 maai4 daan1 waak6 ze2 git3 zoeng3 dou1 dak1!", false),
                 turn1Tts = "食飽未呀？喺廣州同香港，叫埋單或者結賬都得！", turn1Reading = "sik6 baau2 mei6 aa3? hai2 gwong2 zau1 tung4 hoeng1 gong2, giu3 maai4 daan1 waak6 ze2 git3 zoeng3 dou1 dak1!",
-                turn1English = "Full yet? In Guangzhou & HK, 埋單 or 結賬 both work!",
+                turn1English = "Full yet? In HK it's mostly 埋單; in GZ both 埋單 & 結賬 work!",
                 turn1Options = listOf(
                     ChatReplyOption("full", "飽到行唔郁喇！", "饱到行唔郁喇！", "baau2 dou3 haang4 m4 juk1 laa3!", "飽到行唔郁喇！", "So full I can't even walk!", true, "Peak idiomatic Cantonese!"),
                     ChatReplyOption("bill", "結賬，唔該！今日好開心！", "结账，唔该！今日好开心！", "git3 zoeng3, m4 goi1! gam1 jat6 hou2 hoi1 sam1!", "結賬，唔該！今日好開心！", "Check please! Today was so fun!", true, "Natural & appreciative."),
@@ -298,7 +298,7 @@ object Line2Content {
                     ChatReplyOption("bye", "好的，下次見！", "好的，下次见！", "hǎo de, xiàcì jiàn!", "好的，下次见！", "Will do, see you next time!", true, "Line 2 complete!"),
                     ChatReplyOption("return", "一定會再回來喝茶！", "一定会再回来喝茶！", "yídìng huì zài huílai hēchá!", "一定会再回来喝茶！", "I'll be back for tea!", true, "Line 3 Beijing awaits!")
                 ),
-                bridgeTurn1 = BridgePreview("食飽未呀？喺廣州同香港，叫埋單或者結賬都得！", "sik6 baau2 mei6 aa3? maai4 daan1 waak6 ze2 git3 zoeng3 dou1 dak1!", "买单 ← 埋單", "zh-HK"),
+                bridgeTurn1 = BridgePreview("食飽未呀？喺廣州同香港，叫埋單或者結賬都得！", "sik6 baau2 mei6 aa3? hai2 gwong2 zau1 tung4 hoeng1 gong2, giu3 maai4 daan1 waak6 ze2 git3 zoeng3 dou1 dak1!", "买单 ← 埋單", "zh-HK"),
                 bridgeTurn2 = BridgePreview("下站去北京？記得帶厚衫呀！", "haa6 zaam6 heoi3 bak1 ging1? gei3 dak1 daai3 hau5 saam1 aa3!", "厚衣服 ↔ 厚衫", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep10_t1_cmn", turn2ClipId = "ep10_t2_cmn",
@@ -314,7 +314,7 @@ object Line2Content {
             setting = "Liwan · Guangzhou", readTimeMin = 2, lineId = "line_gz", cityTag = "GZ",
             hook = "A-Mei worries about interrupting Uncle Bo — and discovers the coolest silent thank-you in Asia.",
             paragraphs = listOf(
-                StoryParagraph("tt_1", null, simpleLine("禮拜日朝早，茶樓好熱鬧。", "礼拜日朝早，茶楼好热闹。", "lai5 baai3 jat6 ziu1 zou2, caa4 lau4 hou2 jit6 naau6.", false), "禮拜日朝早，茶樓好熱鬧。", simpleLine("周日早上，茶樓很熱鬧。", "周日早上，茶楼很热闹。", "zhōurì zǎoshang, chálóu hěn rènào.", true), "周日早上，茶楼很热闹。", "On Sunday morning, the teahouse is buzzing.", "朝早 (morning) ↔ 早上", "tt_1_yue", "tt_1_cmn"),
+                StoryParagraph("tt_1", null, simpleLine("禮拜日朝早，茶樓好熱鬧。", "礼拜日朝早，茶楼好热闹。", "lai5 baai3 jat6 ziu1 zou2, caa4 lau4 hou2 jit6 naau6.", false), "禮拜日朝早，茶樓好熱鬧。", simpleLine("周日早上，茶樓很熱鬧。", "周日早上，茶楼很热闹。", "zhōurì zǎoshang, chálóu hěn rènao.", true), "周日早上，茶楼很热闹。", "On Sunday morning, the teahouse is buzzing.", "朝早 (morning) ↔ 早上", "tt_1_yue", "tt_1_cmn"),
                 StoryParagraph("tt_2", "Uncle Bo", simpleLine("阿美，飲杯茶先，唔使客氣！", "阿美，饮杯茶先，唔使客气！", "aa3 mei5, jam2 bui1 caa4 sin1, m4 sai2 haak3 hei3!", false), "阿美，飲杯茶先，唔使客氣！", simpleLine("阿美，先喝杯茶，別客氣！", "阿美，先喝杯茶，别客气！", "Āměi, xiān hē bēi chá, bié kèqi!", true), "阿美，先喝杯茶，别客气！", "A-Mei, have some tea first — don't be shy!", "唔使客氣 ↔ 别客气", "tt_2_yue", "tt_2_cmn"),
                 StoryParagraph("tt_3", "A-Mei", simpleLine("唔該！原來輕輕叩兩下檯就得！", "唔该！原来轻轻叩两下台就得！", "m4 goi1! jyun4 loi4 hing1 hing1 kau3 loeng5 haa5 toi2 zau6 dak1!", false), "唔該！原來輕輕叩兩下檯就得！", simpleLine("謝謝！原來輕敲兩下桌子就行！", "谢谢！原来轻敲两下桌子就行！", "xièxie! yuánlái qīng qiāo liǎng xià zhuōzi jiù xíng!", true), "谢谢！原来轻敲两下桌子就行！", "Thanks! Turns out two gentle table taps say it all!", "就得 ↔ 就行", "tt_3_yue", "tt_3_cmn")
             )
@@ -326,7 +326,7 @@ object Line2Content {
             hook = "A-Mei's friend Lin sends a surprising photo from Taipei: every bubble-tea receipt is a lottery ticket!",
             paragraphs = listOf(
                 StoryParagraph("rf_1", null, simpleLine("阿美嘅朋友喺台北寄咗張相嚟。", "阿美嘅朋友喺台北寄咗张相嚟。", "aa3 mei5 ge3 pang4 jau5 hai2 toi4 bak1 gei3 zo2 zoeng1 soeng2 lai4.", false), "阿美嘅朋友喺台北寄咗張相嚟。", simpleLine("阿美的朋友從台北寄了張照片來。", "阿美的朋友从台北寄了张照片来。", "Āměi de péngyou cóng Táiběi jì le zhāng zhàopiàn lái.", true), "阿美的朋友从台北寄了张照片来。", "A-Mei's friend sent a photo from Taipei.", "張相 (soeng2) ↔ 张照片", "rf_1_yue", "rf_1_cmn"),
-                StoryParagraph("rf_2", "Lin", simpleLine("買杯奶茶嘅發票可以對獎㗎！", "买杯奶茶嘅发票可以对奖㗎！", "maai5 bui1 naai5 caa4 ge3 faat3 piu3 ho2 ji5 deoi3 zoeng2 gaa3!", false), "買杯奶茶嘅發票可以對獎㗎！", simpleLine("買杯奶茶的發票可以對獎喔！", "买杯奶茶的发票可以对奖喔！", "mǎi bēi nǎichá de fāpiào kěyǐ duìjiǎng o!", true), "買杯奶茶的發票可以對獎喔！", "Your bubble-tea receipt can win a real lottery prize!", "TW softener 喔 (o) ↔ 㗎 (gaa3)", "rf_2_yue", "rf_2_cmn"),
+                StoryParagraph("rf_2", "Lin", simpleLine("買杯奶茶嘅發票可以對獎㗎！", "买杯奶茶嘅发票可以对奖㗎！", "maai5 bui1 naai5 caa4 ge3 faat3 piu3 ho2 ji5 deoi3 zoeng2 gaa3!", false), "買杯奶茶嘅發票可以對獎㗎！", simpleLine("買杯奶茶的發票可以對獎喔！", "买杯奶茶的发票可以对奖喔！", "mǎi bēi nǎichá de fāpiào kěyǐ duìjiǎng o!", true), "买杯奶茶的发票可以对奖喔！", "Your bubble-tea receipt can win a real lottery prize!", "TW softener 喔 (o) ↔ 㗎 (gaa3)", "rf_2_yue", "rf_2_cmn"),
                 StoryParagraph("rf_3", "A-Mei", simpleLine("唔係啩！咁下次一定去台北試下！", "唔系啩！咁下次一定去台北试下！", "m4 hai6 gwaa3! gam2 haa6 ci3 jat1 ding6 heoi3 toi4 bak1 si3 haa5!", false), "唔係啩！咁下次一定去台北試下！", simpleLine("不會吧！那下次一定去台北試試！", "不会吧！那下次一定去台北试试！", "búhuì ba! nà xiàcì yídìng qù Táiběi shìshi!", true), "不会吧！那下次一定去台北试试！", "No way! I'm definitely going to Taipei to try that!", "唔係啩 ↔ 不会吧", "rf_3_yue", "rf_3_cmn")
             )
         )
@@ -343,15 +343,15 @@ object Line2Content {
 
     val xrayItems: List<XRayLabItem> = listOf(
         XRayLabItem("x_ma", "馬", "马", "maa5", "mǎ", "horse", "Phono-semantic family (形聲字)", true, "馬", "Sound core", "女/口/石", "Meaning radical", listOf("媽 mom (mā/maa1)", "嗎 question (ma/maa3)", "罵 scold (mà/maa6)", "碼 number/pier (mǎ/maa5)"), "10 strokes", "HK/TW trad 馬 · SC 马", "One sound core unlocks 5 everyday words!", "Real etymology: 馬 serves as the phonetic hint across mom, question, scold, and pier!"),
-        XRayLabItem("x_baau", "包", "包", "baau1", "bāo", "wrap / bun", "Phono-semantic family (形聲字)", true, "包", "Sound core", "扌/足/食/氵", "Meaning radical", listOf("抱 hug (bào/pou5)", "跑 run (pǎo/paau2)", "飽 full (bǎo/baau2)", "泡 bubble (pào/pou5)"), "5 strokes", "Shared across HK/TW/SC", "Hand hugs, feet run, food fills, water bubbles!", "Memory boost: every radical tells you *how* it's wrapped — hand, foot, stomach, or bubble tea!"),
-        XRayLabItem("x_fong", "方", "方", "fong1", "fāng", "direction / square", "Phono-semantic family (形聲字)", true, "方", "Sound core", "戶/攵/訁/阝", "Meaning radical", listOf("房 room (fáng/fong2)", "放 release (fàng/fong3)", "訪 visit (fǎng/fong2)", "防 guard (fáng/fong4)"), "4 strokes", "Shared across HK/TW/SC", "Spot 方 inside room, release, visit, and defend.", "Real etymology: Fang (方) carries the shared -ang/-ong rhyme across the whole family."),
+        XRayLabItem("x_baau", "包", "包", "baau1", "bāo", "wrap / bun", "Phono-semantic family (形聲字)", true, "包", "Sound core", "扌/足/食/氵", "Meaning radical", listOf("抱 hug (bào/pou5)", "跑 run (pǎo/paau2)", "飽 full (bǎo/baau2)", "泡 bubble (pào/pou5; brew=pou3)"), "5 strokes", "Shared across HK/TW/SC", "Hand hugs, feet run, food fills, water bubbles!", "Memory boost: every radical tells you *how* it's wrapped — hand, foot, stomach, or bubble tea!"),
+        XRayLabItem("x_fong", "方", "方", "fong1", "fāng", "direction / square", "Phono-semantic family (形聲字)", true, "方", "Sound core", "戶/攵/訁/阝", "Meaning radical", listOf("房 room (fáng/fong4*2)", "放 release (fàng/fong3)", "訪 visit (fǎng/fong2)", "防 guard (fáng/fong4)"), "4 strokes", "Shared across HK/TW/SC", "Spot 方 inside room, release, visit, and defend.", "Real etymology: Fang (方) carries the shared -ang/-ong rhyme across the whole family."),
         XRayLabItem("x_ho", "可", "可", "ho2", "kě", "able / okay", "Phono-semantic family (形聲字)", true, "可", "Sound core", "氵/亻/欠", "Meaning radical", listOf("河 river (hé/ho4)", "何 what (hé/ho4)", "哥 older bro (gē/go1)", "歌 song (gē/go1)"), "5 strokes", "Shared across HK/TW/SC", "Double 可 to sing like an older brother: 哥 → 歌!", "Real etymology: 可 supplies the phonetic core for river, what/who, brother, and song."),
         XRayLabItem("x_gung", "工", "工", "gung1", "gōng", "work / craft", "Phono-semantic family (形聲字)", true, "工", "Sound core", "糹/穴/氵/力", "Meaning radical", listOf("紅 red (hóng/hung4)", "空 empty (kōng/hung1)", "江 river (jiāng/gong1)", "功 effort (gōng/gung1)"), "3 strokes", "Shared across HK/TW/SC", "3 strokes that power red, empty, river, and skill.", "Real etymology: 工 anchors the phonetic series for 紅, 空, 江, and 功."),
         XRayLabItem("x_gaau", "交", "交", "gaau1", "jiāo", "cross / exchange", "Phono-semantic family (形聲字)", true, "交", "Sound core", "車/木/口/月", "Meaning radical", listOf("較 compare (jiào/gaau3)", "校 school (xiào/haau6)", "咬 bite (yǎo/ngaau5)", "膠 plastic (jiāo/gaau1)"), "6 strokes", "Shared across HK/TW/SC", "Crossing ideas: compare, school, bite, glue/plastic!", "Real etymology: 交 links the phonetic stem behind 校, 較, 咬, and 膠 (膠袋!).")
     )
 
     val reviewCards: List<ReviewCardItem> = listOf(
-        ReviewCardItem("rev_daaptoi", "yue_daap3toi2", "Yum Cha", ReviewCardSide("zh-HK", "daap3 toi2", "搭檯", simpleLine("搭檯", "搭台", "daap3 toi2", false), "rev_daaptoi_yue"), ReviewCardSide("zh-CN", "pīnzhuō", "拼桌", simpleLine("拼桌", "拼桌", "pīnzhuō", true), "rev_daaptoi_cmn"), "Share a table (busy dim sum)", "Changed tone: toi4 → toi2.", "Mandarin uses 拼桌 (literally patch-a-table).", "Mandarin: 拼桌 (pīnzhuō).", "Cantonese: 搭檯 (daap3 toi2).", "line_gz", "ep_06", "HK & GZ"),
+        ReviewCardItem("rev_daaptoi", "yue_daap3toi2", "Yum Cha", ReviewCardSide("zh-HK", "daap3 toi2", "搭檯", simpleLine("搭檯", "搭台", "daap3 toi2", false), "rev_daaptoi_yue"), ReviewCardSide("zh-CN", "pīnzhuō", "拼桌", simpleLine("拼桌", "拼桌", "pīnzhuō", true), "rev_daaptoi_cmn"), "Share a table (busy dim sum)", "Changed tone: toi4 → toi2.", "Mandarin uses 拼桌 (pool/combine tables).", "Mandarin: 拼桌 (pīnzhuō).", "Cantonese: 搭檯 (daap3 toi2).", "line_gz", "ep_06", "HK & GZ"),
         ReviewCardItem("rev_kautzi", "yue_kau3zi2lai5", "Culture", ReviewCardSide("zh-HK", "kau3 zi2 lai5", "叩指禮", simpleLine("叩指禮", "叩指礼", "kau3 zi2 lai5", false), "rev_kautzi_yue"), ReviewCardSide("zh-CN", "kòuzhílǐ", "叩指礼", simpleLine("叩指禮", "叩指礼", "kòuzhílǐ", true), "rev_kautzi_cmn"), "Two-finger table-tap thank you", "2 fingers peers · 5 elders · 1 juniors.", "3+3 sandhi: kòu zhí lǐ.", "Mandarin: 叩指礼 (kòuzhílǐ).", "Cantonese: 叩指禮 (kau3 zi2 lai5).", "line_gz", "ep_07", "Yum Cha"),
         ReviewCardItem("rev_syutgwai", "yue_syut3gwai6", "HK ↔ GZ", ReviewCardSide("zh-HK", "syut3 gwai6", "雪櫃", simpleLine("雪櫃", "雪柜", "syut3 gwai6", false), "rev_syutgwai_yue"), ReviewCardSide("zh-CN", "bīngxiāng", "冰箱", simpleLine("冰箱", "冰箱", "bīngxiāng", true), "rev_syutgwai_cmn"), "Refrigerator", "HK says 雪櫃 (\"snow cabinet\").", "GZ & Mainland widely say 冰箱 (\"ice box\").", "GZ / Mandarin: 冰箱 (bīngxiāng).", "Cantonese (HK): 雪櫃 (syut3 gwai6).", "line_gz", "ep_08", "HK vs GZ"),
         ReviewCardItem("rev_wan", "yue_wan2", "Daily Verb", ReviewCardSide("zh-HK", "wan2", "搵", simpleLine("搵", "搵", "wan2", false), "rev_wan_yue"), ReviewCardSide("zh-CN", "zhǎo", "找", simpleLine("找", "找", "zhǎo", true), "rev_wan_cmn"), "Look for / find", "Core everyday Cantonese verb.", "Mandarin uses 找 (zhǎo).", "Mandarin: 找 (zhǎo).", "Cantonese: 搵 (wan2).", "line_gz", "ep_08", null),

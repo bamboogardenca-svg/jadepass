@@ -326,7 +326,8 @@ data class StoryParagraph(
     val english: String,
     val bridgeNote: String,
     val cantoClipId: String? = null,
-    val mandoClipId: String? = null
+    val mandoClipId: String? = null,
+    val mandoLangTag: String = "zh-CN"
 )
 
 @Immutable

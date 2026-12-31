@@ -185,18 +185,6 @@
       "qa_note": null
     },
     {
-      "clip_id": "ep09_t2_cmn",
-      "file": "cmn_ep09_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "没问题，算你十八块吧，谢谢惠顾。",
-      "synth_text": "没问题，算你十八块吧，谢谢惠顾。",
-      "normalize": true,
-      "cfg_value": 1.7,
-      "carrier_target": null,
-      "qa_note": "v2 Mode-1 reference_wav re-take (M1_approved), -7dB / -1dBTP"
-    },
-    {
       "clip_id": "ep10_t1_yue",
       "file": "yue_ep10_t1_yue.ogg",
       "lang": "zh-HK",

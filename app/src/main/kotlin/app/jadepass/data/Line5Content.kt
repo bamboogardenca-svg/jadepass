@@ -24,8 +24,8 @@ object Line5Content {
                 turn1Tts = "搭高鐵去深圳，十四分鐘就到！帶齊證件未？", turn1Reading = "daap3 gou1 tit3 heoi3 sam1 zan3, sap6 sei3 fan1 zung1 zau6 dou3! daai3 cai4 zing3 gin6 mei6?",
                 turn1English = "14 minutes by HSR to Shenzhen! Got all your IDs?",
                 turn1Options = listOf(
-                    ChatReplyOption("ready", "帶齊喇，準備出發！", "带齐了，准备出发！", "daai3 cai4 laa3, zeon2 bei6 ceot1 faat3!", "帶齊喇，準備出發！", "All packed — ready to go!", true, "Clean Cantonese completion!"),
-                    ChatReplyOption("wallet", "記得開漫遊同電子錢包！", "记得开漫游和电子钱包！", "gei3 dak1 hoi1 maan6 jau4 tung4 din6 zi2 cin4 baau1!", "記得開漫遊同電子錢包！", "Remember roaming & e-wallets!", true, "Real cross-border tip!"),
+                    ChatReplyOption("ready", "帶齊喇，準備出發！", "带齐喇，准备出发！", "daai3 cai4 laa3, zeon2 bei6 ceot1 faat3!", "帶齊喇，準備出發！", "All packed — ready to go!", true, "Clean Cantonese completion!"),
+                    ChatReplyOption("wallet", "記得開漫遊同電子錢包！", "记得开漫游同电子钱包！", "gei3 dak1 hoi1 maan6 jau4 tung4 din6 zi2 cin4 baau1!", "記得開漫遊同電子錢包！", "Remember roaming & e-wallets!", true, "Real cross-border tip!"),
                     ChatReplyOption("swim", "我要游水過關。", "我要游水过关。", "ngo5 jiu3 jau4 seoi2 gwo3 gwaan1.", "我要游水過關。", "I'll swim across.", false, "Take the 14-min HSR and stay dry!")
                 ),
                 turn2Groups = simpleLine("過咗關仲可以廣東話同普通話撈埋講！", "过咗关仲可以广东话同普通话捞埋讲！", "gwo3 zo2 gwaan1 zung6 ho2 ji5 gwong2 dung1 waa2 tung4 pou2 tung1 waa2 lou1 maai4 gong2!"),
@@ -36,7 +36,7 @@ object Line5Content {
                     ChatReplyOption("easy", "真係好方便！", "真系好方便！", "zan1 hai6 hou2 fong1 bin6!", "真係好方便！", "Seriously convenient!", true, "Classic close.")
                 ),
                 bridgeTurn1 = BridgePreview("坐高铁去深圳，十四分钟就到！证件带齐了吗？", "zuò gāotiě qù Shēnzhèn, shísì fēnzhōng jiù dào! zhèngjiàn dài qí le ma?", "搭 ↔ 坐 · 帶齊…未 ↔ 带齐…了吗", "zh-CN"),
-                bridgeTurn2 = BridgePreview("过了关还可以广东话普通话切换着聊！", "guò le guān hái kěyǐ Guǎngdōnghuà Pǔtōnghuà qiēhuàn zhe liáo!", "撈埋 ↔ 切换 (code-switch!)", "zh-CN"),
+                bridgeTurn2 = BridgePreview("过了关还可以粤语、普通话随时切换！", "guò le guān hái kěyǐ Yuèyǔ, Pǔtōnghuà suíshí qiēhuàn!", "撈埋 ↔ 随时切换 (code-switch!)", "zh-CN"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep21_t1_yue", turn2ClipId = "ep21_t2_yue",
                 bridgeTurn1ClipId = "ep21_t1_cmn", bridgeTurn2ClipId = "ep21_t2_cmn"
@@ -51,15 +51,15 @@ object Line5Content {
                     ChatReplyOption("wallet", "記得開漫遊和電子錢包！", "记得开漫游和电子钱包！", "jìde kāi mànyóu hé diànzǐ qiánbāo!", "记得开漫游和电子钱包！", "Roaming & e-wallets ready!", true, "Pro tip."),
                     ChatReplyOption("swim", "我要游泳過關。", "我要游泳过关。", "wǒ yào yóuyǒng guòguān.", "我要游泳过关。", "I'll swim across.", false, "Take the 14-min HSR!")
                 ),
-                turn2Groups = simpleLine("過了關還可以廣東話普通話切換著聊！", "过了关还可以广东话普通话切换着聊！", "guò le guān hái kěyǐ Guǎngdōnghuà Pǔtōnghuà qiēhuàn zhe liáo!"),
-                turn2Tts = "过了关还可以广东话普通话切换着聊！", turn2Reading = "guò le guān hái kěyǐ Guǎngdōnghuà Pǔtōnghuà qiēhuàn zhe liáo!",
+                turn2Groups = simpleLine("過了關還可以粵語、普通話隨時切換！", "过了关还可以粤语、普通话随时切换！", "guò le guān hái kěyǐ Yuèyǔ, Pǔtōnghuà suíshí qiēhuàn!"),
+                turn2Tts = "过了关还可以粤语、普通话随时切换！", turn2Reading = "guò le guān hái kěyǐ Yuèyǔ, Pǔtōnghuà suíshí qiēhuàn!",
                 turn2English = "After crossing, switch between Cantonese & Mandarin freely!",
                 turn2Options = listOf(
                     ChatReplyOption("both", "終於用上雙語技能了！", "终于用上双语技能了！", "zhōngyú yòngshàng shuāngyǔ jìnéng le!", "终于用上双语技能了！", "Putting both languages to work!", true, "Bridge unlocked!"),
                     ChatReplyOption("easy", "真的太方便了！", "真的太方便了！", "zhēn de tài fāngbiàn le!", "真的太方便了！", "So convenient!", true, "Smooth ride!")
                 ),
-                bridgeTurn1 = BridgePreview("搭高鐵去深圳，十四分鐘就到！帶齊證件未？", "daap3 gou1 tit3 heoi3 sam1 zan3!", "坐 ↔ 搭", "zh-HK"),
-                bridgeTurn2 = BridgePreview("過咗關仲可以廣東話同普通話撈埋講！", "gwong2 dung1 waa2 tung4 pou2 tung1 waa2 lou1 maai4 gong2!", "切换 ↔ 撈埋", "zh-HK"),
+                bridgeTurn1 = BridgePreview("搭高鐵去深圳，十四分鐘就到！帶齊證件未？", "daap3 gou1 tit3 heoi3 sam1 zan3, sap6 sei3 fan1 zung1 zau6 dou3! daai3 cai4 zing3 gin6 mei6?", "坐 ↔ 搭", "zh-HK"),
+                bridgeTurn2 = BridgePreview("過咗關仲可以廣東話同普通話撈埋講！", "gwo3 zo2 gwaan1 zung6 ho2 ji5 gwong2 dung1 waa2 tung4 pou2 tung1 waa2 lou1 maai4 gong2!", "切换 ↔ 撈埋", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep21_t1_cmn", turn2ClipId = "ep21_t2_cmn",
                 bridgeTurn1ClipId = "ep21_t1_yue", bridgeTurn2ClipId = "ep21_t2_yue"
@@ -110,8 +110,8 @@ object Line5Content {
                     ChatReplyOption("in", "1！準時到！", "1！准时到！", "yī! zhǔnshí dào!", "1！准时到！", "1! On my way!", true, "Short & crisp."),
                     ChatReplyOption("bye", "收到！一會兒見，88！", "收到！一会儿见，88！", "shōudào! yíhuìr jiàn, bābā!", "收到！一会儿见，88！", "Got it — see you soon, bye!", true, "886 in Taiwan!")
                 ),
-                bridgeTurn1 = BridgePreview("呢間奶茶世一！大家快啲加一俾個 Like！", "sai3 jat1! gaa1 jat1 bei2 go3 Like!", "yyds ↔ 世一", "zh-HK"),
-                bridgeTurn2 = BridgePreview("今晚約唔約？得就覆加一，拜拜！", "joek3 m4 joek3? fuk1 gaa1 jat1!", "扣 1 ↔ 覆加一", "zh-HK"),
+                bridgeTurn1 = BridgePreview("呢間奶茶世一！大家快啲加一俾個 Like！", "ni1 gaan1 naai5 caa4 sai3 jat1! daai6 gaa1 faai3 di1 gaa1 jat1 bei2 go3 Like!", "yyds ↔ 世一", "zh-HK"),
+                bridgeTurn2 = BridgePreview("今晚約唔約？得就覆加一，拜拜！", "gam1 maan5 joek3 m4 joek3? dak1 zau6 fuk1 gaa1 jat1, baai1 baai3!", "扣 1 ↔ 覆加一", "zh-HK"),
                 turn1SpeakerId = "M1_approved", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep22_t1_cmn", turn2ClipId = "ep22_t2_cmn",
                 bridgeTurn1ClipId = "ep22_t1_yue", bridgeTurn2ClipId = "ep22_t2_yue"
@@ -139,31 +139,31 @@ object Line5Content {
                     ChatReplyOption("laa", "係啦，我明晒喇！", "系啦，我明晒喇！", "hai6 laa1, ngo5 ming4 saai3 laa3!", "係啦，我明晒喇！", "Yep, totally got it!", true, "Full marks on Cantonese vibes!"),
                     ChatReplyOption("sifu", "多謝師兄！", "多谢师兄！", "do1 ze6 si1 hing1!", "多謝師兄！", "Thanks, master!", true, "Playful buddy nod!")
                 ),
-                bridgeTurn1 = BridgePreview("你知道吗，一个是换个语气词，感觉差好远！", "nǐ zhīdào ma, yí gè shì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!", "係呀/係啦/係囉/係咩/係㗎!", "zh-CN"),
-                bridgeTurn2 = BridgePreview("你学得好快啊！再来句收尾就满分！", "nǐ xué de hǎo kuài a! zài lái jù shōuwěi jiù mǎnfēn!", "㗎 (gaa3) = reassuring you know!", "zh-CN"),
+                bridgeTurn1 = BridgePreview("你知道吗，一个“是”字换个语气词，感觉差好远！", "nǐ zhīdào ma, yí gè \"shì\" zì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!", "係呀/係啦/係囉/係咩/係㗎!", "zh-CN"),
+                bridgeTurn2 = BridgePreview("你学得好快啊！再来句“是啦”收尾就满分！", "nǐ xué de hǎo kuài a! zài lái jù \"shì la\" shōuwěi jiù mǎnfēn!", "㗎 (gaa3) = reassuring you know!", "zh-CN"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep23_t1_yue", turn2ClipId = "ep23_t2_yue",
                 bridgeTurn1ClipId = "ep23_t1_cmn", bridgeTurn2ClipId = "ep23_t2_cmn"
             ),
             mando = ChatLessonData(
                 langTag = "zh-CN",
-                turn1Groups = simpleLine("你知道嗎，一個是換個語氣詞，感覺差好遠！", "你知道吗，一个是换个语气词，感觉差好远！", "nǐ zhīdào ma, yí gè shì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!"),
-                turn1Tts = "你知道吗，一个是换个语气词，感觉差好远！", turn1Reading = "nǐ zhīdào ma, yí gè shì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!",
-                turn1English = "Did you know changing one particle flips the whole mood?",
+                turn1Groups = simpleLine("你知道嗎，一個“是”字換個語氣詞，感覺差好遠！", "你知道吗，一个“是”字换个语气词，感觉差好远！", "nǐ zhīdào ma, yí gè \"shì\" zì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!"),
+                turn1Tts = "你知道吗，一个“是”字换个语气词，感觉差好远！", turn1Reading = "nǐ zhīdào ma, yí gè \"shì\" zì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!",
+                turn1English = "Did you know changing one particle on 是 flips the whole mood?",
                 turn1Options = listOf(
                     ChatReplyOption("me", "是嗎？原來這麼厲害！", "是吗？原来这么厉害！", "shì ma? yuánlái zhème lìhai!", "是吗？原来这么厉害！", "Really? So powerful!", true, "Canto equivalent: 係咩!"),
                     ChatReplyOption("lo", "是啊！特別生動！", "是啊！特别生动！", "shì a! tèbié shēngdòng!", "是啊！特别生动！", "Right? So expressive!", true, "Canto equivalent: 係囉!"),
                     ChatReplyOption("no", "我不用語氣詞。", "我不用语气词。", "wǒ bú yòng yǔqìcí.", "我不用语气词。", "No particles for me.", false, "Try adding 吗 or 啊 for natural flow!")
                 ),
-                turn2Groups = simpleLine("你學得好快啊！再來句收尾就滿分！", "你学得好快啊！再来句收尾就满分！", "nǐ xué de hǎo kuài a! zài lái jù shōuwěi jiù mǎnfēn!"),
-                turn2Tts = "你学得好快啊！再来句收尾就满分！", turn2Reading = "nǐ xué de hǎo kuài a! zài lái jù shōuwěi jiù mǎnfēn!",
+                turn2Groups = simpleLine("你學得好快啊！再來句“是啦”收尾就滿分！", "你学得好快啊！再来句“是啦”收尾就满分！", "nǐ xué de hǎo kuài a! zài lái jù \"shì la\" shōuwěi jiù mǎnfēn!"),
+                turn2Tts = "你学得好快啊！再来句“是啦”收尾就满分！", turn2Reading = "nǐ xué de hǎo kuài a! zài lái jù \"shì la\" shōuwěi jiù mǎnfēn!",
                 turn2English = "Fast learner! Close it out for full marks!",
                 turn2Options = listOf(
                     ChatReplyOption("laa", "是啦，我全懂了！", "是啦，我全懂了！", "shì la, wǒ quán dǒng le!", "是啦，我全懂了！", "Got it all!", true, "Smooth wrap-up!"),
                     ChatReplyOption("sifu", "謝謝師父！", "谢谢师父！", "xièxie shīfu!", "谢谢师父！", "Thanks, master!", true, "Fun reply!")
                 ),
-                bridgeTurn1 = BridgePreview("你知唔知，一個係字換個尾音，語氣差好遠？", "jat1 go3 hai6 zi6 wun6 go3 mei5 jam1!", "Spoken emojis!", "zh-HK"),
-                bridgeTurn2 = BridgePreview("你學得好快㗎！再講句係啦收尾就滿分！", "hok6 dak1 hou2 faai3 gaa3!", "㗎 = gaa3", "zh-HK"),
+                bridgeTurn1 = BridgePreview("你知唔知，一個係字換個尾音，語氣差好遠？", "nei5 zi1 m4 zi1, jat1 go3 hai6 zi6 wun6 go3 mei5 jam1, jyu5 hei3 caa1 hou2 jyun5?", "Spoken emojis!", "zh-HK"),
+                bridgeTurn2 = BridgePreview("你學得好快㗎！再講句係啦收尾就滿分！", "nei5 hok6 dak1 hou2 faai3 gaa3! zoi3 gong2 geoi3 hai6 laa1 sau1 mei5 zau6 mun5 fan1!", "㗎 = gaa3", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep23_t1_cmn", turn2ClipId = "ep23_t2_cmn",
                 bridgeTurn1ClipId = "ep23_t1_yue", bridgeTurn2ClipId = "ep23_t2_yue"
@@ -214,8 +214,8 @@ object Line5Content {
                     ChatReplyOption("work", "謝謝，辛苦了！", "谢谢，辛苦了！", "xièxie, xīnkǔ le!", "谢谢，辛苦了！", "Thanks for your hard work!", true, "Golden politeness phrase!"),
                     ChatReplyOption("biz", "好的，祝生意興隆！", "好的，祝生意兴隆！", "hǎo de, zhù shēngyì xīnglóng!", "好的，祝生意兴隆！", "Wishing you great business!", true, "Warm blessing!")
                 ),
-                bridgeTurn1 = BridgePreview("朋友，要唔要開張健身卡？今日有折！", "jiu3 m4 jiu3 hoi1 zoeng1 gin6 san1 kaa1?", "办 ↔ 開 · 打折 ↔ 有折", "zh-HK"),
-                bridgeTurn2 = BridgePreview("冇問題！隨時歡迎嚟參觀，祝你玩得開心！", "mou5 man6 tai4! zuk1 nei5 waan2 dak1 hoi1 sam1!", "辛苦了 ↔ 辛苦喇", "zh-HK"),
+                bridgeTurn1 = BridgePreview("朋友，要唔要開張健身卡？今日有折！", "pang4 jau5, jiu3 m4 jiu3 hoi1 zoeng1 gin6 san1 kaa1? gam1 jat6 jau5 zit3!", "办 ↔ 開 · 打折 ↔ 有折", "zh-HK"),
+                bridgeTurn2 = BridgePreview("冇問題！隨時歡迎嚟參觀，祝你玩得開心！", "mou5 man6 tai4! ceoi4 si4 fun1 jing4 lai4 caam1 gun1, zuk1 nei5 waan2 dak1 hoi1 sam1!", "辛苦了 ↔ 辛苦喇", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep24_t1_cmn", turn2ClipId = "ep24_t2_cmn",
                 bridgeTurn1ClipId = "ep24_t1_yue", bridgeTurn2ClipId = "ep24_t2_yue"
@@ -225,7 +225,7 @@ object Line5Content {
             episodeId = "ep_25", num = "25", title = "Karaoke Finale", zhLabel = "KTV 大合唱",
             sceneHeader = "All-City Reunion · 9:30 pm", senderName = "All-Star Cast", stampLabel = "5-City Master",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "通",
-            didYouKnow = DidYouKnowPill("dyk_ep25", "Why Cantopop secretly locks in tones (協音)", "Cantopop lyrics are crafted with 協音 (hip3 jam1) — matching every word's speech tone contour directly to the melody! Singing along trains all 6 Cantonese tones naturally.", "Linguistics"),
+            didYouKnow = DidYouKnowPill("dyk_ep25", "Why Cantopop secretly locks in tones (協音)", "Cantopop lyrics are crafted with 協音 (hip6 jam1) — matching every word's speech tone contour directly to the melody! Singing along trains all 6 Cantonese tones naturally.", "Linguistics"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("最後一首啦！你唱廣東歌定普通話歌？", "最后一首啦！你唱广东歌定普通话歌？", "zeoi3 hau6 jat1 sau2 laa1! nei5 coeng3 gwong2 dung1 go1 ding6 pou2 tung1 waa2 go1?"),
@@ -264,10 +264,10 @@ object Line5Content {
                 turn2English = "Full-room sing-along! Thanks for traveling all 5 cities with us!",
                 turn2Options = listOf(
                     ChatReplyOption("cheers", "乾杯！下個旅程見！", "干杯！下个旅程见！", "gānbēi! xià gè lǚchéng jiàn!", "干杯！下个旅程见！", "Cheers! Next journey soon!", true, "5-City JadePass Complete!"),
-                    ChatReplyOption("joy", "超開心，666！", "超开心，666！", "chāo kāixīn, liù liù liù!", "超开心，666！", "So happy — 666!", true, "Legend status unlocked!")
+                    ChatReplyOption("joy", "太牛了，666！", "太牛了，666！", "tài niú le, liù liù liù!", "太牛了，666！", "So awesome — 666!", true, "Legend status unlocked!")
                 ),
-                bridgeTurn1 = BridgePreview("最後一首啦！你唱廣東歌定普通話歌？", "zeoi3 hau6 jat1 sau2 laa1!", "定 ↔ 还是", "zh-HK"),
-                bridgeTurn2 = BridgePreview("全場大合唱！多謝你陪我哋行完五站！", "do1 ze6 nei5 pui4 ngo5 dei6 haang4 jyun4 ng5 zaam6!", "Grand Finale!", "zh-HK"),
+                bridgeTurn1 = BridgePreview("最後一首啦！你唱廣東歌定普通話歌？", "zeoi3 hau6 jat1 sau2 laa1! nei5 coeng3 gwong2 dung1 go1 ding6 pou2 tung1 waa2 go1?", "定 ↔ 还是", "zh-HK"),
+                bridgeTurn2 = BridgePreview("全場大合唱！多謝你陪我哋行完五站！", "cyun4 coeng4 daai6 hap6 coeng3! do1 ze6 nei5 pui4 ngo5 dei6 haang4 jyun4 ng5 zaam6!", "Grand Finale!", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep25_t1_cmn", turn2ClipId = "ep25_t2_cmn",
                 bridgeTurn1ClipId = "ep25_t1_yue", bridgeTurn2ClipId = "ep25_t2_yue"
@@ -283,7 +283,7 @@ object Line5Content {
             hook = "Watch two short videos on the HSR — and suddenly both languages blend together.",
             paragraphs = listOf(
                 StoryParagraph("b14_1", null, simpleLine("喺香港西九龍上車，睇兩條短片就到深圳。", "喺香港西九龙上车，睇两条短片就到深圳。", "hai2 hoeng1 gong2 sai1 gau2 lung4 soeng5 ce1, tai2 loeng5 tiu4 dyun2 pin2 zau6 dou3 sam1 zan3."), "喺香港西九龍上車，睇兩條短片就到深圳。", simpleLine("在香港西九龍上車，刷兩條短視頻就到深圳。", "在香港西九龙上车，刷两条短视频就到深圳。", "zài Xiānggǎng Xījiǔlóng shàngchē, shuā liǎng tiáo duǎnshìpín jiù dào Shēnzhèn."), "在香港西九龙上车，刷两条短视频就到深圳。", "Board at West Kowloon, watch two short videos — and you're in Shenzhen.", "短片 ↔ 短视频 · 睇 ↔ 刷", "b14_1_yue", "b14_1_cmn"),
-                StoryParagraph("b14_2", "Wing", simpleLine("啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。", "啱啱仲讲紧搭地铁，转个头就听到坐地铁。", "aam1 aam1 zung6 gong2 gan2 daap3 dei6 tit3!"), "啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。", simpleLine("剛剛還說著搭地鐵，一轉眼就聽到坐地鐵。", "刚刚还说着搭地铁，一转眼就听到坐地铁。", "gānggāng hái shuō zhe dā dìtiě, yì zhuǎnyǎn jiù tīngdào zuò dìtiě."), "刚刚还说着搭地铁，一转眼就听到坐地铁。", "A minute ago it was 搭地鐵; one stop later, 坐地铁 blends right in.", "啱啱 ↔ 刚刚", "b14_2_yue", "b14_2_cmn"),
+                StoryParagraph("b14_2", "Wing", simpleLine("啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。", "啱啱仲讲紧搭地铁，转个头就听到坐地铁。", "aam1 aam1 zung6 gong2 gan2 daap3 dei6 tit3, zyun3 go3 tau4 zau6 teng1 dou2 co5 dei6 tit3."), "啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。", simpleLine("剛剛還說著搭地鐵，一轉眼就聽到坐地鐵。", "刚刚还说着搭地铁，一转眼就听到坐地铁。", "gānggāng hái shuō zhe dā dìtiě, yì zhuǎnyǎn jiù tīngdào zuò dìtiě."), "刚刚还说着搭地铁，一转眼就听到坐地铁。", "A minute ago it was 搭地鐵; one stop later, 坐地铁 blends right in.", "啱啱 ↔ 刚刚", "b14_2_yue", "b14_2_cmn"),
                 StoryParagraph("b14_3", "A-Mei", simpleLine("原來橋一直都喺度，只係我哋而家行過去。", "原来桥一直都喺度，只系我哋而家行过去。", "jyun4 loi4 kiu4 jat1 zik6 dou1 hai2 dou6, zi2 hai6 ngo5 dei6 ji4 gaa1 haang4 gwo3 heoi3."), "原來橋一直都喺度，只係我哋而家行過去。", simpleLine("原來橋一直都在，只是我們現在走過去了。", "原来桥一直都在，只是我们现在走过去了。", "yuánlái qiáo yìzhí dōu zài, zhǐshì wǒmen xiànzài zǒu guòqù le."), "原来桥一直都在，只是我们现在走过去了。", "The bridge was always there — we're finally walking across it.", "而家 ↔ 现在", "b14_3_yue", "b14_3_cmn")
             )
         ),
@@ -304,7 +304,7 @@ object Line5Content {
         BridgeSharePayload("GOAT SLANG", "世一", "sai3 jat1", "yyds", "yyds", "yǒngyuǎn de shén", listOf("world #1 (HK)", "eternal god (CN)"), "“Top-tier praise in chat.”", "line_slang", "Slang", "sc_sl_sai_yue", "sc_sl_sai_cmn"),
         BridgeSharePayload("PARTICLE MAGIC", "係咩？/ 係囉", "hai6 me1 / hai6 lo1", "是吗 / 是啊", "是嗎 / 是啊", "shì ma / shì a", listOf("spoken emojis!", "30+ moods"), "“One verb, five vibes.”", "line_slang", "Grammar", "sc_sl_part_yue", "sc_sl_part_cmn"),
         BridgeSharePayload("NUMBER CODE", "拜拜", "baai1 baai3", "88 / 666", "88 / 666", "bābā / liù liù liù", listOf("88 = bye (886 TW)", "666 = smooth!"), "“Sound-play texting codes.”", "line_slang", "Slang", "sc_sl_num_yue", "sc_sl_num_cmn"),
-        BridgeSharePayload("SOFT \"NO\"", "考慮下先", "ho2 leoi6 haa5 sin1", "我考虑考虑", "我考慮考慮", "wǒ kǎolǜ kǎolǜ", listOf("saves face", "polite exit"), "“Turning down pitches politely.”", "line_slang", "Culture", "sc_sl_no_yue", "sc_sl_no_cmn"),
+        BridgeSharePayload("SOFT \"NO\"", "考慮下先", "ho2 leoi6 haa5 sin1", "我考虑考虑", "我考慮考慮", "wó kǎolǜ kǎolǜ", listOf("saves face", "polite exit"), "“Turning down pitches politely.”", "line_slang", "Culture", "sc_sl_no_yue", "sc_sl_no_cmn"),
         BridgeSharePayload("WARM RESPECT", "辛苦喇", "san1 fu2 laa3", "辛苦了", "辛苦了", "xīnkǔ le", listOf("worked hard", "everyday gold"), "“Thanking staff & friends.”", "line_slang", "Culture", "sc_sl_sf_yue", "sc_sl_sf_cmn"),
         BridgeSharePayload("BORDER HOP", "搭高鐵 14 分鐘", "daap3 gou1 tit3", "坐高铁 14 分钟", "坐高鐵 14 分鐘", "zuò gāotiě", listOf("HK ↔ SZ", "code-switch!"), "“Fastest city bridge.”", "line_slang", "Cross-Border", "sc_sl_hsr_yue", "sc_sl_hsr_cmn")
     )
@@ -312,7 +312,7 @@ object Line5Content {
     val xrayItems: List<XRayLabItem> = listOf(
         XRayLabItem("x_zung", "中", "中", "zung1 / zung3", "zhōng / zhòng", "center / hit-win", "Phono-semantic family (形聲字)", true, "中", "Sound core", "禾/金/心/月", "Meaning radical", listOf("種 seed (zhǒng/zung2)", "鐘 clock/bell (zhōng/zung1)", "忠 loyal (zhōng/zung1)", "腫 swollen (zhǒng/zung2)"), "4 strokes", "Shared across HK/TW/SC", "Center (zhōng) vs win lottery (zhòng)!", "Real etymology: 中 anchors the phonetic series for 種, 鐘, 忠, and 腫."),
         XRayLabItem("x_zyu", "主", "主", "zyu2", "zhǔ", "master / host", "Phono-semantic family (形聲字)", true, "主", "Sound core", "亻/氵/木/言", "Meaning radical", listOf("住 live (zhù/zyu6)", "注 pour/note (zhù/zyu3)", "柱 pillar (zhù/cyu5)", "註 annotate (zhù/zyu3)"), "5 strokes", "Shared across HK/TW/SC", "Person lives, water pours, wood holds, words annotate.", "Real etymology: 主 drives the shared -u / -yu phonetic core!"),
-        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family (形聲字)", true, "巴", "Sound core", "扌/口/父/疒", "Meaning radical", listOf("把 hold (bǎ/baa2)", "吧 bar/particle (ba/baa1)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 lends its clean bā/baa sound across everyday words."),
+        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family (形聲字)", true, "巴", "Sound core", "扌/口/父/疒", "Meaning radical", listOf("把 hold (bǎ/baa2)", "吧 bar (ba/baa1; particle=baa6)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 lends its clean bā/baa sound across everyday words."),
         XRayLabItem("x_nin", "您", "您", "nei5", "nín", "you (polite)", "Compound ideograph (會意字)", false, "你", "You", "心", "Heart (below)", listOf("你 you (nǐ/nei5)", "心 heart (xīn/sam1)"), "11 strokes", "Shared across HK/TW/SC", "Memory Hook: put 你 (you) right ON TOP of your 心 (heart)!", "Memory Hook: literal visual cue for Beijing's respectful 您 — keep people in your heart!")
     )
 
@@ -322,8 +322,8 @@ object Line5Content {
         ReviewCardItem("rev_siusei", "yue_siu3sei2", "Slang", ReviewCardSide("zh-HK", "siu3 sei2", "笑死", simpleLine("笑死", "笑死", "siu3 sei2"), "rev_ss_yue"), ReviewCardSide("zh-CN", "xiàosǐ", "笑死", simpleLine("笑死", "笑死", "xiàosǐ"), "rev_ss_cmn"), "Laughing to death / LOL", "Same chars across HK/CN/TW!", "Universal chat laugh.", "Mandarin: 笑死.", "Cantonese: 笑死.", "line_slang", "ep_22", null),
         ReviewCardItem("rev_haime", "yue_hai6me1", "Particle", ReviewCardSide("zh-HK", "hai6 me1?", "係咩？", simpleLine("係咩？", "系咩？", "hai6 me1?"), "rev_hm_yue"), ReviewCardSide("zh-CN", "shì ma?", "是吗？", simpleLine("是嗎？", "是吗？", "shì ma?"), "rev_hm_cmn"), "Wait — really?! (surprise)", "咩 (me1) adds disbelief/surprise.", "Neutral surprise question.", "Mandarin: 是吗？", "Cantonese: 係咩？", "line_slang", "ep_23", "Particles"),
         ReviewCardItem("rev_hailo", "yue_hai6lo1", "Particle", ReviewCardSide("zh-HK", "hai6 lo1!", "係囉！", simpleLine("係囉！", "系啰！", "hai6 lo1!"), "rev_hl_yue"), ReviewCardSide("zh-CN", "shì a!", "是啊！", simpleLine("是啊！", "是啊！", "shì a!"), "rev_hl_cmn"), "I know, right! (relatable)", "囉 (lo1) = warm nod.", "Agreement particle.", "Mandarin: 是啊！", "Cantonese: 係囉！", "line_slang", "ep_23", "Particles"),
-        ReviewCardItem("rev_haigaa", "yue_hai6gaa3", "Particle", ReviewCardSide("zh-HK", "hai6 gaa3", "係㗎", simpleLine("係㗎", "系㗎", "hai6 gaa3"), "rev_hg_yue"), ReviewCardSide("zh-CN", "shì de ya", "是的呀", simpleLine("是的呀", "是的呀", "shì de ya"), "rev_hg_cmn"), "Yes, you know! (reassuring)", "Completes the 係咩 / 係囉 / 係㗎 trio!", "Friendly explanation.", "Mandarin: 是的呀.", "Cantonese: 係㗎.", "line_slang", "ep_23", "Particles"),
+        ReviewCardItem("rev_haigaa", "yue_hai6gaa3", "Particle", ReviewCardSide("zh-HK", "hai6 gaa3", "係㗎", simpleLine("係㗎", "系㗎", "hai6 gaa3"), "rev_hg_yue"), ReviewCardSide("zh-CN", "shì a, duì ya", "是啊，对呀", simpleLine("是啊，對呀", "是啊，对呀", "shì a, duì ya"), "rev_hg_cmn"), "Yes, you know! (reassuring)", "Completes the 係咩 / 係囉 / 係㗎 trio!", "Friendly explanation.", "Mandarin: 是啊，对呀.", "Cantonese: 係㗎.", "line_slang", "ep_23", "Particles"),
         ReviewCardItem("rev_sanfu", "yue_san1fu2", "Respect", ReviewCardSide("zh-HK", "san1 fu2 laa3", "辛苦喇", simpleLine("辛苦喇", "辛苦喇", "san1 fu2 laa3"), "rev_sf_yue"), ReviewCardSide("zh-CN", "xīnkǔ le", "辛苦了", simpleLine("辛苦了", "辛苦了", "xīnkǔ le"), "rev_sf_cmn"), "Thanks for your hard work!", "Instant warmth to staff & friends.", "Everyday politeness gold.", "Mandarin: 辛苦了.", "Cantonese: 辛苦喇.", "line_slang", "ep_24", null),
-        ReviewCardItem("rev_gonbui", "yue_gon1bui1", "Cheers", ReviewCardSide("zh-HK", "gon1 bui1!", "乾杯！", simpleLine("乾杯！", "干杯！", "gon1 bui1!"), "rev_gb_yue"), ReviewCardSide("zh-CN", "gānbēi!", "干杯！", simpleLine("乾杯！", "干杯！", "gānbēi!"), "rev_gb_cmn"), "Cheers! (bottoms up)", "乾 = gon1 (dry), NOT gin4!", "Shared toast across all 5 cities.", "Mandarin: 干杯！", "Cantonese: 乾杯！", "line_slang", "ep_25", null)
+        ReviewCardItem("rev_gonbui", "yue_gon1bui1", "Cheers", ReviewCardSide("zh-HK", "gon1 bui1!", "乾杯！", simpleLine("乾杯！", "干杯！", "gon1 bui1!"), "rev_gb_yue"), ReviewCardSide("zh-CN", "gānbēi!", "干杯！", simpleLine("乾杯！", "干杯！", "gānbēi!"), "rev_gb_cmn"), "Cheers! (bottoms up)", "乾 = gon1 (dry), NOT kin4 (乾隆/乾坤)!", "Shared toast across all 5 cities.", "Mandarin: 干杯！", "Cantonese: 乾杯！", "line_slang", "ep_25", null)
     )
 }

@@ -57,7 +57,7 @@ object SeedContent {
             mandarinEquivHk = "盤子", mandarinEquivSc = "盘子",
             jyutping = "dip6*2", pinyin = "dié", english = "plate / dish", pos = "Noun / CL",
             note = "Classic changed tone (變調): citation dip6 → colloquial dip2 (一碟燒賣 jat1 dip2 siu1 maai2).",
-            bridgeShift = "Canto 一碟 ↔ Mandarin 一笼 (dim sum steamer)"
+            bridgeShift = "Canto 一碟 (plate) ↔ Mandarin 一笼 (dim sum steamer basket)"
         ),
         "yue_peng4" to WordEntry(
             entryUid = "yue_peng4", hk = "平", tw = "平", sc = "平",
@@ -169,7 +169,7 @@ object SeedContent {
             turn1Options = listOf(
                 ChatReplyOption("laa", "得啦！", "得啦！", "dak1 laa1", "得啦！", "Sure, I'm free!", true, "啦 (laa1) sounds breezy & relaxed — great with friends."),
                 ChatReplyOption("aa", "好呀！", "好呀！", "hou2 aa3", "好呀！", "Yeah, let's hang!", true, "呀 (aa3) softens short answers so they feel warm."),
-                ChatReplyOption("me", "係咩？", "係咩？", "hai6 me1", "係咩？", "Really?!", false, "咩 (me1) means \"really?!\" — try a warmer reply to accept the invite.")
+                ChatReplyOption("me", "係咩？", "系咩？", "hai6 me1", "係咩？", "Really?!", false, "咩 (me1) means \"really?!\" — try a warmer reply to accept the invite.")
             ),
             turn2Groups = listOf(
                 WordGroup(syllables = listOf(RubySyllable("正", citationReading = "zeng3", tone = AcousticTone.MID)), trailingPunctuation = "！"),
@@ -342,7 +342,7 @@ object SeedContent {
             turn2Tts = "不好意思！加一笼烧卖吗？", turn2Reading = "bù hǎoyìsi! jiā yì lóng shāomài ma?",
             turn2English = "Sorry! Add a basket of siu mai?",
             turn2Options = listOf(
-                ChatReplyOption("zb", "好，冰的去冰！", "好，冰的去冰！", "hǎo, bīng de qùbīng!", "好，冰的去冰！", "Sure — and no ice in the tea!", true, "去冰 (qùbīng) = Cantonese 走冰 (zau2 bing1)."),
+                ChatReplyOption("zb", "好，檸檬茶去冰！", "好，柠檬茶去冰！", "hǎo, níngméngchá qùbīng!", "好，柠檬茶去冰！", "Sure — and no ice in the tea!", true, "去冰 (qùbīng) = Cantonese 走冰 (zau2 bing1)."),
                 ChatReplyOption("sb", "好呀，少冰就好！", "好呀，少冰就好！", "hǎo ya, shǎobīng jiù hǎo!", "好呀，少冰就好！", "Yes, less ice is fine!", true, "Natural cafe phrasing across CN & TW.")
             ),
             bridgeTurn1 = BridgePreview("熱檸茶，係唔係？", "jit6 ling4 caa4, hai6 m4 hai6?", "对吗 ↔ 係唔係 / 係咪呀？", "zh-HK"),
@@ -428,7 +428,7 @@ object SeedContent {
             turn1Tts = "这家好便宜啊！", turn1Reading = "zhè jiā hǎo piányi a!",
             turn1English = "This place is so cheap!",
             turn1Options = listOf(
-                ChatReplyOption("go", "真的便宜一點！", "真的便宜一点！", "zhēn de piányi yìdiǎn!", "真的便宜一点！", "It really is a bit cheaper!", true, "Remember Cantonese says 平啲 (peng4 di1) for this!"),
+                ChatReplyOption("go", "真的挺便宜的！", "真的挺便宜的！", "zhēn de tǐng piányi de!", "真的挺便宜的！", "It really is pretty cheap!", true, "Remember Cantonese says 平啲 (peng4 di1) for this!"),
                 ChatReplyOption("flat", "便宜？是平的？", "便宜？是平的？", "piányi? shì píng de?", "便宜？是平的？", "Wait, it's flat?", false, "Don't mix piányi (cheap) with píng (flat)!")
             ),
             turn2Groups = listOf(
@@ -539,7 +539,7 @@ object SeedContent {
             turn2English = "Next time it's your treat!",
             turn2Options = listOf(
                 ChatReplyOption("deal", "沒問題，路上小心！", "没问题，路上小心！", "méi wèntí, lùshang xiǎoxīn!", "没问题，路上小心！", "Deal, get home safe!", true, "Line 1 complete! 路上小心 = take care on the way home."),
-                ChatReplyOption("aa2", "行，或者我們 AA 制！", "行，或者我们 AA 制！", "xíng, huòzhě wǒmen AA zhì!", "行，或者我们 AA 制！", "Or let's split the bill evenly!", true, "AA 制 works across Hong Kong, Guangzhou, and Beijing.")
+                ChatReplyOption("aa2", "行，或者我們 AA 吧！", "行，或者我们 AA 吧！", "xíng, huòzhě wǒmen AA ba!", "行，或者我们 AA 吧！", "Or let's split the bill evenly!", true, "AA 制 works across Hong Kong, Guangzhou, and Beijing.")
             ),
             bridgeTurn1 = BridgePreview("埋單，我請你！", "maai4 daan1, ngo5 ceng2 nei5!", "买单 ↔ 埋單 · 谢谢 ↔ 多謝", "zh-HK"),
             bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Cognate across both languages!", "zh-HK")
