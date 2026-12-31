@@ -36,10 +36,11 @@ def main() -> int:
     data = json.loads(raw)
     assets_dir = ROOT / data["assets_dir"]
     clips = data["clips"]
-    seen_keys = set()
+    seen_keys = {}
     seen_ids = set()
     expected_files = set()
     present = []
+    counted_files = set()
     missing = []
     total_bytes = 0
 
@@ -57,15 +58,17 @@ def main() -> int:
         expected_files.add(fname)
 
         key = (c["lang"], c["text"].strip(), c.get("speaker_id", ""))
-        if key in seen_keys:
-            print(f"ERROR: Duplicate (lang, text, speaker_id) entry: {key}", file=sys.stderr)
+        if key in seen_keys and seen_keys[key] != fname:
+            print(f"ERROR: Duplicate (lang, text, speaker_id) pointing to different files: {key} -> {seen_keys[key]} vs {fname}", file=sys.stderr)
             return 1
-        seen_keys.add(key)
+        seen_keys[key] = fname
 
         p = assets_dir / fname
         if p.exists() and p.stat().st_size > 0:
             present.append(fname)
-            total_bytes += p.stat().st_size
+            if fname not in counted_files:
+                counted_files.add(fname)
+                total_bytes += p.stat().st_size
         else:
             missing.append(fname)
 
