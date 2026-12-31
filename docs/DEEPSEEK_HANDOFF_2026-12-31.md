@@ -1,0 +1,361 @@
+# JadePass (`玉通`) — Complete Engineering, Audio & Release Handoff (for DeepSeek Agent)
+
+> **Date:** 2026-12-31  
+> **Repo:** `d:\Playground\JadePass` (`https://github.com/bamboogardenca-svg/jadepass`, branch `main`)  
+> **Current HEAD:** `a5a5233` — **`1.0.0-rc6` (`versionCode = 6`)**  
+> **Purpose:** Self-contained takeover guide covering codebase architecture, local build/signing setup, **Colab + Google Drive VoxCPM2 Content Factory coordination**, canonical DSP/audio specs, Google Play status, verified artifacts, known pitfalls, and every remaining P0/P1/P2 item.
+
+---
+
+## 1. Executive Snapshot (Verified as of `2026-12-31`)
+
+| Item | Verified Value |
+| :--- | :--- |
+| **App / Package ID** | `JadePass: Canto & Mandarin` (`app.jadepass`) |
+| **Latest Release Candidate** | **`1.0.0-rc6` (`versionCode = 6`)**, commit **`a5a5233`** (pushed to `origin/main`) |
+| **Signed AAB (Google Play)** | `app/build/outputs/bundle/release/app-release.aab` — **`50.74 MiB`** (`53,206,717` bytes), signed `META-INF/JADEPASS.RSA` |
+| **Signed APK (sideload / QA)** | `app/build/outputs/apk/release/app-release.apk` — **`51.98 MiB`** (`54,509,031` bytes), `minSdk = 26`, `targetSdk = 36`, `CN=jamescen, O=bamboogarden, SHA-256 08369d5c...` |
+| **Offline Dictionary** | `app/src/main/assets/databases/dictionary.db` — **`151,023` entries**, `41,547,786` B compressed / `86,982,656` B raw (`dictionary_manifest.json` alongside); **0 `words.hk` leaks** |
+| **Bundled Opus Audio** | **`306/306` manifest clip IDs** across **`280` unique `.ogg` files** (**`3.06 MiB`** / `3,209,572` B, under `4096 KB` hard cap); dead `cmn_ep03_t2.ogg` removed |
+| **Audio Coverage (HONEST)** | **100% bundled:** all 25 episodes (5 cities), L0 Sound Lab, all 11 Pocket Cinema stories, all 6 Tri-Bridge share cards.<br>**Partial TTS fallback (disclosed):** **`77/78`** review-card sides (`rev_mgoi` Mandarin `"麻烦你"` uses TTS) and **`25/28`** share cards (3 Line-1 share cards use TTS). See Section 6. |
+| **Latest Build Gate Result** | `:app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 8m 18s` (only expected AGP `8.6.1` vs `compileSdk 36` advisory warning) |
+| **Python Gates (all PASS)** | `check_audio_pack.py --strict`, `lint_content_factory.py` (`0` errors, `3` legacy `yyds` warnings), `verify_kotlin_sync.py --strict-assets` |
+| **CI Status** | `.github/workflows/ci.yml` now enforces `--strict-assets` on `push`/`pull_request` to `main` (verify run for `a5a5233` on GitHub Actions) |
+| **Play Store Screenshots** | `docs/play_store/screenshots/01..08_*.png` — captured on `rc3` (`emulator-5554`), **unchanged through `rc6`** |
+| **Google Play Status** | Personal dev account `bamboogarden` **verified**; App Content declarations complete; Internal Testing active (`JadePass Testing`); user uploads `.aab` **manually**. See Section 7. |
+
+### Recent Git History (`main`)
+```text
+a5a5233 release: 1.0.0-rc6 (versionCode 6) - wire Line-1 review clips, enforce --strict-assets in CI/preflight, Undo guard, themed Snackbar & honest docs
+c67c7ea release: 1.0.0-rc5 (versionCode 5) — 307/307 polished offline VoxCPM2 clips (281 .ogg, 3.07 MiB)
+747a0be content+audio: rc5 script/Jyutping/Pinyin/Tri-Bridge fixes, local ffmpeg polish (105 files, 3.01 MiB) & polish_rc5.json
+bfb9f38 docs: add 3-part content, script & 268-file audio deep-dive audit
+4e484d7 release: bump to 1.0.0-rc4 (versionCode 4) with 288/288 offline VoxCPM2 audio
+20e52d7 audio: merge 169 new VoxCPM2 Opus clips -> 288/288 offline coverage (3.18 MiB, --strict-assets green)
+992875a 1.0.0-rc3: fix ShareCard export, Undo quota, X-Ray 16 chars, Companion metrics, docs sync, store screenshots & Colab packs
+80754b7 docs(backlog): add 16-item X-Ray fix and 2-tier char_xray.db hybrid design
+689216f docs(backlog): log 1.0.0-rc3/1.0.0 polish, Easy/Mid/Challenging, script & audio items
+84d8e26 fix(ci): restore +x on gradlew/preflight_check.sh and add Content Factory checks
+851dd59 chore(release): bump targetSdk/compileSdk to 36, versionCode 2 (1.0.0-rc2), enable symbol table
+1dd3481 docs(store): update Play Store listing for 5 cities and prep line_01_story_fix pack
+```
+
+---
+
+## 2. Hard Rules & Non-Negotiable Constraints
+
+1. **Honest claims only:** Never claim "all 39 review cards, all 28 share cards, zero TTS needed" while `rev_mgoi` Mandarin (`"麻烦你"`) and 3 Line-1 share cards still use TTS fallback. Always state exact counts (`77/78` review sides, `25/28` share cards, `306` clip IDs / `280` `.ogg` files).
+2. **Room database locked at `version = 1`:** Do **not** trigger destructive migrations in `UserDatabase.kt`. Persist new scalar flags (like quota dates or history) in `PrefsStore.kt` + `BackupManager.kt` unless a real Room migration is explicitly planned and tested.
+3. **Keep global `Aa` script toggle:** Users switch `HK Trad` / `TW Trad` / `CN Simp` globally. Keep languages named **`Cantonese`** and **`Mandarin`** everywhere (regional accents/vocab live inside city line scenarios, not separate language silos).
+4. **Never commit secrets or raw assets:** Never stage `keystore.properties`, `*.jks`, `*.keystore`, `local.properties`, raw WAV files, or untracked emulator screenshot dumps.
+5. **Excluded / Quarantined Sources (STRICT):**
+   - **Dictionary:** `words.hk` is strictly forbidden (automated gate checks 0 occurrences in `dictionary.db`).
+   - **Audio / TTS:** `espeak-ng`, `edge-tts`, `seed-tts` free-tier outputs, and **self-hosted `fishaudio/s2-pro` open weights** (Research/non-commercial license) are strictly excluded.
+   - **Approved Plan B audio fallbacks (commercial terms OK):**
+     - **Azure Neural TTS** (`zh-HK-WanLungNeural`, `zh-TW-HsiaoChenNeural` / `zh-TW-YunJheNeural`, `zh-CN-XiaoxiaoNeural`)
+     - **Fish Audio paid API** (pay-as-you-go — **NOT** self-hosted weights or free web tier)
+     - **Direct consented human recordings** (log written consent in provenance)
+6. **Windows PowerShell 5.1 syntax:** The local shell is PowerShell 5.1 — use `;` (never `&&` or `||`), and pipe inline Python scripts via `@' ... '@ | C:\Python314\python.exe -`.
+7. **Google Drive safety:** Never mutate, overwrite, or delete files in Google Drive unless the user explicitly asks.
+8. **Click-through honesty:** Report verified outputs only; never mark audio as native-reviewed unless a human native listener listened and passed it.
+
+---
+
+## 3. Local Machine Environment & Build / Signing Commands
+
+### Exact Tool Paths (Windows Host)
+- **Workspace:** `d:\Playground\JadePass`
+- **JDK 21:** `C:\Users\jcen\tools\jdk-21.0.12.1+1`
+- **Android SDK:** `C:\Users\jcen\AppData\Local\Android\Sdk`
+- **Python 3.14:** `C:\Python314\python.exe`
+- **Emulator (used in `rc3`/`rc4` QA):** `emulator-5554` (`sdk_gphone16k_x86_64`, API 37, `1080×2400`) — note it may still have an older RC (`rc3`/`rc4`) installed unless you reinstall `rc6` APK.
+
+### Toolchain Versions (`gradle/libs.versions.toml` & `app/build.gradle.kts`)
+- **AGP:** `8.6.1` *(advisory warning with `compileSdk = 36`, tested up to `35`)*
+- **Kotlin:** `2.0.21` | **KSP:** `2.0.21-1.0.27`
+- **SDK:** `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, `buildToolsVersion = "36.0.0"`
+- **Compose BOM:** `2024.10.01` | **Navigation Compose:** `2.8.5` | **DataStore:** `1.1.1`
+- **Room:** `2.7.0` + `androidx.sqlite:sqlite-bundled:2.5.0` (bundled SQLite 3.46+ for deterministic FTS5 on API 26–36)
+- **Media3 ExoPlayer:** `1.4.1` | **Coroutines:** `1.9.0` | **JUnit:** `4.13.2`
+- **Release build:** `isMinifyEnabled = true`, `isShrinkResources = true`, `ndk { debugSymbolLevel = "SYMBOL_TABLE" }`
+
+### Signing Configuration (`app/build.gradle.kts` & `tools/SIGNING_SETUP.md`)
+`app/build.gradle.kts` loads signing from either:
+1. Env vars (highest priority, for CI): `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, `JADEPASS_KEY_PASSWORD`
+2. Git-ignored root file `keystore.properties` (already configured on this machine — **do NOT read/print its passwords into git or logs**)
+
+> **Note:** If signing is absent, `app/build.gradle.kts` currently **silently falls back to `debug` signing**! Always verify `META-INF/JADEPASS.RSA` (AAB) or `apksigner verify --print-certs` (APK) before handing a build to the user for Play upload.
+
+### Standard Verification & Build Commands (PowerShell 5.1)
+```powershell
+# 1. Python dictionary, audio & Content Factory strict gates (fast, run before every commit)
+C:\Python314\python.exe -m unittest discover -s tools/build_dicts -v
+C:\Python314\python.exe tools/build_audio/check_audio_pack.py --strict
+C:\Python314\python.exe tools/content_factory/lint_content_factory.py
+C:\Python314\python.exe tools/content_factory/verify_kotlin_sync.py --strict-assets
+
+# 2. Full unit tests + signed release APK & AAB (slow: ~6-8 min due to R8)
+$env:JAVA_HOME = "C:\Users\jcen\tools\jdk-21.0.12.1+1"
+$env:ANDROID_HOME = "C:\Users\jcen\AppData\Local\Android\Sdk"
+.\gradlew.bat :core-srs:test :core-dsp:test :feature-social:test :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon
+
+# 3. Full bash preflight (in Git Bash / WSL / CI)
+bash tools/preflight_check.sh
+```
+
+> **Note on `versionCode`:** Google Play strictly requires incrementing `versionCode` on every upload. Current is **`6`** (`"1.0.0-rc6"`). Next release candidate must be **`7`** (`"1.0.0-rc7"` or `"1.0.0"`).
+
+---
+
+## 4. Repository & Architecture Map
+
+### Modules
+- `app/` — Android Compose app, Room DB (`user_data.db`), offline dictionary repo, Media3 audio player, widget, 5 city lines.
+- `core-srs/` — Pure JVM FSRS-6 scheduler (`FsrsModels.kt`, `FsrsScheduler.kt`, `FsrsSchedulerTest.kt`).
+- `core-dsp/` — Pure JVM pitch detection for Tone Duel (`PitchEngine.kt`, `PitchEngineTest.kt`).
+- `feature-social/` — Pure JVM Companion Pass / incentives logic (`MasteryIncentives.kt`, `MasteryIncentivesTest.kt`).
+
+### Key `app/` Source Files
+- **Entry & Theme:** `MainActivity.kt` (themed `Snackbar` at `:426`), `ui/theme/JadePassTheme.kt`, `widget/WordOfTheDayWidget.kt`
+- **State / ViewModel:** `vm/JadePassViewModel.kt` (`isGrading` double-tap guard + `try/finally` in `undoLastGrade()`, fresh `_uiState.value` read inside `gradeReviewCard()`, top-level `rollbackNewCardQuota`, `lastAutoPlayedTurnKey` guard)
+- **Data Layer (`app/src/main/kotlin/app/jadepass/data/`):**
+  - `Models.kt` — Core models (`ChatEpisode`, `StoryParagraph` incl. `mandoLangTag`, `BridgeSharePayload`, `ReviewCard`, etc.)
+  - `ContentRegistry.kt` — Aggregates all 5 city lines (`line_hk`, `line_gz`, `line_bj`, `line_tw`, `line_slang`), `activeLineIds`, `allXRayItems` (16 families)
+  - `SeedContent.kt` — Line 1 Hong Kong (`ep_01`–`ep_05`), 7 Line-1 review cards, 4 Line-1 share cards
+  - `StoryContent.kt` — Line 1 Pocket Cinema stories (`rainy_tram`, `night_photo`, `last_ferry`) + story registry
+  - `Line2Content.kt` — Line 2 Guangzhou (`ep_06`–`ep_10`, Uncle Bo `G1_uncle_bo`)
+  - `Line3Content.kt` — Line 3 Beijing (`ep_11`–`ep_15`, Auntie Zhang `B1_auntie_zhang`)
+  - `Line4Content.kt` — Line 4 Taipei (`ep_16`–`ep_20`, Xiao Lin `T1_xiao_lin`, 5 Tri-Bridge cards)
+  - `Line5Content.kt` — Line 5 Cross-Border & Slang (`ep_21`–`ep_25`, all-star cast)
+  - `AudioPlayer.kt` — **Media3 ExoPlayer** (`OggExtractor`, supports `.ogg` Opus down to API 21+; **never** use `MediaPlayer`/`SoundPool`!). 3-tier `AudioClipCatalog` (`clipId → speaker → text`). `cmn-tw` bucket at `:48–51`, falls back to `cmn` at `:125–126`. Loads `audio/audio_manifest.json` on main thread at `:191` (known P2 item).
+  - `DictionaryRepository.kt` — First-launch `82.95 MiB` `dictionary.db` copy from `assets/databases/` strictly on `Dispatchers.IO` via atomic `.tmp` rename.
+  - `UserDatabase.kt` — Room `version = 1` (`user_data.db`).
+  - `PrefsStore.kt` & `BackupManager.kt` — Preferences, `autoPlayAudio`, `activeLineId`, new-card quota persistence (`newCardQuotaDate`, `newCardsStudiedToday`, `extraNewCardsGranted`), offline backup/restore.
+  - `ShareCardExporter.kt` — PNG export (`resolveChooserFlags(context is Activity)` fixes `FLAG_ACTIVITY_NEW_TASK`).
+- **UI Screens (`ui/screens/`):** `RailHomeScreen.kt`, `OnboardingScreen.kt`, `LessonChatScreen.kt`, `PocketCinemaScreen.kt`, `ReviewScreen.kt`, `ShareCardScreen.kt`, `DictionarySearchScreen.kt`, `SoundLabScreen.kt`, `ToneDuelScreen.kt`, `XRayLabScreen.kt`, `CompanionPassScreen.kt`
+- **UI Components (`ui/components/`):** `AudioWaveIcon.kt`, `BottomSheets.kt`, `RubySentenceFlow.kt`, `SettingsAttributionSheet.kt` (`clipCount` default updated to `306`)
+- **Tests:** `core-srs/.../FsrsSchedulerTest.kt`, `core-dsp/.../PitchEngineTest.kt`, `feature-social/.../MasteryIncentivesTest.kt`, `app/src/test/.../AudioClipCatalogTest.kt`, `ContentRegistryTest.kt`, `Rc3RegressionTest.kt` *(all pure-helper JVM tests right now)*
+
+### Key Docs Reference
+- `docs/ROADMAP_AND_DECISIONS.md` — Locked product decisions & wave history
+- `docs/COMPLIANCE_AND_QA.md` — Play policy declarations, DSP spec, per-pack QA log
+- `docs/CONTENT_AND_AUDIO_AUDIT_2026-12-31.md` — Full 3-part Cantonese/Mandarin/268-file spectral audit that drove `rc5`
+- `docs/CONTENT_FACTORY_SCHEMA.md` — Original Content Factory JSON schema *(note: DSP section there has older `-35 dB` / `60 ms` draft text — **always follow the locked v2 DSP spec in Section 5 below and `docs/COMPLIANCE_AND_QA.md`**!)*
+- `docs/DESIGN_DETAIL_V2.md` — Master v2 architectural specification
+- `docs/DESIGN_AND_CONTENT_BACKLOG.md` — Future ideas (2-tier `char_xray.db` hybrid, gesture UX backlog, etc.)
+- `docs/CANTONESE_TTS_MODEL_RESEARCH_2026-12-31.md` — Model comparison & licensing analysis
+- `docs/PLAY_STORE_LISTING.md` — Store title, descriptions, tags
+- `docs/PRIVACY_POLICY.md` & `docs/privacy-policy.html` — GitHub Pages privacy policy source
+
+---
+
+## 5. Colab + Google Drive VoxCPM2 Content Factory Coordination
+
+### A. Google Drive Coordinates (Verified)
+- **Signed-in Drive account:** `creekmont4rest@gmail.com`
+- **Root factory folder:** `jadepass_factory` — **Folder ID: `1DE9eDrDqjrJ5eQn7RnBaUvP9c8DF_qkH`**
+  - Mounted in Colab at: `/content/drive/MyDrive/jadepass_factory`
+- **Known subfolder / file IDs:**
+  - `packs/` — **`1rAAZI7aL0aA_VVXbQoCRjOieyao0xB8V`**
+  - `ogg/` — **`1JPsRWg-CRoJ6hkq7UTvonLELkmZZqil4`**
+  - `packs/polish_rc5.json` — **`1fkNFz0nmvl3TwSu1spqiu-033wB33WsT`**
+- **Subdirectory layout inside `jadepass_factory/`:**
+  ```text
+  jadepass_factory/
+  ├── anchors/                      # anchors.json + 7 locked golden .wav reference files
+  ├── packs/                        # Input LinePack JSON files (uploaded from tools/content_factory/packs/)
+  ├── wav_raw/                      # Raw 48 kHz outputs from VoxCPM2 (<clip_id>.wav)
+  ├── wav_norm/                     # Trimmed + BS.1770 speaker-leveled WAVs (<clip_id>.wav)
+  ├── ogg/                          # Final mono 48 kHz Opus .ogg 48 kbps VBR (<file>.ogg)
+  ├── manifest_partial_<line>.jsonl # Resume checkpoint (appended after every clip!)
+  ├── provenance_<line>.json        # Per-file SHA-256 + metadata + speaker_gain_db
+  └── qa_<line>.html                # Self-contained base64-embedded A/B listening QA sheet
+  ```
+
+### B. Pinned VoxCPM2 Engine & Colab T4 Settings
+- **Notebook:** `tools/content_factory/voxcpm2_factory_run.ipynb`
+  *(Older spike notebooks also remain in `tools/build_audio/voxcpm2_*.ipynb` for reference.)*
+- **Model:** `openbmb/VoxCPM2 @ 7936080b41163874f38610f46f438e2c0757f9fd` (**Apache-2.0**)
+- **Cell 1 config vars:**
+  - `PACK_PATH = '<pack_filename>.json'` (must exist in Drive `jadepass_factory/packs/`)
+  - `ONLY_IDS = []` (set to e.g. `['rev_mgoi_cmn', 'sc_hk_img_yue']` for targeted reruns; overrides checkpoint skip!)
+  - `USE_DRIVE = True`
+  - `TARGET_LUFS = -17.0` (speaker-level only!)
+  - `TRUE_PEAK_DB = -1.0`
+- **Critical T4 / PyTorch Guardrails (DO NOT BREAK):**
+  - Load with `VoxCPM.from_pretrained(model_dir, load_denoiser=False, optimize=False)`.
+  - **DO NOT manually call `model.to(torch.float16)`** — prompt WAV `conv1d` inputs are `float32` and manual casting crashes with dtype mismatch! Let VoxCPM2 handle native autocast.
+  - Inspect `model._generate` signature (never wrapper `model.generate` blindly).
+  - Generation params: `cfg_value=1.6`, `inference_timesteps=20`, `retry_badcase=True`, `normalize` **per-clip** (`False` whenever `{pinyin}` overrides appear in `synth_text`, `True` otherwise).
+  - `0.42 s/cjk` duration check is an **advisory anomaly warning ONLY** — native-ear listening is the real pass/fail gate.
+  - Wall-clock budget on free Colab T4: ~**60–90 min** for large batches (download ~4.6 GB model + `optimize=False` ~0.8–1.5 RTF + retries). `manifest_partial_<line_id>.jsonl` makes disconnects completely resumable!
+
+### C. Canonical Audio DSP Spec (v2 Locked — Implemented in Notebook Cell 5)
+- **Codec:** Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR (`libopus`)
+- **Onset-safe trimming (`trim_onset_safe`):**
+  - Inspect **`0–15 ms`** for impulse/DC transient ONLY (`max > max(0.35, body_rms * 8.0)`) — **NEVER do a blind `60 ms` cut** (decapitates `p/t/k/s/f/h` initials!).
+  - Silence threshold: **`-48 dB`** (NOT `-35 dB`, which slices voiceless fricatives `s-/sh-/f-/x-/h-`).
+  - Pre-onset collar: **`25 ms`** | Cosine fade-in: **`8 ms`** | Post-pad: **`140 ms`** (for Bluetooth A2DP/LE Audio buffer headroom on `-p/-t/-k` stops).
+- **Loudness normalization:**
+  - **Concatenate ALL trimmed clips from ONE speaker** → measure **ITU-R BS.1770 integrated loudness** (`pyloudnorm`) → apply **one uniform static gain offset** targeting **`-17.0 LUFS`** (`-16` to `-18 LUFS` range) → 4× oversampled **`-1 dBTP`** peak cap.
+  - **NEVER measure LUFS per clip!** BS.1770 uses 400 ms momentary blocks that produce broken gain boosts on 0.4 s entering-tone clips (`baat3`, `sik6`).
+  - *(Special case in notebook: skip gain if speaker total duration `< 0.45 s`.)*
+
+### D. Locked Golden Voice Anchors (`tools/content_factory/anchors.json`)
+All 7 anchors use **Mode 2 Ultimate Cloning (`ultimate_cloning_prompt_wav_and_text`)** (user chose Mode 2 over Mode 1 during Gate 0; minor accents accepted).
+
+| `speaker_id` | File | Lang | Line | Status | SHA-256 Prefix |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `A1_male_clear` | `A1_male_clear.wav` | `zh-HK` | `line_hk` | `approved_existing` (locked) | `9712261111...` |
+| `A2_female_news` | `A2_female_news.wav` | `zh-HK` | `line_hk` | `approved_existing` (locked) | `ce5cca7ec7...` |
+| `M1_approved` | `M1_approved.wav` | `zh-CN` | `line_hk` | `approved_existing` (locked) | `ff724239e6...` |
+| `M2_male_clear` | `M2_male_clear.wav` | `zh-CN` | `line_hk` | `approved_existing` (locked) | `4cd0978c84...` |
+| `G1_uncle_bo` | `G1_uncle_bo.wav` | `zh-HK` | `line_gz` | `mode2_gate0_passed_by_user` | `2e035349ac...` |
+| `B1_auntie_zhang` | `B1_auntie_zhang.wav` | `zh-CN` | `line_bj` | `mode2_gate0_passed_by_user` | `e9c41733f2...` |
+| `T1_xiao_lin` | `T1_xiao_lin.wav` | `zh-TW` | `line_tw` | `mode2_gate0_passed_by_user` | `d78ac0d4d5...` |
+
+- **Polyphone deny-list (enforced by linter on anchors):** `普洱`, `長/长`, `行`, `重`, `樂/乐`, `還/还`, `得`, `著/着`, `為/为`, `相`, `正`, `平`, `中`, `傳/传`, `調/调`
+- **Cantonese forbidden openers on anchors:** `你好`, `您好`
+- **Highest dialect risk:** `T1_xiao_lin` (`zh-TW`) — VoxCPM2 has no official named Taiwanese Mandarin dialect (if a user flags Mainland retroflex drift on specific clips, fall back to Azure `zh-TW-HsiaoChenNeural` / consented native anchor and log mixed-engine provenance).
+
+### E. Existing Factory Packs (`tools/content_factory/packs/`)
+| Pack File | `line_id` | Clips | Notes |
+| :--- | :--- | :-: | :--- |
+| `line_01_gaps.json` | `line_hk_gaps` | 5 | Line 1 gap clips |
+| `line_01_story_fix.json` | `line_hk_story_fix` | 11 | Line 1 story fixes (`rc4`) |
+| `line_02_gz.json` | `line_gz` | 19 | Line 2 episodes |
+| `line_03_bj.json` | `line_bj` | 20 | Line 3 episodes |
+| `line_04_tw.json` | `line_tw` | 23 | Line 4 episodes + 3 `土豆` Tri-Bridge |
+| `line_05_slang.json` | `line_slang` | 20 | Line 5 episodes *(1 legacy `yyds` lint warning)* |
+| `batch_cards_2to5.json` | `lines_2to5_cards` | 46 | Lines 2–5 share cards *(1 legacy `yyds` lint warning)* |
+| `batch_reviews_2to5.json` | `lines_2to5_reviews` | 64 | Lines 2–5 review cards *(1 legacy `yyds` lint warning)* |
+| `batch_stories_2to5.json` | `lines_2to5_stories` | 48 | Lines 2–5 stories |
+| `polish_rc5.json` | `polish_rc5` | 57 | `rc5` polish/recast/Line-1 review batch (`0` warnings) |
+
+### F. Step-by-Step Colab ↔ Repo Workflow (How to Add or Rerun Clips)
+1. **Author pack JSON locally** under `tools/content_factory/packs/<new_pack>.json` (schema in `docs/CONTENT_FACTORY_SCHEMA.md` §2). Keep `display_text` clean for UI; put `{pinyin}` (`normalize: false`), comma pauses, or colloquial carriers in `synth_text`.
+2. **Lint locally BEFORE Colab:**
+   ```powershell
+   C:\Python314\python.exe tools/content_factory/lint_content_factory.py
+   ```
+   Fix all errors before uploading!
+3. **Upload pack JSON to Google Drive** folder `jadepass_factory/packs/` (`1rAAZI7aL0aA_VVXbQoCRjOieyao0xB8V`) — either user uploads via browser or via Drive CLI (`gdrive` plugin if available, only when user approves mutation).
+4. **Run Colab notebook** `tools/content_factory/voxcpm2_factory_run.ipynb` on a **T4 GPU**:
+   - Set `PACK_PATH = '<new_pack>.json'` (and `ONLY_IDS = [...]` if rerunning specific failed clips).
+   - Run Cells 1 → 5 sequentially.
+   - Outputs land automatically in Drive `jadepass_factory/ogg/`, `provenance_<line_id>.json`, and `qa_<line_id>.html`.
+5. **Download & audit outputs** (never trust Colab blindly — in `rc4`/`rc5` we caught silent `-91 dB` and truncated `0.22–0.54 s` takes!):
+   - **Important Drive CLI gotcha:** Shared Drive API quota hits **`403 RATE_LIMIT_EXCEEDED`** on bulk loops! Add short sleeps + 3-attempt exponential backoff. Also `gdrive` OAuth does **not** inherit inside Python `subprocess` — invoke `gdrive` directly from PowerShell.
+   - Check EVERY `.ogg`: duration (> `0.35 s` and sane `s/cjk`), RMS/peak (not silent, not clipped), leading/trailing silence, mid-gap duration, and spectral brightness (muffled detection).
+   - Put bad IDs in `ONLY_IDS` and rerun in Colab **before** disconnecting the T4 runtime!
+6. **Merge into repo & keep ALL 4 files strictly in sync:**
+   - Copy `.ogg` files into `app/src/main/assets/audio/`.
+   - **Dedupe rule (`check_audio_pack.py`):** If two clip IDs have identical `(lang, text, speaker_id)`, they **MUST** point to the **same `.ogg` filename** (otherwise `check_audio_pack.py` fails!).
+   - Update **BOTH** identical manifest copies:
+     - `tools/build_audio/audio_manifest.json`
+     - `app/src/main/assets/audio/audio_manifest.json`
+     *(byte-for-byte identical — `check_audio_pack.py` enforces exact equality!)*
+   - Update `docs/provenance/audio_build_manifest.json` with exact SHA-256 hashes (all `280` files under `clips` dict), `total_clip_ids`, `total_files`, `total_bytes`, `updated_utc`.
+   - Wire `clipId`s in Kotlin (`SeedContent.kt`, `Line2–5Content.kt`, `StoryContent.kt`).
+7. **Run all 3 strict Python gates** (`check_audio_pack.py --strict`, `lint_content_factory.py`, `verify_kotlin_sync.py --strict-assets`).
+8. **Native-ear QA** using `qa_<line_id>.html` (update `docs/COMPLIANCE_AND_QA.md` §4 QA log!).
+
+---
+
+## 6. Exact Remaining TTS-Fallback Items (Optional ~4–5 Clip Batch)
+
+If you want true 100% offline zero-TTS coverage across Line 1 review & share cards, only **these 4 cards / 7 short clips** remain in `app/src/main/kotlin/app/jadepass/data/SeedContent.kt`:
+
+1. **Review card `rev_mgoi` (line 661) — Mandarin side ONLY (`1/78` review sides):**
+   - Cantonese side already has `clipId = "rev_mgoi_yue"` (`唔該`).
+   - Mandarin side displays `"麻烦你"` — `clipId` is intentionally left `null` because existing manifest entry `rev_mgoi_cmn` (`cmn_rev_mgoi_cmn.ogg`) actually says **`"谢谢"`** (shared with `sc_gz_thanks_cmn`). Generate a new clip ID (e.g. `rev_mgoi_mafanni_cmn`) for `"麻烦你"` (`M1_approved`) instead of overwriting `cmn_rev_mgoi_cmn.ogg`!
+2. **3 Line-1 Share Cards (`SeedContent.kt` lines 789–803; line 805 `埋單，唔該晒！` already has `sc_hk_bill` / `sc_cn_bill`):**
+   - Line 790 (`LINE 01 · MK`): `佢食緊嘢` (`zh-HK` + Mandarin counterpart)
+   - Line 795 (`LINE 01 · HK`): `畀本書你` (`zh-HK` + Mandarin counterpart)
+   - Line 800 (`LINE 01 · CAFÉ`): `凍檸茶，走冰！` (`zh-HK` + Mandarin counterpart)
+
+*(Check exact Mandarin text strings in `SeedContent.kt:789-803` before authoring the pack.)*
+
+---
+
+## 7. Google Play Console Status & Release Path
+
+- **Developer Account:** `bamboogarden` (`bamboogarden.ca@gmail.com`) — personal account **verification complete** ✅
+- **App:** `JadePass: Canto & Mandarin` (`app.jadepass`)
+- **Completed App Content & Store Listing Declarations:**
+  - Privacy Policy URL: `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html` (live on GitHub Pages)
+  - Data Safety: **Zero data collected, zero data shared**, 100% offline
+  - Target Age Group: **`13+`** (single locked choice — NOT child-directed)
+  - Category: `App` → `Education` | Ads: **No ads** | Sign-in: **Not required**
+  - Store Listing AI Asset Declaration: **`Don't label assets`** (icon, feature graphic, and 8 screenshots are vector/Pillow/real emulator captures; VoxCPM2 audio disclosed in Full Description + `SettingsAttributionSheet.kt`)
+- **Testing Track:** Internal Testing active with email list **`JadePass Testing`**
+- **Upload method:** **Manual** (no Play Developer API integration configured) — user drags `app/build/outputs/bundle/release/app-release.aab` into Play Console.
+- **Public Production Gate:** Personal accounts created after Nov 2023 require **12+ testers opted in for 14 continuous days** on **Closed Testing** before applying for Public Production access.
+
+---
+
+## 8. Prioritized Open Work Backlog (Exact Locations)
+
+### P0 — Largest Remaining Product Risk
+- **Native-ear QA on pending VoxCPM2 audio:** Only the **32 Line-1 baseline clips** (+ Gate 0 anchors) are native-reviewed. **`236+` clips** (`rc4` + `rc5` + Lines 2–5) are currently acoustic-audited only (`pending_native_ear`). Run listening review (especially Cantonese tones/entering stops, `T1_xiao_lin` Taiwanese prosody, and `B1_auntie_zhang` *erhua*) and record reviewer + result in `docs/COMPLIANCE_AND_QA.md` §4.
+
+### P1 — Accuracy, Metrics, Tests & Gates
+1. **Fix `CompanionPassScreen.kt` metrics & naming:**
+   - `CompanionPassScreen.kt:95`: `weeklyActiveDays = if (newCardsTodayReal > 0 || goodReviewsSession > 0) 1 else 0` → **`+50` rhythm bonus (`MasteryIncentives.kt:139`, `>= 5`) is unreachable!** Fix by persisting active study dates in `PrefsStore.kt` + `BackupManager.kt` (keep Room at `version = 1`).
+   - `MasteryIncentives.kt:95`: `MAX_CREDITED_REVIEWS_PER_DAY = 30` constant/KDoc still say `/DAY` though fed by session counts.
+   - `CompanionPassScreen.kt:93`: `bridgeCards` is track-conditional `state.stableCardsCount`, not tracked cross-bridge milestones.
+   - `CompanionPassScreen.kt:91`: `quietModeSessions` checks current toggle (`if (quietMode) 1 else 0`), not a session count.
+2. **Optional 100% Line-1 audio closure:** Generate the 7 short clips in Section 6 (`rev_mgoi` Mandarin `"麻烦你"` + 3 Line-1 share cards) and update honest claims once bundled.
+3. **Verify GitHub Actions CI run for `a5a5233`:** Confirm `--strict-assets` passes on Ubuntu CI runner.
+4. **Extend `verify_kotlin_sync.py --strict-assets`:** Cover remaining Line-1, L0 Sound Lab, and Line-1 story IDs that currently resolve implicitly by text.
+5. **Harden `tools/preflight_check.sh`:** Make missing release signing fail hard when running release checks (currently warns and exits `0`), and optionally gate on `:app:assembleRelease`.
+6. **Deepen automated tests:** Current unit tests cover pure helpers only. Add ViewModel/DAO/Prefs undo integration tests, `BackupManager` round-trip tests, `DictionaryRepository` extraction/search tests, and Compose UI / instrumented tests.
+7. **Provenance & Repo hygiene:** Unify the mixed schema inside `docs/provenance/audio_build_manifest.json` (`total_clips` vs `total_clip_ids` / alias listing), note transcripts/anchor SHA-256 refs consistently, and add a root `LICENSE` file.
+
+### P2 — Non-Blocking Polish & Tech Debt
+- **Light-theme splash screen:** Still flashes dark (`res/values/themes.xml`).
+- **Accessibility / layout:** Remaining sub-48dp chips/buttons (Dictionary chips/filters, `Aa` options, X-Ray buttons, rail 40dp) and clipped horizontal strips (`Home` `"Slang 0/5"`, `Tone Duel` `"T4 Low"`).
+- **Main-thread I/O:** `AudioPlayer.kt:191` reads `audio/audio_manifest.json` on the main thread — move to `Dispatchers.IO`.
+- **`cmn-tw` fallback nuance:** `AudioPlayer.kt:125–126` falls back from `cmn-tw` to `cmn` when exact text matches and no TW clip exists (keep documented honestly).
+- **AGP upgrade:** Upgrade AGP `8.6.1` → `8.9+` / `8.10+` to cleanly remove the `compileSdk = 36` advisory warning (also check `AndroidX` compatibility and re-verify R8).
+- **Widget & misc UI:** `WordOfTheDayWidget.kt` is dark-only with no preview; `SettingsAttributionSheet.kt` naming + unused imports/stamps cleanup; raw backup error strings in Snackbars.
+- **Screenshot reproducibility:** `tools/build_store_assets.py` expects untracked `rc3_*.png` captures (now exits `1` cleanly unless `--allow-partial` is passed).
+- **Backlog items (`docs/DESIGN_AND_CONTENT_BACKLOG.md`):** Check off completed items and design the 2-tier `char_xray.db` hybrid dictionary integration.
+
+---
+
+## 9. Known Pitfalls & Debugging History (Avoid Repeating!)
+
+| Symptom / Trap | Root Cause | Fixed In / Rule |
+| :--- | :--- | :--- |
+| Share Card PNG crash | `ShareCardExporter` called `startActivity()` on `Application` context without `FLAG_ACTIVITY_NEW_TASK` | Fixed in `rc3` with `resolveChooserFlags(context is Activity)` |
+| Undo double-tap / stale quota | `undoLastGrade()` lacked in-flight guard; `gradeReviewCard()` captured state before suspend | Fixed in `rc6` (`isGrading` + `try/finally` + fresh `_uiState.value`); `rollbackNewCardQuota` MUST remain top-level for `Rc3RegressionTest.kt` |
+| Dead `ep03_t2_cmn` / silent `.ogg` | `cmn_ep03_t2.ogg` stayed in manifest after refactor; Colab occasionally outputs `-91 dB` silent or `0.22–0.54 s` truncated clips | Always run acoustic audit on EVERY downloaded Colab batch BEFORE disconnecting T4 |
+| `MediaPlayer` / `SoundPool` Opus failure on API 26–28 | Native Android `MediaPlayer` only supports `.ogg` Opus on API 29+ | Keep `AudioPlayer` strictly **Media3 ExoPlayer** (`OggExtractor`) |
+| Colab `model.to(float16)` crash | Prompt WAV `conv1d` inputs stay `float32` | Never manually cast model dtype in Cell 3; use `load_denoiser=False, optimize=False` |
+| Blind `60 ms` trim / `-35 dB` / per-clip LUFS | Slices voiceless initials/fricatives and boosts 0.4 s entering-tone clips | Always use v2 DSP: `0–15 ms` transient-only, `-48 dB` + `25 ms` collar, **speaker-level** BS.1770 `-17 LUFS` |
+| Google Drive `403 RATE_LIMIT_EXCEEDED` | Per-minute shared API quota hit during bulk downloads | Add short sleeps + 3-attempt backoff; invoke `gdrive` directly from PowerShell (not Python subprocess) |
+| `Line4Content.kt` positional arg off-by-one | `cantoClipId` is positional arg 10 (not 9) | Prefer named arguments when editing `BridgeSharePayload` |
+| `rc3_02_search.png` keyboard trap | `adb shell input keyevent 4` closed Search instead of keyboard | Tap the `dumplings` quick chip to populate results without raising the IME |
+| Play Store API 35 rejection | `rc1` targeted API 35; Play requires API 36+ | Keep `compileSdk = 36` / `targetSdk = 36` |
+
+---
+
+## 10. Ready-to-Paste Starter Prompt for DeepSeek Agent
+
+```text
+You are taking over the JadePass (玉通) Android project at d:\Playground\JadePass (repo https://github.com/bamboogardenca-svg/jadepass, branch main, HEAD a5a5233 = 1.0.0-rc6 / versionCode 6).
+
+Start by reading:
+1. docs/DEEPSEEK_HANDOFF_2026-12-31.md (complete takeover guide — Colab/Drive IDs, DSP spec, gates, rules, open P0/P1/P2 backlog)
+2. docs/COMPLIANCE_AND_QA.md
+3. git status && git log -n 5 --oneline
+
+Follow all rules in Section 2 of docs/DEEPSEEK_HANDOFF_2026-12-31.md strictly:
+- Never overstate audio coverage (current truth: 306/306 clip IDs, 280 .ogg files, 3.06 MiB, 77/78 review sides, 25/28 share cards; rev_mgoi Mandarin "麻烦你" and 3 Line-1 share cards use TTS).
+- Keep Room at version = 1, keep global Aa toggle, keep excluded sources quarantined (no words.hk, no self-hosted fishaudio/s2-pro weights, no espeak-ng/edge-tts).
+- On Windows PowerShell 5.1, use `;` (not `&&`) and C:\Python314\python.exe.
+- Do not mutate Google Drive or commit secrets/keystores/WAVs.
+
+Confirm you have read the handoff, report git status, and ask which priority item we should tackle first (recommended: P1 CompanionPassScreen weeklyActiveDays/metrics fix + Line-1 4-card TTS closure, or checking CI / native-ear QA sheet).
+```
