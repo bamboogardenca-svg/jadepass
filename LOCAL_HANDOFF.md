@@ -29,8 +29,8 @@ keytool -genkeypair -v \
 2. Copy `keystore.properties.example` → `keystore.properties` at the project root and set **absolute** `storeFile` plus `storePassword`, `keyAlias`, `keyPassword`.
    *(Tip: Later, when setting up CI/CD, switch to `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, and `JADEPASS_KEY_PASSWORD` env vars — they automatically take precedence over `keystore.properties`.)*
 
-## 4. Bundled Opus Audio Pack (`288/288` Clips Bundled Offline)
-- **Already bundled:** **`288/288`** clip IDs (`268` unique mono Ogg/Opus files, `3,256.9 KB` / `3.18 MiB` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all 39 FSRS-6 review cards, and all 28 Bridge Share Cards.
+## 4. Bundled Opus Audio Pack (`307/307` Clips Bundled Offline)
+- **Already bundled:** **`307/307`** clip IDs (`281` unique mono Ogg/Opus files, `3,146.4 KB` / `3.07 MiB` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all **39/39** FSRS-6 review cards, and all **28/28** Bridge Share Cards (incl. 6 Tri-Bridge cards).
 - Verify anytime with:
   ```bash
   python3 tools/build_audio/check_audio_pack.py --strict

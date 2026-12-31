@@ -42,8 +42,8 @@ android {
         applicationId = "app.jadepass"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.0-rc4"
+        versionCode = 5
+        versionName = "1.0.0-rc5"
 
         vectorDrawables {
             useSupportLibrary = true

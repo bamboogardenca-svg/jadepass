@@ -1,4 +1,4 @@
-# JadePass (`玉通`) — Android App (`1.0.0-rc4`)
+# JadePass (`玉通`) — Android App (`1.0.0-rc5`)
 
 An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning app built with **Kotlin + Jetpack Compose + Material 3**, designed for English-speaking teens and adults across 5 city lines.
 
@@ -6,12 +6,12 @@ An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning a
 - **`:core-srs`** — Pure Kotlin/JVM **FSRS v6** scheduler (21 default parameters, pure UTC epoch millis) + unit tests.
 - **`:core-dsp`** — Pure Kotlin/JVM MPM pitch tracker, log-semitone Chao 1–5 normalization, DTW matcher, and checked-tone evaluation + unit tests.
 - **`:feature-social`** — Vinyl companions (`叮叮貓`, `燈籠狐`, `點心熊貓`, `墨鶴`), Stages 1–5 evolution, anti-grind Mastery Score caps, badges, and local-only Pace Goals + unit tests.
-- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 4`, R8 full mode, Room `exportSchema = true`):
+- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 5`, R8 full mode, Room `exportSchema = true`):
   - **Calm Night Market (Dark) & Paper Tea House (Light)** themes with WCAG AA tokens and Okabe-Ito CVD-safe tone ramp.
   - **5-Tab Navigation:** `Line` (5 city lines: Hong Kong, Guangzhou, Beijing, Taipei & Cross-Border Slang — 25 episodes + L0 Sound Lab + 16-character X-Ray Lab), `Read` (Pocket Cinema `Easy` / `Mid` / `Challenging` stories), `Search` (offline 151,023-entry FTS5 dictionary), `Review` (FSRS-6 swipe cards + Undo quota restore + Practice Ahead), and `Cards` (28 Bridge Cards + Companion Pass).
   - **Tone Duel:** All 6 Cantonese tones (`T1–T6`) + checked `-t` contour practice.
   - **Strictly Isolated Databases:** `user_data.db` (Room 2.7 + `BundledSQLiteDriver`, backed up via Auto Backup allowlist & SAF JSON export/import) stays completely separate from read-only `dictionary.db` (`noBackupFilesDir`, `SQLITE_OPEN_READONLY`, zero `ATTACH`).
-  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (`288/288` clip IDs / `268` unique VoxCPM2 `.ogg` files, `3.18 MiB`) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering every episode, story, review card, and share card with zero TTS needed for core content.
+  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (`307/307` clip IDs / `281` unique VoxCPM2 `.ogg` files, `3.07 MiB`) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering every episode, story, all 39 review cards, and all 28 share cards (incl. 6 Tri-Bridge cards).
 
 ## Build & Verify
 ```bash

@@ -2,7 +2,7 @@
 
 **Effective Date:** December 30, 2026  
 **App Package:** `app.jadepass`  
-**Version:** `1.0.0-rc4`
+**Version:** `1.0.0-rc5`
 
 JadePass (`玉通`) is designed to be **100% offline** with **zero data collection**.
 
@@ -10,10 +10,10 @@ JadePass (`玉通`) is designed to be **100% offline** with **zero data collecti
 **None.** JadePass does not require an account, does not collect personal information, does not include analytics or crash-reporting SDKs, does not display advertisements, and does not transmit data to any server.
 
 ## 2. Permissions
-JadePass `1.0.0-rc4` requests **no runtime or network permissions** in `AndroidManifest.xml` (no `INTERNET`, no `ACCESS_NETWORK_STATE`, no `RECORD_AUDIO`, no contacts, and no location permissions).
+JadePass `1.0.0-rc5` requests **no runtime or network permissions** in `AndroidManifest.xml` (no `INTERNET`, no `ACCESS_NETWORK_STATE`, no `RECORD_AUDIO`, no contacts, and no location permissions).
 - The app discovers installed system Text-to-Speech engines strictly via Android's `<queries>` declaration for `android.intent.action.TTS_SERVICE`.
 - Share Card image export uses Android's zero-permission `FileProvider` and system share sheet only when you tap **Share Card (PNG)**.
-- Tone Duel in `1.0.0-rc4` uses interactive on-screen touch tracing (no microphone recording or audio upload).
+- Tone Duel in `1.0.0-rc5` uses interactive on-screen touch tracing (no microphone recording or audio upload).
 
 ## 3. Local Storage & Backups
 - **App Data (`user_data.db` & DataStore preferences):** Your study progress, FSRS-6 review schedules, saved words, Passport Stamps, and display preferences are stored **exclusively on your device**.
