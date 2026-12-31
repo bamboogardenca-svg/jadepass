@@ -153,3 +153,42 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
 - [x] **Line 2 priority:** **Guangzhou (`廣州` theme)** — `Cantonese` main, `Mandarin` bridge, featuring **HK vs GZ wording contrasts & yum cha culture/lore**.
 - [x] **Voice cast per city:** Keep **`A1`/`A2` & `M1`/`M2`** as recurring core narrators + add **1 local guest voice per city** (Guangzhou guest: warm teahouse host **Uncle Bo `波叔`**).
 - [x] **Story characters:** Bring back **A-Mei** across every city (shared travel friend arc) + introduce **1 local friend per city**.
+
+---
+
+## 8. Next Release Backlog (`1.0.0-rc3` / `1.0.0` Public Launch)
+
+*(Logged 2026-12-30 after launching `1.0.0-rc2` (`versionCode = 2`, API 36, 130 offline VoxCPM2 clips) to Google Play Internal Testing.)*
+
+### A. Read Tab & Filter UX
+- [ ] **Rename `L1 / L2 / L3` → `Easy / Mid / Challenging`** (`StoryLevel` labels) so difficulty is unmistakable and never confused with Metro Line 1/2/3 (`HK`, `GZ`, `BJ`).
+- [ ] **Separate Difficulty vs. City filters visually** in `PocketCinemaScreen.kt` (subtle vertical divider or two compact labeled rows instead of one unseparated chip strip).
+- [ ] **Resolve `story_receipt_fortune` city placement:** Decide whether to move *The Two-Dollar Receipt Fortune* (`cityTag = "TW"`, `lineId = "line_gz"`) under `TW` or tag it clearly as a `GZ → TW` teaser.
+
+### B. Script Consistency (Keeping Global `Aa` Toggle!)
+- [x] **Locked decision:** Keep the **global `Aa` Character Script toggle** (`HK Trad` / `TW Trad` / `CN Simp`). The offline dictionary (`dictionary.db`, 151,023 entries) already stores all 3 variants and follows `Aa` automatically via `resolveDisplayText(script)`.
+- [ ] Wire remaining hardcoded Traditional labels through `ScriptProfile`:
+  - Home route-station right-hand labels (`RailStation.zhLabel` in `RailHomeScreen.kt`)
+  - Pocket Cinema story titles (`PocketStory.titleZh` in `PocketCinemaScreen.kt`)
+  - Share Card Cantonese row (`BridgeSharePayload.cantoText` — decide whether to follow `Aa` or stay Traditional)
+
+### C. Audio Alignment & Completion (Before Public Production)
+- [ ] **Phone native-ear QA sign-off** on the `98` clips marked `automated_acoustic_audit_ok_pending_native_ear` in `docs/provenance/audio_build_manifest.json` (update `qa_listener` per pack/clip once passed).
+- [ ] **Run `tools/content_factory/packs/line_01_story_fix.json` (`11` clips):** Replace the `10` mismatched Line 1 `story_np`/`story_lf` `.ogg` files (so those 2 stories stop falling back to TTS) + optional male `M2_male_clear` re-take of `ep09_t2_cmn` (currently female `M1_approved` on turn 2 while turn 1 is male `M2_male_clear`).
+- [ ] **Optional zero-TTS-fallback batch:** Generate the remaining `158` Lines 2–5 story/share-card/review-card clips (`Line2`: 40, `Line3`: 40, `Line4`: 38, `Line5`: 40) so `verify_kotlin_sync.py --strict-assets` exits `0`.
+
+### D. Accessibility & P2 Polish (From 5-City Expert Audits)
+- [ ] Add `Role.Tab` + `selected` semantics on Metro Line Strip, Lesson Chat Switchboard, and Review / Share / Pocket Cinema filter chips.
+- [ ] Strip English prefixes (`"TW: "`, `"CN: "`, `"HK: "`, `"Mandarin: "`) before sending `ReviewScreen` `bridgeText` fallback to TTS.
+- [ ] Guard `ShareCardScreen` `playingId` using stable `clipId` (instead of `$page`) and strip parenthetical English (`" (potato)"`) from TTS fallback text.
+- [ ] Add `contentDescription` on `ShareCardScreen` capsule progress bar and avoid crowding `isTriBridge` (`土豆`) on `360dp` at `1.5×` font scale.
+- [ ] Keep `LessonChatScreen` `chatHistory` outgoing bubbles consistent on mid-chat lens switches.
+- [ ] Remove unused `stamps` param / unused imports (`CityLine`, `TextOverflow`) in `SettingsAttributionSheet.kt`.
+- [ ] Refresh `RailHomeScreen` lock label formatting (`"Complete Ep. 7"` → `"Complete Ep. 07"`, guard `toIntOrNull()`).
+
+### E. Store Listing & Launch Readiness
+- [ ] Refresh `docs/play_store/screenshots/` (`01`–`08`) to showcase the **5-city Metro Line Strip**, **Guangzhou / Beijing / Taipei**, and the **3-row `土豆` Tri-Bridge card**.
+- [ ] Remove stale `Line2Content`–`Line5Content` line-9 comments claiming those lines are still gated out of `activeLineIds`.
+- [ ] Track Google Play **Closed Testing** (**12+ opted-in testers for 14 continuous days**) before applying for Public Production.
+- [ ] Update `app/build.gradle.kts` AGP version when ready to silence the `compileSdk = 36` AGP `8.6.1` advisory warning.
+
