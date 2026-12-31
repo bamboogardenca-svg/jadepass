@@ -405,8 +405,14 @@ fun LessonChatScreen(
                                 .padding(horizontal = 12.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
+                            val ctaLabel = if (lineCompleted) {
+                                val nextLine = ContentRegistry.lineById(nextEpisode.lineId)
+                                "Continue to Line ${nextLine.lineNumber} · ${nextLine.cityEn} (Ep. ${nextEpisode.num}) →"
+                            } else {
+                                "Continue to Episode ${nextEpisode.num}: ${nextEpisode.title} →"
+                            }
                             Text(
-                                "Continue to Episode ${nextEpisode.num}: ${nextEpisode.title} →",
+                                ctaLabel,
                                 color = colors.inkOnAccent,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,

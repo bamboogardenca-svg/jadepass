@@ -14,7 +14,7 @@
 | **Target Age Group** | **13+** (single locked choice — NOT child-directed; store copy & screenshots audited) | Locked |
 | **Google Play AI Declaration** | Not triggered by static pre-rendered offline assets (no dynamic runtime generation). Re-verify current questionnaire wording at submission and log below! | Verify at submission |
 | **In-App AI Attribution** | `SettingsAttributionSheet.kt`: *"Pronunciation audio synthesized with VoxCPM2, Apache-2.0"* + dynamic `clipCount` | Implemented ✅ |
-| **Base Module Size Budget** | `~47.71 MiB` (`dictionary.db` `39.62 MiB` compressed / `82.95 MiB` raw, `libsqliteJni.so` `3.20 MiB` across 4 ABIs / `~0.80 MiB` per device, code/Media3/32 clips `~4.89 MiB`) vs **500 MB** Play base download limit (~10% used) | Verified ✅ |
+| **Base Module Size Budget** | **`49.40 MiB`** (`dictionary.db` `39.62 MiB` compressed / `82.95 MiB` raw, `libsqliteJni.so` `3.20 MiB` across 4 ABIs / `~0.80 MiB` per device, **`130` `.ogg` clips = `1.763 MiB`**, code/Media3 `~4.8 MiB`) vs **500 MB** Play base download limit (~10% used) | Verified ✅ |
 
 ### AI-Content Questionnaire Review Log
 | Date | Reviewer | Play Console Questionnaire Version | Static Pre-Rendered Field Present? | Outcome / Action |

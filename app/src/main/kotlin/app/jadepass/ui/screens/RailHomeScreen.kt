@@ -156,7 +156,7 @@ fun RailHomeScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.surface)
                         .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                        .semantics { contentDescription = "Passport stamps, backup and credits" }
+                        .semantics { contentDescription = "Passport stamps, $stampCount of $totalStamps, backup and credits" }
                         .clickable(onClick = onOpenPass)
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center

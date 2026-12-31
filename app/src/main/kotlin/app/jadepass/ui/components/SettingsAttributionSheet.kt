@@ -57,7 +57,7 @@ fun PassSettingsSheet(
     stamps: List<PassportStamp>,
     savedCount: Int,
     dictMeta: DictionaryMeta = DictionaryMeta(),
-    clipCount: Int = 32,
+    clipCount: Int = 130,
     completedEpisodeIds: Set<String> = emptySet(),
     onOpenCompanion: () -> Unit = {},
     onExportBackup: () -> Unit,
@@ -156,7 +156,10 @@ fun PassSettingsSheet(
                                         .clip(RoundedCornerShape(14.dp))
                                         .background(if (stamp.unlocked) colors.jadeSoft else colors.bg)
                                         .border(1.dp, if (stamp.unlocked) colors.jade else colors.border, RoundedCornerShape(14.dp))
-                                        .clickable(enabled = stamp.unlocked && stamp.didYouKnow != null) {
+                                        .clickable(
+                                            enabled = stamp.unlocked && stamp.didYouKnow != null,
+                                            onClickLabel = "Read cultural note"
+                                        ) {
                                             selectedLore = if (selectedLore?.pillId == stamp.didYouKnow?.pillId) null else stamp.didYouKnow
                                         }
                                         .padding(horizontal = 8.dp, vertical = 10.dp)
@@ -188,20 +191,23 @@ fun PassSettingsSheet(
                                 }
                             }
                         }
-                    }
-                }
-                selectedLore?.let { lore ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(colors.amberSoft)
-                            .border(1.dp, colors.amber, RoundedCornerShape(14.dp))
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text("Did you know? · ${lore.title}", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        Text(lore.body, color = colors.text, fontSize = 12.sp, lineHeight = 17.sp)
+                        val lineLore = selectedLore?.takeIf { lore ->
+                            lineStamps.any { it.didYouKnow?.pillId == lore.pillId }
+                        }
+                        if (lineLore != null) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(colors.amberSoft)
+                                    .border(1.dp, colors.amber, RoundedCornerShape(14.dp))
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text("Did you know? · ${lineLore.title}", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text(lineLore.body, color = colors.text, fontSize = 12.sp, lineHeight = 17.sp)
+                            }
+                        }
                     }
                 }
             }

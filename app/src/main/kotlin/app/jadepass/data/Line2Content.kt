@@ -220,7 +220,7 @@ object Line2Content {
                     ChatReplyOption("again", "唔該，下次再嚟！", "唔该，下次再嚟！", "m4 goi1, haa6 ci3 zoi3 lai4!", "唔該，下次再嚟！", "Thanks — I'll be back!", true, "Warm neighborhood sign-off.")
                 ),
                 bridgeTurn1 = BridgePreview("这盘萝卜糕刚煎好，二十块一份！", "zhè pán luóbogāo gāng jiān hǎo, èrshí kuài yí fèn!", "廿蚊 (20 bucks) ↔ 二十块 · 蘿蔔糕 ↔ 萝卜糕", "zh-CN"),
-                bridgeTurn2 = BridgePreview("算你十八块吧！谢谢惠顾！", "suàn nǐ shíbā kuài ba! xièxie huìgù!", "幫襯 (bong1 can3) ↔ 惠顾", "zh-CN"),
+                bridgeTurn2 = BridgePreview("没问题，算你十八块吧，谢谢惠顾。", "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.", "幫襯 (bong1 can3) ↔ 惠顾", "zh-CN"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep09_t1_yue", turn2ClipId = "ep09_t2_yue",
                 bridgeTurn1ClipId = "ep09_t1_cmn", bridgeTurn2ClipId = "ep09_t2_cmn"
@@ -235,8 +235,8 @@ object Line2Content {
                     ChatReplyOption("spicy", "來一份，不要辣！", "来一份，不要辣！", "lái yí fèn, búyào là!", "来一份，不要辣！", "One plate — no chili!", true, "Cantonese calls 不要辣 → 走辣!"),
                     ChatReplyOption("drink", "我要冰飲！", "我要冰饮！", "wǒ yào bīngyǐn!", "我要冰饮！", "I want an iced drink!", false, "Try ordering the radish cake!")
                 ),
-                turn2Groups = simpleLine("算你十八塊吧！謝謝惠顧！", "算你十八块吧！谢谢惠顾！", "suàn nǐ shíbā kuài ba! xièxie huìgù!", true),
-                turn2Tts = "算你十八块吧！谢谢惠顾！", turn2Reading = "suàn nǐ shíbā kuài ba! xièxie huìgù!",
+                turn2Groups = simpleLine("沒問題，算你十八塊吧，謝謝惠顧。", "没问题，算你十八块吧，谢谢惠顾。", "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.", true),
+                turn2Tts = "没问题，算你十八块吧，谢谢惠顾。", turn2Reading = "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.",
                 turn2English = "Let's call it eighteen! Thanks for stopping by!",
                 turn2Options = listOf(
                     ChatReplyOption("yummy", "謝謝，真好吃！", "谢谢，真好吃！", "xièxie, zhēn hǎochī!", "谢谢，真好吃！", "Thanks, so tasty!", true, "Warm foodie reply."),

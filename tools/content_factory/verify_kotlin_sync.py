@@ -107,12 +107,18 @@ def main() -> int:
         pos_missing = sorted(pos_ids - pack_clip_ids)
         if missing_in_packs:
             errors.append(f"{fname}: {len(missing_in_packs)} named episode clipIds missing from tools/content_factory/packs/: {missing_in_packs[:6]}")
-        if pos_missing:
+        if pos_missing and line_id not in active_lines:
             warnings.append(f"{fname}: {len(pos_missing)} story/card/review clipIds awaiting pack expansion before flipping {line_id} active")
         if line_id in active_lines:
             missing_ep_assets = sorted(kt_ids - manifest_ids)
+            missing_ep_files = sorted(
+                cid for cid in (kt_ids & manifest_ids)
+                if not (ASSETS_DIR / manifest_files[cid]).exists()
+            )
             if missing_ep_assets:
-                errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_ep_assets)} named episode/TriBridge clipIds missing from assets/audio/audio_manifest.json: {missing_ep_assets[:6]}")
+                errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_ep_assets)} named episode/TriBridge clipIds missing from audio_manifest.json: {missing_ep_assets[:6]}")
+            if missing_ep_files:
+                errors.append(f"ACTIVE line {line_id} ({fname}): {len(missing_ep_files)} .ogg files missing on disk: {missing_ep_files[:6]}")
             missing_pos_assets = sorted(pos_ids - manifest_ids)
             if missing_pos_assets:
                 if args.strict_assets:

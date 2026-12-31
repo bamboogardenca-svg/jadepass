@@ -78,102 +78,159 @@ fun ReviewScreen(
     val cards = state.sessionCards()
     val activeLines = ContentRegistry.activeLines
 
+    @Composable
+    fun CityFilterStrip(modifier: Modifier = Modifier) {
+        if (activeLines.size > 1) {
+            Row(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                ReviewFilterChip("Due (all)", state.reviewLineFilter == null) { onSetLineFilter(null) }
+                activeLines.forEach { line ->
+                    ReviewFilterChip(line.cityShort, state.reviewLineFilter == line.lineId) {
+                        onSetLineFilter(line.lineId)
+                    }
+                }
+            }
+        }
+    }
+
     if (cards.isEmpty() || state.reviewDone) {
         val caughtUpOnly = cards.isEmpty() && !state.reviewDone
+        val filteredLine = state.reviewLineFilter?.let { ContentRegistry.lineById(it) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.Center,
+                .padding(horizontal = 20.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
+            CityFilterStrip(modifier = Modifier.padding(bottom = 12.dp))
+            Column(
                 modifier = Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .background(colors.jadeSoft),
-                contentAlignment = Alignment.Center
+                    .weight(1f)
+                    .padding(horizontal = 4.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("✓", color = colors.jade, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
-            }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                if (caughtUpOnly) "All caught up!" else "Session complete",
-                color = colors.text,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                if (caughtUpOnly) {
-                    "No FSRS-6 cards are due right now in your ${if (useMando) "Mandarin" else "Cantonese"} deck."
-                } else {
-                    "Smart spaced repetition scheduled your next review automatically."
-                },
-                color = colors.muted,
-                fontSize = 13.sp,
-                textAlign = TextAlign.Center
-            )
-            if (!caughtUpOnly) {
-                Spacer(Modifier.height(20.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("Again", state.reviewCounts[FsrsRating.AGAIN] ?: 0, colors.coral, Modifier.weight(1f))
-                    StatTile("Hard", state.reviewCounts[FsrsRating.HARD] ?: 0, colors.amber, Modifier.weight(1f))
-                    StatTile("Good", state.reviewCounts[FsrsRating.GOOD] ?: 0, colors.jade, Modifier.weight(1f))
-                    StatTile("Easy", state.reviewCounts[FsrsRating.EASY] ?: 0, colors.text, Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(colors.jadeSoft),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("✓", color = colors.jade, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
                 }
-            }
-            if (state.newCardsWaitingToday > 0) {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    if (caughtUpOnly) {
+                        if (filteredLine != null) "No ${filteredLine.cityShort} cards due" else "All caught up!"
+                    } else "Session complete",
+                    color = colors.text,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    if (caughtUpOnly) {
+                        if (filteredLine != null && state.unlockedReviewCount == 0) {
+                            "Complete an episode in ${filteredLine.cityEn} to unlock its review cards."
+                        } else {
+                            "No FSRS-6 cards are due right now in your ${if (useMando) "Mandarin" else "Cantonese"} deck."
+                        }
+                    } else {
+                        "Smart spaced repetition scheduled your next review automatically."
+                    },
+                    color = colors.muted,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+                if (!caughtUpOnly) {
+                    Spacer(Modifier.height(20.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StatTile("Again", state.reviewCounts[FsrsRating.AGAIN] ?: 0, colors.coral, Modifier.weight(1f))
+                        StatTile("Hard", state.reviewCounts[FsrsRating.HARD] ?: 0, colors.amber, Modifier.weight(1f))
+                        StatTile("Good", state.reviewCounts[FsrsRating.GOOD] ?: 0, colors.jade, Modifier.weight(1f))
+                        StatTile("Easy", state.reviewCounts[FsrsRating.EASY] ?: 0, colors.text, Modifier.weight(1f))
+                    }
+                }
+                if (state.newCardsWaitingToday > 0) {
+                    Spacer(Modifier.height(14.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(colors.amberSoft)
+                            .border(1.dp, colors.amber, RoundedCornerShape(14.dp))
+                            .clickable { onGrantExtraNewCards(5) }
+                            .heightIn(min = 48.dp)
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "Study ${minOf(5, state.newCardsWaitingToday)} more new (${state.newCardsWaitingToday} waiting)",
+                            color = colors.amber,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+                Spacer(Modifier.height(20.dp))
+                if (filteredLine != null) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(colors.jade)
+                            .clickable { onSetLineFilter(null) }
+                            .heightIn(min = 50.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Show all cities", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(colors.amberSoft)
-                        .border(1.dp, colors.amber, RoundedCornerShape(14.dp))
-                        .clickable { onGrantExtraNewCards(5) }
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = 12.dp),
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (filteredLine != null) colors.surface else colors.jade)
+                        .border(1.dp, if (filteredLine != null) colors.border else Color.Transparent, RoundedCornerShape(16.dp))
+                        .clickable(onClick = onBackHome)
+                        .heightIn(min = 50.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        "Study ${minOf(5, state.newCardsWaitingToday)} more new (${state.newCardsWaitingToday} waiting)",
-                        color = colors.amber,
-                        fontSize = 13.sp,
+                        "Back to Home",
+                        color = if (filteredLine != null) colors.text else colors.inkOnAccent,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-            }
-            Spacer(Modifier.height(20.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.jade)
-                    .clickable(onClick = onBackHome)
-                    .heightIn(min = 50.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Back to Home", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            }
-            Spacer(Modifier.height(10.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                    .clickable(onClick = if (caughtUpOnly || state.dueCardKeys.isEmpty()) onStartPracticeAhead else onReset)
-                    .heightIn(min = 48.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice unlocked (${state.unlockedReviewCount})"
-                    else "Review ${state.dueCardKeys.size} due card${if (state.dueCardKeys.size == 1) "" else "s"}",
-                    color = colors.text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium
-                )
+                if (state.unlockedReviewCount > 0 || state.dueCardKeys.isNotEmpty()) {
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(colors.surface)
+                            .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                            .clickable(onClick = if (caughtUpOnly || state.dueCardKeys.isEmpty()) onStartPracticeAhead else onReset)
+                            .heightIn(min = 48.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice unlocked (${state.unlockedReviewCount})"
+                            else "Review ${state.dueCardKeys.size} due card${if (state.dueCardKeys.size == 1) "" else "s"}",
+                            color = colors.text,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
             }
         }
         return
@@ -255,21 +312,7 @@ fun ReviewScreen(
                 }
 
                 // Dynamic city filter chips (shown when multiple active lines exist)
-                if (activeLines.size > 1) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        ReviewFilterChip("Due (all)", state.reviewLineFilter == null) { onSetLineFilter(null) }
-                        activeLines.forEach { line ->
-                            ReviewFilterChip(line.cityShort, state.reviewLineFilter == line.lineId) {
-                                onSetLineFilter(line.lineId)
-                            }
-                        }
-                    }
-                }
+                CityFilterStrip()
 
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(

@@ -4,7 +4,7 @@
   "engine": "openbmb/VoxCPM2",
   "engine_license": "Apache-2.0",
   "huggingface_commit_sha": "7936080b41163874f38610f46f438e2c0757f9fd",
-  "cloning_mode": "ultimate_cloning_prompt_wav_and_text",
+  "cloning_mode": "ultimate_cloning_prompt_wav_and_text (exception: cmn_ep09_t2_cmn.ogg used reference_wav Mode 1)",
   "generation_params": {
     "cfg_value": 1.6,
     "inference_timesteps": 20,
@@ -39,10 +39,28 @@
       "file": "M2_male_clear.wav",
       "sha256": "4cd0978c845cf57e5af9fb082a2f7f2192b93efa53f2f32d57c1bd43681397b6",
       "prompt_text": "没关系，今天天气真好，我们去前面那家茶馆点两杯茶，坐下来慢慢聊一会儿吧。"
+    },
+    "G1_uncle_bo": {
+      "file": "G1_uncle_bo.wav",
+      "sha256": "2e035349ac7697109844135d740cd26981484ea74a8bafc3aea2852e49a46bc4",
+      "prompt_text": "唔該，坐低先啦，今日早茶啲蝦餃好新鮮，慢慢歎杯香片，唔使急。",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text"
+    },
+    "B1_auntie_zhang": {
+      "file": "B1_auntie_zhang.wav",
+      "sha256": "e9c41733f2cae3df9a7de144892b9cbf82d1e95471e0e34505504d1f4df9abff",
+      "prompt_text": "您来啦！豆浆油条刚出锅，趁热吃呀！今天天气真不错，咱们聊聊吧。",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text"
+    },
+    "T1_xiao_lin": {
+      "file": "T1_xiao_lin.wav",
+      "sha256": "d78ac0d4d5c8efc9aa5b64e45d88e9cd41c5e0a5f69c62416b8eb7140a32593a",
+      "prompt_text": "不好意思，歡迎光臨！請問要加珍珠嗎？甜度冰塊都可以跟我們說喔！",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text"
     }
   },
-  "total_clips": 32,
-  "total_bytes": 252480,
+  "total_clips": 130,
+  "total_bytes": 1848839,
   "clips": {
     "cmn_ep01_waiter.ogg": {
       "clip_id": "ep01_waiter_cmn",

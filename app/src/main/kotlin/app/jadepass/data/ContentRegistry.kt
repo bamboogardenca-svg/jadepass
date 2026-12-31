@@ -10,7 +10,7 @@ package app.jadepass.data
  * `verify_kotlin_sync.py` + `check_audio_pack.py --strict`.
  */
 object ContentRegistry {
-    /** All 5 city lines active for listen-through QA: 100% of episodes (ep_01-ep_25) + Line 1 stories + 土豆 Tri-Bridge use bundled VoxCPM2 audio. */
+    /** All 5 city lines active: 100% of episodes (ep_01-ep_25), story_rt_1..3, ep_01 waiter, bill card & 土豆 Tri-Bridge use bundled VoxCPM2 audio; remaining story/card clips use locale-verified TTS fallback. */
     val activeLineIds: Set<String> = setOf("line_hk", "line_gz", "line_bj", "line_tw", "line_slang")
 
     val line1DidYouKnowEp01 = DidYouKnowPill(

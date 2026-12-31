@@ -208,9 +208,38 @@ fun PocketCinemaShelfScreen(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(filtered, key = { it.storyId }) { story ->
-                val isDone = story.storyId in state.completedEpisodeIds
-                StoryShelfCard(story = story, isDone = isDone, onClick = { onOpenStory(story.storyId) })
+            if (filtered.isEmpty()) {
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 36.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text("No stories match this filter", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Try clearing the level or city filter.", color = colors.muted, fontSize = 12.sp)
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(colors.jade)
+                                .clickable {
+                                    levelFilter = StoryLevel.ALL
+                                    cityFilter = null
+                                }
+                                .heightIn(min = 48.dp)
+                                .padding(horizontal = 18.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("Clear filters", color = colors.inkOnAccent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            } else {
+                items(filtered, key = { it.storyId }) { story ->
+                    val isDone = story.storyId in state.completedEpisodeIds
+                    StoryShelfCard(story = story, isDone = isDone, onClick = { onOpenStory(story.storyId) })
+                }
             }
             item { Spacer(Modifier.height(10.dp)) }
         }
@@ -313,7 +342,7 @@ fun StoryReaderScreen(
     val isBridgeLens = state.peekLens == StudyTrack.BRIDGE
     val isDone = story.storyId in state.completedEpisodeIds
 
-    val mandoLangTag = if (story.lineId == "line_tw") "zh-TW" else "zh-CN"
+    val mandoLangTag = if (story.lineId == "line_tw" || story.cityTag == "TW") "zh-TW" else "zh-CN"
     var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
     var showEnglish by rememberSaveable { mutableStateOf(true) }
     var playAllActive by remember(story.storyId) { mutableStateOf(false) }

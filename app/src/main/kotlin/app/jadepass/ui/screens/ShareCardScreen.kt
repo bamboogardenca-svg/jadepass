@@ -84,11 +84,13 @@ fun ShareCardScreen(
         initialPage = state.shareIndex.coerceIn(0, (cards.size - 1).coerceAtLeast(0)),
         pageCount = { cards.size }
     )
-    LaunchedEffect(pagerState.currentPage, lineFilter) {
-        onPageChanged(pagerState.currentPage.coerceIn(0, (cards.size - 1).coerceAtLeast(0)))
-    }
     LaunchedEffect(lineFilter) {
         pagerState.scrollToPage(0)
+        onPageChanged(0)
+    }
+    LaunchedEffect(pagerState.currentPage) {
+        val safe = pagerState.currentPage.coerceIn(0, (cards.size - 1).coerceAtLeast(0))
+        if (safe < cards.size) onPageChanged(safe)
     }
 
     val dark = state.shareDarkOverride ?: colors.isDark
@@ -155,7 +157,7 @@ fun ShareCardScreen(
                 modifier = Modifier.fillMaxWidth(),
                 pageSpacing = 12.dp
             ) { page ->
-                val payload = cards[page]
+                val payload = cards.getOrNull(page) ?: return@HorizontalPager
                 val mandoText = payload.resolveMando(state.display.script)
                 val isCurrentPage = page == pagerState.currentPage
                 val captureModifier = if (isCurrentPage) {
