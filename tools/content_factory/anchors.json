@@ -1,10 +1,33 @@
 {
   "schema_version": 1,
   "polyphone_deny_list": [
-    "普洱", "長", "行", "重", "樂", "還", "得", "著", "為", "相", "正", "平", "中", "傳", "調",
-    "长", "乐", "还", "着", "为", "传", "调"
+    "普洱",
+    "長",
+    "行",
+    "重",
+    "樂",
+    "還",
+    "得",
+    "著",
+    "為",
+    "相",
+    "正",
+    "平",
+    "中",
+    "傳",
+    "調",
+    "长",
+    "乐",
+    "还",
+    "着",
+    "为",
+    "传",
+    "调"
   ],
-  "cantonese_forbidden_openers": ["你好", "您好"],
+  "cantonese_forbidden_openers": [
+    "你好",
+    "您好"
+  ],
   "anchors": [
     {
       "speaker_id": "A1_male_clear",
@@ -56,16 +79,17 @@
       "lang": "zh-HK",
       "line_id": "line_gz",
       "legacy_locked": false,
-      "status": "pending_gate0_smoke",
-      "cloning_mode": "controllable_reference_wav_only",
-      "control_prefix": "(广东话，温暖亲切的广州大叔，语速自然清晰)",
-      "prompt_text": "唔該晒，早晨！今日茶樓好熱鬧，不如搵張卡位坐低，飲杯熱茶食件蝦餃，慢慢傾偈啦。",
+      "status": "mode2_gate0_passed_by_user",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text",
+      "control_prefix": "(广东话，年长男性，标准广府粤语，亲切幽默，语速偏慢，吐字清晰)",
+      "prompt_text": "唔該，坐低先啦，今日早茶啲蝦餃好新鮮，慢慢歎杯香片，唔使急。",
       "plan_b": [
         "Azure zh-HK-WanLungNeural",
         "Fish Audio paid API (NOT self-hosted s2-pro weights or free tier)",
         "Direct consented human recording"
       ],
-      "note": "Polyphone 普洱 removed (pou2 nei2 vs pou2 ji5 ambiguity). Gate 0 smoke test MUST pass -t/-k, 搭檯 toi2, and 平 peng4 by native listener before scaling."
+      "note": "Polyphone 普洱 removed (pou2 nei2 vs pou2 ji5 ambiguity). Gate 0 smoke test MUST pass -t/-k, 搭檯 toi2, and 平 peng4 by native listener before scaling.",
+      "sha256": "2e035349ac7697109844135d740cd26981484ea74a8bafc3aea2852e49a46bc4"
     },
     {
       "speaker_id": "B1_auntie_zhang",
@@ -73,15 +97,16 @@
       "lang": "zh-CN",
       "line_id": "line_bj",
       "legacy_locked": false,
-      "status": "pending_wave8_colab",
-      "cloning_mode": "controllable_reference_wav_only",
-      "control_prefix": "(标准普通话，略带自然轻柔北京儿化音，热情亲切的北京阿姨)",
-      "prompt_text": "您早啊，外边天气挺凉快，赶紧进屋坐一会儿，喝杯热茶暖暖身子吧。",
+      "status": "mode2_gate0_passed_by_user",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text",
+      "control_prefix": "(标准普通话，北京口音，亲切爽朗的中年女性，语速适中，吐字清晰)",
+      "prompt_text": "您来啦！豆浆油条刚出锅，趁热吃呀！今天天气真不错，咱们聊聊吧。",
       "plan_b": [
         "Consented native Beijing reference anchor",
         "Azure zh-CN-XiaoxiaoNeural"
       ],
-      "note": "Smoke-test mild erhua (哪儿/玩儿/这儿) — avoid caricatured 儿 attachment."
+      "note": "Smoke-test mild erhua (哪儿/玩儿/这儿) — avoid caricatured 儿 attachment.",
+      "sha256": "e9c41733f2cae3df9a7de144892b9cbf82d1e95471e0e34505504d1f4df9abff"
     },
     {
       "speaker_id": "T1_xiao_lin",
@@ -89,15 +114,16 @@
       "lang": "zh-TW",
       "line_id": "line_tw",
       "legacy_locked": false,
-      "status": "pending_wave8_colab_high_risk",
-      "cloning_mode": "controllable_reference_wav_only",
-      "control_prefix": "(台湾国语，温柔自然的台北年轻人，语调轻柔不卷舌)",
-      "prompt_text": "嗨，今天晚上要不要去逛夜市？听说新开了一家胡椒饼摊，我们一起买一份来吃吧。",
+      "status": "mode2_gate0_passed_by_user",
+      "cloning_mode": "ultimate_cloning_prompt_wav_and_text",
+      "control_prefix": "(台湾国语，年轻女性，温柔亲切，语速自然，吐字清晰)",
+      "prompt_text": "不好意思，歡迎光臨！請問要加珍珠嗎？甜度冰塊都可以跟我們說喔！",
       "plan_b": [
         "Consented 10s native Taiwanese anchor (Hi-Fi cloning)",
         "Azure Neural TTS zh-TW-HsiaoChenNeural / zh-TW-YunJheNeural (commercial terms OK)"
       ],
-      "note": "HIGHEST dialect risk — VoxCPM2 has no official named Taiwanese Mandarin dialect. Verify soft retroflexes & particle endings before scaling."
+      "note": "HIGHEST dialect risk — VoxCPM2 has no official named Taiwanese Mandarin dialect. Verify soft retroflexes & particle endings before scaling.",
+      "sha256": "d78ac0d4d5c8efc9aa5b64e45d88e9cd41c5e0a5f69c62416b8eb7140a32593a"
     }
   ]
 }

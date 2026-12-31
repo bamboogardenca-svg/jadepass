@@ -51,7 +51,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `line_hk` (32 clips, v1.1) | `openbmb/VoxCPM2 @ 7936080b41163874f38610f46f438e2c0757f9fd` | `A1`, `A2`, `M1`, `M2` | User (native) | 2026-12-30 | **PASS** (spliced `yue_ep02_t2` + trimmed `A1` + sliced `l0_*`) |
 | `line_01_gaps` (15 clips) | *Pending Colab T4* | `A1`, `A2`, `M1`, `M2` | *TBD* | *TBD* | Pending GPU run |
-| `line_02_gz` Gate 0 (3 clips) | *Pending Colab T4* | `G1_uncle_bo` | *TBD* | *TBD* | Must pass `-t/-k`, `搭檯 toi2`, `平 peng4` before scaling |
+| `line_02_gz` Gate 0 (3 guest anchors + 8 tests) | `openbmb/VoxCPM2` (Colab T4, Mode 2 Ultimate) | `G1_uncle_bo` (`2e035349…`), `B1_auntie_zhang` (`e9c41733…`), `T1_xiao_lin` (`d78ac0d4…`) | User (native) | 2026-12-30 | **PASS** — Mode 2 winner; minor accents acceptable; `T1` `-29.8 dB` RMS confirms speaker-level BS.1770 `-17 LUFS` required |
 | `line_02_gz` (20 clips) | *Pending Gate 0* | `G1_uncle_bo`, `M1` | *TBD* | *TBD* | Pending Gate 0 pass |
 | `line_03_bj` (20 clips) | *Pending Wave 8 Colab* | `B1_auntie_zhang`, `A1` | *TBD* | *TBD* | Check mild *erhua* + `八一二四 → yāo` + half-third `我扫你` |
 | `line_04_tw` (20 clips) | *Pending Wave 8 Colab / Plan B* | `T1_xiao_lin` (or Azure `zh-TW`), `A1` | *TBD* | *TBD* | Highest dialect risk; verify `垃圾/法國/星期/微糖/載具` |
