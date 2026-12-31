@@ -7,8 +7,8 @@ This file documents the exact upstream datasets, SHA-256 checksums, modification
 - **Schema Version:** `1`
 - **Entries / FTS5 Rows:** `151,023` (`126,322` with Jyutping — `83.6%`, `151,023` with Pinyin — `100.0%`)
 - **Size:** `86,982,656` bytes (`82.95 MiB` uncompressed)
-- **SHA-256:** `ab04aa9236c6d8ad592e2efe76047b8d08d4b2105fbf77ab7dc8d7477f1913b9`
-- **Built UTC:** `2026-12-30T14:26:18Z`
+- **SHA-256:** `c2c930e4ae0f492337b7c6b8d5cccb0fa200c9c632df87780330fd0e4a26cd79`
+- **Built UTC:** `2026-12-30T15:06:25Z`
 
 ## Upstream Sources (Excluded from Git under `tools/build_dicts/raw/`)
 
@@ -45,6 +45,5 @@ python3 tools/build_dicts/build_dict.py \
   --manifest app/src/main/assets/databases/dictionary_manifest.json
 ```
 
-## Before Public Google Play Release
-- Publish the build script (`tools/build_dicts/build_dict.py`) and/or a downloadable copy of the adapted `dictionary.db` (or note how users can obtain it) in your public repository or release notes to satisfy CC BY-SA 4.0 ShareAlike transparency.
-- Update `SettingsAttributionSheet.kt` with your live public repo / source-download URL once created.
+## Public Source Availability (CC BY-SA 4.0)
+- Build script (`tools/build_dicts/build_dict.py`), source attribution, and `SettingsAttributionSheet.kt` link to the public repository: `https://github.com/bamboogardenca-svg/jadepass`.

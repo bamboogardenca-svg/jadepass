@@ -34,6 +34,9 @@ class MasteryIncentivesTest {
         assertEquals(EvolutionStage.LOCAL, MasteryIncentives.computeStage(local))
         assertEquals(EvolutionStage.BRIDGE_WALKER, MasteryIncentives.computeStage(bridge))
         assertEquals(EvolutionStage.MASTER, MasteryIncentives.computeStage(master))
+        assertEquals(EvolutionStage.COMMUTER, MasteryIncentives.nextStage(EvolutionStage.TOURIST))
+        assertEquals(EvolutionStage.LOCAL, MasteryIncentives.nextStage(EvolutionStage.COMMUTER))
+        assertEquals(null, MasteryIncentives.nextStage(EvolutionStage.MASTER))
     }
 
     @Test

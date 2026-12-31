@@ -18,9 +18,9 @@ enum class CompanionType(val titleEn: String, val titleZh: String, val tagline: 
 
 enum class EvolutionStage(val stageNum: Int, val titleEn: String, val titleZh: String, val unlockHint: String) {
     TOURIST(1, "Tourist", "遊客", "Day 1 onboarding"),
-    COMMUTER(2, "Commuter", "常客", "Complete 3+ Line 1 episodes"),
+    COMMUTER(2, "Commuter", "常客", "Complete 3+ episodes"),
     LOCAL(3, "Local", "街坊", "25 stable cards or 2 stories + Sound Lab"),
-    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "600+ stable cards & 50+ Bridge milestones"),
+    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "600+ stable cards (Bridge track: 50+)"),
     MASTER(5, "JadePass Master", "玉通", "1,200+ stable cards & 10+ stories read")
 }
 
@@ -107,13 +107,16 @@ object MasteryIncentives {
     )
 
     val badges: List<BadgeDef> = listOf(
-        BadgeDef("b_line1", "Line 1 Commuter", "線", "Complete Line 1 episodes"),
+        BadgeDef("b_line1", "5-Stop Explorer", "線", "Complete 5+ episodes"),
         BadgeDef("b_sound", "Tone Ear", "音", "Finish L0 Sound Lab"),
         BadgeDef("b_reader", "Night Reader", "讀", "Finish a Pocket Cinema story"),
         BadgeDef("b_duel", "Pitch Tracer", "調", "Pass a Live Tone Duel drill"),
         BadgeDef("b_quiet", "Quiet Commuter", "靜", "Use Quiet / Ear-Only Mode"),
         BadgeDef("b_vocab", "Deck Builder", "詞", "Save 5+ words to your deck")
     )
+
+    fun nextStage(current: EvolutionStage): EvolutionStage? =
+        EvolutionStage.entries.firstOrNull { it.stageNum == current.stageNum + 1 }
 
     fun computeStage(snapshot: MasterySnapshot): EvolutionStage = when {
         snapshot.stableCards >= 1200 && snapshot.completedStories >= 10 -> EvolutionStage.MASTER

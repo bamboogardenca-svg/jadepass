@@ -230,14 +230,14 @@ def main() -> int:
     build_feature_graphic()
 
     specs = [
-        ("jp_fix_01_home.png", "01_line_home_dark.png", "Line 1 · Night Market", "Real Cantonese & Mandarin", "Commute-length episodes, zero accounts", False, 110, 56),
-        ("jp_10_search_dumplings.png", "02_dictionary_fts5.png", "Offline Dictionary", "151,023-Entry FTS5 Search", "Hanzi, Jyutping, Pinyin & English — no network", False, 110, 56),
-        ("jp_light_03_ep02.png", "03_bridge_chat_light.png", "Paper Tea · Bridge Mode", "Live Chat & Tone Contours", "Compare Cantonese & Mandarin in 1 tap", True, 110, 56),
-        ("jp_light_04_story.png", "04_pocket_cinema.png", "Pocket Cinema", "Graded Hong Kong Stories", "Tappable words, ruby script & slow audio", True, 110, 56),
-        ("jp_14_xray.png", "05_xray_lab.png", "X-Ray Character Lab", "Phono-Semantic Families", "Real etymology badges + stroke trace pad", False, 110, 56),
-        ("jp_15_toneduel.png", "06_tone_duel.png", "6-Tone Cantonese Duel", "Train Every Tone Contour", "Quiet Mode ready · offline on-device drills", False, 110, 56),
-        ("jp_16_companion.png", "07_companion_pass.png", "Jade Companion", "Calm, Anti-Grind Mastery", "Vinyl companions, badges & style locker", False, 110, 56),
-        ("jp_13_cards.png", "08_bridge_cards.png", "Shareable Bridge Cards", "Save & Share Phrase Pairs", "Side-by-side Cantonese ↔ Mandarin shifts", False, 110, 56),
+        ("rc3_01_home.png", "01_line_home_dark.png", "5 City Lines · Night Market", "Real Cantonese & Mandarin", "HK, GZ, Beijing, Taipei & Slang · zero accounts", False, 110, 56),
+        ("rc3_02_search.png", "02_dictionary_fts5.png", "Offline Dictionary", "151,023-Entry FTS5 Search", "Hanzi, Jyutping, Pinyin & English — no network", False, 110, 56),
+        ("rc3_03_chat_light.png", "03_bridge_chat_light.png", "Paper Tea · Bridge Mode", "Live Chat & Tone Contours", "Compare Cantonese & Mandarin in 1 tap", True, 110, 56),
+        ("rc3_04_read_light.png", "04_pocket_cinema.png", "Pocket Cinema", "Graded 5-City Stories", "Easy / Mid / Challenging · ruby script & audio", True, 110, 56),
+        ("rc3_05_xray.png", "05_xray_lab.png", "X-Ray Character Lab", "16 Phono-Semantic Families", "Real etymology badges + stroke trace pad", False, 110, 56),
+        ("rc3_06_toneduel.png", "06_tone_duel.png", "6-Tone Cantonese Duel", "Train Every Tone Contour", "Quiet Mode ready · offline on-device drills", False, 110, 56),
+        ("rc3_07_companion.png", "07_companion_pass.png", "Jade Companion", "Calm, Anti-Grind Mastery", "Vinyl companions, badges & style locker", False, 110, 56),
+        ("rc3_08_tribridge.png", "08_bridge_cards.png", "Tri-Bridge Share Cards", "HK · Mainland · Taiwan", "Export crisp PNG cards · 100% offline", False, 110, 56),
     ]
 
     for src_name, dst_name, badge, headline, sub, light, ct, cb in specs:

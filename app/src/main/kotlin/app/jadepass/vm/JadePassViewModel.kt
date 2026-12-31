@@ -821,15 +821,33 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             if (snap.prevEntity != null) {
                 dao.upsertCard(snap.prevEntity)
+                cachedCardEntities = cachedCardEntities + (snap.entityKey to snap.prevEntity)
             } else {
                 dao.deleteCard(snap.entityKey)
+                cachedCardEntities = cachedCardEntities - snap.entityKey
             }
             dao.deleteReviewLogById(snap.logId)
+
+            val state = _uiState.value
+            val (nextDate, nextUsed, nextExtra) = rollbackNewCardQuota(
+                today = todayIso(),
+                quotaDate = state.newCardQuotaDate,
+                studiedToday = state.newCardsStudiedToday,
+                extraGranted = state.extraNewCardsGranted,
+                wasNew = snap.prevEntity == null
+            )
+            if (snap.prevEntity == null && nextUsed != state.newCardsStudiedToday) {
+                prefsStore.setNewCardQuota(nextDate, nextUsed, nextExtra)
+            }
+
             _uiState.update {
                 val counts = it.reviewCounts.toMutableMap().apply {
                     put(snap.rating, ((get(snap.rating) ?: 1) - 1).coerceAtLeast(0))
                 }
                 it.copy(
+                    newCardQuotaDate = nextDate,
+                    newCardsStudiedToday = nextUsed,
+                    extraNewCardsGranted = nextExtra,
                     reviewIndex = snap.cardIndex.coerceIn(0, (it.sessionCardKeys.size - 1).coerceAtLeast(0)),
                     reviewDone = false,
                     reviewFlipped = true,
@@ -838,6 +856,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                     toastMessage = null
                 )
             }
+            recomputeDueQueue(resetSession = false)
             refreshCurrentReviewPreview()
         }
     }
@@ -888,7 +907,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     fun exportShareCard(bitmap: Bitmap) {
         viewModelScope.launch {
             runCatching { ShareCardExporter.exportAndShare(getApplication(), bitmap) }
-                .onFailure { showToast("Could not export card: ${it.message}") }
+                .onFailure { showToast("Could not export share card. Please try again.") }
         }
     }
 
@@ -987,3 +1006,16 @@ private fun FsrsCardState.toEntity(cardKey: String, entryUid: String, trackId: S
         lastReviewUtcMillis = lastReviewUtcMillis,
         dueUtcMillis = dueUtcMillis
     )
+
+internal fun rollbackNewCardQuota(
+    today: String,
+    quotaDate: String,
+    studiedToday: Int,
+    extraGranted: Int,
+    wasNew: Boolean
+): Triple<String, Int, Int> {
+    if (!wasNew || quotaDate != today) {
+        return Triple(quotaDate, studiedToday, extraGranted)
+    }
+    return Triple(today, (studiedToday - 1).coerceAtLeast(0), extraGranted)
+}

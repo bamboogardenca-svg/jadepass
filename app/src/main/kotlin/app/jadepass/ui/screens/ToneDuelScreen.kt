@@ -127,7 +127,6 @@ fun ToneDuelScreen(
     var dragEndMs by remember(targetIdx, isMando) { mutableLongStateOf(0L) }
     var evalFeedback by remember(targetIdx, isMando) { mutableStateOf<Pair<ToneGrade, String>?>(null) }
     var canvasHeightPx by remember { mutableIntStateOf(300) }
-    var wifiOnlyPacks by rememberSaveable { mutableStateOf(true) }
 
     val target = targets[targetIdx]
     val padY = 20f
@@ -457,31 +456,9 @@ fun ToneDuelScreen(
 
             HorizontalDivider(color = colors.border)
 
-            // Downloadable Voice & AI Pack Manager
+            // Bundled Offline Data & Future Voice Packs
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("Offline Voice & AI Packs", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.jadeSoft)
-                            .clickable { wifiOnlyPacks = !wifiOnlyPacks }
-                            .heightIn(min = 48.dp)
-                            .padding(horizontal = 10.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            if (wifiOnlyPacks) "Wi-Fi only: On" else "Wi-Fi only: Off",
-                            color = colors.jade,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
+                Text("Offline Voice & Dictionary Packs", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 
                 PackRow(
                     title = "Offline Dictionary",

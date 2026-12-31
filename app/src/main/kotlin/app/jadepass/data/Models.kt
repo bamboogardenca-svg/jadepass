@@ -310,9 +310,9 @@ data class PassportStamp(
 
 enum class StoryLevel(val label: String) {
     ALL("All"),
-    L1("L1"),
-    L2("L2"),
-    L3("L3")
+    L1("Easy"),
+    L2("Mid"),
+    L3("Challenging")
 }
 
 @Immutable

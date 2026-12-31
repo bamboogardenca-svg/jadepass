@@ -40,7 +40,12 @@ class ContentRegistryTest {
         assertTrue("Expected at least 20 share cards across 5 lines", shares.size >= 20)
 
         val xrays = ContentRegistry.allXRayItems
+        assertEquals(16, xrays.size)
         assertEquals(xrays.size, xrays.map { it.charId }.toSet().size)
+
+        assertEquals("Easy", StoryLevel.L1.label)
+        assertEquals("Mid", StoryLevel.L2.label)
+        assertEquals("Challenging", StoryLevel.L3.label)
     }
 
     @Test

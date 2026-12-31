@@ -50,7 +50,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.jadepass.data.StoryContent
+import app.jadepass.data.ContentRegistry
 import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
@@ -68,9 +68,9 @@ fun XRayLabScreen(
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit
 ) {
     val colors = LocalJadePassColors.current
-    val items = StoryContent.xrayLabItems
+    val items = ContentRegistry.allXRayItems
     var selectedIdx by rememberSaveable { mutableIntStateOf(0) }
-    val item = items[selectedIdx]
+    val item = items[selectedIdx.coerceIn(0, (items.size - 1).coerceAtLeast(0))]
     val glyph = item.resolveGlyph(state.display.script)
 
     var showGuide by rememberSaveable { mutableStateOf(true) }

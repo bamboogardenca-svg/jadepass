@@ -6,7 +6,6 @@ package app.jadepass.data
  *
  * Includes ALL Linguistics & UX review patches (gwong2 dung1 waa2, 游水, HK +1/俾個 Like,
  * 約唔約, 一定要打卡, 886 note, 視像, 翻譯軟件, 協音).
- * Remains gated out of [ContentRegistry.activeLineIds] until Wave 9 merges its .ogg pack!
  */
 object Line5Content {
 

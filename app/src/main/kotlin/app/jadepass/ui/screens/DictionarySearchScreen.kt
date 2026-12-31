@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.DictFilter
 import app.jadepass.data.DictSearchEntry
+import java.util.Locale
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
 
@@ -87,7 +88,7 @@ fun DictionarySearchScreen(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    if (state.dictMeta.rowCount > 0) "${state.dictMeta.rowCount} entries · 100% offline"
+                    if (state.dictMeta.rowCount > 0) "%,d entries · 100%% offline".format(Locale.US, state.dictMeta.rowCount)
                     else "Offline bilingual dictionary",
                     color = colors.muted,
                     fontSize = 12.sp,

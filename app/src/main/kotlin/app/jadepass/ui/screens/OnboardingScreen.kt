@@ -318,7 +318,12 @@ fun OnboardingOrderScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (state.onboardOrdered) colors.jade else colors.surface2)
+                .background(if (state.onboardOrdered) colors.jade else colors.surface)
+                .border(
+                    width = if (state.onboardOrdered) 0.dp else 1.dp,
+                    color = if (state.onboardOrdered) colors.jade else colors.border,
+                    shape = RoundedCornerShape(16.dp)
+                )
                 .clickable(onClick = onContinueToHome)
                 .heightIn(min = 50.dp),
             contentAlignment = Alignment.Center
@@ -329,7 +334,7 @@ fun OnboardingOrderScreen(
                     state.hasOnboarded -> "Back to Line 1 →"
                     else -> "Skip to Line 1 →"
                 },
-                color = if (state.onboardOrdered) colors.inkOnAccent else colors.muted,
+                color = if (state.onboardOrdered) colors.inkOnAccent else colors.text,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold
             )

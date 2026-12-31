@@ -6,7 +6,6 @@ package app.jadepass.data
  *
  * Includes ALL Linguistics & UX review patches (地铁晚高峰, 好啦出發啦, 八一二四, wáng lǐ,
  * wǒ sáo nǐ, 您慢走, 救大命了, 地铁站 no fake erhua, 黑咗屏, HK slang tag on 尿袋).
- * Remains gated out of [ContentRegistry.activeLineIds] until Wave 8 merges its .ogg pack!
  */
 object Line3Content {
 

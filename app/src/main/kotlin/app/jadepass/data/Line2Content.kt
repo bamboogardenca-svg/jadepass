@@ -6,7 +6,6 @@ package app.jadepass.data
  *
  * Includes ALL Linguistics & UX review patches (嘩, 意思一樣叫法唔同, 叫蝦餃先↔先点虾饺,
  * 埋單 originated in Cantonese, 走辣 dedup, rev_daaptoi, rev_zaulaat, pre-assigned clipIds).
- * Remains gated out of [ContentRegistry.activeLineIds] until Wave 7c merges its .ogg pack!
  */
 object Line2Content {
 

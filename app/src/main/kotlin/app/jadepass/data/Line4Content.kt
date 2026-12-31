@@ -6,7 +6,6 @@ package app.jadepass.data
  *
  * Includes ALL Linguistics & UX review patches (電子單/對發票, 一個胡椒餅, 滷土豆,
  * 拍條片, 深圳跟香港, 躲一下雨, 要統編嗎/有會員嗎, boba sugar ladder, zh-TW tags).
- * Remains gated out of [ContentRegistry.activeLineIds] until Wave 8 merges its .ogg pack!
  */
 object Line4Content {
 

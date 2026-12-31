@@ -84,9 +84,13 @@ fun ShareCardScreen(
         initialPage = state.shareIndex.coerceIn(0, (cards.size - 1).coerceAtLeast(0)),
         pageCount = { cards.size }
     )
+    var prevFilter by rememberSaveable { mutableStateOf(lineFilter) }
     LaunchedEffect(lineFilter) {
-        pagerState.scrollToPage(0)
-        onPageChanged(0)
+        if (lineFilter != prevFilter) {
+            prevFilter = lineFilter
+            pagerState.scrollToPage(0)
+            onPageChanged(0)
+        }
     }
     LaunchedEffect(pagerState.currentPage) {
         val safe = pagerState.currentPage.coerceIn(0, (cards.size - 1).coerceAtLeast(0))
@@ -194,7 +198,9 @@ fun ShareCardScreen(
                             Text(payload.lineLabel, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                         }
 
-                        val hkPlaying = state.playingId == "sc_hk_$page"
+                        val hkPlayId = payload.cantoClipId ?: "sc_hk_${payload.lineId}_$page"
+                        val hkTtsText = payload.cantoText.substringBefore(" (").trim()
+                        val hkPlaying = state.playingId == hkPlayId
                         CardPhraseRow(
                             label = "Cantonese",
                             text = payload.cantoText,
@@ -203,10 +209,10 @@ fun ShareCardScreen(
                             cardText = cardText,
                             cardMuted = cardMuted,
                             isPlaying = hkPlaying,
-                            onClick = { onPlayAudio("sc_hk_$page", payload.cantoText, "zh-HK", payload.cantoClipId) },
+                            onClick = { onPlayAudio(hkPlayId, hkTtsText, "zh-HK", payload.cantoClipId) },
                             onLongClick = {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onPlaySlow("sc_hk_$page", payload.cantoText, "zh-HK", payload.cantoClipId)
+                                onPlaySlow(hkPlayId, hkTtsText, "zh-HK", payload.cantoClipId)
                             }
                         )
 
@@ -216,7 +222,9 @@ fun ShareCardScreen(
                             Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
                         }
 
-                        val cnPlaying = state.playingId == "sc_cn_$page"
+                        val cnPlayId = payload.mandoClipId ?: "sc_cn_${payload.lineId}_$page"
+                        val cnTtsText = mandoText.substringBefore(" (").trim()
+                        val cnPlaying = state.playingId == cnPlayId
                         CardPhraseRow(
                             label = if (payload.isTriBridge) "Mandarin (Mainland)" else "Mandarin",
                             text = mandoText,
@@ -225,10 +233,10 @@ fun ShareCardScreen(
                             cardText = cardText,
                             cardMuted = cardMuted,
                             isPlaying = cnPlaying,
-                            onClick = { onPlayAudio("sc_cn_$page", mandoText, payload.mandoLangTag, payload.mandoClipId) },
+                            onClick = { onPlayAudio(cnPlayId, cnTtsText, payload.mandoLangTag, payload.mandoClipId) },
                             onLongClick = {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onPlaySlow("sc_cn_$page", mandoText, payload.mandoLangTag, payload.mandoClipId)
+                                onPlaySlow(cnPlayId, cnTtsText, payload.mandoLangTag, payload.mandoClipId)
                             }
                         )
 
@@ -238,7 +246,9 @@ fun ShareCardScreen(
                                 Box(Modifier.weight(1f).height(1.dp).background(cardBorder))
                                 Box(Modifier.size(8.dp).clip(CircleShape).background(coral))
                             }
-                            val thirdPlaying = state.playingId == "sc_3_$page"
+                            val thirdPlayId = payload.thirdClipId ?: "sc_3_${payload.lineId}_$page"
+                            val thirdTtsText = payload.thirdText.orEmpty().substringBefore(" (").trim()
+                            val thirdPlaying = state.playingId == thirdPlayId
                             CardPhraseRow(
                                 label = payload.thirdLabel.orEmpty(),
                                 text = payload.thirdText.orEmpty(),
@@ -248,11 +258,11 @@ fun ShareCardScreen(
                                 cardMuted = cardMuted,
                                 isPlaying = thirdPlaying,
                                 onClick = {
-                                    onPlayAudio("sc_3_$page", payload.thirdText.orEmpty(), payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
+                                    onPlayAudio(thirdPlayId, thirdTtsText, payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
                                 },
                                 onLongClick = {
                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    onPlaySlow("sc_3_$page", payload.thirdText.orEmpty(), payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
+                                    onPlaySlow(thirdPlayId, thirdTtsText, payload.thirdLangTag ?: "zh-TW", payload.thirdClipId)
                                 }
                             )
                         }
@@ -364,10 +374,13 @@ fun ShareCardScreen(
                     .background(colors.jade)
                     .clickable {
                         scope.launch {
-                            exporting = true
-                            delay(60)
-                            val bmp = graphicsLayer.toImageBitmap().asAndroidBitmap()
-                            exporting = false
+                            val bmp = try {
+                                exporting = true
+                                delay(60)
+                                graphicsLayer.toImageBitmap().asAndroidBitmap()
+                            } finally {
+                                exporting = false
+                            }
                             onExportBitmap(bmp)
                         }
                     }

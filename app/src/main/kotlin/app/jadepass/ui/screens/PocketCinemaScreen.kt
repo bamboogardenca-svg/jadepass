@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -153,12 +154,13 @@ fun PocketCinemaShelfScreen(
             Text("Open →", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
 
-        // Level + City filter chips (48dp touch height)
+        // Difficulty + City filter chips (48dp touch height)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             StoryLevel.entries.forEach { lvl ->
                 val active = levelFilter == lvl
@@ -181,6 +183,12 @@ fun PocketCinemaShelfScreen(
                 }
             }
             if (activeLines.size > 1) {
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .height(24.dp)
+                        .background(colors.border)
+                )
                 activeLines.forEach { line ->
                     val active = cityFilter == line.lineId
                     Box(

@@ -1,9 +1,11 @@
 package app.jadepass.data
 
+import android.app.Activity
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -15,6 +17,26 @@ import java.io.FileOutputStream
  * the native Android Share Sheet via FileProvider (zero storage permissions needed!).
  */
 object ShareCardExporter {
+    internal fun resolveChooserFlags(isActivityContext: Boolean): Int =
+        if (isActivityContext) 0 else Intent.FLAG_ACTIVITY_NEW_TASK
+
+    internal fun buildShareChooserIntent(
+        context: Context,
+        uri: Uri,
+        title: String = "Share JadePass Card"
+    ): Intent {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri("JadePass Bridge Card", uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return Intent.createChooser(sendIntent, title).apply {
+            val extraFlags = resolveChooserFlags(context is Activity)
+            if (extraFlags != 0) addFlags(extraFlags)
+        }
+    }
+
     suspend fun exportAndShare(
         context: Context,
         bitmap: Bitmap,
@@ -44,12 +66,7 @@ object ShareCardExporter {
             "${context.packageName}.fileprovider",
             pngFile
         )
-        val sendIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "image/png"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            clipData = ClipData.newRawUri("JadePass Bridge Card", uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(sendIntent, "Share JadePass Card"))
+        val chooser = buildShareChooserIntent(context, uri)
+        context.startActivity(chooser)
     }
 }

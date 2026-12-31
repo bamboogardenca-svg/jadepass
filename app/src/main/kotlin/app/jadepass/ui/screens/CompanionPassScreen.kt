@@ -45,7 +45,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.ContentRegistry
-import app.jadepass.data.StoryContent
 import app.jadepass.data.StudyTrack
 import app.jadepass.social.CompanionType
 import app.jadepass.social.CosmeticSlot
@@ -55,6 +54,7 @@ import app.jadepass.social.MasterySnapshot
 import app.jadepass.srs.FsrsRating
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
+import java.time.LocalDate
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -80,7 +80,9 @@ fun CompanionPassScreen(
         (it == "ep_01" && state.hasOnboarded) || it in state.completedEpisodeIds
     }
     val storiesDone = ContentRegistry.activeStories.count { it.storyId in state.completedEpisodeIds }
-    val goodReviewsToday = (state.reviewCounts[FsrsRating.GOOD] ?: 0) + (state.reviewCounts[FsrsRating.EASY] ?: 0)
+    val goodReviewsSession = (state.reviewCounts[FsrsRating.GOOD] ?: 0) + (state.reviewCounts[FsrsRating.EASY] ?: 0)
+    val today = LocalDate.now().toString()
+    val newCardsTodayReal = if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0
     val snapshot = MasterySnapshot(
         completedEpisodes = episodesDone,
         completedStories = storiesDone,
@@ -90,12 +92,13 @@ fun CompanionPassScreen(
         stableCards = state.stableCardsCount,
         bridgeCards = if (state.primaryTrack == StudyTrack.BRIDGE) state.stableCardsCount else 0,
         savedWords = state.savedWordUids.size,
-        weeklyActiveDays = episodesDone.coerceIn(0, 7),
-        totalGoodReviewsToday = goodReviewsToday,
-        newCardsToday = state.stableCardsCount
+        weeklyActiveDays = if (newCardsTodayReal > 0 || goodReviewsSession > 0) 1 else 0,
+        totalGoodReviewsToday = goodReviewsSession,
+        newCardsToday = newCardsTodayReal
     )
 
     val stage = MasteryIncentives.computeStage(snapshot)
+    val nextStage = MasteryIncentives.nextStage(stage)
     val masteryScore = MasteryIncentives.computeMasteryScore(snapshot)
     val tokens = MasteryIncentives.computeEarnedTokens(snapshot)
     val earnedBadges = MasteryIncentives.earnedBadgeIds(snapshot)
@@ -186,7 +189,12 @@ fun CompanionPassScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(state.selectedCompanion.tagline, color = colors.muted, fontSize = 12.sp)
-                        Text("Next: ${stage.unlockHint}", color = colors.muted, fontSize = 11.sp)
+                        Text(
+                            if (nextStage != null) "Next (${nextStage.titleEn}): ${nextStage.unlockHint}"
+                            else "Max stage reached!",
+                            color = colors.muted,
+                            fontSize = 11.sp
+                        )
                     }
                     Spacer(Modifier.size(8.dp))
                     Box(modifier = Modifier.size(72.dp)) {
@@ -263,7 +271,7 @@ fun CompanionPassScreen(
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (active) colors.jade else colors.surface)
                                 .clickable { activeShopSlot = slot }
-                                .heightIn(min = 44.dp)
+                                .heightIn(min = 48.dp)
                                 .padding(horizontal = 12.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -340,13 +348,15 @@ fun CompanionPassScreen(
 
             HorizontalDivider(color = colors.border)
 
-            // 5-Axis Fluency Radar
+            // 5-Axis Progress Radar (derived honestly from completed milestones — zero fake baseline)
+            val totalStories = ContentRegistry.activeStories.size.coerceAtLeast(1)
+            val totalEpisodes = ContentRegistry.activeEpisodeIds.size.coerceAtLeast(1)
             val radarValues = listOf(
-                if (state.soundLabCompleted) 0.72f else 0.25f,
-                (0.20f + state.toneDuelPasses * 0.14f).coerceAtMost(1f),
-                (0.20f + storiesDone * 0.25f).coerceAtMost(1f),
-                (0.25f + state.savedWordUids.size * 0.12f).coerceAtMost(1f),
-                (0.20f + episodesDone * 0.16f).coerceAtMost(1f)
+                if (state.soundLabCompleted) 1.0f else 0f,
+                (state.toneDuelPasses / 6f).coerceIn(0f, 1f),
+                (storiesDone.toFloat() / totalStories.toFloat()).coerceIn(0f, 1f),
+                (state.savedWordUids.size / 15f).coerceIn(0f, 1f),
+                (episodesDone.toFloat() / totalEpisodes.toFloat()).coerceIn(0f, 1f)
             )
             Column(
                 modifier = Modifier
@@ -358,10 +368,10 @@ fun CompanionPassScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("Fluency Radar (Real Mastery)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("Progress Radar (Estimate)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 FluencyRadarChart(
                     values = radarValues,
-                    labels = listOf("Listen", "Speak", "Read", "Chars", "Bridge")
+                    labels = listOf("Listen", "Speak", "Read", "Chars", "Lines")
                 )
             }
 
@@ -373,15 +383,15 @@ fun CompanionPassScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Weekly Pace Board (Offline)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Mastery Score: $masteryScore pts · max 30 reviews/day", color = colors.muted, fontSize = 11.sp)
+                        Text("Personal Pace Benchmarks (Offline)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Mastery Score: $masteryScore pts · max 30 reviews/session credited", color = colors.muted, fontSize = 11.sp)
                     }
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.jadeSoft)
                             .clickable(onClick = onToggleHideRankings)
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp)
                             .semantics {
                                 contentDescription = if (state.hideRankings) "Show rankings" else "Hide rankings"

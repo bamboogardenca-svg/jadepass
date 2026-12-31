@@ -3,8 +3,8 @@
 Everything that can be completed remotely is built, tested, and verified. Use this checklist when moving `jadepass/` to your local machine to sign, record audio, and upload to Google Play.
 
 ## 1. Local Prerequisites
-- **JDK 17** (verify with `java -version`)
-- **Android SDK** with `compileSdk 35` / `build-tools 35.0.0` (Android Studio Ladybug+ or `sdkmanager`)
+- **JDK 17–21** (verify with `java -version`)
+- **Android SDK** with `compileSdk 36` / `targetSdk 36` / `build-tools 36.0.0` (Android Studio Ladybug+ or `sdkmanager`)
 - **Gradle 8.8** (or Android Studio's Gradle sync)
 - **Python 3.10+** (for `tools/preflight_check.sh`, `check_audio_pack.py`, and `build_dict.py`)
 - **Optional:** `ffmpeg` with `libopus` (to convert recorded WAV/M4A voice clips into `.ogg`)
@@ -29,16 +29,14 @@ keytool -genkeypair -v \
 2. Copy `keystore.properties.example` → `keystore.properties` at the project root and set **absolute** `storeFile` plus `storePassword`, `keyAlias`, `keyPassword`.
    *(Tip: Later, when setting up CI/CD, switch to `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, and `JADEPASS_KEY_PASSWORD` env vars — they automatically take precedence over `keystore.properties`.)*
 
-## 4. Add Native Opus Audio Clips (Optional Before First Beta, Recommended for Launch)
-1. Record the **32** lines listed in `tools/build_audio/audio_manifest.json` (`16` HK Cantonese `zh-HK`, `16` Putonghua `zh-CN`).
-2. Encode each clip to mono Ogg/Opus (`24–32 kbps`, `-16 LUFS`):
-   ```bash
-   ffmpeg -i input.wav -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
-     -ac 1 -ar 48000 -c:a libopus -b:a 28k \
-     app/src/main/assets/audio/<exact_filename>.ogg
-   ```
-3. Drop the `.ogg` files into `app/src/main/assets/audio/`. `AudioPlayer.kt` (`AudioClipCatalog`) picks them up automatically — zero Kotlin edits needed.
-4. Run `python3 tools/build_audio/check_audio_pack.py` to confirm count & total size.
+## 4. Bundled Opus Audio Pack (`130` Clips Ready; Optional Expansion)
+- **Already bundled:** `130` offline mono Ogg/Opus clips (`1,848,839` bytes / `~1.76 MiB`) in `app/src/main/assets/audio/` covering all 25 episode turns across 5 city lines, L0 Sound Lab, `story_rt_1..3`, `ep_01` waiter, bill card, and `土豆` Tri-Bridge.
+- **Optional future Colab batch:** `tools/content_factory/packs/line_01_story_fix.json` (`10` `story_np`/`story_lf` clips + optional male `ep09_t2_cmn`) and remaining Lines 2–5 story/review/card clips (currently locale-verified TTS fallback).
+- Verify anytime with:
+  ```bash
+  python3 tools/build_audio/check_audio_pack.py --strict
+  python3 tools/content_factory/verify_kotlin_sync.py
+  ```
 
 ## 5. Final Verification & Signed Google Play Build
 ```bash
@@ -50,7 +48,7 @@ gradle --no-daemon :app:bundleRelease
 ```
 Upload `app/build/outputs/bundle/release/app-release.aab` to **Google Play Console** (Internal Testing track first) with **Play App Signing** enabled.
 
-## 6. Before Going Public (Store & Licensing Checklist)
-- Publish `tools/build_dicts/build_dict.py` (and/or a download link for the adapted `dictionary.db`) in your public repository/release notes for **CC BY-SA 4.0** compliance, and add that URL to `SettingsAttributionSheet.kt`.
-- Verify `zh-HK` and `zh-CN` playback on at least one physical Android device (both airplane mode with Opus clips and TTS fallback).
-- Prepare Play Store listing assets (privacy policy stating 100% offline / zero data collection, feature graphic, screenshots, icon from `ic_jadepass_logo.xml` / `jadepass_icon_v2`).
+## 6. Store & Licensing Checklist
+- Public repository & CC BY-SA 4.0 build script live at `https://github.com/bamboogardenca-svg/jadepass` (linked in `SettingsAttributionSheet.kt`).
+- Public privacy policy live at `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`.
+- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the `98` newly generated clips) before promoting from Internal Testing to Public Production.
