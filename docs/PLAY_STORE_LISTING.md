@@ -22,7 +22,7 @@ KEY FEATURES
 • Privacy-First & Zero Permissions: No accounts, no ads, no analytics, and zero runtime or network permissions. Export or import your progress anytime as JSON.
 
 OPEN DATA & AUDIO ATTRIBUTION
-Offline dictionary adapted from CC-CEDICT (CC BY-SA 4.0), CC-Canto & CC-CEDICT Canto Readings (CC BY-SA 3.0), and JadePass editorial overrides (CC BY 4.0). Pronunciation audio (306 offline Opus clip IDs across 280 files) synthesized with openbmb/VoxCPM2 (Apache-2.0); 3 Line-1 share cards and rev_mgoi Mandarin use device TTS fallback. words.hk, espeak-ng, and edge-tts are strictly excluded.
+Offline dictionary adapted from CC-CEDICT (CC BY-SA 4.0), CC-Canto & CC-CEDICT Canto Readings (CC BY-SA 3.0), and JadePass editorial overrides (CC BY 4.0). Pronunciation audio (312 offline Opus clip IDs across 286 files) synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache-2.0) for Cantonese takes and openbmb/VoxCPM2 (Apache-2.0) for Mandarin, Taiwanese and retained takes; all 28/28 share-card sides and 78/78 review-card sides are bundled offline (no TTS fallback). words.hk, espeak-ng, and edge-tts are strictly excluded.
 ```
 
 ## 2. Release Notes (`1.0.0-rc6`, Internal Testing)

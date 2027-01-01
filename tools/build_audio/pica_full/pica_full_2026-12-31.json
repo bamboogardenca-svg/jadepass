@@ -1,0 +1,2030 @@
+{
+  "schema_version": 1,
+  "pack_id": "pica_full_2026-12-31",
+  "engine": "koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview",
+  "engine_license": "Apache-2.0",
+  "base_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "purpose": "Full zh-HK (Cantonese) re-voice with Pica after the 29-clip native-ear pilot; Mandarin/TW stay VoxCPM2.",
+  "notes": [
+    "One entry per unique yue .ogg (clip_ids lists every manifest id that shares the file).",
+    "G1_uncle_bo.wav in the bundle is level-normalised: -6.3 dB linear gain -> -17.0 LUFS, peak -6.4 dBFS (original: -10.7 LUFS, peak -0.1 dBFS) to stop G1 PCM clipping.",
+    "Notebook writes float32 WAVs (24 kHz mono); resample/trim/LUFS + Opus encode happen in the local DSP step.",
+    "rev_siumaai_yue_tag_a/_tag_b are tuning probes for 燒賣 (dictionary siu1 maai2; do not auto-adopt)."
+  ],
+  "clips": [
+    {
+      "clip_id": "b14_1_yue",
+      "clip_ids": [
+        "b14_1_yue"
+      ],
+      "source_clip_id": "b14_1_yue",
+      "file": "yue_b14_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "喺香港西九龍上車，睇兩條短片就到深圳。",
+      "synth_text": "喺香港西九龍上車，睇兩條短片就到深圳。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "b14_2_yue",
+      "clip_ids": [
+        "b14_2_yue"
+      ],
+      "source_clip_id": "b14_2_yue",
+      "file": "yue_b14_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。",
+      "synth_text": "啱啱仲講緊搭地鐵，轉個頭就聽到坐地鐵。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "b14_3_yue",
+      "clip_ids": [
+        "b14_3_yue"
+      ],
+      "source_clip_id": "b14_3_yue",
+      "file": "yue_b14_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "原來橋一直都喺度，只係我哋而家行過去。",
+      "synth_text": "原來橋一直都喺度，只係我哋而家行過去。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep01_tea_yue",
+      "clip_ids": [
+        "ep01_tea_yue"
+      ],
+      "source_clip_id": "ep01_tea_yue",
+      "file": "yue_ep01_tea.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "凍檸茶，唔該",
+      "synth_text": "凍檸茶，唔該",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep01_waiter_yue",
+      "clip_ids": [
+        "ep01_waiter_yue"
+      ],
+      "source_clip_id": "ep01_waiter_yue",
+      "file": "yue_ep01_waiter.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "好，凍檸茶一杯！",
+      "synth_text": "好，凍檸茶一杯！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep02_t1_yue",
+      "clip_ids": [
+        "ep02_t1_yue"
+      ],
+      "source_clip_id": "ep02_t1_yue",
+      "file": "yue_ep02_t1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你今晚得唔得閒呀？",
+      "synth_text": "你今晚得唔得閒呀？",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep02_t2_yue",
+      "clip_ids": [
+        "ep02_t2_yue"
+      ],
+      "source_clip_id": "ep02_t2_yue",
+      "file": "yue_ep02_t2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "正！九點廟街見？",
+      "synth_text": "正！九點廟街見？",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep03_t1_yue",
+      "clip_ids": [
+        "ep03_t1_yue"
+      ],
+      "source_clip_id": "ep03_t1_yue",
+      "file": "yue_ep03_t1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "熱檸茶，係唔係？",
+      "synth_text": "熱檸茶，係唔係？",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep03_t2_yue",
+      "clip_ids": [
+        "ep03_t2_yue"
+      ],
+      "source_clip_id": "ep03_t2_yue",
+      "file": "yue_ep03_t2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "唔好意思！加一碟燒賣？",
+      "synth_text": "唔好意思！加一碟燒賣？",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep04_t1_yue",
+      "clip_ids": [
+        "ep04_t1_yue"
+      ],
+      "source_clip_id": "ep04_t1_yue",
+      "file": "yue_ep04_t1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "呢間好平呀！",
+      "synth_text": "呢間好平呀！",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep04_t2_yue",
+      "clip_ids": [
+        "ep04_t2_yue"
+      ],
+      "source_clip_id": "ep04_t2_yue",
+      "file": "yue_ep04_t2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "叫細份定大份？",
+      "synth_text": "叫細份定大份？",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep05_t1_yue",
+      "clip_ids": [
+        "ep05_t1_yue"
+      ],
+      "source_clip_id": "ep05_t1_yue",
+      "file": "yue_ep05_t1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "埋單，我請你！",
+      "synth_text": "埋單，我請你！",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep05_t2_yue",
+      "clip_ids": [
+        "ep05_t2_yue"
+      ],
+      "source_clip_id": "ep05_t2_yue",
+      "file": "yue_ep05_t2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "下次你請！拜拜！",
+      "synth_text": "下次你請！拜拜！",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "ep06_t1_yue",
+      "clip_ids": [
+        "ep06_t1_yue"
+      ],
+      "source_clip_id": "ep06_t1_yue",
+      "file": "yue_ep06_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "呢度滿晒，搭檯得唔得？",
+      "synth_text": "呢度滿晒，搭檯得唔得？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep06_t2_yue",
+      "clip_ids": [
+        "ep06_t2_yue"
+      ],
+      "source_clip_id": "ep06_t2_yue",
+      "file": "yue_ep06_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "爽快！叫一籠蝦餃定燒賣先？",
+      "synth_text": "爽快！叫一籠蝦餃定燒賣先？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep07_t1_yue",
+      "clip_ids": [
+        "ep07_t1_yue"
+      ],
+      "source_clip_id": "ep07_t1_yue",
+      "file": "yue_ep07_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "飲杯普洱先啦，小心燙呀！",
+      "synth_text": "飲杯普洱先啦，小心燙呀！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep07_t2_yue",
+      "clip_ids": [
+        "ep07_t2_yue"
+      ],
+      "source_clip_id": "ep07_t2_yue",
+      "file": "yue_ep07_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "嘩，你識叩檯呀？夠晒老廣！",
+      "synth_text": "嘩，你識叩檯呀？夠晒老廣！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep08_t1_yue",
+      "clip_ids": [
+        "ep08_t1_yue"
+      ],
+      "source_clip_id": "ep08_t1_yue",
+      "file": "yue_ep08_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "廣州嘅騎樓好靚呀，我哋搵間小賣部買水？",
+      "synth_text": "廣州嘅騎樓好靚呀，我哋搵間小賣部買水？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep08_t2_yue",
+      "clip_ids": [
+        "ep08_t2_yue"
+      ],
+      "source_clip_id": "ep08_t2_yue",
+      "file": "yue_ep08_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！",
+      "synth_text": "係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep09_t1_yue",
+      "clip_ids": [
+        "ep09_t1_yue"
+      ],
+      "source_clip_id": "ep09_t1_yue",
+      "file": "yue_ep09_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "呢碟蘿蔔糕新鮮煎好，廿蚊一份！",
+      "synth_text": "呢碟蘿蔔糕新鮮煎好，廿蚊一份！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep09_t2_yue",
+      "clip_ids": [
+        "ep09_t2_yue"
+      ],
+      "source_clip_id": "ep09_t2_yue",
+      "file": "yue_ep09_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "算你十八蚊啦！多謝幫襯！",
+      "synth_text": "算你十八蚊啦！多謝幫襯！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep10_t1_yue",
+      "clip_ids": [
+        "ep10_t1_yue"
+      ],
+      "source_clip_id": "ep10_t1_yue",
+      "file": "yue_ep10_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "食飽未呀？喺廣州同香港，叫埋單或者結賬都得！",
+      "synth_text": "食飽未呀？喺廣州同香港，叫埋單或者結賬都得！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep10_t2_yue",
+      "clip_ids": [
+        "ep10_t2_yue"
+      ],
+      "source_clip_id": "ep10_t2_yue",
+      "file": "yue_ep10_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "下站去北京？記得帶厚衫呀！",
+      "synth_text": "下站去北京？記得帶厚衫呀！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep11_t1_yue",
+      "clip_ids": [
+        "ep11_t1_yue"
+      ],
+      "source_clip_id": "ep11_t1_yue",
+      "file": "yue_ep11_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "你好，今日想食啲咩呀？",
+      "synth_text": "你好，今日想食啲咩呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep11_t2_yue",
+      "clip_ids": [
+        "ep11_t2_yue"
+      ],
+      "source_clip_id": "ep11_t2_yue",
+      "file": "yue_ep11_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "得喇！試唔試下豆汁呀？",
+      "synth_text": "得喇！試唔試下豆汁呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep12_t1_yue",
+      "clip_ids": [
+        "ep12_t1_yue"
+      ],
+      "source_clip_id": "ep12_t1_yue",
+      "file": "yue_ep12_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你好，請問電話尾數幾多號？",
+      "synth_text": "你好，請問電話尾數幾多號？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep12_t2_yue",
+      "clip_ids": [
+        "ep12_t2_yue"
+      ],
+      "source_clip_id": "ep12_t2_yue",
+      "file": "yue_ep12_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "好啦，扣好安全帶，出發啦！",
+      "synth_text": "好啦，扣好安全帶，出發啦！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep13_t1_yue",
+      "clip_ids": [
+        "ep13_t1_yue"
+      ],
+      "source_clip_id": "ep13_t1_yue",
+      "file": "yue_ep13_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "唔該借借，我要落車！",
+      "synth_text": "唔該借借，我要落車！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep13_t2_yue",
+      "clip_ids": [
+        "ep13_t2_yue"
+      ],
+      "source_clip_id": "ep13_t2_yue",
+      "file": "yue_ep13_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "唔該晒，今日地鐵真係逼！",
+      "synth_text": "唔該晒，今日地鐵真係逼！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep14_t1_yue",
+      "clip_ids": [
+        "ep14_t1_yue"
+      ],
+      "source_clip_id": "ep14_t1_yue",
+      "file": "yue_ep14_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "呢間餃子好正！不如加個微信啦？",
+      "synth_text": "呢間餃子好正！不如加個微信啦？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep14_t2_yue",
+      "clip_ids": [
+        "ep14_t2_yue"
+      ],
+      "source_clip_id": "ep14_t2_yue",
+      "file": "yue_ep14_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "得！發個貼圖打聲招呼！",
+      "synth_text": "得！發個貼圖打聲招呼！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep15_t1_yue",
+      "clip_ids": [
+        "ep15_t1_yue"
+      ],
+      "source_clip_id": "ep15_t1_yue",
+      "file": "yue_ep15_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "死啦，電話就嚟冇電！附近有冇尿袋呀？",
+      "synth_text": "死啦，電話就嚟冇電！附近有冇尿袋呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep15_t2_yue",
+      "clip_ids": [
+        "ep15_t2_yue"
+      ],
+      "source_clip_id": "ep15_t2_yue",
+      "file": "yue_ep15_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "救返一命！下一站飛台北飲珍珠奶茶！",
+      "synth_text": "救返一命！下一站飛台北飲珍珠奶茶！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep16_t1_yue",
+      "clip_ids": [
+        "ep16_t1_yue"
+      ],
+      "source_clip_id": "ep16_t1_yue",
+      "file": "yue_ep16_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "歡迎光臨！請問要幾甜幾凍呀？",
+      "synth_text": "歡迎光臨！請問要幾甜幾凍呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep16_t2_yue",
+      "clip_ids": [
+        "ep16_t2_yue"
+      ],
+      "source_clip_id": "ep16_t2_yue",
+      "file": "yue_ep16_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "好呀！請問要唔要膠袋呀？",
+      "synth_text": "好呀！請問要唔要膠袋呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep17_t1_yue",
+      "clip_ids": [
+        "ep17_t1_yue"
+      ],
+      "source_clip_id": "ep17_t1_yue",
+      "file": "yue_ep17_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "唔好意思，要唔要留電子收據？",
+      "synth_text": "唔好意思，要唔要留電子收據？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep17_t2_yue",
+      "clip_ids": [
+        "ep17_t2_yue"
+      ],
+      "source_clip_id": "ep17_t2_yue",
+      "file": "yue_ep17_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "冇問題！祝你對發票中大獎呀！",
+      "synth_text": "冇問題！祝你對發票中大獎呀！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep18_t1_yue",
+      "clip_ids": [
+        "ep18_t1_yue"
+      ],
+      "source_clip_id": "ep18_t1_yue",
+      "file": "yue_ep18_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "請問地鐵站點行呀？",
+      "synth_text": "請問地鐵站點行呀？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep18_t2_yue",
+      "clip_ids": [
+        "ep18_t2_yue"
+      ],
+      "source_clip_id": "ep18_t2_yue",
+      "file": "yue_ep18_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "真㗎？唔該提我，爭啲畀人罰錢！",
+      "synth_text": "真㗎？唔該提我，爭啲畀人罰錢！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep19_t1_yue",
+      "clip_ids": [
+        "ep19_t1_yue"
+      ],
+      "source_clip_id": "ep19_t1_yue",
+      "file": "yue_ep19_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "食唔食呢間滷花生，再買個胡椒餅？",
+      "synth_text": "食唔食呢間滷花生，再買個胡椒餅？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep19_t2_yue",
+      "clip_ids": [
+        "ep19_t2_yue"
+      ],
+      "source_clip_id": "ep19_t2_yue",
+      "file": "yue_ep19_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "係呀！喺內地薯仔先叫土豆！",
+      "synth_text": "係呀！喺內地薯仔先叫土豆！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep20_t1_yue",
+      "clip_ids": [
+        "ep20_t1_yue"
+      ],
+      "source_clip_id": "ep20_t1_yue",
+      "file": "yue_ep20_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "呢個夜景超正，拍唔拍條片？",
+      "synth_text": "呢個夜景超正，拍唔拍條片？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep20_t2_yue",
+      "clip_ids": [
+        "ep20_t2_yue"
+      ],
+      "source_clip_id": "ep20_t2_yue",
+      "file": "yue_ep20_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "唔使！下次一齊去深圳同香港跨城玩！",
+      "synth_text": "唔使！下次一齊去深圳同香港跨城玩！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep21_t1_yue",
+      "clip_ids": [
+        "ep21_t1_yue"
+      ],
+      "source_clip_id": "ep21_t1_yue",
+      "file": "yue_ep21_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "搭高鐵去深圳，十四分鐘就到！帶齊證件未？",
+      "synth_text": "搭高鐵去深圳，十四分鐘就到！帶齊證件未？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep21_t2_yue",
+      "clip_ids": [
+        "ep21_t2_yue"
+      ],
+      "source_clip_id": "ep21_t2_yue",
+      "file": "yue_ep21_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "過咗關仲可以廣東話同普通話撈埋講！",
+      "synth_text": "過咗關仲可以廣東話同普通話撈埋講！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep22_t1_yue",
+      "clip_ids": [
+        "ep22_t1_yue"
+      ],
+      "source_clip_id": "ep22_t1_yue",
+      "file": "yue_ep22_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "呢間奶茶世一！大家快啲加一俾個 Like！",
+      "synth_text": "呢間奶茶世一！大家快啲加一俾個 Like！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep22_t2_yue",
+      "clip_ids": [
+        "ep22_t2_yue"
+      ],
+      "source_clip_id": "ep22_t2_yue",
+      "file": "yue_ep22_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "今晚約唔約？得就覆加一，拜拜！",
+      "synth_text": "今晚約唔約？得就覆加一，拜拜！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep23_t1_yue",
+      "clip_ids": [
+        "ep23_t1_yue"
+      ],
+      "source_clip_id": "ep23_t1_yue",
+      "file": "yue_ep23_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你知唔知，一個係字換個尾音，語氣差好遠？",
+      "synth_text": "你知唔知，一個係字換個尾音，語氣差好遠？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep23_t2_yue",
+      "clip_ids": [
+        "ep23_t2_yue"
+      ],
+      "source_clip_id": "ep23_t2_yue",
+      "file": "yue_ep23_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你學得好快㗎！再講句係啦收尾就滿分！",
+      "synth_text": "你學得好快㗎！再講句係啦收尾就滿分！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep24_t1_yue",
+      "clip_ids": [
+        "ep24_t1_yue"
+      ],
+      "source_clip_id": "ep24_t1_yue",
+      "file": "yue_ep24_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "朋友，要唔要開張健身卡？今日有折！",
+      "synth_text": "朋友，要唔要開張健身卡？今日有折！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep24_t2_yue",
+      "clip_ids": [
+        "ep24_t2_yue"
+      ],
+      "source_clip_id": "ep24_t2_yue",
+      "file": "yue_ep24_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "冇問題！隨時歡迎嚟參觀，祝你玩得開心！",
+      "synth_text": "冇問題！隨時歡迎嚟參觀，祝你玩得開心！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep25_t1_yue",
+      "clip_ids": [
+        "ep25_t1_yue"
+      ],
+      "source_clip_id": "ep25_t1_yue",
+      "file": "yue_ep25_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "最後一首啦！你唱廣東歌定普通話歌？",
+      "synth_text": "最後一首啦！你唱廣東歌定普通話歌？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "ep25_t2_yue",
+      "clip_ids": [
+        "ep25_t2_yue"
+      ],
+      "source_clip_id": "ep25_t2_yue",
+      "file": "yue_ep25_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "全場大合唱！多謝你陪我哋行完五站！",
+      "synth_text": "全場大合唱！多謝你陪我哋行完五站！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "kf_1_yue",
+      "clip_ids": [
+        "kf_1_yue"
+      ],
+      "source_clip_id": "kf_1_yue",
+      "file": "yue_kf_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "螢幕上閃出波叔、張姨、小林嘅視像連線。",
+      "synth_text": "螢幕上閃出波叔、張姨、小林嘅視像連線。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "kf_2_yue",
+      "clip_ids": [
+        "kf_2_yue"
+      ],
+      "source_clip_id": "kf_2_yue",
+      "file": "yue_kf_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "乾杯！從凍檸茶到珍珠奶茶，你已經識晒！",
+      "synth_text": "乾杯！從凍檸茶到珍珠奶茶，你已經識晒！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "kf_3_yue",
+      "clip_ids": [
+        "kf_3_yue"
+      ],
+      "source_clip_id": "kf_3_yue",
+      "file": "yue_kf_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "下次見面，唔使靠翻譯軟件喇！",
+      "synth_text": "下次見面，唔使靠翻譯軟件喇！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "l0_baat3",
+      "clip_ids": [
+        "l0_baat3"
+      ],
+      "source_clip_id": "l0_baat3",
+      "file": "yue_l0_baat3.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "八",
+      "synth_text": "八",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "l0_dip2",
+      "clip_ids": [
+        "l0_dip2"
+      ],
+      "source_clip_id": "l0_dip2",
+      "file": "yue_l0_dip2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "一碟",
+      "synth_text": "一碟",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "l0_nei5",
+      "clip_ids": [
+        "l0_nei5"
+      ],
+      "source_clip_id": "l0_nei5",
+      "file": "yue_l0_nei5.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你",
+      "synth_text": "你",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "l0_sik6",
+      "clip_ids": [
+        "l0_sik6"
+      ],
+      "source_clip_id": "l0_sik6",
+      "file": "yue_l0_sik6.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "食",
+      "synth_text": "食",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "m7_1_yue",
+      "clip_ids": [
+        "m7_1_yue"
+      ],
+      "source_clip_id": "m7_1_yue",
+      "file": "yue_m7_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "半夜十二點，台北嘅便利店仲著住燈。",
+      "synth_text": "半夜十二點，台北嘅便利店仲著住燈。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "m7_2_yue",
+      "clip_ids": [
+        "m7_2_yue"
+      ],
+      "source_clip_id": "m7_2_yue",
+      "file": "yue_m7_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "可以寄件、印嘢、交電費，仲有得買宵夜！",
+      "synth_text": "可以寄件、印嘢、交電費，仲有得買宵夜！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "m7_3_yue",
+      "clip_ids": [
+        "m7_3_yue"
+      ],
+      "source_clip_id": "m7_3_yue",
+      "file": "yue_m7_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "簡直係萬能基地呀！",
+      "synth_text": "簡直係萬能基地呀！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "nm_1_yue",
+      "clip_ids": [
+        "nm_1_yue"
+      ],
+      "source_clip_id": "nm_1_yue",
+      "file": "yue_nm_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "突然落微雨，夜市入面大家都開遮。",
+      "synth_text": "突然落微雨，夜市入面大家都開遮。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "nm_2_yue",
+      "clip_ids": [
+        "nm_2_yue"
+      ],
+      "source_clip_id": "nm_2_yue",
+      "file": "yue_nm_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "唔好意思，借個位避一避雨，呢檔飯盒超好食！",
+      "synth_text": "唔好意思，借個位避一避雨，呢檔飯盒超好食！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "nm_3_yue",
+      "clip_ids": [
+        "nm_3_yue"
+      ],
+      "source_clip_id": "nm_3_yue",
+      "file": "yue_nm_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "停雨前食啖先，旅行就係要咁！",
+      "synth_text": "停雨前食啖先，旅行就係要咁！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "pb_1_yue",
+      "clip_ids": [
+        "pb_1_yue"
+      ],
+      "source_clip_id": "pb_1_yue",
+      "file": "yue_pb_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "手機得返百分之一，地圖突然黑咗屏。",
+      "synth_text": "手機得返百分之一，地圖突然黑咗屏。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "pb_2_yue",
+      "clip_ids": [
+        "pb_2_yue"
+      ],
+      "source_clip_id": "pb_2_yue",
+      "file": "yue_pb_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "掃呢度借尿袋，一個鐘三蚊。",
+      "synth_text": "掃呢度借尿袋，一個鐘三蚊。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "pb_3_yue",
+      "clip_ids": [
+        "pb_3_yue"
+      ],
+      "source_clip_id": "pb_3_yue",
+      "file": "yue_pb_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "嘩，爭啲返唔到酒店，真係唔該晒！",
+      "synth_text": "嘩，爭啲返唔到酒店，真係唔該晒！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_bd_yue",
+      "clip_ids": [
+        "rev_bd_yue",
+        "sc_tw_box_yue"
+      ],
+      "source_clip_id": "rev_bd_yue",
+      "file": "yue_rev_bd_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "飯盒",
+      "synth_text": "飯盒",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_beibunsyu_yue",
+      "clip_ids": [
+        "rev_beibunsyu_yue"
+      ],
+      "source_clip_id": "rev_beibunsyu_yue",
+      "file": "yue_rev_beibunsyu_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "畀本書",
+      "synth_text": "畀本書",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_bh_yue",
+      "clip_ids": [
+        "rev_bh_yue"
+      ],
+      "source_clip_id": "rev_bh_yue",
+      "file": "yue_rev_bh_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "唔使",
+      "synth_text": "唔使",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_daaptoi_yue",
+      "clip_ids": [
+        "rev_daaptoi_yue"
+      ],
+      "source_clip_id": "rev_daaptoi_yue",
+      "file": "yue_rev_daaptoi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "搭檯",
+      "synth_text": "搭檯",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_doze_yue",
+      "clip_ids": [
+        "rev_doze_yue"
+      ],
+      "source_clip_id": "rev_doze_yue",
+      "file": "yue_rev_doze_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "多謝",
+      "synth_text": "多謝",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_fangaau_yue",
+      "clip_ids": [
+        "rev_fangaau_yue",
+        "sc_gz_fan_yue"
+      ],
+      "source_clip_id": "rev_fangaau_yue",
+      "file": "yue_rev_fangaau_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "瞓覺",
+      "synth_text": "瞓覺",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_fp_yue",
+      "clip_ids": [
+        "rev_fp_yue"
+      ],
+      "source_clip_id": "rev_fp_yue",
+      "file": "yue_rev_fp_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "發票",
+      "synth_text": "發票",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_gb_yue",
+      "clip_ids": [
+        "rev_gb_yue"
+      ],
+      "source_clip_id": "rev_gb_yue",
+      "file": "yue_rev_gb_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "乾杯！",
+      "synth_text": "乾杯！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_gitzoeng_yue",
+      "clip_ids": [
+        "rev_gitzoeng_yue"
+      ],
+      "source_clip_id": "rev_gitzoeng_yue",
+      "file": "yue_rev_gitzoeng_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "結賬",
+      "synth_text": "結賬",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_gt_yue",
+      "clip_ids": [
+        "rev_gt_yue"
+      ],
+      "source_clip_id": "rev_gt_yue",
+      "file": "yue_rev_gt_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "高鐵",
+      "synth_text": "高鐵",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_haagaau_yue",
+      "clip_ids": [
+        "rev_haagaau_yue"
+      ],
+      "source_clip_id": "rev_haagaau_yue",
+      "file": "yue_rev_haagaau_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "蝦餃",
+      "synth_text": "蝦餃",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_hg_yue",
+      "clip_ids": [
+        "rev_hg_yue"
+      ],
+      "source_clip_id": "rev_hg_yue",
+      "file": "yue_rev_hg_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "係㗎",
+      "synth_text": "係㗎",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_hl_yue",
+      "clip_ids": [
+        "rev_hl_yue"
+      ],
+      "source_clip_id": "rev_hl_yue",
+      "file": "yue_rev_hl_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "係囉！",
+      "synth_text": "係囉！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_hm_yue",
+      "clip_ids": [
+        "rev_hm_yue"
+      ],
+      "source_clip_id": "rev_hm_yue",
+      "file": "yue_rev_hm_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "係咩？",
+      "synth_text": "係咩？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_juele_yue",
+      "clip_ids": [
+        "rev_juele_yue"
+      ],
+      "source_clip_id": "rev_juele_yue",
+      "file": "yue_rev_juele_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "好正",
+      "synth_text": "好正",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_jy_yue",
+      "clip_ids": [
+        "rev_jy_yue",
+        "sc_tw_mrt_yue"
+      ],
+      "source_clip_id": "rev_jy_yue",
+      "file": "yue_rev_jy_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "地鐵",
+      "synth_text": "地鐵",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_kautzi_yue",
+      "clip_ids": [
+        "rev_kautzi_yue"
+      ],
+      "source_clip_id": "rev_kautzi_yue",
+      "file": "yue_rev_kautzi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "叩指禮",
+      "synth_text": "叩指禮",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_meishir_yue",
+      "clip_ids": [
+        "rev_meishir_yue"
+      ],
+      "source_clip_id": "rev_meishir_yue",
+      "file": "yue_rev_meishir_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "冇事",
+      "synth_text": "冇事",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_mgoi_yue",
+      "clip_ids": [
+        "rev_mgoi_yue"
+      ],
+      "source_clip_id": "rev_mgoi_yue",
+      "file": "yue_rev_mgoi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "唔該",
+      "synth_text": "唔該",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_nin_yue",
+      "clip_ids": [
+        "rev_nin_yue",
+        "sc_bj_nin_yue"
+      ],
+      "source_clip_id": "rev_nin_yue",
+      "file": "yue_rev_nin_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你",
+      "synth_text": "你",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_pb_yue",
+      "clip_ids": [
+        "rev_pb_yue",
+        "sc_bj_pb_yue"
+      ],
+      "source_clip_id": "rev_pb_yue",
+      "file": "yue_rev_pb_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "尿袋",
+      "synth_text": "尿袋",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_pengdi_yue",
+      "clip_ids": [
+        "rev_pengdi_yue"
+      ],
+      "source_clip_id": "rev_pengdi_yue",
+      "file": "yue_rev_pengdi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "平啲",
+      "synth_text": "平啲",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_rang_yue",
+      "clip_ids": [
+        "rev_rang_yue",
+        "sc_bj_sub_yue"
+      ],
+      "source_clip_id": "rev_rang_yue",
+      "file": "yue_rev_rang_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "借借",
+      "synth_text": "借借",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_saifan_yue",
+      "clip_ids": [
+        "rev_saifan_yue"
+      ],
+      "source_clip_id": "rev_saifan_yue",
+      "file": "yue_rev_saifan_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "細份",
+      "synth_text": "細份",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_sf_yue",
+      "clip_ids": [
+        "rev_sf_yue",
+        "sc_sl_sf_yue"
+      ],
+      "source_clip_id": "rev_sf_yue",
+      "file": "yue_rev_sf_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "辛苦喇",
+      "synth_text": "辛苦喇",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_shifu_yue",
+      "clip_ids": [
+        "rev_shifu_yue"
+      ],
+      "source_clip_id": "rev_shifu_yue",
+      "file": "yue_rev_shifu_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "司機",
+      "synth_text": "司機",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_siumaai_yue",
+      "clip_ids": [
+        "rev_siumaai_yue"
+      ],
+      "source_clip_id": "rev_siumaai_yue",
+      "file": "yue_rev_siumaai_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "燒賣",
+      "synth_text": "燒賣",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_sj_yue",
+      "clip_ids": [
+        "rev_sj_yue",
+        "sc_sl_sai_yue"
+      ],
+      "source_clip_id": "rev_sj_yue",
+      "file": "yue_rev_sj_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "世一",
+      "synth_text": "世一",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_ss_yue",
+      "clip_ids": [
+        "rev_ss_yue"
+      ],
+      "source_clip_id": "rev_ss_yue",
+      "file": "yue_rev_ss_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "笑死",
+      "synth_text": "笑死",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_syutgwai_yue",
+      "clip_ids": [
+        "rev_syutgwai_yue",
+        "sc_gz_fridge_yue"
+      ],
+      "source_clip_id": "rev_syutgwai_yue",
+      "file": "yue_rev_syutgwai_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "雪櫃",
+      "synth_text": "雪櫃",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_td_yue",
+      "clip_ids": [
+        "rev_td_yue",
+        "sc_tw_tudou_yue"
+      ],
+      "source_clip_id": "rev_td_yue",
+      "file": "yue_sc_tw_tudou.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "薯仔",
+      "synth_text": "薯仔",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_wan_yue",
+      "clip_ids": [
+        "rev_wan_yue"
+      ],
+      "source_clip_id": "rev_wan_yue",
+      "file": "yue_rev_wan_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "搵",
+      "synth_text": "搵",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_wt_yue",
+      "clip_ids": [
+        "rev_wt_yue"
+      ],
+      "source_clip_id": "rev_wt_yue",
+      "file": "yue_rev_wt_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "少甜走冰",
+      "synth_text": "少甜走冰",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_xing_yue",
+      "clip_ids": [
+        "rev_xing_yue"
+      ],
+      "source_clip_id": "rev_xing_yue",
+      "file": "yue_rev_xing_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "得",
+      "synth_text": "得",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_yp_yue",
+      "clip_ids": [
+        "rev_yp_yue",
+        "sc_tw_vid_yue"
+      ],
+      "source_clip_id": "rev_yp_yue",
+      "file": "yue_rev_yp_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "條片",
+      "synth_text": "條片",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_zanmen_yue",
+      "clip_ids": [
+        "rev_zanmen_yue",
+        "sc_bj_zan_yue"
+      ],
+      "source_clip_id": "rev_zanmen_yue",
+      "file": "yue_rev_zanmen_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "我哋",
+      "synth_text": "我哋",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_zaubing_yue",
+      "clip_ids": [
+        "rev_zaubing_yue"
+      ],
+      "source_clip_id": "rev_zaubing_yue",
+      "file": "yue_rev_zaubing_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "走冰",
+      "synth_text": "走冰",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_zaulaat_yue",
+      "clip_ids": [
+        "rev_zaulaat_yue"
+      ],
+      "source_clip_id": "rev_zaulaat_yue",
+      "file": "yue_rev_zaulaat_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "走辣",
+      "synth_text": "走辣",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rev_zj_yue",
+      "clip_ids": [
+        "rev_zj_yue"
+      ],
+      "source_clip_id": "rev_zj_yue",
+      "file": "yue_rev_zj_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "電子單",
+      "synth_text": "電子單",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rf_1_yue",
+      "clip_ids": [
+        "rf_1_yue"
+      ],
+      "source_clip_id": "rf_1_yue",
+      "file": "yue_rf_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "阿美嘅朋友喺台北寄咗張相嚟。",
+      "synth_text": "阿美嘅朋友喺台北寄咗張相嚟。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rf_2_yue",
+      "clip_ids": [
+        "rf_2_yue"
+      ],
+      "source_clip_id": "rf_2_yue",
+      "file": "yue_rf_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "買杯奶茶嘅發票可以對獎㗎！",
+      "synth_text": "買杯奶茶嘅發票可以對獎㗎！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "rf_3_yue",
+      "clip_ids": [
+        "rf_3_yue"
+      ],
+      "source_clip_id": "rf_3_yue",
+      "file": "yue_rf_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "唔係啩！咁下次一定去台北試下！",
+      "synth_text": "唔係啩！咁下次一定去台北試下！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_bj_jue_yue",
+      "clip_ids": [
+        "sc_bj_jue_yue"
+      ],
+      "source_clip_id": "sc_bj_jue_yue",
+      "file": "yue_sc_bj_jue_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "好正！",
+      "synth_text": "好正！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_bj_ok_yue",
+      "clip_ids": [
+        "sc_bj_ok_yue"
+      ],
+      "source_clip_id": "sc_bj_ok_yue",
+      "file": "yue_sc_bj_ok_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "得！",
+      "synth_text": "得！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_gz_sin_yue",
+      "clip_ids": [
+        "sc_gz_sin_yue"
+      ],
+      "source_clip_id": "sc_gz_sin_yue",
+      "file": "yue_sc_gz_sin_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "叫蝦餃先",
+      "synth_text": "叫蝦餃先",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_gz_thanks_yue",
+      "clip_ids": [
+        "sc_gz_thanks_yue"
+      ],
+      "source_clip_id": "sc_gz_thanks_yue",
+      "file": "yue_sc_gz_thanks_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "唔該，多謝",
+      "synth_text": "唔該，多謝",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_gz_wan_yue",
+      "clip_ids": [
+        "sc_gz_wan_yue"
+      ],
+      "source_clip_id": "sc_gz_wan_yue",
+      "file": "yue_sc_gz_wan_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "搵朋友",
+      "synth_text": "搵朋友",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_gz_zau_yue",
+      "clip_ids": [
+        "sc_gz_zau_yue"
+      ],
+      "source_clip_id": "sc_gz_zau_yue",
+      "file": "yue_sc_gz_zau_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "走辣，走甜",
+      "synth_text": "走辣，走甜",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_hk_beibun_yue",
+      "clip_ids": [
+        "sc_hk_beibun_yue"
+      ],
+      "source_clip_id": "sc_hk_beibun_yue",
+      "file": "yue_sc_hk_beibun_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "畀本書你",
+      "synth_text": "畀本書你",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_hk_bill",
+      "clip_ids": [
+        "sc_hk_bill"
+      ],
+      "source_clip_id": "sc_hk_bill",
+      "file": "yue_sc_bill.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "埋單，唔該晒！",
+      "synth_text": "埋單，唔該晒！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_sl_hsr_yue",
+      "clip_ids": [
+        "sc_sl_hsr_yue"
+      ],
+      "source_clip_id": "sc_sl_hsr_yue",
+      "file": "yue_sc_sl_hsr_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "搭高鐵 14 分鐘",
+      "synth_text": "搭高鐵 14 分鐘",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_sl_no_yue",
+      "clip_ids": [
+        "sc_sl_no_yue"
+      ],
+      "source_clip_id": "sc_sl_no_yue",
+      "file": "yue_sc_sl_no_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "考慮下先",
+      "synth_text": "考慮下先",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_sl_num_yue",
+      "clip_ids": [
+        "sc_sl_num_yue"
+      ],
+      "source_clip_id": "sc_sl_num_yue",
+      "file": "yue_sc_sl_num_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "拜拜",
+      "synth_text": "拜拜",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_sl_part_yue",
+      "clip_ids": [
+        "sc_sl_part_yue"
+      ],
+      "source_clip_id": "sc_sl_part_yue",
+      "file": "yue_sc_sl_part_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "係咩？係囉",
+      "synth_text": "係咩？係囉",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_tw_card_yue",
+      "clip_ids": [
+        "sc_tw_card_yue"
+      ],
+      "source_clip_id": "sc_tw_card_yue",
+      "file": "yue_sc_tw_card_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "八達通",
+      "synth_text": "八達通",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_tw_yw_yue",
+      "clip_ids": [
+        "sc_tw_yw_yue"
+      ],
+      "source_clip_id": "sc_tw_yw_yue",
+      "file": "yue_sc_tw_yw_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "唔使客氣",
+      "synth_text": "唔使客氣",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_lf_1_yue",
+      "clip_ids": [
+        "story_lf_1_yue"
+      ],
+      "source_clip_id": "story_lf_1_yue",
+      "file": "yue_story_lf_1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "條船過海嗰陣，收到兩個訊息。",
+      "synth_text": "條船過海嗰陣，收到兩個訊息。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_lf_2_yue",
+      "clip_ids": [
+        "story_lf_2_yue"
+      ],
+      "source_clip_id": "story_lf_2_yue",
+      "file": "yue_story_lf_2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "記住多謝聽日嘅你。",
+      "synth_text": "記住多謝聽日嘅你。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_np_1_yue",
+      "clip_ids": [
+        "story_np_1_yue"
+      ],
+      "source_clip_id": "story_np_1_yue",
+      "file": "yue_story_np_1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "佢喺廟街搵到張舊相。",
+      "synth_text": "佢喺廟街搵到張舊相。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_np_2_yue",
+      "clip_ids": [
+        "story_np_2_yue"
+      ],
+      "source_clip_id": "story_np_2_yue",
+      "file": "yue_story_np_2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "呢張好平，睇後面！",
+      "synth_text": "呢張好平，睇後面！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_np_3_yue",
+      "clip_ids": [
+        "story_np_3_yue"
+      ],
+      "source_clip_id": "story_np_3_yue",
+      "file": "yue_story_np_3.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "背面寫住：今晚見。",
+      "synth_text": "背面寫住：今晚見。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_rt_1_yue",
+      "clip_ids": [
+        "story_rt_1_yue"
+      ],
+      "source_clip_id": "story_rt_1_yue",
+      "file": "yue_story_rt_1.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "今晚落雨，電車好慢。",
+      "synth_text": "今晚落雨，電車好慢。",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "story_rt_2_yue",
+      "clip_ids": [
+        "story_rt_2_yue"
+      ],
+      "source_clip_id": "story_rt_2_yue",
+      "file": "yue_story_rt_2.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "你冇帶遮呀？要唔要一齊遮？",
+      "synth_text": "你冇帶遮呀？要唔要一齊遮？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "story_rt_3_yue",
+      "clip_ids": [
+        "story_rt_3_yue"
+      ],
+      "source_clip_id": "story_rt_3_yue",
+      "file": "yue_story_rt_3.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "唔該，我返屋企好近！",
+      "synth_text": "唔該，我返屋企好近！",
+      "variant": "plain",
+      "qa_note": "legacy clip: speaker mapped from content"
+    },
+    {
+      "clip_id": "tt_1_yue",
+      "clip_ids": [
+        "tt_1_yue"
+      ],
+      "source_clip_id": "tt_1_yue",
+      "file": "yue_tt_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "禮拜日朝早，茶樓好熱鬧。",
+      "synth_text": "禮拜日朝早，茶樓好熱鬧。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "tt_2_yue",
+      "clip_ids": [
+        "tt_2_yue"
+      ],
+      "source_clip_id": "tt_2_yue",
+      "file": "yue_tt_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "阿美，飲杯茶先，唔使客氣！",
+      "synth_text": "阿美，飲杯茶先，唔使客氣！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "tt_3_yue",
+      "clip_ids": [
+        "tt_3_yue"
+      ],
+      "source_clip_id": "tt_3_yue",
+      "file": "yue_tt_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "唔該！原來輕輕叩兩下檯就得！",
+      "synth_text": "唔該！原來輕輕叩兩下檯就得！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "wg_1_yue",
+      "clip_ids": [
+        "wg_1_yue"
+      ],
+      "source_clip_id": "wg_1_yue",
+      "file": "yue_wg_1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "夜晚八點，阿美喺胡同入面蕩失路。",
+      "synth_text": "夜晚八點，阿美喺胡同入面蕩失路。",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "wg_2_yue",
+      "clip_ids": [
+        "wg_2_yue"
+      ],
+      "source_clip_id": "wg_2_yue",
+      "file": "yue_wg_2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？",
+      "synth_text": "妹妹，唔使驚！前面轉右就係地鐵站，食碟餃子頂住先？",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "wg_3_yue",
+      "clip_ids": [
+        "wg_3_yue"
+      ],
+      "source_clip_id": "wg_3_yue",
+      "file": "yue_wg_3_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "呢個先係北京最好食嘅驚喜！",
+      "synth_text": "呢個先係北京最好食嘅驚喜！",
+      "variant": "plain",
+      "qa_note": ""
+    },
+    {
+      "clip_id": "sc_hk_eat_yue",
+      "clip_ids": [
+        "sc_hk_eat_yue"
+      ],
+      "source_clip_id": "sc_hk_eat_yue",
+      "file": "yue_sc_hk_eat_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "佢食緊嘢",
+      "synth_text": "佢食緊嘢",
+      "variant": "plain",
+      "qa_note": "Line-1 share card #1 Cantonese side; deferred from VoxCPM2 closure (clipped end)"
+    },
+    {
+      "clip_id": "sc_hk_tea_yue",
+      "clip_ids": [
+        "sc_hk_tea_yue"
+      ],
+      "source_clip_id": "sc_hk_tea_yue",
+      "file": "yue_sc_hk_tea_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "凍檸茶，走冰！",
+      "synth_text": "凍檸茶，走冰！",
+      "variant": "plain",
+      "qa_note": "Line-1 share card #3 Cantonese side; deferred from VoxCPM2 closure (lead noise / drawn-out)"
+    },
+    {
+      "clip_id": "rev_siumaai_yue_tag_a",
+      "clip_ids": [
+        "rev_siumaai_yue_tag_a"
+      ],
+      "source_clip_id": "rev_siumaai_yue",
+      "file": "yue_rev_siumaai_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "燒賣",
+      "synth_text": "<|phon_start|>siu<|t1|> maai<|t2|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "燒賣 tag probe A: full-syllable tag, dictionary siu1 maai2 (re-run)"
+    },
+    {
+      "clip_id": "rev_siumaai_yue_tag_b",
+      "clip_ids": [
+        "rev_siumaai_yue_tag_b"
+      ],
+      "source_clip_id": "rev_siumaai_yue",
+      "file": "yue_rev_siumaai_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "燒賣",
+      "synth_text": "燒<|phon_start|>maai<|t2|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "燒賣 tag probe B: tag only changed syllable 賣 maai2"
+    }
+  ]
+}

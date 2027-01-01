@@ -16,8 +16,8 @@
 | **Signed AAB (Google Play)** | `app/build/outputs/bundle/release/app-release.aab` — **`50.74 MiB`** (`53,206,717` bytes), signed `META-INF/JADEPASS.RSA` |
 | **Signed APK (sideload / QA)** | `app/build/outputs/apk/release/app-release.apk` — **`51.98 MiB`** (`54,509,031` bytes), `minSdk = 26`, `targetSdk = 36`, `CN=jamescen, O=bamboogarden, SHA-256 08369d5c...` |
 | **Offline Dictionary** | `app/src/main/assets/databases/dictionary.db` — **`151,023` entries**, `41,547,786` B compressed / `86,982,656` B raw (`dictionary_manifest.json` alongside); **0 `words.hk` leaks** |
-| **Bundled Opus Audio** | **`306/306` manifest clip IDs** across **`280` unique `.ogg` files** (**`3.06 MiB`** / `3,209,572` B, under `4096 KB` hard cap); dead `cmn_ep03_t2.ogg` removed |
-| **Audio Coverage (HONEST)** | **100% bundled:** all 25 episodes (5 cities), L0 Sound Lab, all 11 Pocket Cinema stories, all 6 Tri-Bridge share cards.<br>**Partial TTS fallback (disclosed):** **`77/78`** review-card sides (`rev_mgoi` Mandarin `"麻烦你"` uses TTS) and **`25/28`** share cards (3 Line-1 share cards use TTS). See Section 6. |
+| **Bundled Opus Audio** | **`312/312` manifest clip IDs** across **`286` unique `.ogg` files** (**`3.36 MiB`** / `3,519,623` B, under `4096 KB` hard cap); zh-HK re-voiced with Pica (129 files, 2026-12-31) + 12 retained VoxCPM2; 2 Line-1 Cantonese share-card sides merged 2026-12-31 |
+| **Audio Coverage (HONEST)** | **100% bundled:** all 25 episodes (5 cities), L0 Sound Lab, all 11 Pocket Cinema stories, all 6 Tri-Bridge share cards, all **`28/28`** share cards, all **`78/78`** review-card sides — zero TTS fallback. Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2 (owner preferred old / fallback); zh-CN/zh-TW = VoxCPM2 (Apache-2.0). See Section 6. |
 | **Latest Build Gate Result** | `:app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 8m 18s` (only expected AGP `8.6.1` vs `compileSdk 36` advisory warning) |
 | **Python Gates (all PASS)** | `check_audio_pack.py --strict`, `lint_content_factory.py` (`0` errors, `3` legacy `yyds` warnings), `verify_kotlin_sync.py --strict-assets` |
 | **CI Status** | `.github/workflows/ci.yml` now enforces `--strict-assets` on `push`/`pull_request` to `main` (verify run for `a5a5233` on GitHub Actions) |
@@ -44,7 +44,7 @@ bfb9f38 docs: add 3-part content, script & 268-file audio deep-dive audit
 
 ## 2. Hard Rules & Non-Negotiable Constraints
 
-1. **Honest claims only:** Never claim "all 39 review cards, all 28 share cards, zero TTS needed" while `rev_mgoi` Mandarin (`"麻烦你"`) and 3 Line-1 share cards still use TTS fallback. Always state exact counts (`77/78` review sides, `25/28` share cards, `306` clip IDs / `280` `.ogg` files).
+1. **Honest claims only:** Never claim "all 39 review cards, all 28 share cards, zero TTS needed" while `rev_mgoi` Mandarin (`"麻烦你"`) and 3 Line-1 share cards still use TTS fallback. Always state exact counts (`312` clip IDs / `286` `.ogg` files, `78/78` review sides, `28/28` share cards fully offline; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2).
 2. **Room database locked at `version = 1`:** Do **not** trigger destructive migrations in `UserDatabase.kt`. Persist new scalar flags (like quota dates or history) in `PrefsStore.kt` + `BackupManager.kt` unless a real Room migration is explicitly planned and tested.
 3. **Keep global `Aa` script toggle:** Users switch `HK Trad` / `TW Trad` / `CN Simp` globally. Keep languages named **`Cantonese`** and **`Mandarin`** everywhere (regional accents/vocab live inside city line scenarios, not separate language silos).
 4. **Never commit secrets or raw assets:** Never stage `keystore.properties`, `*.jks`, `*.keystore`, `local.properties`, raw WAV files, or untracked emulator screenshot dumps.
@@ -120,7 +120,7 @@ bash tools/preflight_check.sh
 - **State / ViewModel:** `vm/JadePassViewModel.kt` (`isGrading` double-tap guard + `try/finally` in `undoLastGrade()`, fresh `_uiState.value` read inside `gradeReviewCard()`, top-level `rollbackNewCardQuota`, `lastAutoPlayedTurnKey` guard)
 - **Data Layer (`app/src/main/kotlin/app/jadepass/data/`):**
   - `Models.kt` — Core models (`ChatEpisode`, `StoryParagraph` incl. `mandoLangTag`, `BridgeSharePayload`, `ReviewCard`, etc.)
-  - `ContentRegistry.kt` — Aggregates all 5 city lines (`line_hk`, `line_gz`, `line_bj`, `line_tw`, `line_slang`), `activeLineIds`, `allXRayItems` (16 families)
+  - `ContentRegistry.kt` — Aggregates all 5 city lines (`line_hk`, `line_gz`, `line_bj`, `line_tw`, `line_slang`), `activeLineIds`, `allXRayItems` (26 families)
   - `SeedContent.kt` — Line 1 Hong Kong (`ep_01`–`ep_05`), 7 Line-1 review cards, 4 Line-1 share cards
   - `StoryContent.kt` — Line 1 Pocket Cinema stories (`rainy_tram`, `night_photo`, `last_ferry`) + story registry
   - `Line2Content.kt` — Line 2 Guangzhou (`ep_06`–`ep_10`, Uncle Bo `G1_uncle_bo`)
@@ -133,7 +133,7 @@ bash tools/preflight_check.sh
   - `PrefsStore.kt` & `BackupManager.kt` — Preferences, `autoPlayAudio`, `activeLineId`, new-card quota persistence (`newCardQuotaDate`, `newCardsStudiedToday`, `extraNewCardsGranted`), offline backup/restore.
   - `ShareCardExporter.kt` — PNG export (`resolveChooserFlags(context is Activity)` fixes `FLAG_ACTIVITY_NEW_TASK`).
 - **UI Screens (`ui/screens/`):** `RailHomeScreen.kt`, `OnboardingScreen.kt`, `LessonChatScreen.kt`, `PocketCinemaScreen.kt`, `ReviewScreen.kt`, `ShareCardScreen.kt`, `DictionarySearchScreen.kt`, `SoundLabScreen.kt`, `ToneDuelScreen.kt`, `XRayLabScreen.kt`, `CompanionPassScreen.kt`
-- **UI Components (`ui/components/`):** `AudioWaveIcon.kt`, `BottomSheets.kt`, `RubySentenceFlow.kt`, `SettingsAttributionSheet.kt` (`clipCount` default updated to `306`)
+- **UI Components (`ui/components/`):** `AudioWaveIcon.kt`, `BottomSheets.kt`, `RubySentenceFlow.kt`, `SettingsAttributionSheet.kt` (`clipCount` default updated to `312`)
 - **Tests:** `core-srs/.../FsrsSchedulerTest.kt`, `core-dsp/.../PitchEngineTest.kt`, `feature-social/.../MasteryIncentivesTest.kt`, `app/src/test/.../AudioClipCatalogTest.kt`, `ContentRegistryTest.kt`, `Rc3RegressionTest.kt` *(all pure-helper JVM tests right now)*
 
 ### Key Docs Reference
@@ -264,6 +264,8 @@ All 7 anchors use **Mode 2 Ultimate Cloning (`ultimate_cloning_prompt_wav_and_te
 
 ## 6. Exact Remaining TTS-Fallback Items (Optional ~4–5 Clip Batch)
 
+> **Update 2026-12-31 (after Pica re-voice):** all zh-HK clips re-voiced — 129 Pica (Apache-2.0) files + 12 retained VoxCPM2 zh-HK files → **`312/312` clip IDs / `286` `.ogg` files / `78/78` review sides / `28/28` share cards fully offline**. `sc_hk_eat_yue` + `sc_hk_tea_yue` merged (Pica). Docs: `docs/PICA_PILOT_RESULTS_2026-12-31.md`, `docs/PICA_FULL_AUDIT_2026-12-31.md`.
+
 If you want true 100% offline zero-TTS coverage across Line 1 review & share cards, only **these 4 cards / 7 short clips** remain in `app/src/main/kotlin/app/jadepass/data/SeedContent.kt`:
 
 1. **Review card `rev_mgoi` (line 661) — Mandarin side ONLY (`1/78` review sides):**
@@ -297,7 +299,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 ## 8. Prioritized Open Work Backlog (Exact Locations)
 
 ### P0 — Largest Remaining Product Risk
-- **Native-ear QA on pending VoxCPM2 audio:** Only the **32 Line-1 baseline clips** (+ Gate 0 anchors) are native-reviewed. **`236+` clips** (`rc4` + `rc5` + Lines 2–5) are currently acoustic-audited only (`pending_native_ear`). Run listening review (especially Cantonese tones/entering stops, `T1_xiao_lin` Taiwanese prosody, and `B1_auntie_zhang` *erhua*) and record reviewer + result in `docs/COMPLIANCE_AND_QA.md` §4.
+- **Native-ear QA on pending VoxCPM2 audio:** All **141 zh-HK files** were native-ear reviewed by the owner on 2026-12-31 (29-clip pilot + full 141-clip review sheet + retake picker: 129 Pica adopted, 12 old VoxCPM2 retained). Remaining acoustic-only: the **zh-CN / zh-TW VoxCPM2 files** (145 files; `pending_native_ear`) — run listening review (especially `T1_xiao_lin` Taiwanese prosody and `B1_auntie_zhang` *erhua*) and record reviewer + result in `docs/COMPLIANCE_AND_QA.md` §4.
 
 ### P1 — Accuracy, Metrics, Tests & Gates
 1. **Fix `CompanionPassScreen.kt` metrics & naming:**
@@ -352,7 +354,7 @@ Start by reading:
 3. git status && git log -n 5 --oneline
 
 Follow all rules in Section 2 of docs/DEEPSEEK_HANDOFF_2026-12-31.md strictly:
-- Never overstate audio coverage (current truth: 306/306 clip IDs, 280 .ogg files, 3.06 MiB, 77/78 review sides, 25/28 share cards; rev_mgoi Mandarin "麻烦你" and 3 Line-1 share cards use TTS).
+- Never overstate audio coverage (current truth: 312/312 clip IDs, 286 .ogg files, 3.36 MiB / 3,519,623 B, 78/78 review sides, 28/28 share cards fully offline — zero TTS fallback; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2).
 - Keep Room at version = 1, keep global Aa toggle, keep excluded sources quarantined (no words.hk, no self-hosted fishaudio/s2-pro weights, no espeak-ng/edge-tts).
 - On Windows PowerShell 5.1, use `;` (not `&&`) and C:\Python314\python.exe.
 - Do not mutate Google Drive or commit secrets/keystores/WAVs.

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "line_id": "line_hk_closure",
+  "theme_id": "hk_line1_closure",
+  "primary_track": "canto",
+  "clips": [
+    {
+      "clip_id": "rev_mgoi_mafanni_cmn",
+      "file": "cmn_rev_mgoi_mafanni_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "麻烦你",
+      "synth_text": "麻烦你",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 review card rev_mgoi Mandarin side ONLY ('麻烦你' = trouble you / excuse me). Do NOT overwrite cmn_rev_mgoi_cmn.ogg - that existing clip says '谢谢' and is shared with sc_gz_thanks_cmn."
+    },
+    {
+      "clip_id": "sc_hk_eat_yue",
+      "file": "yue_sc_hk_eat_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "佢食緊嘢",
+      "synth_text": "佢食緊嘢",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 share card #1 Cantonese: 佢 he/she, 食緊 eating (V+緊), 嘢 thing. Verify 食 sik6 and 嘢 je5."
+    },
+    {
+      "clip_id": "sc_hk_eat_cmn",
+      "file": "cmn_sc_hk_eat_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "他在吃东西",
+      "synth_text": "他在吃东西",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 share card #1 Mandarin counterpart of 佢食緊嘢."
+    },
+    {
+      "clip_id": "sc_hk_beibun_yue",
+      "file": "yue_sc_hk_beibun_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "畀本書你",
+      "synth_text": "畀本書你",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 share card #2 Cantonese double-object flip (畀 + 書 + 你). 畀 bei2; 你 nei5. Note the existing review clip yue_rev_beibunsyu_yue.ogg is only '畀本書' (3 syllables), so this 4-syllable share-card phrase needs its own clip."
+    },
+    {
+      "clip_id": "sc_hk_tea_yue",
+      "file": "yue_sc_hk_tea_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "凍檸茶，走冰！",
+      "synth_text": "凍檸茶，走冰！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 share card #3 Cantonese cha chaan teng order: 凍檸茶 dung3 ling4 caa4, 走冰 zau2 bing1 (hold the ice). Keep the comma pause."
+    },
+    {
+      "clip_id": "sc_hk_tea_cmn",
+      "file": "cmn_sc_hk_tea_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "冰柠檬茶，去冰！",
+      "synth_text": "冰柠檬茶，去冰！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "carrier_target": null,
+      "qa_note": "Line-1 share card #3 Mandarin counterpart (去冰 qubīng, no ice). NOTE: share card #2 Mandarin '给你一本书' intentionally reuses existing clip rev_beibunsyu_cmn (cmn_rev_beibunsyu_cmn.ogg) - identical (lang, text, speaker_id) per check_audio_pack.py dedupe rule, so it is NOT in this pack."
+    }
+  ]
+}

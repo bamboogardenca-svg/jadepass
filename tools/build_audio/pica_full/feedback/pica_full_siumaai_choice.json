@@ -1,0 +1,29 @@
+{
+  "pack": "pica_full_2026-12-31",
+  "exported_at": "2026-12-31T21:17:51.655Z",
+  "choice": "rev_siumaai_yue_tag_b",
+  "note": "",
+  "takes": [
+    {
+      "clip_id": "rev_siumaai_yue",
+      "label": "Plain `燒賣`",
+      "dur_s": 1.44,
+      "peak_db": -8.8,
+      "centroid_hz": 1553
+    },
+    {
+      "clip_id": "rev_siumaai_yue_tag_a",
+      "label": "Tag A — full syllable",
+      "dur_s": 1.52,
+      "peak_db": -10.21,
+      "centroid_hz": 2552
+    },
+    {
+      "clip_id": "rev_siumaai_yue_tag_b",
+      "label": "Tag B — syllable only",
+      "dur_s": 1.2,
+      "peak_db": -8.52,
+      "centroid_hz": 2024
+    }
+  ]
+}

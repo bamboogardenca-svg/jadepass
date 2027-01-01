@@ -1,0 +1,288 @@
+{
+  "pack": "pica_full_2026-12-31",
+  "exported_at": "2026-12-31T21:23:49.817Z",
+  "total_clips": 28,
+  "flagged": 28,
+  "flags": [
+    {
+      "clip_id": "ep03_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "熱檸茶，係唔係？",
+      "dur_s": 2,
+      "old_dur_s": 1.29,
+      "ratio": 1.55,
+      "winner": "vox",
+      "note": "ling2"
+    },
+    {
+      "clip_id": "ep03_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "唔好意思！加一碟燒賣？",
+      "dur_s": 2.56,
+      "old_dur_s": 1.73,
+      "ratio": 1.48,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep08_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "廣州嘅騎樓好靚呀，我哋搵間小賣部買水？",
+      "dur_s": 3.52,
+      "old_dur_s": 3.22,
+      "ratio": 1.09,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep08_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "係呀！好似雪櫃同冰箱，意思一樣，叫法唔同！",
+      "dur_s": 3.84,
+      "old_dur_s": 4,
+      "ratio": 0.96,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep11_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "你好，今日想食啲咩呀？",
+      "dur_s": 1.92,
+      "old_dur_s": 1.655,
+      "ratio": 1.16,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep11_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "得喇！試唔試下豆汁呀？",
+      "dur_s": 2.08,
+      "old_dur_s": 1.81,
+      "ratio": 1.15,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep13_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "唔該借借，我要落車！",
+      "dur_s": 2.72,
+      "old_dur_s": 1.61,
+      "ratio": 1.69,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep13_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "唔該晒，今日地鐵真係逼！",
+      "dur_s": 2.56,
+      "old_dur_s": 2.06,
+      "ratio": 1.24,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep14_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "呢間餃子好正！不如加個微信啦？",
+      "dur_s": 2.96,
+      "old_dur_s": 2.54,
+      "ratio": 1.17,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep14_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "得！發個貼圖打聲招呼！",
+      "dur_s": 2.72,
+      "old_dur_s": 1.86,
+      "ratio": 1.46,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep15_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "死啦，電話就嚟冇電！附近有冇尿袋呀？",
+      "dur_s": 3.76,
+      "old_dur_s": 4.01,
+      "ratio": 0.94,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep15_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "救返一命！下一站飛台北飲珍珠奶茶！",
+      "dur_s": 3.92,
+      "old_dur_s": 3.86,
+      "ratio": 1.02,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep16_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "歡迎光臨！請問要幾甜幾凍呀？",
+      "dur_s": 2.72,
+      "old_dur_s": 2.6,
+      "ratio": 1.05,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep16_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "好呀！請問要唔要膠袋呀？",
+      "dur_s": 2.4,
+      "old_dur_s": 2.45,
+      "ratio": 0.98,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep17_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "唔好意思，要唔要留電子收據？",
+      "dur_s": 2.88,
+      "old_dur_s": 2.476,
+      "ratio": 1.16,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep17_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "冇問題！祝你對發票中大獎呀！",
+      "dur_s": 2.8,
+      "old_dur_s": 2.69,
+      "ratio": 1.04,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep19_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "食唔食呢間滷花生，再買個胡椒餅？",
+      "dur_s": 3.2,
+      "old_dur_s": 2.82,
+      "ratio": 1.13,
+      "winner": "pica",
+      "note": "loo2"
+    },
+    {
+      "clip_id": "ep19_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "係呀！喺內地薯仔先叫土豆！",
+      "dur_s": 2.72,
+      "old_dur_s": 2.45,
+      "ratio": 1.11,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep20_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "呢個夜景超正，拍唔拍條片？",
+      "dur_s": 2.88,
+      "old_dur_s": 2.14,
+      "ratio": 1.35,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep20_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "唔使！下次一齊去深圳同香港跨城玩！",
+      "dur_s": 3.6,
+      "old_dur_s": 3.33,
+      "ratio": 1.08,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep22_t1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "呢間奶茶世一！大家快啲加一俾個 Like！",
+      "dur_s": 3.04,
+      "old_dur_s": 2.95,
+      "ratio": 1.03,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep22_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "今晚約唔約？得就覆加一，拜拜！",
+      "dur_s": 3.2,
+      "old_dur_s": 2.87,
+      "ratio": 1.11,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "ep25_t2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "全場大合唱！多謝你陪我哋行完五站！",
+      "dur_s": 3.84,
+      "old_dur_s": 2.93,
+      "ratio": 1.31,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "story_lf_1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "條船過海嗰陣，收到兩個訊息。",
+      "dur_s": 3.04,
+      "old_dur_s": 2.36,
+      "ratio": 1.29,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "story_np_1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "佢喺廟街搵到張舊相。",
+      "dur_s": 2.24,
+      "old_dur_s": 1.734,
+      "ratio": 1.29,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "story_np_3_yue",
+      "speaker": "A2_female_news",
+      "display_text": "背面寫住：今晚見。",
+      "dur_s": 2.32,
+      "old_dur_s": 1.8,
+      "ratio": 1.29,
+      "winner": "tie",
+      "note": ""
+    },
+    {
+      "clip_id": "story_rt_1_yue",
+      "speaker": "A2_female_news",
+      "display_text": "今晚落雨，電車好慢。",
+      "dur_s": 2.16,
+      "old_dur_s": 1.71,
+      "ratio": 1.26,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "story_rt_2_yue",
+      "speaker": "A2_female_news",
+      "display_text": "你冇帶遮呀？要唔要一齊遮？",
+      "dur_s": 2.56,
+      "old_dur_s": 2.325,
+      "ratio": 1.1,
+      "winner": "pica",
+      "note": ""
+    }
+  ]
+}

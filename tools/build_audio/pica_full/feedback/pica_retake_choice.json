@@ -1,0 +1,32 @@
+{
+  "pack": "pica_retake_2026-12-31",
+  "exported_at": "2026-12-31T22:29:31.769Z",
+  "clips": 6,
+  "chosen": 6,
+  "choices": {
+    "rev_nin_yue": {
+      "take": null,
+      "note": "why the other two pica has the sound so long"
+    },
+    "ep07_t1_yue": {
+      "take": "ep07_t1_yue_retake_tag",
+      "note": ""
+    },
+    "rev_daaptoi_yue": {
+      "take": "rev_daaptoi_yue_retake_tagtoi",
+      "note": ""
+    },
+    "rev_haagaau_yue": {
+      "take": "rev_haagaau_yue_retake_tag",
+      "note": "miss haa1"
+    },
+    "ep10_t2_yue": {
+      "take": "ep10_t2_yue_retake_tag_aa",
+      "note": "missed ha"
+    },
+    "ep19_t1_yue": {
+      "take": "ep19_t1_yue_retake_tag_lou5",
+      "note": ""
+    }
+  }
+}

@@ -1207,6 +1207,13 @@
       "speaker_id": "M1_approved"
     },
     {
+      "id": "rev_mgoi_mafanni_cmn",
+      "file": "cmn_rev_mgoi_mafanni_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "麻烦你",
+      "speaker_id": "M1_approved"
+    },
+    {
       "id": "rev_mgoi_yue",
       "file": "yue_rev_mgoi_yue.ogg",
       "lang": "zh-HK",
@@ -1753,10 +1760,45 @@
       "speaker_id": "G1_uncle_bo"
     },
     {
+      "id": "sc_hk_beibun_yue",
+      "file": "yue_sc_hk_beibun_yue.ogg",
+      "lang": "zh-HK",
+      "text": "畀本書你",
+      "speaker_id": "A1_male_clear"
+    },
+    {
       "id": "sc_hk_bill",
       "file": "yue_sc_bill.ogg",
       "lang": "zh-HK",
       "text": "埋單，唔該晒！",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "sc_hk_eat_cmn",
+      "file": "cmn_sc_hk_eat_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "他在吃东西",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "sc_hk_eat_yue",
+      "file": "yue_sc_hk_eat_yue.ogg",
+      "lang": "zh-HK",
+      "text": "佢食緊嘢",
+      "speaker_id": "A1_male_clear"
+    },
+    {
+      "id": "sc_hk_tea_cmn",
+      "file": "cmn_sc_hk_tea_cmn.ogg",
+      "lang": "zh-CN",
+      "text": "冰柠檬茶，去冰！",
+      "speaker_id": "M1_approved"
+    },
+    {
+      "id": "sc_hk_tea_yue",
+      "file": "yue_sc_hk_tea_yue.ogg",
+      "lang": "zh-HK",
+      "text": "凍檸茶，走冰！",
       "speaker_id": "A1_male_clear"
     },
     {

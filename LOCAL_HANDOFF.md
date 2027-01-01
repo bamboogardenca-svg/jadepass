@@ -29,8 +29,8 @@ keytool -genkeypair -v \
 2. Copy `keystore.properties.example` → `keystore.properties` at the project root and set **absolute** `storeFile` plus `storePassword`, `keyAlias`, `keyPassword`.
    *(Tip: Later, when setting up CI/CD, switch to `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, and `JADEPASS_KEY_PASSWORD` env vars — they automatically take precedence over `keystore.properties`.)*
 
-## 4. Bundled Opus Audio Pack (`306/306` Clips Bundled Offline)
-- **Already bundled:** **`306/306`** clip IDs (`280` unique mono Ogg/Opus files, `~3.06 MiB` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all **39** FSRS-6 review cards (`77/78` sides; `rev_mgoi` Mandarin `"麻烦你"` uses TTS), and **25/28** Bridge Share Cards (incl. 6 Tri-Bridge cards; 3 Line-1 cards use TTS).
+## 4. Bundled Opus Audio Pack (`312/312` Clips Bundled Offline)
+- **Already bundled:** **`312/312`** clip IDs (`286` unique mono Ogg/Opus files, `~3.36 MiB` / `3,519,623 B` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all **39** FSRS-6 review cards (`78/78` sides), and **28/28** Bridge Share Cards fully offline (incl. 6 Tri-Bridge cards). Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2; zh-CN/zh-TW = VoxCPM2 (Apache-2.0).
 - Verify anytime with:
   ```bash
   python3 tools/build_audio/check_audio_pack.py --strict
@@ -50,4 +50,4 @@ Upload `app/build/outputs/bundle/release/app-release.aab` to **Google Play Conso
 ## 6. Store & Licensing Checklist
 - Public repository & CC BY-SA 4.0 build script live at `https://github.com/bamboogardenca-svg/jadepass` (linked in `SettingsAttributionSheet.kt`).
 - Public privacy policy live at `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`.
-- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the bundled VoxCPM2 clips) before promoting from Internal Testing to Public Production.
+- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the bundled zh-CN/zh-TW VoxCPM2 clips — all 141 zh-HK files were native-ear reviewed by the owner on 2026-12-31) before promoting from Internal Testing to Public Production.

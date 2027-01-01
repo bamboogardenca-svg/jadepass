@@ -1,0 +1,238 @@
+{
+  "pack": "pica_full_2026-12-31",
+  "exported_at": "2026-12-31T21:17:31.199Z",
+  "total_clips": 24,
+  "flagged": 23,
+  "flags": [
+    {
+      "clip_id": "ep06_t1_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "呢度滿晒，搭檯得唔得？",
+      "dur_s": 3.04,
+      "old_dur_s": 1.75,
+      "ratio": 1.74,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep06_t2_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "爽快！叫一籠蝦餃定燒賣先？",
+      "dur_s": 3.28,
+      "old_dur_s": 3.34,
+      "ratio": 0.98,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep07_t1_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "飲杯普洱先啦，小心燙呀！",
+      "dur_s": 3.2,
+      "old_dur_s": 3,
+      "ratio": 1.07,
+      "winner": "bad",
+      "note": "pica ting instead of toang"
+    },
+    {
+      "clip_id": "ep07_t2_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "嘩，你識叩檯呀？夠晒老廣！",
+      "dur_s": 3.6,
+      "old_dur_s": 2.31,
+      "ratio": 1.56,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "ep10_t1_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "食飽未呀？喺廣州同香港，叫埋單或者結賬都得！",
+      "dur_s": 6.56,
+      "old_dur_s": 4.64,
+      "ratio": 1.41,
+      "winner": "vox",
+      "note": "pica gie juang"
+    },
+    {
+      "clip_id": "ep10_t2_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "下站去北京？記得帶厚衫呀！",
+      "dur_s": 8.56,
+      "old_dur_s": 3.11,
+      "ratio": 2.75,
+      "winner": "pica",
+      "note": "pica, last ah too long"
+    },
+    {
+      "clip_id": "rev_daaptoi_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "搭檯",
+      "dur_s": 1.84,
+      "old_dur_s": 0.792,
+      "ratio": 2.32,
+      "winner": "bad",
+      "note": "pica cui instead of tuai"
+    },
+    {
+      "clip_id": "rev_fangaau_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "瞓覺",
+      "dur_s": 1.68,
+      "old_dur_s": 0.76,
+      "ratio": 2.21,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rev_gitzoeng_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "結賬",
+      "dur_s": 1.12,
+      "old_dur_s": 0.94,
+      "ratio": 1.19,
+      "winner": "vox",
+      "note": "pica jun instead of juang"
+    },
+    {
+      "clip_id": "rev_haagaau_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "蝦餃",
+      "dur_s": 0.8,
+      "old_dur_s": 0.398,
+      "ratio": 2.01,
+      "winner": "bad",
+      "note": "ha kao"
+    },
+    {
+      "clip_id": "rev_kautzi_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "叩指禮",
+      "dur_s": 1.92,
+      "old_dur_s": 0.869,
+      "ratio": 2.21,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rev_syutgwai_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "雪櫃",
+      "dur_s": 1.2,
+      "old_dur_s": 0.571,
+      "ratio": 2.1,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rev_zaulaat_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "走辣",
+      "dur_s": 0.96,
+      "old_dur_s": 0.57,
+      "ratio": 1.68,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rf_1_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "阿美嘅朋友喺台北寄咗張相嚟。",
+      "dur_s": 2.88,
+      "old_dur_s": 2.403,
+      "ratio": 1.2,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rf_2_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "買杯奶茶嘅發票可以對獎㗎！",
+      "dur_s": 2.64,
+      "old_dur_s": 2.063,
+      "ratio": 1.28,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "rf_3_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "唔係啩！咁下次一定去台北試下！",
+      "dur_s": 3.2,
+      "old_dur_s": 2.525,
+      "ratio": 1.27,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "sc_gz_sin_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "叫蝦餃先",
+      "dur_s": 1.68,
+      "old_dur_s": 1.474,
+      "ratio": 1.14,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "sc_gz_thanks_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "唔該，多謝",
+      "dur_s": 2.32,
+      "old_dur_s": 1.16,
+      "ratio": 2,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "sc_gz_wan_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "搵朋友",
+      "dur_s": 1.2,
+      "old_dur_s": 0.816,
+      "ratio": 1.47,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "sc_gz_zau_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "走辣，走甜",
+      "dur_s": 1.84,
+      "old_dur_s": 1.373,
+      "ratio": 1.34,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "tt_1_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "禮拜日朝早，茶樓好熱鬧。",
+      "dur_s": 4.08,
+      "old_dur_s": 2.484,
+      "ratio": 1.64,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "tt_2_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "阿美，飲杯茶先，唔使客氣！",
+      "dur_s": 3.92,
+      "old_dur_s": 2.84,
+      "ratio": 1.38,
+      "winner": "pica",
+      "note": ""
+    },
+    {
+      "clip_id": "tt_3_yue",
+      "speaker": "G1_uncle_bo",
+      "display_text": "唔該！原來輕輕叩兩下檯就得！",
+      "dur_s": 4.4,
+      "old_dur_s": 2.2,
+      "ratio": 2,
+      "winner": "vox",
+      "note": "pica cu instead of tui"
+    }
+  ]
+}

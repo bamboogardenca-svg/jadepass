@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "pack_id": "pica_retake_2026-12-31",
+  "engine": "koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview",
+  "engine_license": "Apache-2.0",
+  "base_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "purpose": "Retakes/probes for clips flagged BAD or noted in the full Pica native-ear review (2026-12-31); different SEED (2027).",
+  "notes": [
+    "Anchors: same level-normalised G1 as full run.",
+    "Do NOT auto-adopt; pick best take per source clip after acoustic + native check."
+  ],
+  "clips": [
+    {
+      "clip_id": "rev_nin_yue_retake_tag",
+      "source_clip_id": "rev_nin_yue",
+      "file": "yue_rev_nin_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A1_male_clear",
+      "display_text": "你",
+      "synth_text": "<|phon_start|>nei<|t5|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "retake BAD; tag 你 nei5"
+    },
+    {
+      "clip_id": "rev_daaptoi_yue_retake_tagfull",
+      "source_clip_id": "rev_daaptoi_yue",
+      "file": "yue_rev_daaptoi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "搭檯",
+      "synth_text": "<|phon_start|>daap<|t3|> toi<|t2|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "retake BAD (cui vs toi); full tag daap3 toi2"
+    },
+    {
+      "clip_id": "rev_daaptoi_yue_retake_tagtoi",
+      "source_clip_id": "rev_daaptoi_yue",
+      "file": "yue_rev_daaptoi_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "搭檯",
+      "synth_text": "搭<|phon_start|>toi<|t2|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "retake BAD (cui vs toi); syllable tag toi2"
+    },
+    {
+      "clip_id": "rev_haagaau_yue_retake_tag",
+      "source_clip_id": "rev_haagaau_yue",
+      "file": "yue_rev_haagaau_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "蝦餃",
+      "synth_text": "<|phon_start|>haa<|t1|> gaau<|t2|><|phon_end|>",
+      "variant": "jyutping_tags",
+      "qa_note": "retake BAD (ha kao); full tag haa1 gaau2"
+    },
+    {
+      "clip_id": "ep07_t1_yue_retake_tag",
+      "source_clip_id": "ep07_t1_yue",
+      "file": "yue_ep07_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "飲杯普洱先啦，小心燙呀！",
+      "synth_text": "飲杯普洱先啦，小心<|phon_start|>tong<|t3|><|phon_end|>呀！",
+      "variant": "jyutping_tags",
+      "qa_note": "retake BAD (ting vs tong); tag 燙 tong3"
+    },
+    {
+      "clip_id": "ep10_t2_yue_retake_plain",
+      "source_clip_id": "ep10_t2_yue",
+      "file": "yue_ep10_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "下站去北京？記得帶厚衫呀！",
+      "synth_text": "下站去北京？記得帶厚衫呀！",
+      "variant": "plain",
+      "qa_note": "retake: final 呀 too long; plain with new seed"
+    },
+    {
+      "clip_id": "ep10_t2_yue_retake_tag_aa",
+      "source_clip_id": "ep10_t2_yue",
+      "file": "yue_ep10_t2_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "G1_uncle_bo",
+      "display_text": "下站去北京？記得帶厚衫呀！",
+      "synth_text": "下站去北京？記得帶厚衫<|phon_start|>aa<|t3|><|phon_end|>！",
+      "variant": "jyutping_tags",
+      "qa_note": "retake: final 呀 too long; tag final 呀 aa3"
+    },
+    {
+      "clip_id": "ep19_t1_yue_retake_tag_lou5",
+      "source_clip_id": "ep19_t1_yue",
+      "file": "yue_ep19_t1_yue.ogg",
+      "lang": "zh-HK",
+      "speaker_id": "A2_female_news",
+      "display_text": "食唔食呢間滷花生，再買個胡椒餅？",
+      "synth_text": "食唔食呢間<|phon_start|>lou<|t5|><|phon_end|>花生，再買個胡椒餅？",
+      "variant": "jyutping_tags",
+      "qa_note": "probe: owner note loo2; tag 滷 lou5"
+    }
+  ]
+}
