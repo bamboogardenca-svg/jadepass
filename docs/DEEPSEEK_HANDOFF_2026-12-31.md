@@ -323,6 +323,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 - **`cmn-tw` fallback nuance:** `AudioPlayer.kt:125–126` falls back from `cmn-tw` to `cmn` when exact text matches and no TW clip exists (keep documented honestly).
 - **AGP upgrade:** Upgrade AGP `8.6.1` → `8.9+` / `8.10+` to cleanly remove the `compileSdk = 36` advisory warning (also check `AndroidX` compatibility and re-verify R8).
 - **Widget & misc UI:** `WordOfTheDayWidget.kt` is dark-only with no preview; `SettingsAttributionSheet.kt` naming + unused imports/stamps cleanup; raw backup error strings in Snackbars.
+- **Next packaging (rc8+) — in-app About block:** in `SettingsAttributionSheet.kt` (Pass sheet, "Passport, Backup & Credits") show app version/build (`1.0.0-rcX`, versionCode), explicit "About JadePass" label, tappable repo + privacy-policy URLs, and a concise changelog/credits line. (Requested by owner 2027-01-01.)
 - **Screenshot reproducibility:** `tools/build_store_assets.py` expects untracked `rc3_*.png` captures (now exits `1` cleanly unless `--allow-partial` is passed).
 - **Backlog items (`docs/DESIGN_AND_CONTENT_BACKLOG.md`):** Check off completed items and design the 2-tier `char_xray.db` hybrid dictionary integration.
 

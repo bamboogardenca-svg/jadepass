@@ -50,6 +50,7 @@
 2. **Native-ear follow-ups:** 11 zh-CN/zh-TW VoxCPM2 files flagged in the owner's 2026-12-31 review (3 Bad · 7 Unsure · 1 no verdict; 134/145 Good) → VoxCPM2 retake; plus 1 zh-HK clip pending a listen (`rev_wan_yue`, Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 3. **Physical device QA** (`zh-HK`, `zh-TW`, `zh-CN` in airplane mode, TalkBack pass, compact phone `360dp` + `fontScale = 1.5x`, API 26–36 edge-to-edge).
 4. **Rotate keystore password** to a strong password manager entry before long-term maintenance (Play App Signing enabled).
+5. **Next packaging (rc8+) — in-app About block:** in `SettingsAttributionSheet.kt` (Pass sheet, currently "Passport, Backup & Credits") show the app version/build (`1.0.0-rcX`, versionCode), add an explicit "About JadePass" label, make the repo + privacy-policy URLs tappable, and include a concise changelog/credits line.
 
 ---
 
