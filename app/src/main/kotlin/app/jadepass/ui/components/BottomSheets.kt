@@ -215,8 +215,8 @@ fun AaReadingSettingsSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Quiet / Ear-Only Mode", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                    Text("Skip speaking prompts on transit", color = colors.muted, fontSize = 12.sp)
+                    Text("Quiet Mode", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text("Mute auto-play — tap any card to hear manually", color = colors.muted, fontSize = 12.sp)
                 }
                 Box(
                     modifier = Modifier
@@ -255,7 +255,14 @@ fun WordGlossSheet(
     val colors = LocalJadePassColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val mainText = word.resolveText(display.script)
-    val equiv = word.resolveEquiv(display.script)
+    val equiv = word.resolveEquiv(display.script)?.takeIf { it.isNotBlank() }
+    val jyutping = word.jyutping.trim()
+    val hasCantonese = jyutping.isNotEmpty()
+    val hasMandarinEquiv = equiv != null
+    val readingLine = buildList {
+        if (hasCantonese) add("Cantonese $jyutping")
+        if (hasMandarinEquiv && word.pinyin.isNotBlank()) add("Mandarin ${word.pinyin.trim()}")
+    }.joinToString(" · ")
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -278,19 +285,24 @@ fun WordGlossSheet(
                 verticalAlignment = Alignment.Top
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(mainText, color = colors.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
-                        if (equiv != null && equiv != mainText) {
-                            Text("↔ $equiv", color = colors.muted, fontSize = 15.sp, modifier = Modifier.padding(bottom = 2.dp))
-                        }
-                    }
+                    Text(mainText, color = colors.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(2.dp))
-                    Text(
-                        "Cantonese ${word.jyutping} · Mandarin ${word.pinyin}",
-                        color = colors.muted,
-                        fontSize = 12.sp,
-                        fontFamily = FontFamily.Monospace
-                    )
+                    if (readingLine.isNotEmpty()) {
+                        Text(
+                            readingLine,
+                            color = colors.muted,
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
+                    if (equiv != null && equiv != mainText) {
+                        Text(
+                            "Mandarin equivalent: $equiv",
+                            color = colors.amber,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
                 Box(
                     modifier = Modifier
@@ -323,9 +335,15 @@ fun WordGlossSheet(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SmallAudioChip("Cantonese", colors.jade, colors.jadeSoft, playingId == "w_hk", onPlayHk)
-                    SmallAudioChip("Mandarin", colors.amber, colors.amberSoft, playingId == "w_cn", onPlayMando)
+                if (hasCantonese || hasMandarinEquiv) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (hasCantonese) {
+                            SmallAudioChip("Cantonese", colors.jade, colors.jadeSoft, playingId == "w_hk", onPlayHk)
+                        }
+                        if (hasMandarinEquiv) {
+                            SmallAudioChip("Mandarin", colors.amber, colors.amberSoft, playingId == "w_cn", onPlayMando)
+                        }
+                    }
                 }
             }
 
@@ -379,6 +397,18 @@ fun WordGlossSheet(
                         Text(word.bridgeShift, color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     }
                 }
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.surface2)
+                    .clickable(onClick = onDismiss)
+                    .heightIn(min = 48.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Done", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

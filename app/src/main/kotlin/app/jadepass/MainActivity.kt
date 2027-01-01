@@ -318,8 +318,8 @@ private fun JadePassApp(vm: JadePassViewModel) {
                         val next = !state.display.quietMode
                         vm.updateDisplay { it.copy(quietMode = next) }
                         vm.showToast(
-                            if (next) "Quiet Mode enabled — zero speaking penalty"
-                            else "Quiet Mode turned off"
+                            if (next) "Quiet Mode on — auto-play muted"
+                            else "Quiet Mode off"
                         )
                     },
                     onShowNotice = { msg -> vm.showToast(msg) }
@@ -492,13 +492,17 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     isSaved = selectedWord.entryUid in state.savedWordUids,
                     playingId = state.playingId,
                     onToggleSave = { vm.toggleSaveWord(selectedWord.entryUid) },
-                    onPlayHk = { vm.playSpeech("w_hk", selectedWord.hk, "zh-HK") },
+                    onPlayHk = {
+                        if (selectedWord.jyutping.isNotBlank()) {
+                            vm.playSpeech("w_hk", selectedWord.hk, "zh-HK")
+                        }
+                    },
                     onPlayMando = {
-                        vm.playSpeech(
-                            "w_cn",
-                            selectedWord.mandarinEquivSc ?: selectedWord.sc,
-                            "zh-CN"
-                        )
+                        val mandarinText = selectedWord.mandarinEquivSc?.takeIf { it.isNotBlank() }
+                            ?: selectedWord.mandarinEquivHk?.takeIf { it.isNotBlank() }
+                        if (mandarinText != null) {
+                            vm.playSpeech("w_cn", mandarinText, "zh-CN")
+                        }
                     },
                     onDismiss = { vm.closeWordSheet() }
                 )

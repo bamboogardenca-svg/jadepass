@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -61,7 +62,7 @@ fun DictionarySearchScreen(
     onOpenAa: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
-    val quickChips = listOf("凍檸茶", "平", "走冰", "m4 goi1", "dumplings", "sandhi")
+    val quickChips = listOf("dumplings", "thank you", "no ice", "m4 goi1", "zau bing")
 
     Column(
         modifier = Modifier
@@ -128,7 +129,7 @@ fun DictionarySearchScreen(
             Box(modifier = Modifier.weight(1f)) {
                 if (state.searchQuery.isEmpty()) {
                     Text(
-                        "Hanzi, Jyutping, Pinyin, or English…",
+                        "English, Jyutping, Pinyin, or Hanzi…",
                         color = colors.muted,
                         fontSize = 14.sp,
                         maxLines = 1,
@@ -229,7 +230,7 @@ fun DictionarySearchScreen(
                     Text("No matches found", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Text(
                         if (state.searchFilter == DictFilter.SAVED) "Bookmark words while reading or searching to see them here."
-                        else "Try toneless Jyutping (zau bing), Pinyin (qu bing), Hanzi, or English.",
+                        else "Try English (dumplings), Jyutping (zau bing), Pinyin (qu bing), Hanzi…",
                         color = colors.muted,
                         fontSize = 12.sp
                     )
@@ -245,6 +246,16 @@ fun DictionarySearchScreen(
                 items(state.searchResults, key = { it.entryUid }) { entry ->
                     val isSaved = entry.entryUid in state.savedWordUids
                     val mainText = entry.resolveDisplayText(state.display.script)
+                    val isCantonese = entry.regionTag == "HK"
+                    val regionLabel = when {
+                        isCantonese -> "Cantonese"
+                        entry.regionTag == "Pan-Chinese" && entry.jyutping.isNotBlank() -> "Shared (HK + Mandarin)"
+                        entry.regionTag == "Pan-Chinese" -> "Mandarin"
+                        else -> entry.regionTag
+                    }
+                    val readings = listOf(entry.jyutping, entry.pinyinMark)
+                        .filter { it.isNotBlank() }
+                        .joinToString("  ·  ")
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -263,24 +274,28 @@ fun DictionarySearchScreen(
                             ) {
                                 Text(mainText, color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    entry.regionTag,
-                                    color = if (entry.regionTag == "HK") colors.jade else colors.muted,
+                                    regionLabel,
+                                    color = if (isCantonese) colors.jade else colors.muted,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (entry.regionTag == "HK") colors.jadeSoft else colors.surface2)
+                                        .background(if (isCantonese) colors.jadeSoft else colors.surface2)
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
                             }
-                            Text(
-                                "${entry.jyutping}  ·  ${entry.pinyinMark}",
-                                color = colors.muted,
-                                fontSize = 11.sp,
-                                fontFamily = FontFamily.Monospace,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            if (readings.isNotEmpty()) {
+                                Text(
+                                    readings,
+                                    color = colors.muted,
+                                    fontSize = 11.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                             Text(
                                 entry.english,
                                 color = colors.text,
@@ -298,22 +313,30 @@ fun DictionarySearchScreen(
                                 )
                             }
                         }
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { onToggleSave(entry.entryUid) }
-                                .semantics {
-                                    contentDescription = if (isSaved) "Remove from saved deck" else "Save to review deck"
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                                contentDescription = null,
-                                tint = if (isSaved) colors.jade else colors.muted,
-                                modifier = Modifier.size(20.dp)
+                                Icons.Rounded.VolumeUp,
+                                contentDescription = "Tap for word audio and details",
+                                tint = colors.muted,
+                                modifier = Modifier.size(18.dp)
                             )
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable { onToggleSave(entry.entryUid) }
+                                    .semantics {
+                                        contentDescription = if (isSaved) "Remove from saved deck" else "Save to review deck"
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                    contentDescription = null,
+                                    tint = if (isSaved) colors.jade else colors.muted,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
                         }
                     }
                     HorizontalDivider(color = colors.border)
