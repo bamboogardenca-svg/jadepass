@@ -56,6 +56,9 @@
 > **Proposed fix:** one VoxCPM2 retake batch (`openbmb/VoxCPM2 @ 7936080b…`, Mode 2 Ultimate Cloning, `cfg_value=1.6`, `inference_timesteps=20`, same anchors `M1_approved` / `M2_male_clear` / `B1_auntie_zhang` / `T1_xiao_lin`) targeting these 11 files; then canonical DSP, acoustic audit, owner A/B review, and pack merge. Multi-clip files (`cmn_rev_fangaau_cmn.ogg`, `cmn_rev_zanmen_cmn.ogg`) update 2 clip IDs each from one re-generated file.
 >
 > **Retake pass built (2027-01-01):** `tools/build_audio/zh_retake_2027-01-01/` — **35 takes** = 10 files × 3 candidates (A/B/C, seeds 20270101–03) + **`cmn_ep11_t2_cmn.ogg` × 5 candidates (A–E**, extra two because the old take sounds like a male voice), canonical recipe (`cfg=1.6`, `inference_timesteps=20`, `normalize=True`, `retry_badcase=True`), SHA-verified anchors. Notebook `zh_retake_voxcpm2.ipynb`, bundle `_staging/zh_retake_bundle.zip`; uploaded to Drive `jadepass_factory/zh_retake/` (folder `1LQrOf-GOd_5tsCCCGYRuug1LIICewFsE`, bundle `1iJRzU70Jh-BGy3X1IbCaVKVhpE_1Lj-5`, notebook `1e86v5EOY9KOI9iXzILIe9jScgUoRthWp`). Outputs are raw WAVs; canonical DSP + A/B picker follow after the owner's run.
+>
+> **Retake outcome (2027-01-01):** owner reviewed all 35 takes in `zh_retake_picker.html` and exported `zh_retake_choice.json` (11/11 chosen; archived `tools/build_audio/zh_retake_2027-01-01/feedback/`). **10 of 11 merged** via canonical DSP (`_staging/zh_retake_merge_out/qc.json`): `cmn_rev_fangaau_cmn`←A, `cmn_sc_gz_wan_cmn`←C, `cmn_sc_gz_zau_cmn`←B, `cmn_ep06_t2_cmn`←C, `cmn_ep09_t1_cmn`←A, `cmn_ep25_t1_cmn`←C, `cmn_ep11_t2_cmn`←**D** (picker audit: old take f0 163 Hz male-like vs D 296 Hz / B1 anchor 276 Hz), `cmn_rev_juele_cmn`←C, `cmn_rev_zanmen_cmn`←C, `cmn_nm_1_cmn`←C. Speaker-batch gains: M1 −7.70 dB · M2 +1.80 dB · B1 −3.00 dB · T1 +5.70 dB; −1.5 dBTP pre-cap (3 capped: `ep09_t1`, `ep25_t1`, `nm_1`); decoded true peak max −1.5 dBTP; 0 clipped. Pack total **3,529,265 B** (`3446.5 KB`; `312/312` clip IDs, `286` `.ogg`).
+> **Held (1):** `cmn_ep24_t1_cmn.ogg` — owner clicked candidate **C** but noted *"candidate C first half is something else"*; C is also 9.16 s vs old 3.24 s (×2.82). Old file remains bundled; awaiting decision (A / B / old / extra retake).
 
 ### Good with minor notes (8 files — no retake required)
 
@@ -75,14 +78,14 @@
 ## 3. zh-HK Residual (from the Pica full review)
 
 - 129 Pica files + 12 retained old VoxCPM2 zh-HK files were reviewed 2026-12-31 in the Pica full sheet (`tools/build_audio/pica_full/feedback/`). **140/141 clips were flagged.**
-- **1 zh-HK clip remains un-verdicted:** `yue_rev_wan_yue.ogg` (`rev_wan_yue`, 搵, `G1_uncle_bo`, Pica full-run take) — unflagged in the Pica sheet and adopted to Pica by default. It stays `automated_acoustic_audit_ok_pending_native_ear` in provenance → **one short listen still needed**.
+- **Resolved 2027-01-01:** the 1 un-verdicted clip `yue_rev_wan_yue.ogg` (`rev_wan_yue`, 搵, `G1_uncle_bo`, Pica full-run take) was A/B-checked by the owner in `yue_rev_wan_check.html` → **keep Pica**; provenance updated to `native_ear_reviewed_ok` (`qa_reviewed_on = 2027-01-01`). **141/141 zh-HK clips verdict-recorded.**
 - The 9 retained VoxCPM2 zh-HK files adjudicated in that review (`ep10_t1_yue`, `rev_gitzoeng_yue`, `tt_3_yue`, `ep23_t2_yue`, `ep25_t1_yue`, `pb_1_yue`, `pb_3_yue`, `sc_sl_hsr_yue` — owner preferred Vox; `rev_nin_yue` — owner kept old Vox after Pica bad/retake) are now marked `native_ear_reviewed_ok` in provenance (previously still pending by omission). The 3 legacy v1.1 files (`yue_ep03_t1.ogg`, `yue_l0_nei5.ogg`, `yue_l0_sik6.ogg`) already carried `User (native)`.
 
 ---
 
 ## 4. Outcome After Sync
 
-- **zh-CN / zh-TW:** 145 / 145 files listened; **134 / 145 Good**; 11 follow-up files (13 clip IDs) pending retake.
-- **zh-HK:** 140 / 141 files verdict-recorded; 1 pending listen (`rev_wan_yue`).
-- **Overall native-ear:** **274 / 286 unique `.ogg` files** reviewed OK-or-flagged; **1** zh-HK file pending a listen; **11** zh-CN/zh-TW files queued for retake (3 Bad · 7 Unsure · 1 no-verdict).
-- **Gates:** no audio bytes changed; `check_audio_pack.py --strict` and `verify_kotlin_sync.py --strict-assets` re-run green after the provenance/doc sync.
+- **zh-CN / zh-TW:** 145 / 145 files listened 2026-12-31 (**134 Good**); **10 retakes adopted 2027-01-01** → **144 / 145 OK**; **1 held** (`cmn_ep24_t1_cmn.ogg` — chosen candidate C noted *"first half is something else"*).
+- **zh-HK:** **141 / 141 files verdict-recorded** (`rev_wan_yue` → owner confirmed keep Pica, 2027-01-01).
+- **Overall native-ear:** **285 / 286 unique `.ogg` files** accepted; **1** pending decision (`cmn_ep24_t1_cmn.ogg`).
+- **Gates (after 2027-01-01 merge):** `check_audio_pack.py --strict` → `312/312` clips · `3446.5 KB` · 0 orphans · 0 hash mismatches · manifest synced; `verify_kotlin_sync.py --strict-assets` → OK (98 Lines 2–5 clipIds, 286 pack entries).

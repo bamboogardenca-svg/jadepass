@@ -1,0 +1,52 @@
+{
+  "pack": "zh_retake_2027-01-01",
+  "exported_at": "2027-01-01T05:46:43.452Z",
+  "files": 11,
+  "chosen": 11,
+  "choices": {
+    "cmn_rev_fangaau_cmn.ogg": {
+      "take": "rev_fangaau_cmn__a",
+      "note": ""
+    },
+    "cmn_sc_gz_wan_cmn.ogg": {
+      "take": "sc_gz_wan_cmn__c",
+      "note": ""
+    },
+    "cmn_sc_gz_zau_cmn.ogg": {
+      "take": "sc_gz_zau_cmn__b",
+      "note": ""
+    },
+    "cmn_ep06_t2_cmn.ogg": {
+      "take": "ep06_t2_cmn__c",
+      "note": ""
+    },
+    "cmn_ep09_t1_cmn.ogg": {
+      "take": "ep09_t1_cmn__a",
+      "note": ""
+    },
+    "cmn_ep24_t1_cmn.ogg": {
+      "take": "ep24_t1_cmn__c",
+      "note": "candidate C first half is something else"
+    },
+    "cmn_ep25_t1_cmn.ogg": {
+      "take": "ep25_t1_cmn__c",
+      "note": ""
+    },
+    "cmn_ep11_t2_cmn.ogg": {
+      "take": "ep11_t2_cmn__d",
+      "note": ""
+    },
+    "cmn_rev_juele_cmn.ogg": {
+      "take": "rev_juele_cmn__c",
+      "note": ""
+    },
+    "cmn_rev_zanmen_cmn.ogg": {
+      "take": "rev_zanmen_cmn__c",
+      "note": ""
+    },
+    "cmn_nm_1_cmn.ogg": {
+      "take": "nm_1_cmn__c",
+      "note": ""
+    }
+  }
+}
