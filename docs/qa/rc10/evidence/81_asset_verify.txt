@@ -1,0 +1,11 @@
+docs/qa/rc9/captures/capture_08_bridge_cards.png (1080, 1920) RGBA alpha bytes=138197 sha256=b72cd03c4bfc258d95432fc47540e6189dd609a72b68c89a90a5da39b5196844
+docs/play_store/icon_512x512.png (512, 512) RGB no-alpha bytes=152154 sha256=556e10d6a2329a96734eea63e1c5d321652e20b50f242c42d810beb885525859
+docs/play_store/feature_graphic_1024x500.png (1024, 500) RGB no-alpha bytes=58518 sha256=cf1513fb3635e72d039433fd13ed4c19d249faf7142b3c9364bfbc8cc77f4102
+docs/play_store/screenshots/01_line_home_dark.png (1080, 1920) RGB no-alpha bytes=255172 sha256=f3e8bfd9b7ec30b712ee1a0f55729967c259f10cfaaef7861a11c0d9719a9603
+docs/play_store/screenshots/02_dictionary_fts5.png (1080, 1920) RGB no-alpha bytes=283658 sha256=573055a0b292c8468660b28abf580d4ea53c1a93247a2120bf2100c298d9274f
+docs/play_store/screenshots/03_bridge_chat_light.png (1080, 1920) RGB no-alpha bytes=223866 sha256=1458473b8e225fe4f258f6a5e499939c7f6c707750203320c1090a45d3350f34
+docs/play_store/screenshots/04_pocket_cinema.png (1080, 1920) RGB no-alpha bytes=216532 sha256=608f568cd0c586299143313f0f7deb271ee046ef285b5ba00c885d239145e6c4
+docs/play_store/screenshots/05_xray_lab.png (1080, 1920) RGB no-alpha bytes=262157 sha256=31a64e23460ee652eb3fa7bb7b45192d46d5f40d1738edc806df1bc7c8c8fa9b
+docs/play_store/screenshots/06_tone_duel.png (1080, 1920) RGB no-alpha bytes=191305 sha256=3565aeea50d8fd2aba5f1d556bf53828f825c7d0b9adc8065834ae30ec42f283
+docs/play_store/screenshots/07_companion_pass.png (1080, 1920) RGB no-alpha bytes=263450 sha256=b32d1c4499382dfeba72695f65a809e23856b4a24096aa78278a2b096b6b85c9
+docs/play_store/screenshots/08_bridge_cards.png (1080, 1920) RGB no-alpha bytes=157677 sha256=de0d04a272f09d16024458683ca2ae7cdd364ed5fb0f2c12dd5d1a0aa87ef74e
