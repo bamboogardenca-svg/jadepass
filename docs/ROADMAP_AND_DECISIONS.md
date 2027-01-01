@@ -1,6 +1,6 @@
-# JadePass (`玉通`) — Updated Roadmap & Locked Decisions (`1.0.0-rc6`)
+# JadePass (`玉通`) — Updated Roadmap & Locked Decisions (`1.0.0-rc7`)
 
-> **Status Snapshot:** Waves **0–9** plus the **`rc5`/`rc6` quality & gate hardening** are **built, audited, tested, and verified** at `versionName = "1.0.0-rc6"` (`versionCode = 6`, `compileSdk/targetSdk = 36`). All 5 city lines (25 episodes), **`312/312`** bundled Opus clip IDs (`286` unique `.ogg` files, `3.36 MiB`; zh-HK re-voiced with Pica 129 files + 12 retained VoxCPM2, zh-CN/zh-TW VoxCPM2), `151,023`-entry offline dictionary, `26` X-Ray characters, `39` review cards (`78/78` sides), **`28/28` share cards fully offline** (`6` Tri-Bridge; zero TTS fallback), and `11` Pocket Cinema stories (`Easy` / `Mid` / `Challenging`) are live.
+> **Status Snapshot:** Waves **0–9** plus the **`rc5`–`rc7` quality, content & English-learner hardening** are **built, audited, tested, and verified** at `versionName = "1.0.0-rc7"` (`versionCode = 7`, `compileSdk/targetSdk = 36`). All 5 city lines (25 episodes), **`312/312`** bundled Opus clip IDs (`286` unique `.ogg` files, `3.36 MiB`; zh-HK re-voiced with Pica 129 files + 12 retained VoxCPM2, zh-CN/zh-TW VoxCPM2), `151,023`-entry offline dictionary, `26` X-Ray characters, `39` review cards (`78/78` sides), **`28/28` share cards fully offline** (`6` Tri-Bridge; zero TTS fallback), and `11` Pocket Cinema stories (`Easy` / `Mid` / `Challenging`) are live.
 
 ---
 
@@ -19,7 +19,8 @@
 | **1.0.0-rc3** | Deep-dive review fixes: `ShareCardExporter` `FLAG_ACTIVITY_NEW_TASK`, `undoLastGrade()` quota restore, X-Ray 6→16 wiring, honest Companion metrics + next-stage hint, `Easy/Mid/Challenging` labels, doc/hash sync, refreshed screenshots | ✅ Done | `versionCode = 3`, `compileSdk/targetSdk = 36` |
 | **1.0.0-rc4** | Full offline audio milestone: merged `169` new VoxCPM2 Opus clips (`line_01_story_fix` + all Lines 2–5 stories, review cards, share cards) → `288/288` offline | ✅ Done | `versionCode = 4`, `268` unique `.ogg` files (`3.18 MiB`) |
 | **1.0.0-rc5** | 3-part deep-dive polish: fixed scripts/Jyutping/Pinyin/sandhi, 5 Line 4 Tri-Bridge cards, truncated `story_lf_2`, `ep_18` TW recast, muffled CN re-takes, Line 1's 7 review cards, local trim/level across 105 files | ✅ Done | `versionCode = 5`, `307/307` clipIds (`281` `.ogg` files, `3.07 MiB`) |
-| **1.0.0-rc6** | Hardening & truthfulness: wired Line-1 review `clipId`s, removed dead `ep03_t2_cmn`, enforced `--strict-assets` in `preflight_check.sh` & CI, Undo double-tap guard, track-aware Tone Duel radar denominator, themed `Snackbar`, honest docs & `COMPLIANCE_AND_QA.md` | ✅ In Release | `versionCode = 6`, **`306/306`** clipIds (`280` `.ogg` files, `3.06 MiB`) |
+| **1.0.0-rc6** | Hardening & truthfulness: wired Line-1 review `clipId`s, removed dead `ep03_t2_cmn`, enforced `--strict-assets` in `preflight_check.sh` & CI, Undo double-tap guard, track-aware Tone Duel radar denominator, themed `Snackbar`, honest docs & `COMPLIANCE_AND_QA.md` | ✅ Released | `versionCode = 6`, **`306/306`** clipIds (`280` `.ogg` files, `3.06 MiB`) |
+| **1.0.0-rc7** | Cantonese voice pass with Pica (129 zh-HK files; 12 retained VoxCPM2; normalised G1 anchor) → `312/312` clipIds / `286` `.ogg` / `28/28` share cards offline; persistent CompanionPass metrics; English-learner readability U1–U4 (Reading-only mode, `Aa` in onboarding, plain labels, bilingual bridges/share chips/X-Ray/DYK, dictionary romanization search fix, Sound Lab TTS fix, chat/story/Tone Duel polish); 26 X-Ray characters | ✅ Ready | `versionCode = 7`, **`312/312`** clipIds (`286` `.ogg` files, `3.36 MiB`), 26 X-Ray characters |
 
 *Full historical wave details & original planning live in `docs/design_proposal.md`.*
 
