@@ -5,7 +5,7 @@ Unified findings from 3 parallel reviews of `1.0.0-rc4` (`4e484d7`):
 2. **Mandarin / Beijing / Taiwan Script Auditor** (`SeedContent`, `StoryContent`, `Line2–5Content`, all `zh-CN`/`zh-TW` packs & manifest)
 3. **Full `268`-file `.ogg` Signal & Loudness Auditor** (duration, active RMS, brightness/muffling proxy, internal gaps, leading/trailing silence, clipping)
 
-> **Status:** **Historical audit (rc4 → rc5 input)** — its findings were fixed across **rc5–rc8**; this file is retained as the audit record. For current counts/QA see `docs/COMPLIANCE_AND_QA.md` §4 (`286 audio files · 312 clip IDs`, `3,528,372` B, 286/286 files reviewed, 0 review flags pending — 275 accepted + 11 retake files pending owner final audition) and `docs/ROADMAP_AND_DECISIONS.md`. The original rc5 plan below is historical; do not read “zero files edited yet” as current state.
+> **Status:** **Historical audit (rc4 → rc5 input)** — its findings were fixed across **rc5–rc8**; this file is retained as the audit record. For current counts/QA see `docs/COMPLIANCE_AND_QA.md` §4 (`286 audio files · 312 clip IDs`, `3,528,372` B, **286/286 files accepted**, 0 review flags pending — owner final audition accepted all 11 retake files 2027-01-01; 8 Good-with-note accepted as-is) and `docs/ROADMAP_AND_DECISIONS.md`. The original rc5 plan below is historical; do not read “zero files edited yet” as current state.
 
 ---
 

@@ -152,7 +152,7 @@
       "bytes": 18975,
       "duration_s": 3.209,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -162,7 +162,8 @@
       "speaker_gain_db": 1.6,
       "lufs_integrated": -18.3,
       "true_peak_dbfs": -2.9,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_ep06_t2_yue.ogg": {
       "clip_id": "ep06_t2_yue",
@@ -323,7 +324,7 @@
       "bytes": 15272,
       "duration_s": 2.558,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -333,7 +334,8 @@
       "speaker_gain_db": 1.6,
       "lufs_integrated": -17.2,
       "true_peak_dbfs": -1.5,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_ep09_t1_yue.ogg": {
       "clip_id": "ep09_t1_yue",
@@ -495,7 +497,7 @@
       "bytes": 15029,
       "duration_s": 2.527,
       "sha256": "199b51279d2486a74b779b913c42267f6f1aa2542a365be8bc526ad18b093ee2",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -506,7 +508,8 @@
       "speaker_gain_db": -3.0,
       "lufs_integrated": -16.9,
       "true_peak_dbfs": -3.1,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_ep11_t2_yue.ogg": {
       "clip_id": "ep11_t2_yue",
@@ -1319,7 +1322,7 @@
       "bytes": 18038,
       "duration_s": 3.079,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -1332,7 +1335,7 @@
       "peak_capped": true,
       "retake_cut_start_s": 6.45,
       "retake_edit": "non-matching first half removed per owner instruction 2027-01-01",
-      "qa_note": "candidate C first half is something else"
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_ep24_t1_yue.ogg": {
       "clip_id": "ep24_t1_yue",
@@ -1395,7 +1398,7 @@
       "engine": "openbmb/VoxCPM2",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "bytes": 17554,
@@ -1407,7 +1410,8 @@
       "speaker_gain_db": 1.6,
       "lufs_integrated": -18.2,
       "true_peak_dbfs": -1.7,
-      "peak_capped": true
+      "peak_capped": true,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_ep25_t1_yue.ogg": {
       "clip_id": "ep25_t1_yue",
@@ -2450,7 +2454,7 @@
       "bytes": 3735,
       "duration_s": 0.645,
       "sha256": "93a35d5f47859fd301d808d90560e56a4049b021cb2ffa6e3e63620997c9ac70",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -2461,7 +2465,8 @@
       "speaker_gain_db": -7.7,
       "lufs_integrated": -17.1,
       "true_peak_dbfs": -7.3,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_rev_haagaau_yue.ogg": {
       "clip_id": "rev_haagaau_yue",
@@ -2589,7 +2594,7 @@
       "bytes": 4867,
       "duration_s": 0.616,
       "sha256": "39f9b6442425e5aabd1c822b34f68573fdf4fa47ba7e41f0be481fdf7deebce3",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -2600,7 +2605,8 @@
       "speaker_gain_db": -3.0,
       "lufs_integrated": -21.0,
       "true_peak_dbfs": -5.8,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_rev_rang_yue.ogg": {
       "clip_id": "rev_rang_yue",
@@ -2696,7 +2702,7 @@
       "bytes": 5580,
       "duration_s": 0.955,
       "sha256": "bc74c8d9dd60a1247cbf527ba1e5e51ec604bbd4c33a453df8f46b18bdd9b133",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -2707,7 +2713,8 @@
       "speaker_gain_db": -3.0,
       "lufs_integrated": -15.2,
       "true_peak_dbfs": -4.2,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_rev_pb_yue.ogg": {
       "clip_id": "rev_pb_yue",
@@ -3697,7 +3704,7 @@
       "bytes": 23068,
       "duration_s": 3.773,
       "sha256": "13adb36971c774f7a105a48682e864ea0f0aee39d2b1ec048c9555d22635cfdc",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -3708,7 +3715,8 @@
       "speaker_gain_db": 5.7,
       "lufs_integrated": -17.9,
       "true_peak_dbfs": -1.6,
-      "peak_capped": true
+      "peak_capped": true,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_nm_2_yue.ogg": {
       "clip_id": "nm_2_yue",
@@ -4105,7 +4113,7 @@
       "bytes": 8151,
       "duration_s": 1.425,
       "sha256": "5071be985af5ef48d5759972e4dc53f59efeec9359959eba36d2b449bc9fe755",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -4116,7 +4124,8 @@
       "speaker_gain_db": -7.7,
       "lufs_integrated": -16.5,
       "true_peak_dbfs": -7.3,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_sc_gz_wan_yue.ogg": {
       "clip_id": "sc_gz_wan_yue",
@@ -4145,7 +4154,7 @@
       "bytes": 4760,
       "duration_s": 0.819,
       "sha256": "52ef5017477175b647119a78cdf2ad03aa959f011b26b8ab090d7048658e513c",
-      "qa_status": "owner_final_audition_pending",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -4156,7 +4165,8 @@
       "speaker_gain_db": -7.7,
       "lufs_integrated": -16.8,
       "true_peak_dbfs": -7.5,
-      "peak_capped": false
+      "peak_capped": false,
+      "qa_note": "Final retake audition accepted by owner 2027-01-01 (A3.3a)"
     },
     "yue_sc_gz_thanks_yue.ogg": {
       "clip_id": "sc_gz_thanks_yue",

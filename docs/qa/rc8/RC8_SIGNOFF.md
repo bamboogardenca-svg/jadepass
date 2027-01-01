@@ -1,9 +1,9 @@
 # JadePass (`玉通`) — `1.0.0-rc8` Wave A Exit Review / Sign-off (`A3.5`)
 
-> **HISTORICAL / SUPERSEDED AS PRODUCTION CANDIDATE (2027-01-01, rc9):** this is the rc8 Wave A exit review. Wave B changed runtime code after the rc8 build, so **`1.0.0-rc9` (`versionCode = 9`) is the current Production candidate — see `docs/qa/rc9/RELEASE.md`** and the Wave B execution log in `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md`. The table below records what was true for rc8 on 2027-01-01 and is kept as history; rows marked PENDING/NOT RUN are rc8-time status unless the rc9 record says otherwise (rc9: emulator subset run with P0=0 in `docs/qa/DEVICE_QA_2027-01.md`; Compose instrumented suite PASSES 13/13 on API 37 + API 30 (`docs/qa/rc9/RELEASE.md`); owner approvals/audition still pending).
+> **HISTORICAL / SUPERSEDED AS PRODUCTION CANDIDATE (2027-01-01, rc10):** this is the rc8 Wave A exit review. Wave B changed runtime code after the rc8 build, so **`1.0.0-rc10` (`versionCode = 10`) is the current Production candidate — see `docs/qa/rc10/RELEASE.md`** and the Wave B execution log in `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md`. The table below records what was true for rc8 on 2027-01-01 and is kept as history; rows marked PENDING/NOT RUN are rc8-time status unless the rc10 record says otherwise (rc10: emulator subset run with P0=0 in `docs/qa/DEVICE_QA_2027-01.md`; Compose instrumented suite PASSES 13/13 on API 37 + API 30 (`docs/qa/rc10/RELEASE.md`); owner approvals/audition: A3.3a completed later on 2027-01-01 — 11/11 retakes accepted, 8 Good-with-note accepted as-is, About/License/A2.9 approved; provenance all 286 `native_ear_reviewed_ok`).
 >
 > **Date:** 2027-01-01 (post-integration-fix pass) · **Branch:** `main` working tree (uncommitted, no push)
-> **Scope:** Wave A tasks A1.1–A1.5, A2.1–A2.9, A3.1–A3.5. This record is the A3.5 exit review (`docs/qa/rc8/RC8_SIGNOFF.md`); it complements `docs/qa/rc8/RELEASE.md`, `docs/qa/rc8/RETAKE_SIGNOFF.md`, `docs/qa/rc8/PLAY_ROLLOUT.md` (updated for the rc9 candidate).
+> **Scope:** Wave A tasks A1.1–A1.5, A2.1–A2.9, A3.1–A3.5. This record is the A3.5 exit review (`docs/qa/rc8/RC8_SIGNOFF.md`); it complements `docs/qa/rc8/RELEASE.md`, `docs/qa/rc8/RETAKE_SIGNOFF.md`, `docs/qa/rc8/PLAY_ROLLOUT.md` (updated for the rc10 candidate).
 > **Bottom line:** source fixes are in place; **unit tests, Python gates and the signed rc8 AAB are built and verified**; **emulator A2.8, signing-gate negative Gradle tests, AAB proto-manifest version check and owner approvals remain PENDING** — rc8 is NOT yet cleared for upload/commit until those close.
 
 ---
@@ -30,8 +30,8 @@
 
 | Item | Status | Owner / next step |
 | :--- | :--- | :--- |
-| Owner final audition of the 11 DSP-processed retake files (A3.3a) | **PENDING** — all 11 rows `☐ pending` in `RETAKE_SIGNOFF.md`; provenance `owner_final_audition_pending` | Owner audits `docs/qa/rc8/RETAKE_SIGNOFF.md` → mark rows accepted, then flip provenance to `native_ear_reviewed_ok` and update docs to “286/286 accepted” |
-| Owner approval: About user-facing copy + LICENSE scope (A3.1) | **PENDING** | Owner review |
+| Owner final audition of the 11 DSP-processed retake files (A3.3a) | **DONE 2027-01-01 (post-rc8 record)** — 11/11 accepted, 8 Good-with-note accepted as-is; provenance all 286 `native_ear_reviewed_ok`; docs updated to “286/286 accepted” | Owner signed off; see `RETAKE_SIGNOFF.md` |
+| Owner approval: About user-facing copy + LICENSE scope (A3.1) | **APPROVED 2027-01-01** | Owner approved; root `LICENSE` added; A2.9 thresholds also approved |
 | Owner confirmation: A2.9 Stage 4/5 thresholds | **PENDING** (unit tests PASS) | Owner confirmation |
 | Emulator verification A2.8 (Pixel_8_Virtual API 37; 360dp + fontScale 1.5×; ShareCard PNG at Extra large; Aa/Hidden warning; onboarding Aa; dictionary display readings; Sound Lab schema; X-Ray/DYK/share labels; city names; About links + TalkBack) | **NOT RUN** in this pass (emulator execution excluded) | Main agent / emulator lane; save screenshots/dumps under `docs/qa/rc8/` |
 | Signing-gate negative Gradle tests (`:app:bundleRelease` without signing must fail; `-PallowDebugRelease=true` allowed) | **NOT RUN** | Release lane |

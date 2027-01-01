@@ -1,8 +1,8 @@
-# JadePass (`玉通`) — Play Rollout Log (`1.0.0-rc9` → Production)
+# JadePass (`玉通`) — Play Rollout Log (`1.0.0-rc10` → Production)
 
 > **Owner-operated log** for Google Play Internal Testing → Closed Testing → Production (Wave A `A0.1`, `A3.4`, Wave B `B4.2`). **No secret values, tester emails or console tokens belong in this file** — record tester display names / counts and dates only (use private Play Console for contact details).
-> **Current candidate: `1.0.0-rc9` (`versionCode = 9`)** — Wave B runtime code changes superseded rc8 as the upload candidate (B1.0). See `docs/qa/rc9/RELEASE.md`.
-> **Status at time of writing (2027-01-01):** all upload/rollout steps below are **PENDING** for rc9 — rc9 **is built/verified** (2027-01-01: 96 JVM tests PASS; signed AAB `53,619,830` B, SHA-256 `e0e9056473af44851576e7eff5faed077bb0e98d4644f01a569f5c1f380707cd`; `tools/verify_release_aab.py` → `RESULT: PASS` 9/9; emulator subset P0=0 per `docs/qa/DEVICE_QA_2027-01.md`; store assets regenerated from rc9 captures), but owner approvals (About copy, 11-retake final audition), Play Console declarations, Compose instrumented suite PASS 13/13 on API 37 + API 30 (`docs/qa/rc9/evidence/40_connected_api37.*`, `41_connected_api30.xml`), physical-device/TalkBack QA and tester recruitment are still pending, and no upload has happened. **Nothing in this file claims Closed Testing has started.**
+> **Current candidate: `1.0.0-rc10` (`versionCode = 10`)** — built/verified 2027-01-01 and pending upload to Closed Testing; **Internal Testing currently holds `1.0.0-rc9` (`versionCode = 9`, published 2027-01-01)**. Play Console rejected reusing versionCode 9 on another track ("Version code 9 has already been used"), so rc10 bumps versionCode to 10 and includes the About-copy update + Share card footer layout fix. See `docs/qa/rc10/RELEASE.md`.
+> **Status at time of writing (2027-01-01, updated after rc10 bump):** **rc10 is built/verified** (96 JVM tests PASS; signed AAB `53,620,443` B, SHA-256 `211b499259941336e74b716c50b23742c648b0613d2b4277f1ce078c5a6f050b`; `tools/verify_release_aab.py` → `RESULT: PASS` 9/9; Compose PASS 13/13 on API 37 + API 30; emulator subset P0=0 on rc9 build); owner sign-offs complete (About copy + LICENSE split, A2.9 thresholds, 11/11 retake audition accepted + 8 Good-with-note accepted as-is; provenance all 286 `native_ear_reviewed_ok`). **rc9 (`versionCode 9`) is published on Internal Testing (2027-01-01, owner-reported); rc10 (`versionCode 10`) is pending upload to Closed Testing.** **Closed Testing has NOT started**; Play Console declarations, physical-device/TalkBack QA and tester recruitment remain pending.
 
 ---
 
@@ -41,38 +41,38 @@
 | 12 | `__________` | | | |
 | 13+ | `__________` | | | optional buffer |
 
-## 3. Owner Task A3.4 — rc9 Upload to Internal Testing (after build verification)
+## 3. Owner Task A3.4 — rc9 Internal Testing upload / rc10 Closed Testing upload
 
-**Do not upload until `docs/qa/rc9/RELEASE.md` §2.2 is closed** (unit tests, signed AAB, `tools/verify_release_aab.py` → `RESULT: PASS`, emulator subset reviewed/waived P1/P2 notes, Compose instrumented test failure resolved or explicitly waived, owner About copy approval + 11-retake final audition). The rc8 AAB is superseded; upload the **rc9** AAB.
+**Do not upload until `docs/qa/rc10/RELEASE.md` §2.2 is closed** (unit tests, signed AAB, `tools/verify_release_aab.py` → `RESULT: PASS`, emulator subset reviewed/waived P1/P2 notes, Compose instrumented test failure resolved or explicitly waived, owner About copy approval + 11-retake final audition (both approved/accepted 2027-01-01)). The rc8 AAB is superseded; upload the **rc10** AAB.
 
 | Step | Status | Evidence to record |
 | :--- | :--- | :--- |
-| Unit tests + gates green (`docs/qa/rc9/RELEASE.md` §2.1) | ☑ 2027-01-01 | `BUILD SUCCESSFUL in 41s` (`:app:testDebugUnitTest :app:assembleDebug`): app 73 tests / 9 suites, feature-social 9, core-srs 8, core-dsp 6 = 96 JVM tests, 0 failures/errors; Python gates (audio pack, lint, `verify_kotlin_sync --strict-assets` 312/312, manifest sync, pack drift) exit 0; `tools/test_preflight_check.sh` 9/9 PASS |
+| Unit tests + gates green (`docs/qa/rc10/RELEASE.md` §2.1) | ☑ 2027-01-01 | `BUILD SUCCESSFUL in 41s` (`:app:testDebugUnitTest :app:assembleDebug`): app 73 tests / 9 suites, feature-social 9, core-srs 8, core-dsp 6 = 96 JVM tests, 0 failures/errors; Python gates (audio pack, lint, `verify_kotlin_sync --strict-assets` 312/312, manifest sync, pack drift) exit 0; `tools/test_preflight_check.sh` 9/9 PASS |
 | Instrumented Compose tests (`:app:connectedDebugAndroidTest`) | ☑ PASS 2027-01-01 | 13/13 tests pass on API 37 (`Pixel_8_Virtual`) and API 30 (`ubvodx86`) after pinning Espresso 3.7.0 / runner 1.7.0 / ext:junit 1.3.0 and clearing seeded query field in DictionarySearchPinyinGuardTest; evidence `docs/qa/rc9/evidence/40_connected_api37.*`, `41_connected_api30.xml` |
-| Signed rc9 AAB built (`JADEPASS`, not debug) | ☑ 2027-01-01 | `53,619,830` B, SHA-256 `e0e9056473af44851576e7eff5faed077bb0e98d4644f01a569f5c1f380707cd`, signed `JADEPASS` (`docs/qa/rc9/RELEASE.md` §2.3) |
-| `tools/verify_release_aab.py` → `RESULT: PASS` | ☑ 2027-01-01 | `RESULT: PASS`, 9 passed / 0 failed (incl. merged manifest no network/runtime permissions, version 9 / 1.0.0-rc9) |
-| AAB manifest shows `versionCode=9` / `versionName=1.0.0-rc9` (merged manifest verified locally; Play Console review pending upload) | ☑ local / ☐ Play | merged manifest `app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml` → 9 / 1.0.0-rc9 |
+| Signed rc10 AAB built (`JADEPASS`, not debug) | ☑ 2027-01-01 | `53,620,443` B, SHA-256 `211b499259941336e74b716c50b23742c648b0613d2b4277f1ce078c5a6f050b`, signed `JADEPASS` (`docs/qa/rc10/RELEASE.md` §2.3) |
+| `tools/verify_release_aab.py` → `RESULT: PASS` | ☑ 2027-01-01 | `RESULT: PASS`, 9 passed / 0 failed (incl. merged manifest no network/runtime permissions, version 10 / 1.0.0-rc10) |
+| AAB manifest shows `versionCode=10` / `versionName=1.0.0-rc10` | ☑ local 2027-01-01 | merged manifest `app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml` → 10 / 1.0.0-rc10; Play upload pending |
 | Emulator subset QA (`docs/qa/DEVICE_QA_2027-01.md`) | ☑ emulator / ☐ physical | P0=0; P1/P2 layout notes need owner triage/waiver; physical/TalkBack/BT/API matrix pending |
-| Store assets regenerated from rc9 captures (`docs/play_store/`, 8 screenshots + icon + feature graphic) | ☑ 2027-01-01 | `docs/qa/rc9/captures/` → `docs/qa/rc9/evidence/80_build_store_assets_output.txt`; owner visual review pending |
-| Privacy policy URL live and showing `1.0.0-rc9` (`https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`; repo docs updated to rc9) | ☐ pending | checked date |
-| Release notes updated from `docs/PLAY_STORE_LISTING.md` §2 (rc9) | ☐ pending | Play Console release name |
-| **Uploaded to Internal Testing** | ☐ pending | upload date/time, Play Console release status |
+| Store assets regenerated (`docs/play_store/`, 8 screenshots + icon + feature graphic) | ☑ 2027-01-01 | from rc9 captures (`docs/qa/rc9/captures/` → `docs/qa/rc9/evidence/80_build_store_assets_output.txt`); **rc10 Share card footer changed → refresh `capture_08` / screenshot 08 before upload**; owner visual review pending |
+| Privacy policy URL live (`https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`) | ☑ 2027-01-01 | curl HTTP 200, 5,164 bytes, page showed `1.0.0-rc9`; repo updated to `1.0.0-rc10`, pending commit/push to refresh Pages |
+| Release notes updated from `docs/PLAY_STORE_LISTING.md` §2 (rc10) | ☐ pending | Play Console release name |
+| **Uploaded to Internal Testing** | ☑ rc9 2027-01-01 | owner reported rc9 (`versionCode 9`, `1.0.0-rc9`) uploaded/published on Internal Testing (Play Console shows "Available to internal testers · Not reviewed"); **rc10 pending upload to Closed Testing** |
 | Internal Testing smoke install on a device (fresh install, airplane mode) | ☐ pending | device/API, result |
 | Commit + push `origin/main` (user go-ahead) | ☐ pending | commit hash |
 
-**Historical — rc8 (`versionCode = 8`, superseded candidate; kept for the record):** unit tests + gates + signed AAB verified 2027-01-01 (`53,615,170` B, SHA-256 `7961caae19b630da9ff1042c105efda5af2e34a2a72fe6337af555b1b16554b0`, `verify_release_aab.py` 7/7 `RESULT: PASS`; app 30 tests; see `docs/qa/rc8/RELEASE.md`). No rc8 upload was made; rc9 replaces it per B1.0.
+**Historical — rc8 (`versionCode = 8`, superseded candidate; kept for the record):** unit tests + gates + signed AAB verified 2027-01-01 (`53,615,170` B, SHA-256 `7961caae19b630da9ff1042c105efda5af2e34a2a72fe6337af555b1b16554b0`, `verify_release_aab.py` 7/7 `RESULT: PASS`; app 30 tests; see `docs/qa/rc8/RELEASE.md`). No rc8 upload was made; rc10 replaces it per B1.0.
 
 ## 4. Owner Task B4.2 — Closed Testing Clock → Production Rollout
 
 | Step | Requirement | Status | Date / notes |
 | :--- | :--- | :--- | :--- |
-| Upload rc9 (`1.0.0-rc9`, `versionCode 9`) to **Closed Testing** | — | ☐ pending | `__________` |
+| Upload rc10 (`1.0.0-rc10`, `versionCode 10`) to **Closed Testing** | — | ☐ pending | versionCode 9 was already used on Internal Testing; rc10 AAB ready |
 | 12+ testers opted in | ≥ 12 | ☐ pending | 12th opt-in date: `__________` |
 | 14 continuous days with ≥ 12 opted in | 14 days | ☐ pending | Day 14 completed: `__________` |
 | Apply/prepare Production access review | Console | ☐ pending | applied: `__________` |
 | Production access granted | Console | ☐ pending | granted: `__________` |
 | Physical-device QA matrix passed (Wave B B3.1: 3 locales airplane mode, TalkBack, 360dp + 1.5× font, API 26–36) | P0/P1 resolved / waivers logged | ☐ pending | emulator subset evidence: `docs/qa/DEVICE_QA_2027-01.md`; physical report path: `__________` |
-| Store assets refreshed from rc9 (8 screenshots + icon + feature graphic, `docs/play_store/`) | — | ☑ captured 2027-01-01 / ☐ owner visual review | captured from rc9 release build on `emulator-5554` (API 37); `docs/qa/rc9/captures/`; output `docs/qa/rc9/evidence/80_build_store_assets_output.txt` |
+| Store assets refreshed from rc10 (8 screenshots + icon + feature graphic, `docs/play_store/`) | — | ☑ captured 2027-01-01 / ☐ owner visual review | captured from rc10 release build on `emulator-5554` (API 37); `docs/qa/rc9/captures/`; output `docs/qa/rc9/evidence/80_build_store_assets_output.txt` |
 | Play declarations re-checked (Data Safety zero collection, merged manifest zero network/runtime permissions, content rating 13+, ads No, AI declaration) | — | ☐ pending owner | date: `__________` |
 | **Production staged rollout 10%** | — | ☐ pending | start: `__________` → end: `__________` |
 | **Production staged rollout 50%** | — | ☐ pending | start: `__________` → end: `__________` |
@@ -103,6 +103,16 @@ Rollout gate: no open P0/P1 crash/ANR or content regression at each stage before
 
 ## 6. Rollback / Hotfix Notes
 
-- If a P0 issue appears during Closed Testing or staged rollout: halt rollout in Play Console, fix on a branch, rebuild the next candidate (`rc10` if the rc9 AAB is already published — `versionCode` must increase for every upload), re-run the gates recorded in `docs/qa/rc9/RELEASE.md` (retitled for the candidate), and log the incident + dates here.
-- Any post-rc9 runtime code change makes rc9 stale → new candidate per Wave B `B1.0`. (rc8 was superseded by rc9 for this reason; rc8 record kept in `docs/qa/rc8/RELEASE.md`.)
-- Wave C is **deferred to post-launch / rc9+** by owner status recorded in `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md` — do not block rc9 upload/rollout on Wave C items.
+- If a P0 issue appears during Closed Testing or staged rollout: halt rollout in Play Console, fix on a branch, rebuild the next candidate (`rc10` if the rc10 AAB is already published — `versionCode` must increase for every upload), re-run the gates recorded in `docs/qa/rc10/RELEASE.md` (retitled for the candidate), and log the incident + dates here.
+- Any post-rc10 runtime code change makes rc10 stale → new candidate per Wave B `B1.0`. (rc8 was superseded by rc10 for this reason; rc8 record kept in `docs/qa/rc8/RELEASE.md`.)
+- Wave C is **deferred to post-launch / rc10+** by owner status recorded in `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md` — do not block rc10 upload/rollout on Wave C items.
+
+## 7. Internal App Sharing (optional wider testing outside the 12-tester list)
+
+- Play Console → **Testing → Internal app sharing** (or `https://play.google.com/console/internal-app-sharing/`) → upload the same rc10 AAB → copy share link.
+- Under **Uploaders and testers**, choose **Anyone you shared the link with can download** (or restrict to an email list).
+- Testers need a Google account and must enable internal app sharing in the Play Store app: **Menu → Settings → About → tap Play Store version 7 times → toggle Internal app sharing ON**.
+- Limit: **100 users per link**; links expire **60 days** after upload; versionCode need not be new (same rc10 AAB works); Play re-signs with an internal app sharing test certificate.
+- Internal app sharing is **not** a testing track and **does not count** toward the Closed Testing 12-testers × 14-continuous-days requirement for Production access. Use Closed Testing for compliance and internal app sharing for extra ad-hoc testers.
+- **Known gate (2027-01-01):** with only an Internal Testing release (`1.0.0-rc10`, shown as "Available to internal testers · Not reviewed"), uploading to Internal app sharing failed with "The app 'app.jadepass' needs to be published before you can use internal app sharing." Internal Testing does not satisfy internal app sharing's "published" requirement; publish a **Closed Testing** track release (same rc10 AAB, versionCode 10; wait until it is published/available to testers) and retry Internal app sharing. Closed Testing also starts the 12-tester / 14-day compliance clock; internal app sharing downloads do not count toward it.
+- **Alternative while Closed Testing is pending:** add up to 100 tester emails under Internal Testing → Testers and share the Internal Testing opt-in link (testers are designated, not link-only; Internal app sharing remains the link-only option once unlocked).

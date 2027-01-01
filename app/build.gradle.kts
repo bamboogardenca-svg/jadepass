@@ -49,8 +49,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // rc9 production candidate (B1.0): bumped from 8 / 1.0.0-rc8 after post-rc8 runtime changes.
-        versionCode = 9
-        versionName = "1.0.0-rc9"
+        versionCode = 10
+        versionName = "1.0.0-rc10"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables {

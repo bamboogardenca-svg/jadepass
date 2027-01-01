@@ -2,7 +2,7 @@
 """Verify the signed JadePass release AAB (read-only, Python stdlib only).
 
 Checks (A3.3 + B1.0 rc9 + B4.1):
-  1. app/build.gradle.kts reports versionCode 9 / versionName 1.0.0-rc9 (reported in summary).
+  1. app/build.gradle.kts reports versionCode 10 / versionName 1.0.0-rc10 (reported in summary).
   2. Merged release manifest (app/build/intermediates/merged_manifest*/release/**/AndroidManifest.xml):
      must exist; must declare NO ACCESS_NETWORK_STATE and NO INTERNET; no runtime/dangerous
      permission at all -- the ONLY <uses-permission> allowed is the signature-protected
@@ -45,8 +45,8 @@ EXPECTED_OGG_BYTES = 3528372
 SAMPLE_CLIP = "cmn_ep11_t2_cmn.ogg"
 SAMPLE_CLIP_ZIP_PATH = "base/assets/audio/" + SAMPLE_CLIP
 AUDIO_MANIFEST_ZIP_PATH = "base/assets/audio/audio_manifest.json"
-EXPECTED_VERSION_CODE = 9
-EXPECTED_VERSION_NAME = "1.0.0-rc9"
+EXPECTED_VERSION_CODE = 10
+EXPECTED_VERSION_NAME = "1.0.0-rc10"
 EXPECTED_SIGNER = "JADEPASS"
 DEBUG_SIGNER_MARKERS = ("androidd", "android debug", "androiddebugkey", "cn=android debug")
 

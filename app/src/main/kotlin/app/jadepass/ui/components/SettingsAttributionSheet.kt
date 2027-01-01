@@ -332,7 +332,7 @@ fun PassSettingsSheet(
                     lineHeight = 16.sp
                 )
                 Text(
-                    "What's new in this release: updated audio retakes (final listening check pending), Reading & translation size options (Standard / Large / Extra large), and clearer audio file counts.",
+                    "What's new in this release: updated audio retakes, Reading & translation size options (Standard / Large / Extra large), and clearer audio file counts.",
                     color = colors.muted,
                     fontSize = 12.sp,
                     lineHeight = 16.sp

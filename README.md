@@ -1,4 +1,4 @@
-# JadePass (`玉通`) — Android App (`1.0.0-rc9`)
+# JadePass (`玉通`) — Android App (`1.0.0-rc10`)
 
 An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning app built with **Kotlin + Jetpack Compose + Material 3**, designed for English-speaking teens and adults across 5 city lines.
 
@@ -6,12 +6,12 @@ An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning a
 - **`:core-srs`** — Pure Kotlin/JVM **FSRS v6** scheduler (21 default parameters, pure UTC epoch millis) + unit tests.
 - **`:core-dsp`** — Pure Kotlin/JVM MPM pitch tracker, log-semitone Chao 1–5 normalization, DTW matcher, and checked-tone evaluation + unit tests.
 - **`:feature-social`** — Vinyl companions (`叮叮貓`, `燈籠狐`, `點心熊貓`, `墨鶴`), Stages 1–5 evolution, anti-grind Mastery Score caps, badges, and local-only Pace Goals + unit tests.
-- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 9` / `1.0.0-rc9`, R8 full mode, Room `exportSchema = true`):
+- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 10` / `1.0.0-rc10`, R8 full mode, Room `exportSchema = true`):
   - **Calm Night Market (Dark) & Paper Tea House (Light)** themes with WCAG AA tokens and Okabe-Ito CVD-safe tone ramp.
   - **5-Tab Navigation:** `Home` (5 city lines: Hong Kong, Guangzhou, Beijing, Taipei & Cross-Border Slang — 25 episodes + L0 Sound Lab + 26-character X-Ray Lab), `Read` (Pocket Cinema 11 `Easy` / `Mid` / `Challenging` stories), `Search` (offline 151,023-entry FTS5 dictionary), `Review` (FSRS-6 swipe cards + Undo quota restore + Practice ahead), and `Share` (28 Bridge Cards + Companion Pass).
   - **Tone Duel:** All 6 Cantonese tones (`T1–T6`) + checked `-t` contour practice.
   - **Strictly Isolated Databases:** `user_data.db` (Room 2.7 + `BundledSQLiteDriver`, backed up via Auto Backup allowlist & SAF JSON export/import) stays completely separate from read-only `dictionary.db` (`noBackupFilesDir`, `SQLITE_OPEN_READONLY`, zero `ATTACH`).
-  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (**`286 audio files · 312 clip IDs`**, `3,528,372 B` / `~3.36 MiB` — 129 zh-HK files / 140 clip IDs re-voiced with Pica (Apache-2.0), 12 retained zh-HK files / 13 clip IDs + all zh-CN/zh-TW files on VoxCPM2 (Apache-2.0); native-ear review 286/286 files, 0 review flags pending — 275 accepted + 11 DSP retake files pending owner final audition, see docs/qa/rc8/RETAKE_SIGNOFF.md) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering all 25 episodes, 11 stories, 39 review cards (`78/78` sides), and `28/28` share cards fully offline. Story/Sound Lab/Line-1 content clips resolve by explicit clip IDs (`verify_kotlin_sync.py --strict-assets` enforces **312/312** manifest IDs: 307 explicit + 4 legacy onboarding text-resolved + 1 alias `rev_mgoi_cmn -> sc_gz_thanks_cmn`); `ContentClipIdResolverTest` asserts every active content clip resolves without text fallback.
+  - **Offline Opus Pack (`AudioPlayer`):** Automatically resolves `assets/audio/audio_manifest.json` (**`286 audio files · 312 clip IDs`**, `3,528,372 B` / `~3.36 MiB` — 129 zh-HK files / 140 clip IDs re-voiced with Pica (Apache-2.0), 12 retained zh-HK files / 13 clip IDs + all zh-CN/zh-TW files on VoxCPM2 (Apache-2.0); native-ear review 286/286 files accepted, 0 review flags pending — 275 prior + 11 DSP retake files owner-accepted 2027-01-01, see docs/qa/rc8/RETAKE_SIGNOFF.md) via 3-tier `AudioClipCatalog` + singleton Media3 `ExoPlayer` (`0.75× / 1.0× / 1.25×`), covering all 25 episodes, 11 stories, 39 review cards (`78/78` sides), and `28/28` share cards fully offline. Story/Sound Lab/Line-1 content clips resolve by explicit clip IDs (`verify_kotlin_sync.py --strict-assets` enforces **312/312** manifest IDs: 307 explicit + 4 legacy onboarding text-resolved + 1 alias `rev_mgoi_cmn -> sc_gz_thanks_cmn`); `ContentClipIdResolverTest` asserts every active content clip resolves without text fallback.
 
 ## Build & Verify
 ```bash
@@ -30,7 +30,7 @@ gradle --no-daemon :app:assembleDebug :app:assembleRelease :app:bundleRelease
 Release packaging tasks (`assembleRelease`, `bundleRelease`, `signReleaseBundle`, …) require release signing (`keystore.properties` or `JADEPASS_*` env vars — see `tools/SIGNING_SETUP.md`); without it they fail unless a local smoke build explicitly opts in with `-PallowDebugRelease=true`. There is no silent debug fallback.
 AAB verification after a release build: `python tools/verify_release_aab.py` (version, merged release manifest permissions/version, audio file count/bytes, provenance SHA-256, signer alias `JADEPASS` via `jarsigner -verify`).
 Compose instrumentation smoke tests: `./gradlew.bat :app:connectedDebugAndroidTest` — **PASS 13/13** on API 37 (`Pixel_8_Virtual`) and API 30 (`ubvodx86`), 2027-01-01; evidence under `docs/qa/rc9/evidence/40_connected_api37.*` and `41_connected_api30.xml`.
-Current release candidate: **`1.0.0-rc9`** (`versionCode = 9`) — see [docs/qa/rc9/RELEASE.md](docs/qa/rc9/RELEASE.md).
+Current release candidate: **`1.0.0-rc10`** (`versionCode = 10`) — see [docs/qa/rc10/RELEASE.md](docs/qa/rc10/RELEASE.md).
 
 ## Key Docs
 - [LOCAL_HANDOFF.md](LOCAL_HANDOFF.md) — checklist for moving the project to your local machine and shipping to Google Play.
