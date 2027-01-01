@@ -13,6 +13,7 @@ import app.jadepass.data.DictFilter
 import app.jadepass.data.DictSearchEntry
 import app.jadepass.data.DictionaryMeta
 import app.jadepass.data.DictionaryRepository
+import app.jadepass.data.DictionarySearchQuery
 import app.jadepass.data.DisplaySettings
 import app.jadepass.data.FsrsCardEntity
 import app.jadepass.data.LessonProgressEntity
@@ -206,6 +207,9 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             dao.observeSavedWords().collect { list ->
                 _uiState.update { it.copy(savedWordUids = list.map { w -> w.entryUid }.toSet()) }
+                if (_uiState.value.searchFilter == DictFilter.SAVED) {
+                    runDictionarySearch(_uiState.value.searchQuery, DictFilter.SAVED, debounceMs = 0L)
+                }
             }
         }
         viewModelScope.launch {
@@ -654,30 +658,64 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         searchJob = viewModelScope.launch {
             if (debounceMs > 0L) delay(debounceMs)
             val hits = if (filter == DictFilter.SAVED) {
-                val savedIds = _uiState.value.savedWordUids
-                val q = query.trim().lowercase()
-                savedIds.mapNotNull { uid ->
-                    dictionaryRepo.lookupByUid(uid) ?: SeedContent.words[uid]?.let { w ->
-                        DictSearchEntry(
-                            entryUid = w.entryUid, tradHk = w.hk, tradTw = w.tw, simpCn = w.sc,
-                            jyutping = w.jyutping, pinyinMark = w.pinyin, english = w.english,
-                            pos = w.pos, regionTag = "Saved", registerTag = "",
-                            mandarinEquivHk = w.mandarinEquivHk, mandarinEquivSc = w.mandarinEquivSc,
-                            bridgeShift = w.bridgeShift, editorialNote = w.note
-                        )
-                    }
-                }.filter { e ->
-                    q.isEmpty() ||
-                        e.tradHk.contains(q) || e.simpCn.contains(q) ||
-                        e.jyutping.lowercase().contains(q) || e.pinyinMark.lowercase().contains(q) ||
-                        e.english.lowercase().contains(q)
-                }
+                savedDictionaryEntries(query)
             } else {
                 dictionaryRepo.search(query, filter, limit = 50)
             }
             _uiState.update { it.copy(searchResults = hits) }
         }
     }
+
+    /**
+     * Saved-words results are resolved by exact saved entry UID/key (dictionary row or seed
+     * entry), then filtered with the same normalized search plan as the full dictionary so
+     * tone numbers, tone marks and multi-word queries behave consistently.
+     */
+    private suspend fun savedDictionaryEntries(query: String): List<DictSearchEntry> {
+        val savedIds = _uiState.value.savedWordUids
+        if (savedIds.isEmpty()) return emptyList()
+        val entries = savedIds.mapNotNull { uid ->
+            dictionaryRepo.lookupByUid(uid) ?: SeedContent.words[uid]?.let { w ->
+                DictSearchEntry(
+                    entryUid = w.entryUid, tradHk = w.hk, tradTw = w.tw, simpCn = w.sc,
+                    jyutping = w.jyutping, pinyinMark = w.pinyin, english = w.english,
+                    pos = w.pos, regionTag = "Saved", registerTag = "",
+                    mandarinEquivHk = w.mandarinEquivHk, mandarinEquivSc = w.mandarinEquivSc,
+                    bridgeShift = w.bridgeShift, editorialNote = w.note
+                )
+            }
+        }
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return entries
+        val plan = DictionarySearchQuery.plan(trimmed)
+        return entries.filter { matchesSavedEntry(it, plan) }
+    }
+
+    private fun matchesSavedEntry(entry: DictSearchEntry, plan: DictionarySearchQuery.Plan): Boolean =
+        when (plan) {
+            is DictionarySearchQuery.Plan.Hanzi ->
+                entry.tradHk.contains(plan.hanzi) ||
+                    entry.tradTw.contains(plan.hanzi) ||
+                    entry.simpCn.contains(plan.hanzi)
+            is DictionarySearchQuery.Plan.Romanization -> {
+                val readings = listOf(
+                    DictionarySearchQuery.plainReading(entry.jyutping),
+                    DictionarySearchQuery.plainReading(entry.pinyinMark)
+                ).filter { it.isNotEmpty() }
+                readings.any { reading ->
+                    reading == plan.phrase ||
+                        reading.replace(" ", "") == plan.compact ||
+                        " $reading ".contains(" ${plan.phrase} ")
+                }
+            }
+            is DictionarySearchQuery.Plan.English -> {
+                val tokens = entry.english.lowercase()
+                    .split(Regex("[^a-z0-9]+"))
+                    .filter { it.isNotEmpty() }
+                plan.words.all { word -> tokens.any { it.startsWith(word) } }
+            }
+            DictionarySearchQuery.Plan.None -> false
+        }
 
     fun toggleSaveWord(entryUid: String) {
         val alreadySaved = entryUid in _uiState.value.savedWordUids

@@ -72,6 +72,30 @@ class MasteryIncentivesTest {
     }
 
     @Test
+    fun badgeCriteriaAndStageHintsUsePlainEnglish() {
+        assertEquals(6, MasteryIncentives.badges.size)
+        MasteryIncentives.badges.forEach { badge ->
+            assertTrue("${badge.badgeId} is missing unlock criteria", badge.criteria.isNotBlank())
+            assertTrue("${badge.badgeId} criteria should not mention L0", !badge.criteria.contains("L0"))
+            assertTrue("${badge.badgeId} criteria should not mention Ear-Only", !badge.criteria.contains("Ear-Only"))
+        }
+        assertEquals(
+            "Finish Sound Lab",
+            MasteryIncentives.badges.first { it.badgeId == "b_sound" }.criteria
+        )
+        assertEquals(
+            "Start a Quiet Mode session",
+            MasteryIncentives.badges.first { it.badgeId == "b_quiet" }.criteria
+        )
+        assertEquals("Tourist", EvolutionStage.TOURIST.titleEn)
+        EvolutionStage.entries.forEach { stage ->
+            assertTrue(stage.titleEn.isNotBlank())
+            assertTrue(stage.unlockHint.isNotBlank())
+            assertTrue(!stage.unlockHint.contains("stable cards"))
+        }
+    }
+
+    @Test
     fun localSocialRepoRespectsHideRankingsFocusMode() {
         val repo = LocalOnlySocialBoardRepository()
         assertEquals(false, repo.isOnlineEnabled)

@@ -10,18 +10,18 @@ package app.jadepass.social
  */
 
 enum class CompanionType(val titleEn: String, val titleZh: String, val tagline: String) {
-    TRAM_CAT("Tram Cat", "叮叮貓", "Chill HK tram-rider tabby"),
+    TRAM_CAT("Tram Cat", "叮叮貓", "Chill Hong Kong tram-rider tabby"),
     LANTERN_FOX("Lantern Fox", "燈籠狐", "Witty Taipei night-market fox"),
     RED_PANDA("Dim Sum Panda", "點心熊貓", "Cozy tea-house foodie"),
     INK_CRANE("Ink Crane", "墨鶴", "Minimalist paper-fold calm")
 }
 
 enum class EvolutionStage(val stageNum: Int, val titleEn: String, val titleZh: String, val unlockHint: String) {
-    TOURIST(1, "Tourist", "遊客", "Day 1 onboarding"),
+    TOURIST(1, "Tourist", "遊客", "Finish Day 1 onboarding"),
     COMMUTER(2, "Commuter", "常客", "Complete 3+ episodes"),
-    LOCAL(3, "Local", "街坊", "25 stable cards or 2 stories + Sound Lab"),
-    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "600+ stable cards & 50+ cross-bridge cards (both sides)"),
-    MASTER(5, "JadePass Master", "玉通", "1,200+ stable cards & 10+ stories read")
+    LOCAL(3, "Local", "街坊", "Know 25 review cards well, or finish 2 stories + Sound Lab"),
+    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "Know 600+ review cards well & 50+ in both Cantonese and Mandarin"),
+    MASTER(5, "JadePass Master", "玉通", "Know 1,200+ review cards well & read 10+ stories")
 }
 
 enum class CosmeticSlot { ACCESSORY, CARD_SKIN }
@@ -109,11 +109,11 @@ object MasteryIncentives {
 
     val badges: List<BadgeDef> = listOf(
         BadgeDef("b_line1", "5-Stop Explorer", "線", "Complete 5+ episodes"),
-        BadgeDef("b_sound", "Tone Ear", "音", "Finish L0 Sound Lab"),
+        BadgeDef("b_sound", "Tone Ear", "音", "Finish Sound Lab"),
         BadgeDef("b_reader", "Night Reader", "讀", "Finish a Pocket Cinema story"),
-        BadgeDef("b_duel", "Pitch Tracer", "調", "Pass a Live Tone Duel drill"),
-        BadgeDef("b_quiet", "Quiet Commuter", "靜", "Use Quiet / Ear-Only Mode"),
-        BadgeDef("b_vocab", "Deck Builder", "詞", "Save 5+ words to your deck")
+        BadgeDef("b_duel", "Pitch Tracer", "調", "Pass a Tone Duel drill"),
+        BadgeDef("b_quiet", "Quiet Commuter", "靜", "Start a Quiet Mode session"),
+        BadgeDef("b_vocab", "Deck Builder", "詞", "Save 5+ words")
     )
 
     fun nextStage(current: EvolutionStage): EvolutionStage? =

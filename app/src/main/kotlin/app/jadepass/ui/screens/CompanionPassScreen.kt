@@ -82,6 +82,7 @@ fun CompanionPassScreen(
     }
     val storiesDone = ContentRegistry.activeStories.count { it.storyId in state.completedEpisodeIds }
     val goodReviewsSession = (state.reviewCounts[FsrsRating.GOOD] ?: 0) + (state.reviewCounts[FsrsRating.EASY] ?: 0)
+    val creditedReviewsSession = goodReviewsSession.coerceIn(0, MasteryIncentives.MAX_CREDITED_REVIEWS_PER_SESSION)
     val today = LocalDate.now().toString()
     val newCardsTodayReal = if (state.newCardQuotaDate == today) state.newCardsStudiedToday else 0
     val snapshot = MasterySnapshot(
@@ -142,7 +143,7 @@ fun CompanionPassScreen(
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text("Jade Companion", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text("Local-first · Stage ${stage.stageNum} ${stage.titleEn}", color = colors.muted, fontSize = 12.sp)
+                Text("Offline · Stage ${stage.stageNum} ${stage.titleEn}", color = colors.muted, fontSize = 12.sp)
             }
             Box(
                 modifier = Modifier
@@ -150,9 +151,21 @@ fun CompanionPassScreen(
                     .background(colors.amberSoft)
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             ) {
-                Text("$tokens tok", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "$tokens ${if (tokens == 1) "token" else "tokens"}",
+                    color = colors.amber,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
+                )
             }
         }
+        Text(
+            "Tokens are earned from reviews, stories & saved words",
+            color = colors.muted,
+            fontSize = 11.sp,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp)
+        )
 
         Column(
             modifier = Modifier
@@ -178,20 +191,20 @@ fun CompanionPassScreen(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
                         Text(
-                            "STAGE ${stage.stageNum} · ${stage.titleZh}",
+                            "Stage ${stage.stageNum} · ${stage.titleEn}",
                             color = colors.jade,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            "${state.selectedCompanion.titleEn}  ${state.selectedCompanion.titleZh}",
+                            "${state.selectedCompanion.titleEn} · ${state.selectedCompanion.titleZh}",
                             color = colors.text,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(state.selectedCompanion.tagline, color = colors.muted, fontSize = 12.sp)
                         Text(
-                            if (nextStage != null) "Next (${nextStage.titleEn}): ${nextStage.unlockHint}"
+                            if (nextStage != null) "Next stage (${nextStage.titleEn}): ${nextStage.unlockHint}"
                             else "Max stage reached!",
                             color = colors.muted,
                             fontSize = 11.sp
@@ -264,8 +277,11 @@ fun CompanionPassScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Style Locker", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                    listOf(CosmeticSlot.ACCESSORY to "Items", CosmeticSlot.CARD_SKIN to "Skins").forEach { (slot, label) ->
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Style Shop", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text("Spend tokens to unlock", color = colors.muted, fontSize = 10.sp)
+                    }
+                    listOf(CosmeticSlot.ACCESSORY to "Accessories", CosmeticSlot.CARD_SKIN to "Card skins").forEach { (slot, label) ->
                         val active = activeShopSlot == slot
                         Box(
                             modifier = Modifier
@@ -341,6 +357,14 @@ fun CompanionPassScreen(
                             ) {
                                 Text(badge.zhGlyph, color = if (earned) colors.jade else colors.disabled, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                                 Text(badge.title, color = if (earned) colors.text else colors.disabled, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 2)
+                                Text(
+                                    badge.criteria,
+                                    color = if (earned) colors.jade else colors.muted,
+                                    fontSize = 10.sp,
+                                    lineHeight = 12.sp,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 3
+                                )
                             }
                         }
                     }
@@ -370,10 +394,10 @@ fun CompanionPassScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("Progress Radar (Estimate)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text("Progress radar (estimated)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 FluencyRadarChart(
                     values = radarValues,
-                    labels = listOf("Listen", "Speak", "Read", "Chars", "Lines")
+                    labels = listOf("Listen", "Speak", "Read", "Characters", "City lines")
                 )
             }
 
@@ -386,7 +410,12 @@ fun CompanionPassScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Personal Pace Benchmarks (Offline)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Mastery Score: $masteryScore pts · max ${MasteryIncentives.MAX_CREDITED_REVIEWS_PER_SESSION} reviews/session credited", color = colors.muted, fontSize = 11.sp)
+                        Text("Mastery Score: $masteryScore points", color = colors.muted, fontSize = 11.sp)
+                        Text(
+                            "Good reviews this session: $creditedReviewsSession / ${MasteryIncentives.MAX_CREDITED_REVIEWS_PER_SESSION} (max credited)",
+                            color = colors.muted,
+                            fontSize = 11.sp
+                        )
                     }
                     Box(
                         modifier = Modifier
@@ -401,10 +430,11 @@ fun CompanionPassScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            if (state.hideRankings) "Show" else "Hide",
+                            if (state.hideRankings) "Show rankings" else "Hide rankings",
                             color = colors.jade,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1
                         )
                     }
                 }
@@ -438,11 +468,11 @@ fun CompanionPassScreen(
                                     Text("${row.companion.titleEn} · Stage ${row.stage.stageNum}", color = colors.muted, fontSize = 11.sp)
                                 }
                             }
-                            Text("${row.weeklyScore} pts", color = if (row.isSelf) colors.jade else colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text("${row.weeklyScore} points", color = if (row.isSelf) colors.jade else colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                     Text(
-                        "Optional friend pods and weekly pace boards stay 100% opt-in in a future update — zero forced accounts.",
+                        "Optional friend groups and weekly pace boards will stay opt-in in a future update — no account needed.",
                         color = colors.muted,
                         fontSize = 11.sp
                     )
