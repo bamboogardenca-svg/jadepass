@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- B4.1: transitively merged from media3 (ExoPlayer) but unused by JadePass; strip it from the
+         merged manifest so the release declares zero network permissions. The app never declares
+         INTERNET or any runtime/dangerous permission; the only remaining <uses-permission> in the
+         merged manifest is the signature-protected self-permission
+         app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION added by androidx.core. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
 
     <!-- Required on Android 11+ (API 30+) so TextToSpeech engine discovery works -->
     <queries>

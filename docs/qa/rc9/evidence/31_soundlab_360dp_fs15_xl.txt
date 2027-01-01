@@ -1,0 +1,13 @@
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,658] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | 1/4 |  | [932,712][1020,820] | click=false
+TextView | Checked -t vs Open |  | [288,949][792,1057] | click=false
+TextView | Which word did you hear? |  | [132,1102][948,1310] | click=false
+TextView | Tap = hear · Hold = slow |  | [253,1382][884,1490] | click=false
+TextView | 八 |  | [108,1694][187,1806] | click=false
+TextView | baat3 |  | [108,1812][353,1848] | click=false
+TextView | Mid checked (-t) |  | [544,1698][972,1806] | click=false
+TextView | eight |  | [789,1806][972,1848] | click=false

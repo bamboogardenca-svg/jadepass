@@ -1,0 +1,12 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | JadePass · 玉通 (Yuk6 Tung1) |  | [60,144][777,352] | click=false
+TextView | Passport, Backup &amp; Credits |  | [60,352][767,460] | click=false
+TextView | Done |  | [825,247][972,358] | click=false
+TextView | Jade Companion &amp; Badges |  | [102,532][772,754] | click=false
+TextView | Badges, cosmetics &amp; progress |  | [102,754][772,970] | click=false
+TextView | Open → |  | [772,697][978,805] | click=false
+TextView | Language track |  | [102,1072][547,1183] | click=false
+TextView | Switch between Cantonese, Mandarin or Bridge |  | [102,1183][710,1507] | click=false
+TextView | Change → |  | [710,1236][978,1344] | click=false
+TextView | Passport Stamps (1/25 · 0 saved words) |  | [60,1579][1020,1795] | click=false
+TextView | Line 1 · Hong Kong (1/5) |  | [60,1825][704,1848] | click=false

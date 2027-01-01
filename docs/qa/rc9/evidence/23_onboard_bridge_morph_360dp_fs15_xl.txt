@@ -1,0 +1,7 @@
+TextView | HK omits yì bēi (“one cup”). Speech tip: the lemon word ning4 is widely pronounced ling4 (n→l). |  | [132,142][948,361] | click=false
+TextView | 好，凍檸茶一杯！ |  | [114,511][667,619] | click=false
+TextView | Hou2, dung3 ling4 caa4 jat1 bui1! — “Coming right up!” |  | [114,619][834,943] | click=false
+TextView | Bridge Morph |  | [120,1069][473,1177] | click=false
+TextView | Hide − |  | [792,1069][960,1177] | click=false
+TextView | Cantonese: 凍檸茶，唔該 · dung3 ling4 caa4 m4 goi1 — “Iced lemon tea, please” |  | [120,1228][960,1626] | click=false
+TextView | Continue to Home → |  | [213,1680][868,1794] | click=false

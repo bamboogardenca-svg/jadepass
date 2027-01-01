@@ -1,0 +1,23 @@
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 3471
+WaitTime: 3570
+Complete
+TextView | Line 1 · Hong Kong |  | [60,142][502,358] | click=false
+TextView | JadePass |  | [60,491][436,586] | click=false
+TextView | 玉通 |  | [454,364][502,580] | click=false
+View |  | Passport stamps, 1 of 25, backup and credits | [526,292][852,436] | click=false
+TextView | Pass 1/25 |  | [556,310][822,418] | click=false
+View |  | Reading display settings | [876,292][1020,436] | click=false
+TextView | Aa |  | [910,309][986,420] | click=false
+TextView | Cantonese ▾ |  | [102,646][416,754] | click=false
+TextView | Hong Kong 1/5 |  | [102,832][495,940] | click=false
+TextView | Guangzhou 0/5 |  | [603,832][1002,940] | click=false
+View |  | 1 of 5 episodes completed in Hong Kong | [102,1135][252,1285] | click=false
+TextView | 1/5 |  | [133,1156][222,1264] | click=false
+TextView | 1 of 5 stops · Hong Kong |  | [294,1042][978,1264] | click=false
+TextView | 2 due |  | [294,1270][436,1378] | click=false
+TextView | Continue Episode 02 |  | [108,1510][648,1605] | click=false
+View |  | Home | [12

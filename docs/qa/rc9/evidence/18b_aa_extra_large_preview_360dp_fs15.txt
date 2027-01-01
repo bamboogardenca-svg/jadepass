@@ -1,0 +1,15 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | Reading Display |  | [60,164][588,268] | click=false
+TextView | Done |  | [831,161][978,272] | click=false
+View |  | 今晚得閒 | [97,366][978,596] | click=false
+TextView | 今 |  | [168,467][249,584] | click=false
+TextView | 晚 |  | [398,467][479,584] | click=false
+TextView | 得 |  | [615,467][696,584] | click=false
+TextView | 閒 |  | [819,467][900,584] | click=false
+TextView | “Tonight I'm free.” · translation preview |  | [90,638][990,824] | click=false
+TextView | Romanization (Jyutping &amp; Pinyin) |  | [60,902][934,1010] | click=false
+TextView | Both |  | [243,1078][364,1146] | click=false
+TextView | Fade mastered |  | [584,1078][971,1146] | click=false
+TextView | Reading only |  | [135,1234][472,1302] | click=false
+TextView | No reading |  | [635,1234][920,1302] | click=false
+TextView | Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing). |  | [60,1394][1020,1848] | click=false

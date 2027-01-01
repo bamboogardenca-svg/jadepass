@@ -1,0 +1,17 @@
+TextView | Continue Episode 02 |  | [108,176][648,284] | click=false
+TextView | Texting a Friend  約朋友出街 |  | [108,290][852,498] | click=false
+TextView | joek3 pang4 jau5 ceot1 gaai1 |  | [108,504][852,801] | click=false
+TextView | Invite Stamp · 2-turn live chat |  | [108,807][852,1023] | click=false
+TextView | → |  | [877,548][947,652] | click=false
+TextView | Sound Lab |  | [96,1149][370,1257] | click=false
+TextView | Ear Drills |  | [96,1266][361,1377] | click=false
+TextView | 6 Tones |  | [492,1149][698,1257] | click=false
+TextView | Tone Duel |  | [492,1266][779,1377] | click=false
+TextView | Pass |  | [888,1149][1016,1257] | click=false
+TextView | Companion |  | [888,1266][1020,1377] | click=false
+TextView | Route stations |  | [60,1455][442,1563] | click=false
+View |  | Home | [12,1620][224,1836] | click=false
+View |  | Read | [224,1620][435,1836] | click=true
+View |  | Search | [435,1620][646,1836] | click=true
+View |  | Review, 2 due | [646,1620][857,1836] | click=true
+View |  | Share | [857,1620][1068,1836] | click=true

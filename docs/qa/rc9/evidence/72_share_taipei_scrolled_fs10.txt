@@ -1,0 +1,19 @@
+TextView | JadePass · 玉通 |  | [211,139][452,202] | click=false
+TextView | TRIPLE FALSE FRIEND |  | [473,139][964,202] | click=false
+TextView | Cantonese |  | [137,260][297,323] | click=false
+TextView | 薯仔 (potato) |  | [137,328][578,435] | click=false
+TextView | syu4 zai2 |  | [137,440][347,488] | click=false
+TextView | Mandarin (Mainland) |  | [137,615][451,678] | click=false
+TextView | 土豆 (potato) |  | [137,683][578,790] | click=false
+TextView | tǔdòu |  | [137,795][252,843] | click=false
+TextView | Taiwan Mandarin |  | [137,970][395,1033] | click=false
+TextView | 土豆 (TW = peanut; 花生 = peanut) |  | [137,1038][943,1208] | click=false
+TextView | tǔdòu |  | [137,1213][252,1261] | click=false
+TextView | Card: Dark |  | [220,1337][378,1400] | click=false
+TextView | Card: Light |  | [698,1337][863,1400] | click=false
+TextView | Share Card (PNG) |  | [387,1502][693,1565] | click=false
+View |  | Home | [11,1687][222,1846] | click=true
+View |  | Read | [222,1687][433,1846] | click=true
+View |  | Search | [433,1687][645,1846] | click=true
+View |  | Review, 2 due | [645,1687][857,1846] | click=true
+View |  | Share | [857,1687][1069,1846] | click=false

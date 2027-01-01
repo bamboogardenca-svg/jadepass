@@ -1,0 +1,16 @@
+TextView | JadePass · 玉通 |  | [240,142][656,170] | click=false
+TextView | LINE 01 · MK |  | [680,142][948,224] | click=false
+TextView | Cantonese |  | [156,284][434,392] | click=false
+TextView | 佢食緊嘢 |  | [156,398][516,526] | click=false
+TextView | keoi5 · sik6 · gan2 · je5 |  | [156,532][924,702] | click=false
+TextView | Mandarin |  | [156,846][401,954] | click=false
+TextView | 他在吃東西 |  | [156,960][606,1088] | click=false
+TextView | tā · zài · chī · dōngxi |  | [156,1094][924,1161] | click=false
+TextView | Card: Dark |  | [166,1203][440,1311] | click=false
+TextView | Card: Light |  | [634,1203][920,1311] | click=false
+TextView | Share Card (PNG) |  | [262,1389][819,1503] | click=false
+View |  | Home | [12,1620][224,1836] | click=true
+View |  | Read | [224,1620][435,1836] | click=true
+View |  | Search | [435,1620][646,1836] | click=true
+View |  | Review, 2 due | [646,1620][857,1836] | click=true
+View |  | Share | [857,1620][1068,1836] | click=false

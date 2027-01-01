@@ -1,0 +1,20 @@
+RAW CAPTURES:
+  capture_01_home.png (1080, 1920) RGBA
+  capture_02_search.png (1080, 1920) RGBA
+  capture_03_bridge_chat.png (1080, 1920) RGBA
+  capture_04_read.png (1080, 1920) RGBA
+  capture_05_xray.png (1080, 1920) RGBA
+  capture_06_toneduel.png (1080, 1920) RGBA
+  capture_07_companion.png (1080, 1920) RGBA
+  capture_08_bridge_cards.png (1080, 1920) RGBA
+PLAY STORE OUTPUTS:
+  docs/play_store/icon_512x512.png (512, 512) RGB no-alpha
+  docs/play_store/feature_graphic_1024x500.png (1024, 500) RGB no-alpha
+  docs/play_store/screenshots/01_line_home_dark.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/02_dictionary_fts5.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/03_bridge_chat_light.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/04_pocket_cinema.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/05_xray_lab.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/06_tone_duel.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/07_companion_pass.png (1080, 1920) RGB no-alpha
+  docs/play_store/screenshots/08_bridge_cards.png (1080, 1920) RGB no-alpha

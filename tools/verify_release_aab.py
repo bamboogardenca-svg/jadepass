@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Verify the signed JadePass release AAB (read-only, Python stdlib only).
 
-Checks (A3.3):
-  1. app/build/outputs/bundle/release/app-release.aab exists.
-  2. base/assets/audio/*.ogg count == 286 and total uncompressed bytes == 3,528,372.
-  3. SHA-256 of base/assets/audio/cmn_ep11_t2_cmn.ogg matches docs/provenance/audio_build_manifest.json.
-  4. base/assets/audio/audio_manifest.json exists in the AAB.
-  5. jarsigner -verify (JAVA_HOME/bin/jarsigner, fallback PATH jarsigner) exits 0, reports a
+Checks (A3.3 + B1.0 rc9 + B4.1):
+  1. app/build.gradle.kts reports versionCode 9 / versionName 1.0.0-rc9 (reported in summary).
+  2. Merged release manifest (app/build/intermediates/merged_manifest*/release/**/AndroidManifest.xml):
+     must exist; must declare NO ACCESS_NETWORK_STATE and NO INTERNET; no runtime/dangerous
+     permission at all -- the ONLY <uses-permission> allowed is the signature-protected
+     self-permission app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION added by androidx.core
+     (expected to remain; printed in the check detail). Its versionCode/versionName must equal
+     9 / 1.0.0-rc9. Any other permission, or a missing manifest, fails.
+  3. app/build/outputs/bundle/release/app-release.aab exists.
+  4. base/assets/audio/*.ogg count == 286 and total uncompressed bytes == 3,528,372.
+  5. SHA-256 of base/assets/audio/cmn_ep11_t2_cmn.ogg matches docs/provenance/audio_build_manifest.json.
+  6. base/assets/audio/audio_manifest.json exists in the AAB.
+  7. Signer block in META-INF is JADEPASS (not debug).
+  8. jarsigner -verify (JAVA_HOME/bin/jarsigner, fallback PATH jarsigner) exits 0, reports a
      verified jar, names the JADEPASS signer and shows no debug signer.
-  6. app/build.gradle.kts reports versionCode 8 / versionName 1.0.0-rc8 (reported in summary).
 
 Never prints secrets; jarsigner -verify needs no keystore password.
 Exit code 0 only if every check passes. No network, no writes, no extraction to disk.
@@ -23,6 +30,7 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -37,10 +45,23 @@ EXPECTED_OGG_BYTES = 3528372
 SAMPLE_CLIP = "cmn_ep11_t2_cmn.ogg"
 SAMPLE_CLIP_ZIP_PATH = "base/assets/audio/" + SAMPLE_CLIP
 AUDIO_MANIFEST_ZIP_PATH = "base/assets/audio/audio_manifest.json"
-EXPECTED_VERSION_CODE = 8
-EXPECTED_VERSION_NAME = "1.0.0-rc8"
+EXPECTED_VERSION_CODE = 9
+EXPECTED_VERSION_NAME = "1.0.0-rc9"
 EXPECTED_SIGNER = "JADEPASS"
 DEBUG_SIGNER_MARKERS = ("androidd", "android debug", "androiddebugkey", "cn=android debug")
+
+# B4.1: permissions that must never appear in the merged release manifest.
+FORBIDDEN_PERMISSIONS = {
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+}
+# The only <uses-permission> allowed in the merged release manifest: androidx.core adds this
+# signature-protected self-permission for dynamic receivers. It is NOT a network or runtime
+# (dangerous) permission and grants no capability to other apps.
+EXPECTED_SELF_PERMISSION = "app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+ALLOWED_MERGED_PERMISSIONS = {EXPECTED_SELF_PERMISSION}
+ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
+MERGED_MANIFEST_GLOB = "app/build/intermediates/merged_manifest*/release/**/AndroidManifest.xml"
 
 
 class Report:
@@ -90,6 +111,73 @@ def read_gradle_version() -> tuple[str | None, str | None]:
     )
 
 
+def find_merged_release_manifest() -> Path | None:
+    """Newest merged release AndroidManifest.xml under app/build/intermediates/merged_manifest*/."""
+    candidates = [p for p in ROOT.glob(MERGED_MANIFEST_GLOB) if p.is_file()]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda p: (p.stat().st_mtime, str(p)))
+
+
+def check_merged_release_manifest(report: Report) -> None:
+    """B4.1: merged release manifest must declare zero network/runtime permissions."""
+    manifest_path = find_merged_release_manifest()
+    if manifest_path is None:
+        report.check(
+            False,
+            "merged release manifest exists (no network/runtime permissions)",
+            f"not found under app/build/intermediates/merged_manifest*/release/**/AndroidManifest.xml "
+            f"(build the release bundle first: :app:bundleRelease)",
+        )
+        return
+    rel_path = manifest_path.relative_to(ROOT).as_posix()
+    try:
+        root = ET.parse(manifest_path).getroot()
+    except (ET.ParseError, OSError) as exc:
+        report.check(False, "merged release manifest exists (no network/runtime permissions)",
+                     f"unreadable {rel_path}: {exc}")
+        return
+
+    uses_permissions: list[str] = []
+    for elem in root.iter():
+        tag = elem.tag.rsplit("}", 1)[-1]
+        if tag in ("uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m"):
+            name = elem.attrib.get(ANDROID_NS + "name") or elem.attrib.get("name") or "<unnamed>"
+            uses_permissions.append(name)
+    declared_permissions = []
+    for elem in root:
+        tag = elem.tag.rsplit("}", 1)[-1]
+        if tag == "permission":
+            declared_permissions.append(elem.attrib.get(ANDROID_NS + "name") or "<unnamed>")
+
+    forbidden_found = sorted(p for p in uses_permissions if p in FORBIDDEN_PERMISSIONS)
+    unexpected = sorted(p for p in uses_permissions if p not in ALLOWED_MERGED_PERMISSIONS)
+    self_present = EXPECTED_SELF_PERMISSION in uses_permissions
+    ok = not forbidden_found and not unexpected
+    detail = f"{rel_path}: uses-permission={sorted(uses_permissions) or 'none'}"
+    detail += (
+        f"; self-permission {EXPECTED_SELF_PERMISSION} "
+        f"{'present (expected)' if self_present else 'absent'}"
+    )
+    if declared_permissions:
+        detail += f"; declared <permission>={sorted(declared_permissions)}"
+    if forbidden_found:
+        detail += f"; FORBIDDEN network permission(s) present: {forbidden_found}"
+    if unexpected:
+        detail += f"; unexpected/runtime permission(s) present: {unexpected}"
+    report.check(ok, "merged release manifest: no network/runtime permissions (only self-permission allowed)", detail)
+
+    # Version stamped into the merged manifest must match the candidate (catches stale intermediates).
+    m_code = root.attrib.get(ANDROID_NS + "versionCode")
+    m_name = root.attrib.get(ANDROID_NS + "versionName")
+    report.check(
+        m_code == str(EXPECTED_VERSION_CODE) and m_name == EXPECTED_VERSION_NAME,
+        "merged release manifest version",
+        f"{rel_path}: versionCode={m_code} versionName={m_name} "
+        f"(expected {EXPECTED_VERSION_CODE} / {EXPECTED_VERSION_NAME})",
+    )
+
+
 def find_jarsigner() -> str | None:
     exe = "jarsigner.exe" if os.name == "nt" else "jarsigner"
     java_home = os.environ.get("JAVA_HOME")
@@ -107,7 +195,7 @@ def main() -> int:
     report = Report()
     print("=== JadePass release AAB verification ===")
 
-    # 0. Gradle version metadata (reported in summary; checked against rc8 expectation).
+    # 0. Gradle version metadata (reported in summary; checked against rc9 expectation).
     gradle_code, gradle_name = read_gradle_version()
     version_detail = f"versionCode={gradle_code} versionName={gradle_name}"
     report.check(
@@ -116,6 +204,9 @@ def main() -> int:
         version_detail
         + f" (expected {EXPECTED_VERSION_CODE} / {EXPECTED_VERSION_NAME})",
     )
+
+    # 0b. Merged release manifest permissions + version (B4.1).
+    check_merged_release_manifest(report)
 
     # 1. AAB existence.
     if not AAB_PATH.is_file():

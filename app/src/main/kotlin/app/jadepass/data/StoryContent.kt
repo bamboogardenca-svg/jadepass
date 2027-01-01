@@ -35,7 +35,9 @@ object StoryContent {
                     ),
                     mandoTts = "今晚下雨，电车很慢。",
                     english = "It's raining tonight, and the tram is moving slowly.",
-                    bridgeNote = "Cantonese 落雨 (lok6 jyu5) = “to rain” ↔ Mandarin 下雨 (xiàyǔ) = “to rain”; 好慢 (hou2 maan6) = “very slow” ↔ 很慢 (hěn màn) = “very slow”"
+                    bridgeNote = "Cantonese 落雨 (lok6 jyu5) = “to rain” ↔ Mandarin 下雨 (xiàyǔ) = “to rain”; 好慢 (hou2 maan6) = “very slow” ↔ 很慢 (hěn màn) = “very slow”",
+                    cantoClipId = "story_rt_1_yue",
+                    mandoClipId = "story_rt_1_cmn"
                 ),
                 StoryParagraph(
                     paragraphId = "rt_2",
@@ -55,7 +57,9 @@ object StoryContent {
                     ),
                     mandoTts = "你没带伞吗？一起打吧？",
                     english = "You didn't bring an umbrella? Want to share?",
-                    bridgeNote = "Cantonese 冇 (mou5) = “not have” ↔ Mandarin 没 (méi) = “not have”; 遮 (ze1) = “umbrella” ↔ 伞 (sǎn) = “umbrella”"
+                    bridgeNote = "Cantonese 冇 (mou5) = “not have” ↔ Mandarin 没 (méi) = “not have”; 遮 (ze1) = “umbrella” ↔ 伞 (sǎn) = “umbrella”",
+                    cantoClipId = "story_rt_2_yue",
+                    mandoClipId = "story_rt_2_cmn"
                 ),
                 StoryParagraph(
                     paragraphId = "rt_3",
@@ -73,7 +77,9 @@ object StoryContent {
                     ),
                     mandoTts = "谢谢，我回家很近！",
                     english = "Thanks — my place is really close!",
-                    bridgeNote = "Cantonese 返屋企 (faan1 uk1 kei2) = “go home” ↔ Mandarin 回家 (huí jiā) = “go home”"
+                    bridgeNote = "Cantonese 返屋企 (faan1 uk1 kei2) = “go home” ↔ Mandarin 回家 (huí jiā) = “go home”",
+                    cantoClipId = "story_rt_3_yue",
+                    mandoClipId = "story_rt_3_cmn"
                 )
             )
         ),
@@ -107,7 +113,9 @@ object StoryContent {
                     ),
                     mandoTts = "他在庙街找到一张旧照片。",
                     english = "They found an old photo on Temple Street.",
-                    bridgeNote = "Cantonese 搵到 (wan2 dou2) = “found” ↔ Mandarin 找到 (zhǎo dào) = “found”; 張相 (zoeng1 soeng2) = “the photo” ↔ 一张照片 (yì zhāng zhàopiàn) = “a photo”; 佢 (keoi5) = “he/she/they” ↔ 他/她/它 (tā) = “he/she/it”"
+                    bridgeNote = "Cantonese 搵到 (wan2 dou2) = “found” ↔ Mandarin 找到 (zhǎo dào) = “found”; 張相 (zoeng1 soeng2) = “the photo” ↔ 一张照片 (yì zhāng zhàopiàn) = “a photo”; 佢 (keoi5) = “he/she/they” ↔ 他/她/它 (tā) = “he/she/it”",
+                    cantoClipId = "story_np_1_yue",
+                    mandoClipId = "story_np_1_cmn"
                 ),
                 StoryParagraph(
                     paragraphId = "np_2",
@@ -129,7 +137,9 @@ object StoryContent {
                     ),
                     mandoTts = "这张很便宜，看后面！",
                     english = "This one's cheap — look at the back!",
-                    bridgeNote = "Cantonese 呢張 (ni1 zoeng1) = “this one” ↔ Mandarin 这张 (zhè zhāng) = “this one”; 睇 (tai2) = “look” ↔ 看 (kàn) = “look”; 平 (peng4) = “cheap” ↔ 便宜 (piányi) = “cheap”"
+                    bridgeNote = "Cantonese 呢張 (ni1 zoeng1) = “this one” ↔ Mandarin 这张 (zhè zhāng) = “this one”; 睇 (tai2) = “look” ↔ 看 (kàn) = “look”; 平 (peng4) = “cheap” ↔ 便宜 (piányi) = “cheap”",
+                    cantoClipId = "story_np_2_yue",
+                    mandoClipId = "story_np_2_cmn"
                 ),
                 StoryParagraph(
                     paragraphId = "np_3",
@@ -148,7 +158,9 @@ object StoryContent {
                     ),
                     mandoTts = "背面写着：今晚见。",
                     english = "Written on the back: \"See you tonight.\"",
-                    bridgeNote = "Cantonese 寫住 (se2 zyu6) = “is written” ↔ Mandarin 写着 (xiězhe) = “is written” — ongoing state!"
+                    bridgeNote = "Cantonese 寫住 (se2 zyu6) = “is written” ↔ Mandarin 写着 (xiězhe) = “is written” — ongoing state!",
+                    cantoClipId = "story_np_3_yue",
+                    mandoClipId = "story_np_3_cmn"
                 )
             )
         ),
@@ -181,7 +193,9 @@ object StoryContent {
                     ),
                     mandoTts = "这班船过海时，收到两条消息。",
                     english = "As the ferry crossed the harbour, two messages arrived.",
-                    bridgeNote = "Cantonese 嗰陣 (go2 zan6) = “when” ↔ Mandarin …时 (… shí) = “when”; 條船 (tiu4 syun4) = “the ferry” ↔ 这班船 (zhè bān chuán) = “this ferry”; 訊息 (seon3 sik1) = “message” ↔ 消息 (xiāoxi) = “message”"
+                    bridgeNote = "Cantonese 嗰陣 (go2 zan6) = “when” ↔ Mandarin …时 (… shí) = “when”; 條船 (tiu4 syun4) = “the ferry” ↔ 这班船 (zhè bān chuán) = “this ferry”; 訊息 (seon3 sik1) = “message” ↔ 消息 (xiāoxi) = “message”",
+                    cantoClipId = "story_lf_1_yue",
+                    mandoClipId = "story_lf_1_cmn"
                 ),
                 StoryParagraph(
                     paragraphId = "lf_2",
@@ -201,7 +215,9 @@ object StoryContent {
                     ),
                     mandoTts = "记得谢谢明天的你。",
                     english = "Remember to thank tomorrow's version of yourself.",
-                    bridgeNote = "Cantonese 聽日 (ting1 jat6) = “tomorrow” ↔ Mandarin 明天 (míngtiān) = “tomorrow”; 嘅 (ge3) = “of / ’s” ↔ 的 (de) = “of / ’s”"
+                    bridgeNote = "Cantonese 聽日 (ting1 jat6) = “tomorrow” ↔ Mandarin 明天 (míngtiān) = “tomorrow”; 嘅 (ge3) = “of / ’s” ↔ 的 (de) = “of / ’s”",
+                    cantoClipId = "story_lf_2_yue",
+                    mandoClipId = "story_lf_2_cmn"
                 )
             )
         )

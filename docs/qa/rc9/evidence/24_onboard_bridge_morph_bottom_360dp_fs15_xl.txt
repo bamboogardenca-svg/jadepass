@@ -1,0 +1,5 @@
+TextView | Bridge Morph |  | [120,169][473,277] | click=false
+TextView | Hide − |  | [792,169][960,277] | click=false
+TextView | Cantonese: 凍檸茶，唔該 · dung3 ling4 caa4 m4 goi1 — “Iced lemon tea, please” |  | [120,328][960,970] | click=false
+TextView | Mandarin: 一杯冰柠檬茶，谢谢 · yì bēi bīng níngméngchá, xièxie — “One iced lemon tea, thank you” |  | [120,994][960,1626] | click=false
+TextView | Continue to Home → |  | [213,1680][868,1794] | click=false

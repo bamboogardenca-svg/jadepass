@@ -1,0 +1,11 @@
+TextView | Where should we start? |  | [72,154][1008,284] | click=false
+TextView | Switch or peek anytime. No account needed. |  | [72,302][1008,524] | click=false
+TextView | Cantonese |  | [126,650][466,758] | click=false
+TextView | Flagship |  | [514,650][716,758] | click=false
+TextView | Spoken Guangzhou &amp; Hong Kong |  | [126,773][884,989] | click=false
+TextView | → |  | [884,765][954,869] | click=false
+TextView | Mandarin |  | [126,1127][427,1235] | click=false
+TextView | Mainland &amp; Taiwan themes |  | [126,1244][825,1352] | click=false
+TextView | → |  | [884,1188][954,1292] | click=false
+TextView | Both (Bridge) |  | [126,1490][554,1548] | click=false
+TextView | Tap a track to try your first 15-second order |  | [72,1584][1008,1800] | click=false

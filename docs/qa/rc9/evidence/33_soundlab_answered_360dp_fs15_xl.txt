@@ -1,0 +1,14 @@
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,598] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | Which word did you hear? |  | [132,670][948,814] | click=false
+TextView | Tap = hear · Hold = slow |  | [253,886][884,994] | click=false
+TextView | 八 |  | [108,1198][187,1310] | click=false
+TextView | baat3 |  | [108,1316][353,1415] | click=false
+TextView | Mid checked (-t) |  | [544,1202][972,1310] | click=false
+TextView | eight |  | [789,1310][972,1412] | click=false
+TextView | 霸 |  | [108,1541][187,1626] | click=false
+TextView | Mid level (open) |  | [549,1545][972,1626] | click=false
+TextView | Next drill → |  | [353,1680][727,1794] | click=false

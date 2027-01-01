@@ -1,0 +1,25 @@
+Wrote icon_512x512.png
+Wrote feature_graphic_1024x500.png
+Wrote 01_line_home_dark.png
+Wrote 02_dictionary_fts5.png
+Wrote 03_bridge_chat_light.png
+Wrote 04_pocket_cinema.png
+Wrote 05_xray_lab.png
+Wrote 06_tone_duel.png
+Wrote 07_companion_pass.png
+Wrote 08_bridge_cards.png
+
+Play asset verification summary:
+  asset                                                 dimensions   mode  alpha      bytes  status
+  docs/play_store/icon_512x512.png                      512x512      RGB   no       152,154  OK
+  docs/play_store/feature_graphic_1024x500.png          1024x500     RGB   no        58,518  OK
+  docs/play_store/screenshots/01_line_home_dark.png     1080x1920    RGB   no       255,172  OK
+  docs/play_store/screenshots/02_dictionary_fts5.png    1080x1920    RGB   no       283,658  OK
+  docs/play_store/screenshots/03_bridge_chat_light.png  1080x1920    RGB   no       223,866  OK
+  docs/play_store/screenshots/04_pocket_cinema.png      1080x1920    RGB   no       216,532  OK
+  docs/play_store/screenshots/05_xray_lab.png           1080x1920    RGB   no       262,157  OK
+  docs/play_store/screenshots/06_tone_duel.png          1080x1920    RGB   no       191,305  OK
+  docs/play_store/screenshots/07_companion_pass.png     1080x1920    RGB   no       263,450  OK
+  docs/play_store/screenshots/08_bridge_cards.png       1080x1920    RGB   no       178,848  OK
+
+Summary: 10 asset(s) written and verified (8/8 screenshots, icon 512x512 RGB, feature graphic 1024x500 RGB; 1080x1920 screenshots, no alpha). Output: D:\Playground\JadePass\docs\play_store

@@ -1,0 +1,18 @@
+TextView | Cantonese |  | [137,184][297,247] | click=false
+TextView | 地鐵 |  | [137,252][286,359] | click=false
+TextView | dei6 tit3 |  | [137,364][347,412] | click=false
+TextView | Mandarin (Mainland) |  | [137,539][451,602] | click=false
+TextView | 地铁 |  | [137,607][286,714] | click=false
+TextView | dìtiě |  | [137,719][254,767] | click=false
+TextView | Taiwan Mandarin |  | [137,894][395,957] | click=false
+TextView | 捷運 |  | [137,962][286,1069] | click=false
+TextView | jiéyùn |  | [137,1074][277,1122] | click=false
+TextView | TW 捷運 (jiéyùn) = MRT |  | [142,1186][494,1249] | click=false
+TextView | Card: Dark |  | [220,1337][378,1400] | click=false
+TextView | Card: Light |  | [698,1337][863,1400] | click=false
+TextView | Share Card (PNG) |  | [387,1502][693,1565] | click=false
+View |  | Home | [11,1687][222,1846] | click=true
+View |  | Read | [222,1687][433,1846] | click=true
+View |  | Search | [433,1687][645,1846] | click=true
+View |  | Review, 2 due | [645,1687][857,1846] | click=true
+View |  | Share | [857,1687][1069,1846] | click=false

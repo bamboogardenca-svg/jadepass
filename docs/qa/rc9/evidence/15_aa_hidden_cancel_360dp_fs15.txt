@@ -1,0 +1,16 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | Reading Display |  | [60,164][588,268] | click=false
+TextView | Done |  | [831,161][978,272] | click=false
+View |  | gam1 maan5 dak1 haan4 | [90,366][984,479] | click=false
+TextView | gam1 |  | [102,372][309,467] | click=false
+TextView | maan5 |  | [321,372][571,467] | click=false
+TextView | dak1 |  | [583,372][761,467] | click=false
+TextView | haan4 |  | [773,372][972,467] | click=false
+TextView | “Tonight I'm free.” · translation preview |  | [90,521][990,749] | click=false
+TextView | Romanization (Jyutping &amp; Pinyin) |  | [60,827][934,935] | click=false
+TextView | Both |  | [243,1003][364,1071] | click=false
+TextView | Fade mastered |  | [584,1003][971,1071] | click=false
+TextView | Reading only |  | [134,1159][472,1227] | click=false
+TextView | No reading |  | [635,1159][920,1227] | click=false
+TextView | Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing). |  | [60,1319][1020,1769] | click=false
+TextView | Reading &amp; translation size |  | [60,1811][745,1848] | click=false

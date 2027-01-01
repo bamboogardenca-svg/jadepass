@@ -1,0 +1,10 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | Audio: Cantonese takes synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0); Mandarin, Taiwanese and retained takes with openbmb/VoxCPM2 (Apache 2.0) — voice-cloned from our own anchor voices. |  | [60,144][1020,605] | click=false
+TextView | What's new in this release: updated audio retakes (final listening check pending), Reading &amp; translation size options (Standard / Large / Extra large), and clearer audio file counts. |  | [60,623][1020,983] | click=false
+View |  | Project source code on GitHub, opens in browser: https://github.com/bamboogardenca-svg/jadepass | [60,1001][1020,1319] | click=false
+TextView | Project source code |  | [96,1031][619,1139] | click=false
+TextView | https://github.com/bamboogardenca-svg/jadepass |  | [96,1145][984,1289] | click=false
+View |  | Privacy policy, opens in browser: https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html | [60,1337][1020,1727] | click=false
+TextView | Privacy policy |  | [96,1367][459,1475] | click=false
+TextView | https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html |  | [96,1481][984,1697] | click=false
+TextView | Show + |  | [876,1814][1020,1848] | click=false

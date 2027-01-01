@@ -1,0 +1,4 @@
+TextView | Hide readings? |  | [132,681][595,819] | click=false
+TextView | Hides reading — you can switch back in Aa anytime |  | [132,867][948,1057] | click=false
+TextView | Cancel |  | [193,1154][399,1249] | click=false
+TextView | Hide readings |  | [495,1154][912,1249] | click=false

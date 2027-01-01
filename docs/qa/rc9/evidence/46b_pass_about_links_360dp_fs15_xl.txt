@@ -1,0 +1,10 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | About JadePass |  | [60,144][529,164] | click=false
+TextView | JadePass · 玉通 (Yuk6 Tung1) — Cantonese &amp; Mandarin in 15-second orders. |  | [60,182][1020,406] | click=false
+TextView | Version 1.0.0-rc9 (9) |  | [60,424][590,496] | click=false
+TextView | Audio Pack · 286 audio files · 312 clip IDs |  | [60,514][1020,658] | click=false
+TextView | Audio: Cantonese takes synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0); Mandarin, Taiwanese and retained takes with openbmb/VoxCPM2 (Apache 2.0) — voice-cloned from our own anchor voices. |  | [60,676][1020,1252] | click=false
+TextView | What's new in this release: updated audio retakes (final listening check pending), Reading &amp; translation size options (Standard / Large / Extra large), and clearer audio file counts. |  | [60,1270][1020,1630] | click=false
+View |  | Project source code on GitHub, opens in browser: https://github.com/bamboogardenca-svg/jadepass | [60,1648][1020,1848] | click=false
+TextView | Project source code |  | [96,1678][619,1786] | click=false
+TextView | https://github.com/bamboogardenca-svg/jadepass |  | [96,1792][984,1848] | click=false

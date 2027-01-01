@@ -60,8 +60,8 @@ fun SoundLabScreen(
     state: JadePassUiState,
     onBack: () -> Unit,
     onToggleSlow: () -> Unit,
-    onPlayAudio: (id: String, text: String, langTag: String) -> Unit,
-    onPlaySlow: (id: String, text: String, langTag: String) -> Unit = onPlayAudio,
+    onPlayAudio: (id: String, text: String, langTag: String, clipId: String?, speakerId: String?) -> Unit,
+    onPlaySlow: (id: String, text: String, langTag: String, clipId: String?, speakerId: String?) -> Unit = onPlayAudio,
     onCompleteLab: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
@@ -157,10 +157,12 @@ fun SoundLabScreen(
         val drill = drills[index]
         val picked = drill.options.firstOrNull { it.id == pickedId }
         val isPromptPlaying = state.playingId == "sl_${drill.drillId}"
+        // Both options of a drill share the manifest prompt-audio clip (`l0_*`, same text as promptTts).
+        val promptClipId = drill.options.firstOrNull()?.clipId
 
         LaunchedEffect(drill.drillId, state.display.quietMode) {
             if (!state.display.quietMode) {
-                onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag)
+                onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag, promptClipId, null)
             }
         }
 
@@ -203,9 +205,9 @@ fun SoundLabScreen(
                         onLongClickLabel = "Play prompt slowly",
                         onLongClick = {
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onPlaySlow("sl_${drill.drillId}", drill.promptTts, drill.langTag)
+                            onPlaySlow("sl_${drill.drillId}", drill.promptTts, drill.langTag, promptClipId, null)
                         },
-                        onClick = { onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag) }
+                        onClick = { onPlayAudio("sl_${drill.drillId}", drill.promptTts, drill.langTag, promptClipId, null) }
                     )
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -261,7 +263,7 @@ fun SoundLabScreen(
                                     pickedId = opt.id
                                     if (opt.isCorrect) score += 1
                                 }
-                                onPlayAudio("sl_opt_${opt.id}", opt.ttsText ?: opt.hanzi, drill.langTag)
+                                onPlayAudio(opt.clipId, opt.ttsText ?: opt.hanzi, drill.langTag, opt.clipId, null)
                             }
                             .padding(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

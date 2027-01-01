@@ -300,6 +300,9 @@ data class SoundDrillOption(
     val toneTag: String,
     val gloss: String,
     val isCorrect: Boolean,
+    // Explicit manifest clipId of this drill's prompt audio (the `l0_*` clip);
+    // both options in a drill share the prompt clip. Required so a missing clip fails to compile.
+    val clipId: String,
     // Real Hanzi to send to TTS when `hanzi` is only a romanized/label display string.
     // Null falls back to `hanzi`.
     val ttsText: String? = null

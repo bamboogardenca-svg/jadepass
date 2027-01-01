@@ -1,0 +1,14 @@
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,598] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | HK Lazy Sounds · 懶音 (laan5 jam1) |  | [162,670][918,757] | click=false
+TextView | Most HK speakers under ~50 say: |  | [132,802][948,1010] | click=false
+TextView | Tap = hear · Hold = slow |  | [253,1082][884,1190] | click=false
+TextView | 你 |  | [108,1394][187,1506] | click=false
+TextView | lei5 |  | [108,1512][286,1710] | click=false
+TextView | n → l merger |  | [635,1447][972,1555] | click=false
+TextView | you (everyday HK) |  | [310,1555][972,1657] | click=false
+TextView | 呢 |  | [108,1836][187,1848] | click=false
+TextView | High level · wrong tone |  | [371,1840][972,1848] | click=false

@@ -1,0 +1,11 @@
+TextView | Sharing image |  | [48,166][508,263] | click=false
+ViewGroup |  | Image preview thumbnail | [267,311][813,1163] | click=false
+FrameLayout |  | Edit | [669,1019][813,1163] | click=true
+TextView | No recommended people to share with |  | [0,1342][1080,1507] | click=false
+TextView | Quick Share |  | [12,1819][204,1920] | click=false
+TextView | Drive |  | [228,1819][420,1892] | click=false
+TextView | Google |  | [444,1819][636,1892] | click=false
+TextView | Search image |  | [444,1892][636,1920] | click=false
+TextView | Print |  | [660,1819][852,1892] | click=false
+TextView | Maps |  | [876,1819][1068,1892] | click=false
+TextView | Add to Maps |  | [876,1892][1068,1920] | click=false

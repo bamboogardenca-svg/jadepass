@@ -238,7 +238,11 @@ object SeedContent {
                 ChatReplyOption("hou", "好呀，陣間見！", "好呀，阵间见！", "hou2 aa3, zan6 gaan1 gin3", "好呀，陣間見！", "Sounds good, see you soon!", true, "Natural & warm with close friends!")
             ),
             bridgeTurn1 = BridgePreview("你今晚有空吗？", "nǐ jīnwǎn yǒukòng ma?", "Cantonese 得唔得閒 (dak1 m4 dak1 haan4) = “are you free?” ↔ Mandarin 有空 (yǒukòng) = “have free time”; 呀 (aa3) = “soft question” ↔ 啊 (a) = “soft question”", "zh-CN"),
-            bridgeTurn2 = BridgePreview("太好了！九点庙街见？", "tài hǎo le! jiú diǎn miàojiē jiàn?", "Cantonese 正 (zeng3) = “awesome!” ↔ Mandarin 太好了 (tài hǎo le) = “great!”; 點 (dim2) = “o'clock” ↔ 点 (diǎn) = “o'clock”", "zh-CN")
+            bridgeTurn2 = BridgePreview("太好了！九点庙街见？", "tài hǎo le! jiú diǎn miàojiē jiàn?", "Cantonese 正 (zeng3) = “awesome!” ↔ Mandarin 太好了 (tài hǎo le) = “great!”; 點 (dim2) = “o'clock” ↔ 点 (diǎn) = “o'clock”", "zh-CN"),
+            turn1ClipId = "ep02_t1_yue",
+            turn2ClipId = "ep02_t2_yue",
+            bridgeTurn1ClipId = "ep02_t1_cmn",
+            bridgeTurn2ClipId = "ep02_t2_cmn"
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -284,7 +288,11 @@ object SeedContent {
                 ChatReplyOption("hou", "好，不見不散！", "好，不见不散！", "hǎo, bú jiàn bú sàn!", "好，不见不散！", "It's a date!", true, "不 turns bú before 4th-tone 见 & 散!")
             ),
             bridgeTurn1 = BridgePreview("你今晚得唔得閒呀？", "nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?", "Mandarin 有空 (yǒukòng) = “have free time” ↔ Cantonese 得唔得閒 (dak1 m4 dak1 haan4) = “are you free?”", "zh-HK"),
-            bridgeTurn2 = BridgePreview("正！九點廟街見？", "zeng3! gau2 dim2 miu6 gaai1 gin3?", "Mandarin 太好了 (tài hǎo le) = “great!” ↔ Cantonese 正 (zeng3) = “awesome!”", "zh-HK")
+            bridgeTurn2 = BridgePreview("正！九點廟街見？", "zeng3! gau2 dim2 miu6 gaai1 gin3?", "Mandarin 太好了 (tài hǎo le) = “great!” ↔ Cantonese 正 (zeng3) = “awesome!”", "zh-HK"),
+            turn1ClipId = "ep02_t1_cmn",
+            turn2ClipId = "ep02_t2_cmn",
+            bridgeTurn1ClipId = "ep02_t1_yue",
+            bridgeTurn2ClipId = "ep02_t2_yue"
         )
     )
 
@@ -459,7 +467,11 @@ object SeedContent {
                 ChatReplyOption("big", "大份啦！", "大份啦！", "daai6 fan6 laa1!", "大份啦！", "Let's get large!", true, "Go big! 啦 (laa1) makes suggestions fun & casual.")
             ),
             bridgeTurn1 = BridgePreview("这家好便宜啊！", "zhè jiā hǎo piányi a!", "Cantonese 平 (peng4) = “cheap” ↔ Mandarin 便宜 (piányi) = “cheap”; 呢間 (ni1 gaan1) = “this place” ↔ 这家 (zhè jiā) = “this place”", "zh-CN"),
-            bridgeTurn2 = BridgePreview("点小份还是大份？", "dián xiǎofèn háishi dàfèn?", "Cantonese 細 (sai3) = “small” ↔ Mandarin 小 (xiǎo) = “small”; 定 (ding6) = “or” ↔ 还是 (háishi) = “or”", "zh-CN")
+            bridgeTurn2 = BridgePreview("点小份还是大份？", "dián xiǎofèn háishi dàfèn?", "Cantonese 細 (sai3) = “small” ↔ Mandarin 小 (xiǎo) = “small”; 定 (ding6) = “or” ↔ 还是 (háishi) = “or”", "zh-CN"),
+            turn1ClipId = "ep04_t1_yue",
+            turn2ClipId = "ep04_t2_yue",
+            bridgeTurn1ClipId = "ep04_t1_cmn",
+            bridgeTurn2ClipId = "ep04_t2_cmn"
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -503,7 +515,11 @@ object SeedContent {
                 ChatReplyOption("big", "大份吧！", "大份吧！", "dàfèn ba!", "大份吧！", "Large then!", true, "吧 (ba) mirrors Cantonese suggestion 啦 (laa1)!")
             ),
             bridgeTurn1 = BridgePreview("呢間好平呀！", "ni1 gaan1 hou2 peng4 aa3!", "Mandarin 便宜 (piányi) = “cheap” ↔ Cantonese 平 (peng4) = “cheap”", "zh-HK"),
-            bridgeTurn2 = BridgePreview("叫細份定大份？", "giu3 sai3 fan6 ding6 daai6 fan6?", "Mandarin 小份 (xiǎo fèn) = “small portion” ↔ Cantonese 細份 (sai3 fan6) = “small portion”; 还是 (háishi) = “or” ↔ 定 (ding6) = “or”", "zh-HK")
+            bridgeTurn2 = BridgePreview("叫細份定大份？", "giu3 sai3 fan6 ding6 daai6 fan6?", "Mandarin 小份 (xiǎo fèn) = “small portion” ↔ Cantonese 細份 (sai3 fan6) = “small portion”; 还是 (háishi) = “or” ↔ 定 (ding6) = “or”", "zh-HK"),
+            turn1ClipId = "ep04_t1_cmn",
+            turn2ClipId = "ep04_t2_cmn",
+            bridgeTurn1ClipId = "ep04_t1_yue",
+            bridgeTurn2ClipId = "ep04_t2_yue"
         )
     )
 
@@ -557,7 +573,11 @@ object SeedContent {
                 ChatReplyOption("next", "得啦，返屋企小心！", "得啦，返屋企小心！", "dak1 laa1, faan1 uk1 kei2 siu2 sam1!", "得啦，返屋企小心！", "Sure, get home safe!", true, "Line 1 complete! 返屋企 = go home in Cantonese.")
             ),
             bridgeTurn1 = BridgePreview("买单，我请你！", "mǎidān, wǒ qíng nǐ!", "Cantonese 埋單 (maai4 daan1) = “pay the bill” ↔ Mandarin 买单 (mǎidān) = “pay the bill”; 多謝 (do1 ze6) = “thank you” ↔ 谢谢 (xièxie) = “thank you”", "zh-CN"),
-            bridgeTurn2 = BridgePreview("下次你请！", "xià cì ní qǐng!", "Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” ↔ Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” — same words!", "zh-CN")
+            bridgeTurn2 = BridgePreview("下次你请！", "xià cì ní qǐng!", "Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” ↔ Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” — same words!", "zh-CN"),
+            turn1ClipId = "ep05_t1_yue",
+            turn2ClipId = "ep05_t2_yue",
+            bridgeTurn1ClipId = "ep05_t1_cmn",
+            bridgeTurn2ClipId = "ep05_t2_cmn"
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -593,7 +613,11 @@ object SeedContent {
                 ChatReplyOption("aa2", "行，或者我們 AA 吧！", "行，或者我们 AA 吧！", "xíng, huòzhě wǒmen AA ba!", "行，或者我们 AA 吧！", "Or let's split the bill evenly!", true, "AA 制 works across Hong Kong, Guangzhou, and Beijing.")
             ),
             bridgeTurn1 = BridgePreview("埋單，我請你！", "maai4 daan1, ngo5 ceng2 nei5!", "Mandarin 买单 (mǎidān) = “pay the bill” ↔ Cantonese 埋單 (maai4 daan1) = “pay the bill”; 谢谢 (xièxie) = “thank you” ↔ 多謝 (do1 ze6) = “thank you”", "zh-HK"),
-            bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” ↔ Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” — same words!", "zh-HK")
+            bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” ↔ Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” — same words!", "zh-HK"),
+            turn1ClipId = "ep05_t1_cmn",
+            turn2ClipId = "ep05_t2_cmn",
+            bridgeTurn1ClipId = "ep05_t1_yue",
+            bridgeTurn2ClipId = "ep05_t2_yue"
         )
     )
 
@@ -610,7 +634,9 @@ object SeedContent {
     // - reading = reading/pronunciation label (e.g. "lei5", "low 21", "2 + 3 (surface)")
     // - toneTag = concise tone/rule tag (e.g. "Mid checked (-t)", "Spoken sandhi")
     // - gloss   = concise English gloss (e.g. "eight", "Beijing (natural)")
-    // - ttsText = real Hanzi sent to TTS (always non-null, never romanization)
+    // - clipId  = explicit manifest clipId of the drill's prompt audio (`l0_*`); both options
+    //             in a drill share the same prompt clip and never use a `sl_opt_*` fallback.
+    // - ttsText = real Hanzi sent to TTS when no bundled clip is available (never romanization)
     val soundDrillsCanto: List<SoundDrill> = listOf(
         SoundDrill(
             drillId = "c_check_baat",
@@ -620,8 +646,8 @@ object SeedContent {
             promptTts = "八",
             tip = "Checked tones (-p/-t/-k) are SHORT (~100 ms) with an unreleased stop closure — like English \"sick\" cut short vs. smooth \"see\"!",
             options = listOf(
-                SoundDrillOption("baat3", "八", "baat3", "Mid checked (-t)", "eight", true, ttsText = "八"),
-                SoundDrillOption("baa3", "霸", "baa3", "Mid level (open)", "dominate", false, ttsText = "霸")
+                SoundDrillOption("baat3", "八", "baat3", "Mid checked (-t)", "eight", true, clipId = "l0_baat3", ttsText = "八"),
+                SoundDrillOption("baa3", "霸", "baa3", "Mid level (open)", "dominate", false, clipId = "l0_baat3", ttsText = "霸")
             )
         ),
         SoundDrill(
@@ -632,8 +658,8 @@ object SeedContent {
             promptTts = "食",
             tip = "食 (sik6) cuts off crisply at -k; 事 (si6) glides smoothly longer.",
             options = listOf(
-                SoundDrillOption("sik6", "食", "sik6", "Low checked (-k)", "to eat", true, ttsText = "食"),
-                SoundDrillOption("si6", "事", "si6", "Low level (open)", "matter / thing", false, ttsText = "事")
+                SoundDrillOption("sik6", "食", "sik6", "Low checked (-k)", "to eat", true, clipId = "l0_sik6", ttsText = "食"),
+                SoundDrillOption("si6", "事", "si6", "Low level (open)", "matter / thing", false, clipId = "l0_sik6", ttsText = "事")
             )
         ),
         SoundDrill(
@@ -644,8 +670,8 @@ object SeedContent {
             promptTts = "一碟",
             tip = "Everyday Cantonese raises 碟 from citation dip6 → colloquial high-rising dip2!",
             options = listOf(
-                SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true, ttsText = "一碟"),
-                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level · citation", "dish / plate", false, ttsText = "碟")
+                SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true, clipId = "l0_dip2", ttsText = "一碟"),
+                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level · citation", "dish / plate", false, clipId = "l0_dip2", ttsText = "碟")
             )
         ),
         SoundDrill(
@@ -656,8 +682,8 @@ object SeedContent {
             promptTts = "你",
             tip = "Recognize both! Prescriptive Jyutping writes nei5, everyday HK speech says lei5 (n- → l-).",
             options = listOf(
-                SoundDrillOption("lei5", "你", "lei5", "n → l merger", "you (everyday HK)", true, ttsText = "你"),
-                SoundDrillOption("nei1", "呢", "nei1", "High level · wrong tone", "this / particle", false, ttsText = "呢")
+                SoundDrillOption("lei5", "你", "lei5", "n → l merger", "you (everyday HK)", true, clipId = "l0_nei5", ttsText = "你"),
+                SoundDrillOption("nei1", "呢", "nei1", "High level · wrong tone", "this / particle", false, clipId = "l0_nei5", ttsText = "呢")
             )
         )
     )
@@ -671,8 +697,8 @@ object SeedContent {
             promptTts = "你好",
             tip = "Two 3rd tones in a row flip the FIRST to rising 2nd tone (ní hǎo), never two full dips!",
             options = listOf(
-                SoundDrillOption("ni2hao3", "你好", "2 + 3 (surface)", "Spoken sandhi", "hello (natural)", true, ttsText = "你好"),
-                SoundDrillOption("ni3hao3", "你好", "3 + 3 (both dip)", "Citation only", "hello (robotic)", false, ttsText = "你好")
+                SoundDrillOption("ni2hao3", "你好", "2 + 3 (surface)", "Spoken sandhi", "hello (natural)", true, clipId = "l0_nihao", ttsText = "你好"),
+                SoundDrillOption("ni3hao3", "你好", "3 + 3 (both dip)", "Citation only", "hello (robotic)", false, clipId = "l0_nihao", ttsText = "你好")
             )
         ),
         SoundDrill(
@@ -683,8 +709,8 @@ object SeedContent {
             promptTts = "不是",
             tip = "不 stays bù before tones 1/2/3, and flips to rising bú before 4th tone (bú shì, bú qù)!",
             options = listOf(
-                SoundDrillOption("bushi24", "不是", "2 + 4 (sandhi)", "Before T4", "is not (natural)", true, ttsText = "不是"),
-                SoundDrillOption("bushi44", "不是", "4 + 4 (citation)", "Unchanged", "is not (dictionary)", false, ttsText = "不是")
+                SoundDrillOption("bushi24", "不是", "2 + 4 (sandhi)", "Before T4", "is not (natural)", true, clipId = "l0_bushi", ttsText = "不是"),
+                SoundDrillOption("bushi44", "不是", "4 + 4 (citation)", "Unchanged", "is not (dictionary)", false, clipId = "l0_bushi", ttsText = "不是")
             )
         ),
         SoundDrill(
@@ -695,8 +721,8 @@ object SeedContent {
             promptTts = "一杯",
             tip = "一 becomes 4th tone yì before tones 1/2/3, and 2nd tone yí before tone 4 (yígè)!",
             options = listOf(
-                SoundDrillOption("yibei41", "一杯", "4 + 1 (sandhi)", "Before T1", "one cup (natural)", true, ttsText = "一杯"),
-                SoundDrillOption("yibei11", "一杯", "1 + 1 (counting)", "Unchanged", "one cup (counting)", false, ttsText = "一杯")
+                SoundDrillOption("yibei41", "一杯", "4 + 1 (sandhi)", "Before T1", "one cup (natural)", true, clipId = "l0_yibei", ttsText = "一杯"),
+                SoundDrillOption("yibei11", "一杯", "1 + 1 (counting)", "Unchanged", "one cup (counting)", false, clipId = "l0_yibei", ttsText = "一杯")
             )
         ),
         SoundDrill(
@@ -707,8 +733,8 @@ object SeedContent {
             promptTts = "北京",
             tip = "Before T1/T2/T4, Tone 3 stays LOW (21) — no bouncy rise at the end!",
             options = listOf(
-                SoundDrillOption("low21", "北京", "low 21", "Half-third · before T1", "Beijing (natural)", true, ttsText = "北京"),
-                SoundDrillOption("full214", "北", "full 214", "Dipping rise · pause-final", "north (citation)", false, ttsText = "北")
+                SoundDrillOption("low21", "北京", "low 21", "Half-third · before T1", "Beijing (natural)", true, clipId = "l0_beijing", ttsText = "北京"),
+                SoundDrillOption("full214", "北", "full 214", "Dipping rise · pause-final", "north (citation)", false, clipId = "l0_beijing", ttsText = "北")
             )
         )
     )

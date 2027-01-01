@@ -1,0 +1,12 @@
+View |  | Reading display settings | [860,154][1008,298] | click=false
+TextView | Aa |  | [896,171][972,282] | click=false
+TextView | JadePass |  | [216,496][551,592] | click=false
+TextView | 玉通 · Yuk6 Tung1 |  | [569,364][1008,592] | click=false
+TextView | Cantonese &amp; Mandarin |  | [216,592][805,700] | click=false
+TextView | Where should we start? |  | [72,766][1008,978] | click=false
+TextView | Switch or peek anytime. No account needed. |  | [72,996][1008,1218] | click=false
+TextView | Cantonese |  | [126,1344][466,1452] | click=false
+TextView | Flagship |  | [514,1344][716,1452] | click=false
+TextView | Spoken Guangzhou &amp; Hong Kong |  | [126,1467][884,1548] | click=false
+TextView | → |  | [884,1459][954,1548] | click=false
+TextView | Tap a track to try your first 15-second order |  | [72,1584][1008,1800] | click=false

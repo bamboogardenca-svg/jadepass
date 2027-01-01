@@ -1,0 +1,12 @@
+View |  | Drag handle | [492,66][588,78] | click=false
+TextView | Romanization (Jyutping &amp; Pinyin) |  | [60,144][934,231] | click=false
+TextView | Both |  | [243,299][364,367] | click=false
+TextView | Fade mastered |  | [584,299][971,367] | click=false
+TextView | Reading only |  | [135,455][472,523] | click=false
+TextView | No reading |  | [635,455][920,523] | click=false
+TextView | Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing). |  | [60,615][1020,1065] | click=false
+TextView | Reading &amp; translation size |  | [60,1107][745,1215] | click=false
+TextView | Standard |  | [186,1283][421,1351] | click=false
+TextView | Large |  | [704,1283][851,1351] | click=false
+TextView | Extra large |  | [399,1439][681,1507] | click=false
+TextView | Controls the Jyutping/Pinyin line above characters and English translations (Standard starts at 14sp — choose Large or Extra large for small screens or low vision). |  | [60,1599][1020,1848] | click=false

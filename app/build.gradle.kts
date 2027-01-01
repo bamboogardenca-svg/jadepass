@@ -48,8 +48,10 @@ android {
         applicationId = "app.jadepass"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.0.0-rc8"
+        // rc9 production candidate (B1.0): bumped from 8 / 1.0.0-rc8 after post-rc8 runtime changes.
+        versionCode = 9
+        versionName = "1.0.0-rc9"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -163,4 +165,18 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
+
+    // Pure-JVM unit test helpers (B2.3a): real org.json + SQLite JDBC for deterministic tests.
+    testImplementation("org.json:json:20240303")
+    testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")
+
+    // Compose UI smoke tests (B2.3b), run on emulator/device via connectedDebugAndroidTest only.
+    androidTestImplementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    // API 37 (Android 17) compatibility: Espresso 3.5's InputManager.getInstance() reflection is gone;
+    // use the androidx.test 1.7 / Espresso 3.7 line (runner 1.7.0, ext:junit 1.3.0).
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

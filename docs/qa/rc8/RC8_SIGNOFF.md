@@ -1,7 +1,9 @@
 # JadePass (`玉通`) — `1.0.0-rc8` Wave A Exit Review / Sign-off (`A3.5`)
 
+> **HISTORICAL / SUPERSEDED AS PRODUCTION CANDIDATE (2027-01-01, rc9):** this is the rc8 Wave A exit review. Wave B changed runtime code after the rc8 build, so **`1.0.0-rc9` (`versionCode = 9`) is the current Production candidate — see `docs/qa/rc9/RELEASE.md`** and the Wave B execution log in `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md`. The table below records what was true for rc8 on 2027-01-01 and is kept as history; rows marked PENDING/NOT RUN are rc8-time status unless the rc9 record says otherwise (rc9: emulator subset run with P0=0 in `docs/qa/DEVICE_QA_2027-01.md`; Compose instrumented suite PASSES 13/13 on API 37 + API 30 (`docs/qa/rc9/RELEASE.md`); owner approvals/audition still pending).
+>
 > **Date:** 2027-01-01 (post-integration-fix pass) · **Branch:** `main` working tree (uncommitted, no push)
-> **Scope:** Wave A tasks A1.1–A1.5, A2.1–A2.9, A3.1–A3.5. This record is the A3.5 exit review (`docs/qa/rc8/RC8_SIGNOFF.md`); it complements `docs/qa/rc8/RELEASE.md`, `docs/qa/rc8/RETAKE_SIGNOFF.md`, `docs/qa/rc8/PLAY_ROLLOUT.md`.
+> **Scope:** Wave A tasks A1.1–A1.5, A2.1–A2.9, A3.1–A3.5. This record is the A3.5 exit review (`docs/qa/rc8/RC8_SIGNOFF.md`); it complements `docs/qa/rc8/RELEASE.md`, `docs/qa/rc8/RETAKE_SIGNOFF.md`, `docs/qa/rc8/PLAY_ROLLOUT.md` (updated for the rc9 candidate).
 > **Bottom line:** source fixes are in place; **unit tests, Python gates and the signed rc8 AAB are built and verified**; **emulator A2.8, signing-gate negative Gradle tests, AAB proto-manifest version check and owner approvals remain PENDING** — rc8 is NOT yet cleared for upload/commit until those close.
 
 ---

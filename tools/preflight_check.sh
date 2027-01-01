@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Standard POSIX tools (dirname, etc.) live next to bash in Git Bash/MSYS (/usr/bin); make sure
+# they are reachable even when launched with a stripped/windows-only PATH.
+_bash_dir="${BASH%/*}"
+[[ "$_bash_dir" == "$BASH" ]] && _bash_dir="."
+case ":$PATH:" in *":$_bash_dir:"*) ;; *) PATH="$_bash_dir:$PATH" ;; esac
+export PATH
+unset _bash_dir
+
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 usage() {
@@ -14,11 +22,21 @@ Usage: tools/preflight_check.sh [--release]
               exists + is readable); exit non-zero with a clear message if anything is missing.
               Then run the normal preflight checks. Use before `:app:bundleRelease`.
               Prints only non-secret facts (never prints values or passwords).
+  --signing-only
+              Run ONLY the release signing gate from step 0 and exit (no Python gates, no
+              Gradle, no tests). Fast/offline; used by tools/test_preflight_check.sh and useful
+              as a standalone "are my signing inputs valid?" check. Exit 0 only if all 4 values
+              are present and non-blank and storeFile exists + is readable; non-zero otherwise.
   -h, --help  Show this help.
 
 Precedence matches app/build.gradle.kts: an env var that is SET (even if empty) wins over
 keystore.properties; env: JADEPASS_KEYSTORE_PATH, JADEPASS_STORE_PASSWORD, JADEPASS_KEY_ALIAS,
 JADEPASS_KEY_PASSWORD.
+
+Test/CI hook: JADEPASS_PREFLIGHT_TEST_ROOT may point the signing validator at an alternate root
+directory (in place of the repo root) so tools/test_preflight_check.sh can exercise fake
+keystore.properties files without touching the real git-ignored one. It only changes where
+keystore.properties / relative storeFile paths are looked up, never the validation rules.
 EOF
 }
 
@@ -29,7 +47,9 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path.cwd()
+# JADEPASS_PREFLIGHT_TEST_ROOT is a test/CI hook so tools/test_preflight_check.sh can run against
+# fake keystore.properties files in a temp dir; normal runs use the repo root (cwd).
+ROOT = Path(os.environ.get("JADEPASS_PREFLIGHT_TEST_ROOT") or Path.cwd())
 FIELDS = [
     ("storeFile", "JADEPASS_KEYSTORE_PATH"),
     ("storePassword", "JADEPASS_STORE_PASSWORD"),
@@ -175,11 +195,15 @@ PY
 
 main() {
     local mode="normal"
+    local signing_only="false"
     local arg
     for arg in "$@"; do
         case "$arg" in
             --release)
                 mode="release"
+                ;;
+            --signing-only)
+                signing_only="true"
                 ;;
             -h|--help)
                 usage
@@ -200,6 +224,13 @@ main() {
     else
         echo "ERROR: Neither python3 nor python found on PATH" >&2
         exit 1
+    fi
+
+    # --signing-only: stop right after the signing gate (fast, offline, no Gradle).
+    if [[ "$signing_only" == "true" ]]; then
+        echo "Using PYTHON=$PYTHON | MODE=signing-only"
+        validate_release_signing
+        exit 0
     fi
 
     if [[ -x "./gradlew" ]]; then

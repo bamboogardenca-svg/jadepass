@@ -1,0 +1,16 @@
+TextView | Hong Kong 1/5 |  | [102,131][495,239] | click=false
+TextView | Guangzhou 0/5 |  | [603,131][1002,239] | click=false
+View |  | 1 of 5 episodes completed in Hong Kong | [102,434][252,584] | click=false
+TextView | 1/5 |  | [133,455][222,563] | click=false
+TextView | 1 of 5 stops · Hong Kong |  | [294,341][978,563] | click=false
+TextView | 2 due |  | [294,569][436,677] | click=false
+TextView | Continue Episode 02 |  | [108,809][648,917] | click=false
+TextView | Texting a Friend  約朋友出街 |  | [108,923][852,1131] | click=false
+TextView | joek3 pang4 jau5 ceot1 gaai1 |  | [108,1137][852,1434] | click=false
+TextView | Invite Stamp · 2-turn live chat |  | [108,1440][852,1605] | click=false
+TextView | → |  | [877,1181][947,1285] | click=false
+View |  | Home | [12,1620][224,1836] | click=false
+View |  | Read | [224,1620][435,1836] | click=true
+View |  | Search | [435,1620][646,1836] | click=true
+View |  | Review, 2 due | [646,1620][857,1836] | click=true
+View |  | Share | [857,1620][1068,1836] | click=true

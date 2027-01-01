@@ -59,7 +59,7 @@
     <p class="meta">
       <strong>Effective Date:</strong> December 30, 2026 ·
       <strong>Package:</strong> <code>app.jadepass</code> ·
-      <strong>Version:</strong> <code>1.0.0-rc8</code>
+      <strong>Version:</strong> <code>1.0.0-rc9</code>
     </p>
     <p>JadePass (玉通) is designed to be <strong>100% offline</strong> with <strong>zero data collection</strong>.</p>
 
@@ -67,11 +67,11 @@
     <p><strong>None.</strong> JadePass does not require an account, does not collect personal information, does not include analytics or crash-reporting SDKs, does not display advertisements, and does not transmit data to any server.</p>
 
     <h2>2. Permissions</h2>
-    <p>JadePass <code>1.0.0-rc8</code> requests <strong>no runtime or network permissions</strong> in <code>AndroidManifest.xml</code> (no <code>INTERNET</code>, no <code>ACCESS_NETWORK_STATE</code>, no <code>RECORD_AUDIO</code>, no contacts, and no location permissions).</p>
+    <p>JadePass <code>1.0.0-rc9</code> requests <strong>no runtime or network permissions</strong> in <code>AndroidManifest.xml</code> (no <code>INTERNET</code>, no <code>ACCESS_NETWORK_STATE</code>, no <code>RECORD_AUDIO</code>, no contacts, and no location permissions). The merged release manifest removes the media library's transitive <code>ACCESS_NETWORK_STATE</code> permission and declares only the app's own signature-level AndroidX self-permission <code>app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> (not a runtime or network permission).</p>
     <ul>
       <li>Installed system Text-to-Speech engines are discovered strictly via Android's <code>&lt;queries&gt;</code> declaration for <code>android.intent.action.TTS_SERVICE</code>.</li>
       <li>Share Card image export uses Android's zero-permission <code>FileProvider</code> and system share sheet only when you tap <strong>Share Card (PNG)</strong>.</li>
-      <li>Tone Duel in <code>1.0.0-rc8</code> uses interactive on-screen touch tracing (no microphone recording or audio upload).</li>
+      <li>Tone Duel in <code>1.0.0-rc9</code> uses interactive on-screen touch tracing (no microphone recording or audio upload).</li>
     </ul>
 
     <h2>3. Local Storage &amp; Backups</h2>

@@ -1,0 +1,12 @@
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,598] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | Changed Tone · 變調 (bin3 diu3) |  | [162,670][918,757] | click=false
+TextView | Colloquial plate/dish shifts UP: |  | [132,802][948,1010] | click=false
+TextView | Tap = hear · Hold = slow |  | [253,1082][884,1190] | click=false
+TextView | 一碟 |  | [108,1394][268,1506] | click=false
+TextView | jat1 dip6*2 |  | [108,1512][293,1848] | click=false
+TextView | High rising shift |  | [551,1546][972,1654] | click=false
+TextView | one dish (spoken) |  | [317,1654][972,1756] | click=false

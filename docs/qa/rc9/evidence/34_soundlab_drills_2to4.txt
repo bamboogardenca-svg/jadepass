@@ -1,0 +1,47 @@
+=== drill 2 ===
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,598] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | Short stop or smooth low vowel? |  | [132,670][948,814] | click=false
+TextView | Tap = hear · Hold = slow |  | [253,886][884,994] | click=false
+TextView | 食 |  | [108,1198][187,1310] | click=false
+TextView | sik6 |  | [108,1316][304,1415] | click=false
+TextView | Low checked (-k) |  | [525,1202][972,1310] | click=false
+TextView | to eat |  | [762,1310][972,1412] | click=false
+TextView | 事 |  | [108,1541][187,1653] | click=false
+TextView | si6 |  | [108,1659][255,1758] | click=false
+TextView | Low level (open) |  | [540,1545][972,1653] | click=false
+TextView | matter / thing |  | [467,1653][972,1755] | click=false
+=== drill 3 ===
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,598] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | 食 |  | [108,670][187,671] | click=false
+TextView | sik6 |  | [108,677][304,776] | click=false
+TextView | Low checked (-k) |  | [525,670][972,671] | click=false
+TextView | to eat |  | [762,671][972,773] | click=false
+TextView | 事 |  | [108,902][187,1014] | click=false
+TextView | si6 |  | [108,1020][255,1119] | click=false
+TextView | Low level (open) |  | [540,906][972,1014] | click=false
+TextView | matter / thing |  | [467,1014][972,1116] | click=false
+TextView | Good catch — listen again: |  | [102,1257][869,1368] | click=false
+TextView | 食 (sik6) cuts off crisply at -k; 事 (si6) glides smoothly longer. |  | [102,1380][978,1542] | click=false
+TextView | Next drill → |  | [353,1680][727,1794] | click=false
+=== drill 4 ===
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,655] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | 一碟 |  | [108,703][268,815] | click=false
+TextView | jat1 dip6*2 |  | [108,821][293,1217] | click=false
+TextView | High rising shift |  | [551,855][972,963] | click=false
+TextView | one dish (spoken) |  | [317,963][972,1065] | click=false
+TextView | 碟 |  | [108,1343][187,1455] | click=false
+TextView | dip6 (citation) |  | [108,1461][455,1758] | click=false
+TextView | Low level · citation |  | [479,1446][972,1554] | click=false
+TextView | dish / plate |  | [558,1554][972,1656] | click=false

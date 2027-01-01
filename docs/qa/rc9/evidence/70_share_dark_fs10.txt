@@ -1,0 +1,25 @@
+TextView | Share Cards |  | [53,138][282,201] | click=false
+TextView | Card 1 of 28 |  | [783,138][1027,201] | click=false
+TextView | All |  | [85,259][122,322] | click=false
+TextView | Hong Kong |  | [202,259][354,322] | click=false
+TextView | Guangzhou |  | [434,259][590,322] | click=false
+TextView | Beijing |  | [670,259][765,322] | click=false
+TextView | Taipei |  | [845,259][928,322] | click=false
+TextView | Cross-Border |  | [1008,259][1080,322] | click=false
+TextView | JadePass · 玉通 |  | [211,448][452,511] | click=false
+TextView | LINE 01 · MK |  | [473,448][964,511] | click=false
+TextView | Cantonese |  | [137,569][297,632] | click=false
+TextView | 佢食緊嘢 |  | [137,637][434,744] | click=false
+TextView | keoi5 · sik6 · gan2 · je5 |  | [137,749][719,797] | click=false
+TextView | Mandarin |  | [137,924][279,987] | click=false
+TextView | 他在吃東西 |  | [137,992][509,1099] | click=false
+TextView | tā · zài · chī · dōngxi |  | [137,1104][673,1152] | click=false
+TextView | 他/她/它 (tā) → 佢 (keoi5) = he / she / it |  | [142,1216][741,1279] | click=false
+TextView | Card: Dark |  | [220,1337][378,1400] | click=false
+TextView | Card: Light |  | [698,1337][863,1400] | click=false
+TextView | Share Card (PNG) |  | [387,1502][693,1565] | click=false
+View |  | Home | [11,1687][222,1846] | click=true
+View |  | Read | [222,1687][433,1846] | click=true
+View |  | Search | [433,1687][645,1846] | click=true
+View |  | Review, 2 due | [645,1687][857,1846] | click=true
+View |  | Share | [857,1687][1069,1846] | click=false

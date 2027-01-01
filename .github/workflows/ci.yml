@@ -34,6 +34,13 @@ jobs:
           python3 tools/build_audio/check_audio_pack.py --strict
           python3 tools/content_factory/lint_content_factory.py
           python3 tools/content_factory/verify_kotlin_sync.py --strict-assets
+          python3 tools/content_factory/check_content_manifest_sync.py
+          python3 tools/content_factory/check_pack_drift.py
+
+      - name: Preflight signing-gate tests (offline)
+        run: |
+          chmod +x tools/preflight_check.sh tools/test_preflight_check.sh
+          bash tools/test_preflight_check.sh
 
       - name: Build dictionary.db & enforce zero words.hk gate
         run: |

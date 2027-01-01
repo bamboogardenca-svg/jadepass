@@ -333,7 +333,7 @@ object DictionarySearchQuery {
  * absent from the bundled CC-CEDICT + CC-Canto database build. Kept as read-only,
  * searchable supplements so card readings like `zau2 laat6` resolve instead of failing.
  */
-private val CURATED_SUPPLEMENTS: List<DictSearchEntry> = listOf(
+internal val CURATED_SUPPLEMENTS: List<DictSearchEntry> = listOf(
     DictSearchEntry(
         entryUid = "yue_zau2laat6",
         tradHk = "走辣",
@@ -367,6 +367,172 @@ private val CURATED_SUPPLEMENTS: List<DictSearchEntry> = listOf(
         editorialNote = "走 = hold/leave out in HK food orders (走冰, 走辣, 走甜)."
     )
 )
+
+/**
+ * Pure, Android-free curation helpers shared by [DictionaryRepository] and the JVM
+ * ranking test. Curated supplements are merged ahead of database hits, and then
+ * deduplicated by (display text, Jyutping) preferring the row with a Mandarin equivalent.
+ */
+internal fun dedupeEntries(entries: List<DictSearchEntry>, limit: Int): List<DictSearchEntry> {
+    val byKey = LinkedHashMap<String, DictSearchEntry>()
+    for (entry in entries) {
+        val key = if (entry.jyutping.isNotBlank()) "${entry.tradHk}\u0000${entry.jyutping}" else entry.entryUid
+        val existing = byKey[key]
+        if (existing == null || (!existing.hasMandarinEquiv() && entry.hasMandarinEquiv())) {
+            byKey[key] = entry
+        }
+    }
+    return byKey.values.take(limit)
+}
+
+internal fun DictSearchEntry.hasMandarinEquiv(): Boolean =
+    !mandarinEquivHk.isNullOrBlank() || !mandarinEquivSc.isNullOrBlank()
+
+internal fun curatedMatches(
+    plan: DictionarySearchQuery.Plan,
+    filter: DictFilter,
+    supplements: List<DictSearchEntry> = CURATED_SUPPLEMENTS
+): List<DictSearchEntry> {
+    if (filter == DictFilter.MANDO || filter == DictFilter.SAVED) return emptyList()
+    return supplements.filter { entry ->
+        val filterOk = when (filter) {
+            DictFilter.ALL, DictFilter.HK -> true
+            DictFilter.BRIDGE -> !entry.bridgeShift.isNullOrBlank()
+            else -> false
+        }
+        filterOk && when (plan) {
+            is DictionarySearchQuery.Plan.Hanzi ->
+                entry.tradHk.contains(plan.hanzi) ||
+                    entry.simpCn.contains(plan.hanzi) ||
+                    plan.hanzi.contains(entry.tradHk)
+            is DictionarySearchQuery.Plan.Romanization -> matchesCuratedReading(entry, plan)
+            is DictionarySearchQuery.Plan.English -> matchesCuratedEnglish(entry, plan)
+            DictionarySearchQuery.Plan.None -> false
+        }
+    }
+}
+
+private fun matchesCuratedReading(
+    entry: DictSearchEntry,
+    plan: DictionarySearchQuery.Plan.Romanization
+): Boolean {
+    val readings = listOf(
+        DictionarySearchQuery.plainReading(entry.jyutping),
+        DictionarySearchQuery.plainReading(entry.pinyinMark)
+    ).filter { it.isNotEmpty() }
+    return readings.any { reading ->
+        reading == plan.phrase ||
+            reading.replace(" ", "") == plan.compact ||
+            " $reading ".contains(" ${plan.phrase} ")
+    }
+}
+
+private fun matchesCuratedEnglish(
+    entry: DictSearchEntry,
+    plan: DictionarySearchQuery.Plan.English
+): Boolean {
+    val tokens = entry.english.lowercase(Locale.ROOT)
+        .split(Regex("[^a-z0-9]+"))
+        .filter { it.isNotEmpty() }
+    return plan.words.all { word -> tokens.any { it.startsWith(word) } }
+}
+
+/**
+ * Pure, Android-free SQL text and bind-order helpers shared by [DictionaryRepository]
+ * and the JVM SQL ranking test (`DictionaryRankingTest`).
+ *
+ * The test executes these exact statements through JDBC against a temporary read-only
+ * copy of `assets/databases/dictionary.db`, so ranking/ordering changes in the repository
+ * are exercised against the real FTS5 index and common-ness flags.
+ */
+internal object DictionarySearchSql {
+    private const val ENTRY_COLUMNS_E = "e.entry_uid, e.trad_hk, e.trad_tw, e.simp_cn, e.jyutping, e.pinyin_mark,\n" +
+        "                       e.english, e.pos, e.region_tag, e.register_tag,\n" +
+        "                       e.mandarin_equiv_hk, e.mandarin_equiv_sc, e.bridge_shift, e.editorial_note"
+
+    private const val ENTRY_COLUMNS = "entry_uid, trad_hk, trad_tw, simp_cn, jyutping, pinyin_mark,\n" +
+        "                       english, pos, region_tag, register_tag,\n" +
+        "                       mandarin_equiv_hk, mandarin_equiv_sc, bridge_shift, editorial_note"
+
+    /**
+     * [entryUidColumn] must be qualified (`e.entry_uid`) for the FTS join, where both
+     * `entries` and `entries_fts` expose an `entry_uid` column.
+     */
+    fun filterClause(
+        filter: DictFilter,
+        prefix: String,
+        entryUidColumn: String = "entry_uid"
+    ): String = when (filter) {
+        DictFilter.ALL, DictFilter.SAVED -> ""
+        DictFilter.HK -> "${prefix}region_tag = 'HK'"
+        DictFilter.MANDO -> "${prefix}(region_tag = 'Pan-Chinese' OR $entryUidColumn LIKE 'cmn_%')"
+        DictFilter.BRIDGE -> "${prefix}length(bridge_shift) > 0"
+    }
+
+    fun browseSql(filterClause: String): String = """
+        SELECT $ENTRY_COLUMNS
+        FROM entries
+        $filterClause
+        ORDER BY is_common DESC, length(trad_hk) ASC, entry_uid ASC
+        LIMIT ?
+    """.trimIndent()
+
+    fun ftsSql(filterClause: String): String = """
+        SELECT $ENTRY_COLUMNS_E
+        FROM entries_fts f
+        JOIN entries e ON e.entry_uid = f.entry_uid
+        WHERE entries_fts MATCH ?
+        $filterClause
+        ORDER BY
+            CASE WHEN e.trad_hk = ? OR e.simp_cn = ? THEN 0 ELSE 1 END,
+            e.is_common DESC,
+            bm25(entries_fts) ASC
+        LIMIT ?
+    """.trimIndent()
+
+    fun ftsArgs(ftsQuery: String, exactText: String, limit: Int): List<Any> =
+        listOf(ftsQuery, exactText, exactText, limit)
+
+    fun romanizationSql(filterClause: String): String = """
+        SELECT $ENTRY_COLUMNS_E
+        FROM entries e
+        WHERE (
+            e.jyutping_plain = ?
+            OR e.pinyin_plain = ?
+            OR replace(e.jyutping_plain, ' ', '') = ?
+            OR replace(e.pinyin_plain, ' ', '') = ?
+            OR instr(' ' || e.jyutping_plain || ' ', ?) > 0
+            OR instr(' ' || e.pinyin_plain || ' ', ?) > 0
+        )
+        $filterClause
+        ORDER BY
+            CASE
+                WHEN lower(e.jyutping) = ? OR lower(e.pinyin_mark) = ? THEN 0
+                WHEN replace(lower(e.jyutping), ' ', '') = ? OR replace(lower(e.pinyin_mark), ' ', '') = ? THEN 0
+                WHEN e.jyutping_plain = ? OR e.pinyin_plain = ? THEN 1
+                WHEN replace(e.jyutping_plain, ' ', '') = ? OR replace(e.pinyin_plain, ' ', '') = ? THEN 2
+                ELSE 3
+            END,
+            e.is_common DESC,
+            length(e.trad_hk) ASC,
+            e.entry_uid ASC
+        LIMIT ?
+    """.trimIndent()
+
+    fun romanizationArgs(plan: DictionarySearchQuery.Plan.Romanization, limit: Int): List<Any> {
+        val phrase = plan.phrase
+        val compact = plan.compact
+        val contains = " $phrase "
+        val exactKey = plan.exactKey
+        val exactCompact = exactKey.replace(" ", "")
+        return listOf(
+            phrase, phrase, compact, compact, contains, contains,
+            exactKey, exactKey, exactCompact, exactCompact,
+            phrase, phrase, compact, compact,
+            limit
+        )
+    }
+}
 
 /**
  * Strictly isolated READ-ONLY repository over assets/databases/dictionary.db
@@ -523,17 +689,7 @@ class DictionaryRepository(context: Context) {
         val whereClause = filterSqlWhere(filter, prefix = "WHERE ")
         var stmt: SQLiteStatement? = null
         return try {
-            stmt = conn.prepare(
-                """
-                SELECT entry_uid, trad_hk, trad_tw, simp_cn, jyutping, pinyin_mark,
-                       english, pos, region_tag, register_tag,
-                       mandarin_equiv_hk, mandarin_equiv_sc, bridge_shift, editorial_note
-                FROM entries
-                $whereClause
-                ORDER BY is_common DESC, length(trad_hk) ASC, entry_uid ASC
-                LIMIT ?
-                """.trimIndent()
-            )
+            stmt = conn.prepare(DictionarySearchSql.browseSql(whereClause))
             stmt.bindLong(1, limit.toLong())
             collectEntries(stmt)
         } finally {
@@ -548,29 +704,12 @@ class DictionaryRepository(context: Context) {
         filter: DictFilter,
         limit: Int
     ): List<DictSearchEntry> {
-        val filterClause = filterSqlWhere(filter, prefix = "AND ")
+        // entries_fts joins entries, both of which expose entry_uid: qualify it here.
+        val filterClause = DictionarySearchSql.filterClause(filter, prefix = "AND ", entryUidColumn = "e.entry_uid")
         var stmt: SQLiteStatement? = null
         return try {
-            stmt = conn.prepare(
-                """
-                SELECT e.entry_uid, e.trad_hk, e.trad_tw, e.simp_cn, e.jyutping, e.pinyin_mark,
-                       e.english, e.pos, e.region_tag, e.register_tag,
-                       e.mandarin_equiv_hk, e.mandarin_equiv_sc, e.bridge_shift, e.editorial_note
-                FROM entries_fts f
-                JOIN entries e ON e.entry_uid = f.entry_uid
-                WHERE entries_fts MATCH ?
-                $filterClause
-                ORDER BY
-                    CASE WHEN e.trad_hk = ? OR e.simp_cn = ? THEN 0 ELSE 1 END,
-                    e.is_common DESC,
-                    bm25(entries_fts) ASC
-                LIMIT ?
-                """.trimIndent()
-            )
-            stmt.bindText(1, ftsQuery)
-            stmt.bindText(2, exactText)
-            stmt.bindText(3, exactText)
-            stmt.bindLong(4, limit.toLong())
+            stmt = conn.prepare(DictionarySearchSql.ftsSql(filterClause))
+            bindArgs(stmt, DictionarySearchSql.ftsArgs(ftsQuery, exactText, limit))
             collectEntries(stmt)
         } finally {
             stmt?.close()
@@ -584,132 +723,28 @@ class DictionaryRepository(context: Context) {
         limit: Int
     ): List<DictSearchEntry> {
         val filterClause = filterSqlWhere(filter, prefix = "AND ")
-        val phrase = plan.phrase
-        val compact = plan.compact
-        val contains = " $phrase "
-        val exactKey = plan.exactKey
-        val exactCompact = exactKey.replace(" ", "")
         var stmt: SQLiteStatement? = null
         return try {
-            stmt = conn.prepare(
-                """
-                SELECT e.entry_uid, e.trad_hk, e.trad_tw, e.simp_cn, e.jyutping, e.pinyin_mark,
-                       e.english, e.pos, e.region_tag, e.register_tag,
-                       e.mandarin_equiv_hk, e.mandarin_equiv_sc, e.bridge_shift, e.editorial_note
-                FROM entries e
-                WHERE (
-                    e.jyutping_plain = ?
-                    OR e.pinyin_plain = ?
-                    OR replace(e.jyutping_plain, ' ', '') = ?
-                    OR replace(e.pinyin_plain, ' ', '') = ?
-                    OR instr(' ' || e.jyutping_plain || ' ', ?) > 0
-                    OR instr(' ' || e.pinyin_plain || ' ', ?) > 0
-                )
-                $filterClause
-                ORDER BY
-                    CASE
-                        WHEN lower(e.jyutping) = ? OR lower(e.pinyin_mark) = ? THEN 0
-                        WHEN replace(lower(e.jyutping), ' ', '') = ? OR replace(lower(e.pinyin_mark), ' ', '') = ? THEN 0
-                        WHEN e.jyutping_plain = ? OR e.pinyin_plain = ? THEN 1
-                        WHEN replace(e.jyutping_plain, ' ', '') = ? OR replace(e.pinyin_plain, ' ', '') = ? THEN 2
-                        ELSE 3
-                    END,
-                    e.is_common DESC,
-                    length(e.trad_hk) ASC,
-                    e.entry_uid ASC
-                LIMIT ?
-                """.trimIndent()
-            )
-            stmt.bindText(1, phrase)
-            stmt.bindText(2, phrase)
-            stmt.bindText(3, compact)
-            stmt.bindText(4, compact)
-            stmt.bindText(5, contains)
-            stmt.bindText(6, contains)
-            stmt.bindText(7, exactKey)
-            stmt.bindText(8, exactKey)
-            stmt.bindText(9, exactCompact)
-            stmt.bindText(10, exactCompact)
-            stmt.bindText(11, phrase)
-            stmt.bindText(12, phrase)
-            stmt.bindText(13, compact)
-            stmt.bindText(14, compact)
-            stmt.bindLong(15, limit.toLong())
+            stmt = conn.prepare(DictionarySearchSql.romanizationSql(filterClause))
+            bindArgs(stmt, DictionarySearchSql.romanizationArgs(plan, limit))
             collectEntries(stmt)
         } finally {
             stmt?.close()
         }
     }
 
-    private fun filterSqlWhere(filter: DictFilter, prefix: String): String = when (filter) {
-        DictFilter.ALL, DictFilter.SAVED -> ""
-        DictFilter.HK -> "${prefix}region_tag = 'HK'"
-        DictFilter.MANDO -> "${prefix}(region_tag = 'Pan-Chinese' OR entry_uid LIKE 'cmn_%')"
-        DictFilter.BRIDGE -> "${prefix}length(bridge_shift) > 0"
-    }
-
-    private fun dedupeEntries(entries: List<DictSearchEntry>, limit: Int): List<DictSearchEntry> {
-        val byKey = LinkedHashMap<String, DictSearchEntry>()
-        for (entry in entries) {
-            val key = if (entry.jyutping.isNotBlank()) "${entry.tradHk}\u0000${entry.jyutping}" else entry.entryUid
-            val existing = byKey[key]
-            if (existing == null || (!existing.hasMandarinEquiv() && entry.hasMandarinEquiv())) {
-                byKey[key] = entry
-            }
-        }
-        return byKey.values.take(limit)
-    }
-
-    private fun DictSearchEntry.hasMandarinEquiv(): Boolean =
-        !mandarinEquivHk.isNullOrBlank() || !mandarinEquivSc.isNullOrBlank()
-
-    private fun curatedMatches(
-        plan: DictionarySearchQuery.Plan,
-        filter: DictFilter
-    ): List<DictSearchEntry> {
-        if (filter == DictFilter.MANDO || filter == DictFilter.SAVED) return emptyList()
-        return CURATED_SUPPLEMENTS.filter { entry ->
-            val filterOk = when (filter) {
-                DictFilter.ALL, DictFilter.HK -> true
-                DictFilter.BRIDGE -> !entry.bridgeShift.isNullOrBlank()
-                else -> false
-            }
-            filterOk && when (plan) {
-                is DictionarySearchQuery.Plan.Hanzi ->
-                    entry.tradHk.contains(plan.hanzi) ||
-                        entry.simpCn.contains(plan.hanzi) ||
-                        plan.hanzi.contains(entry.tradHk)
-                is DictionarySearchQuery.Plan.Romanization -> matchesCuratedReading(entry, plan)
-                is DictionarySearchQuery.Plan.English -> matchesCuratedEnglish(entry, plan)
-                DictionarySearchQuery.Plan.None -> false
+    private fun bindArgs(stmt: SQLiteStatement, args: List<Any>) {
+        args.forEachIndexed { index, arg ->
+            when (arg) {
+                is String -> stmt.bindText(index + 1, arg)
+                is Int -> stmt.bindLong(index + 1, arg.toLong())
+                else -> error("Unsupported bind argument type: ${arg::class}")
             }
         }
     }
 
-    private fun matchesCuratedReading(
-        entry: DictSearchEntry,
-        plan: DictionarySearchQuery.Plan.Romanization
-    ): Boolean {
-        val readings = listOf(
-            DictionarySearchQuery.plainReading(entry.jyutping),
-            DictionarySearchQuery.plainReading(entry.pinyinMark)
-        ).filter { it.isNotEmpty() }
-        return readings.any { reading ->
-            reading == plan.phrase ||
-                reading.replace(" ", "") == plan.compact ||
-                " $reading ".contains(" ${plan.phrase} ")
-        }
-    }
-
-    private fun matchesCuratedEnglish(
-        entry: DictSearchEntry,
-        plan: DictionarySearchQuery.Plan.English
-    ): Boolean {
-        val tokens = entry.english.lowercase(Locale.ROOT)
-            .split(Regex("[^a-z0-9]+"))
-            .filter { it.isNotEmpty() }
-        return plan.words.all { word -> tokens.any { it.startsWith(word) } }
-    }
+    private fun filterSqlWhere(filter: DictFilter, prefix: String): String =
+        DictionarySearchSql.filterClause(filter, prefix)
 
     private fun collectEntries(stmt: SQLiteStatement): List<DictSearchEntry> {
         val list = ArrayList<DictSearchEntry>()

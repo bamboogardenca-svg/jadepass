@@ -1,0 +1,10 @@
+View |  | 唔該, m4 goi1 | [132,142][431,256] | click=false
+TextView | 唔 |  | [160,142][241,244] | click=false
+TextView | 該 |  | [303,142][384,244] | click=false
+TextView | “Iced lemon tea, please.” |  | [132,316][948,502] | click=false
+TextView | HK omits yì bēi (“one cup”). Speech tip: the lemon word ning4 is widely pronounced ling4 (n→l). |  | [132,538][948,846] | click=false
+TextView | 好，凍檸茶一杯！ |  | [114,996][667,1104] | click=false
+TextView | Hou2, dung3 ling4 caa4 jat1 bui1! — “Coming right up!” |  | [114,1104][834,1428] | click=false
+TextView | Bridge Morph |  | [120,1554][473,1626] | click=false
+TextView | See Mandarin → |  | [533,1554][960,1626] | click=false
+TextView | Continue to Home → |  | [213,1680][868,1794] | click=false

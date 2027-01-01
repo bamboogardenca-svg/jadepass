@@ -1,0 +1,10 @@
+View |  | Back | [36,316][180,460] | click=false
+TextView | ← |  | [72,339][145,437] | click=false
+TextView | Sound Lab |  | [204,118][541,226] | click=false
+TextView | HK checked stops, changed tones &amp; lazy sounds |  | [204,226][668,658] | click=false
+TextView | Speed 1.0× |  | [722,334][1014,442] | click=false
+TextView | 3/4 |  | [483,799][598,895] | click=false
+TextView | Ear check complete |  | [171,1009][910,1102] | click=false
+TextView | Training real surface speech (not just dictionary tones) makes street conversations click faster. |  | [72,1120][1008,1564] | click=false
+TextView | Back to Home |  | [321,1654][760,1768] | click=false
+TextView | Sound Lab complete |  | [84,1338][704,1433] | click=false
