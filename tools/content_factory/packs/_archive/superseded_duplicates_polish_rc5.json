@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "archive_note": "Superseded duplicate clip entries archived 2027-01-01 (A1.2). polish_rc5.json has precedence over older per-line/batch packs; ONLY the stale duplicate entry was archived here. Every unique clip_id remains in an active packs/*.json file (verify_kotlin_sync.py and lint_content_factory.py scan packs/*.json non-recursively and ignore _archive/).",
+  "precedence": "tools/content_factory/packs/polish_rc5.json",
+  "superseded_by": "polish_rc5.json",
+  "total_entries": 33,
+  "counts_by_source_pack": {
+    "batch_cards_2to5.json": 5,
+    "batch_reviews_2to5.json": 6,
+    "batch_stories_2to5.json": 2,
+    "line_01_gaps.json": 1,
+    "line_01_story_fix.json": 2,
+    "line_02_gz.json": 4,
+    "line_03_bj.json": 3,
+    "line_04_tw.json": 5,
+    "line_05_slang.json": 5
+  },
+  "entries": [
+    {
+      "source_pack": "batch_cards_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "sc_tw_mrt_tw",
+        "file": "tw_sc_tw_mrt_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "地铁",
+        "synth_text": "地铁",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw share card"
+      }
+    },
+    {
+      "source_pack": "batch_cards_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "sc_tw_yw_tw",
+        "file": "tw_sc_tw_yw_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "不客气",
+        "synth_text": "不客气",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw share card"
+      }
+    },
+    {
+      "source_pack": "batch_cards_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "sc_tw_vid_tw",
+        "file": "tw_sc_tw_vid_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "视频",
+        "synth_text": "视频",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw share card"
+      }
+    },
+    {
+      "source_pack": "batch_cards_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "sc_tw_card_tw",
+        "file": "tw_sc_tw_card_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "交通卡",
+        "synth_text": "交通卡",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw share card"
+      }
+    },
+    {
+      "source_pack": "batch_cards_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "sc_tw_box_tw",
+        "file": "tw_sc_tw_box_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "盒饭",
+        "synth_text": "盒饭",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw share card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_daaptoi_yue",
+        "file": "yue_rev_daaptoi_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "G1_uncle_bo",
+        "display_text": "搭檯",
+        "synth_text": "搭檯",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_gz review card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_xing_cmn",
+        "file": "cmn_rev_xing_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "B1_auntie_zhang",
+        "display_text": "行",
+        "synth_text": "行",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_bj review card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_yp_yue",
+        "file": "yue_rev_yp_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "A1_male_clear",
+        "display_text": "條片",
+        "synth_text": "條片",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_tw review card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_sj_cmn",
+        "file": "cmn_rev_sj_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M1_approved",
+        "display_text": "yyds",
+        "synth_text": "yyds",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_slang review card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_hg_cmn",
+        "file": "cmn_rev_hg_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M1_approved",
+        "display_text": "是的呀",
+        "synth_text": "是的呀",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_slang review card"
+      }
+    },
+    {
+      "source_pack": "batch_reviews_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rev_gb_yue",
+        "file": "yue_rev_gb_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "A1_male_clear",
+        "display_text": "乾杯！",
+        "synth_text": "乾杯！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_slang review card"
+      }
+    },
+    {
+      "source_pack": "batch_stories_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "rf_2_cmn",
+        "file": "cmn_rf_2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M1_approved",
+        "display_text": "買杯奶茶的發票可以對獎喔！",
+        "synth_text": "買杯奶茶的發票可以對獎喔！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_gz story paragraph"
+      }
+    },
+    {
+      "source_pack": "batch_stories_2to5.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "pb_1_cmn",
+        "file": "cmn_pb_1_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "B1_auntie_zhang",
+        "display_text": "手机只剩百分之一，地图突然黑屏。",
+        "synth_text": "手机只剩百分之一，地图突然黑屏。",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "line_bj story paragraph"
+      }
+    },
+    {
+      "source_pack": "line_01_gaps.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep03_t2_cmn_bridge",
+        "file": "cmn_ep03_t2_bridge.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "不好意思！加一笼烧卖吗？",
+        "synth_text": "不好意思！加一笼烧卖吗？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "Replaces old ep03_t2_cmn line."
+      }
+    },
+    {
+      "source_pack": "line_01_story_fix.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "story_lf_2_cmn",
+        "file": "cmn_story_lf_2.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "记得谢谢明天的你。",
+        "synth_text": "记得谢谢明天的你。",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "Matches StoryContent.kt lf_2 mandoTts."
+      }
+    },
+    {
+      "source_pack": "line_01_story_fix.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep09_t2_cmn",
+        "file": "cmn_ep09_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "没问题，算你十八块吧，谢谢惠顾。",
+        "synth_text": "没问题，算你十八块吧，谢谢惠顾。",
+        "normalize": true,
+        "cfg_value": 1.7,
+        "carrier_target": null,
+        "qa_note": "Optional male M2_male_clear re-take to match ep_09 turn 1 speaker."
+      }
+    },
+    {
+      "source_pack": "line_02_gz.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep06_t1_cmn",
+        "file": "cmn_ep06_t1_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "这里坐满了，拼桌行吗？",
+        "synth_text": "这里坐满了，拼桌行吗？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_02_gz.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep07_t1_cmn",
+        "file": "cmn_ep07_t1_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "先喝杯普洱吧，小心烫！",
+        "synth_text": "先喝杯普洱吧，小心烫！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_02_gz.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep07_t2_cmn",
+        "file": "cmn_ep07_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "哇，你懂叩指礼啊？真地道！",
+        "synth_text": "哇，你懂叩指礼啊？真地道！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_02_gz.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep08_t1_yue",
+        "file": "yue_ep08_t1_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "A2_female_news",
+        "display_text": "廣州嘅騎樓好靚呀，我哋搵間士多買水？",
+        "synth_text": "廣州嘅騎樓好靚呀，我哋搵間士多買水？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_03_bj.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep11_t1_yue",
+        "file": "yue_ep11_t1_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "A2_female_news",
+        "display_text": "你好，今日食啲咩？",
+        "synth_text": "你好，今日食啲咩？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_03_bj.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep11_t2_cmn",
+        "file": "cmn_ep11_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "B1_auntie_zhang",
+        "display_text": "得了！要试试豆汁儿吗？",
+        "synth_text": "得了！要试试豆汁儿吗？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_03_bj.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep12_t2_cmn",
+        "file": "cmn_ep12_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "好嘞，您系好安全带，咱们走啦！",
+        "synth_text": "好嘞，您系好安全带，咱们走啦！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_04_tw.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep17_t1_yue",
+        "file": "yue_ep17_t1_yue.ogg",
+        "lang": "zh-HK",
+        "speaker_id": "A2_female_news",
+        "display_text": "唔好意思，張單要唔要儲電子單？",
+        "synth_text": "唔好意思，張單要唔要儲電子單？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_04_tw.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep17_t2_tw",
+        "file": "tw_ep17_t2_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "沒問題！祝你對獎中大獎喔！",
+        "synth_text": "沒問題！祝你對獎中大獎喔！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_04_tw.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep18_t1_tw",
+        "file": "tw_ep18_t1_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "M2_male_clear",
+        "display_text": "請問一下，捷運站怎麼走？",
+        "synth_text": "請問一下，捷運站怎麼走？",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_04_tw.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep18_t2_tw",
+        "file": "tw_ep18_t2_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "M2_male_clear",
+        "display_text": "真的嗎？謝謝提醒，差點被罰錢！",
+        "synth_text": "真的嗎？謝謝提醒，差點被罰錢！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_04_tw.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep20_t2_tw",
+        "file": "tw_ep20_t2_tw.ogg",
+        "lang": "zh-TW",
+        "speaker_id": "T1_xiao_lin",
+        "display_text": "不會！下次一起去深圳跟香港跨城玩！",
+        "synth_text": "不會！下次一起去深圳跟香港跨城玩！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_05_slang.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep21_t2_cmn",
+        "file": "cmn_ep21_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "过了关还可以广东话普通话切换着聊！",
+        "synth_text": "过了关还可以广东话普通话切换着聊！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_05_slang.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep22_t1_cmn",
+        "file": "cmn_ep22_t1_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M1_approved",
+        "display_text": "这家奶茶yyds！大家快刷666！",
+        "synth_text": "这家奶茶yyds！大家快刷六六六！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "Slang expansion 666->六六六."
+      }
+    },
+    {
+      "source_pack": "line_05_slang.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep22_t2_cmn",
+        "file": "cmn_ep22_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M1_approved",
+        "display_text": "今晚约吗？行就扣1，88！",
+        "synth_text": "今晚约吗？行就扣1，八八！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": "Slang expansion 88->八八."
+      }
+    },
+    {
+      "source_pack": "line_05_slang.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep23_t1_cmn",
+        "file": "cmn_ep23_t1_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "你知道吗，一个是换个语气词，感觉差好远！",
+        "synth_text": "你知道吗，一个是换个语气词，感觉差好远！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    },
+    {
+      "source_pack": "line_05_slang.json",
+      "superseded_by": "polish_rc5.json",
+      "clip": {
+        "clip_id": "ep23_t2_cmn",
+        "file": "cmn_ep23_t2_cmn.ogg",
+        "lang": "zh-CN",
+        "speaker_id": "M2_male_clear",
+        "display_text": "你学得好快啊！再来句收尾就满分！",
+        "synth_text": "你学得好快啊！再来句收尾就满分！",
+        "normalize": true,
+        "cfg_value": 1.6,
+        "carrier_target": null,
+        "qa_note": null
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
   "line_id": "line_hk_closure",
   "theme_id": "hk_line1_closure",
   "primary_track": "canto",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (none from this pack). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "rev_mgoi_mafanni_cmn",

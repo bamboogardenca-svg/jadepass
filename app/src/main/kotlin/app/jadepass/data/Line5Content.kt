@@ -90,7 +90,7 @@ object Line5Content {
                     ChatReplyOption("bye", "收到！陣間見，拜拜！", "收到！阵间见，拜拜！", "sau1 dou2! zan6 gaan1 gin3, baai1 baai3!", "收到！陣間見，拜拜！", "Copy that — see you soon!", true, "Classic group chat sign-off.")
                 ),
                 bridgeTurn1 = BridgePreview("这家奶茶yyds！大家快刷666！", "zhè jiā nǎichá yyds! dàjiā kuài shuā liù liù liù!", "Cantonese 世一 (sai3 jat1) = “GOAT” ↔ Mandarin yyds (yǒngyuǎn de shén) = “GOAT”; 加一 (gaa1 jat1) = “count me in” ↔ 666 (liù liù liù) = “slick”", "zh-CN"),
-                bridgeTurn2 = BridgePreview("今晚约吗？行就扣1，88！", "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!", "Cantonese 覆加一 (fuk1 gaa1 jat1) = “reply +1” ↔ Mandarin 扣1 (kòu yī) = “type 1”; 拜拜 (baai1 baai3) = “bye-bye” ↔ 88 (bābā) = “bye-bye”", "zh-CN"),
+                bridgeTurn2 = BridgePreview("今晚约吗？行就扣一，八八！", "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!", "Cantonese 覆加一 (fuk1 gaa1 jat1) = “reply +1” ↔ Mandarin 扣一 (kòu yī) = “type 1”; 拜拜 (baai1 baai3) = “bye-bye” ↔ 88 (bābā) = “bye-bye”", "zh-CN"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep22_t1_yue", turn2ClipId = "ep22_t2_yue",
                 bridgeTurn1ClipId = "ep22_t1_cmn", bridgeTurn2ClipId = "ep22_t2_cmn"
@@ -105,15 +105,15 @@ object Line5Content {
                     ChatReplyOption("pic", "必須打卡拍照！", "必须打卡拍照！", "bìxū dǎkǎ pāizhào!", "必须打卡拍照！", "Gotta check in & snap a pic!", true, "打卡 = post/check in."),
                     ChatReplyOption("no", "我不喜歡數字。", "我不喜欢数字。", "wǒ bù xǐhuan shùzì.", "我不喜欢数字。", "I don't like numbers.", false, "666 means smooth/awesome!")
                 ),
-                turn2Groups = simpleLine("今晚約嗎？行就扣1，88！", "今晚约吗？行就扣1，88！", "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!"),
-                turn2Tts = "今晚约吗？行就扣1，88！", turn2Reading = "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!",
+                turn2Groups = simpleLine("今晚約嗎？行就扣一，八八！", "今晚约吗？行就扣一，八八！", "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!"),
+                turn2Tts = "今晚约吗？行就扣一，八八！", turn2Reading = "jīnwǎn yuē ma? xíng jiù kòu yī, bābā!",
                 turn2English = "Hanging tonight? Reply 1 if you're in, bye!",
                 turn2Options = listOf(
                     ChatReplyOption("in", "1！準時到！", "1！准时到！", "yī! zhǔnshí dào!", "1！准时到！", "1! On my way!", true, "Short & crisp."),
                     ChatReplyOption("bye", "收到！一會兒見，88！", "收到！一会儿见，88！", "shōudào! yíhuìr jiàn, bābā!", "收到！一会儿见，88！", "Got it — see you soon, bye!", true, "886 in Taiwan!")
                 ),
                 bridgeTurn1 = BridgePreview("呢間奶茶世一！大家快啲加一俾個 Like！", "ni1 gaan1 naai5 caa4 sai3 jat1! daai6 gaa1 faai3 di1 gaa1 jat1 bei2 go3 Like!", "Mandarin yyds (yǒngyuǎn de shén) = “GOAT” ↔ Cantonese 世一 (sai3 jat1) = “GOAT”", "zh-HK"),
-                bridgeTurn2 = BridgePreview("今晚約唔約？得就覆加一，拜拜！", "gam1 maan5 joek3 m4 joek3? dak1 zau6 fuk1 gaa1 jat1, baai1 baai3!", "Mandarin 扣1 (kòu yī) = “type 1” ↔ Cantonese 覆加一 (fuk1 gaa1 jat1) = “reply +1”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("今晚約唔約？得就覆加一，拜拜！", "gam1 maan5 joek3 m4 joek3? dak1 zau6 fuk1 gaa1 jat1, baai1 baai3!", "Mandarin 扣一 (kòu yī) = “type 1” ↔ Cantonese 覆加一 (fuk1 gaa1 jat1) = “reply +1”", "zh-HK"),
                 turn1SpeakerId = "M1_approved", turn2SpeakerId = "M1_approved",
                 turn1ClipId = "ep22_t1_cmn", turn2ClipId = "ep22_t2_cmn",
                 bridgeTurn1ClipId = "ep22_t1_yue", bridgeTurn2ClipId = "ep22_t2_yue"
@@ -154,8 +154,8 @@ object Line5Content {
                 turn1Tts = "你知道吗，一个“是”字换个语气词，感觉差好远！", turn1Reading = "nǐ zhīdào ma, yí gè \"shì\" zì huàn gè yǔqìcí, gǎnjué chā hǎo yuǎn!",
                 turn1English = "Did you know changing one particle on 是 flips the whole mood?",
                 turn1Options = listOf(
-                    ChatReplyOption("me", "是嗎？原來這麼厲害！", "是吗？原来这么厉害！", "shì ma? yuánlái zhème lìhai!", "是吗？原来这么厉害！", "Really? So powerful!", true, "Canto equivalent: 係咩!"),
-                    ChatReplyOption("lo", "是啊！特別生動！", "是啊！特别生动！", "shì a! tèbié shēngdòng!", "是啊！特别生动！", "Right? So expressive!", true, "Canto equivalent: 係囉!"),
+                    ChatReplyOption("me", "是嗎？原來這麼厲害！", "是吗？原来这么厉害！", "shì ma? yuánlái zhème lìhai!", "是吗？原来这么厉害！", "Really? So powerful!", true, "Cantonese equivalent: 係咩!"),
+                    ChatReplyOption("lo", "是啊！特別生動！", "是啊！特别生动！", "shì a! tèbié shēngdòng!", "是啊！特别生动！", "Right? So expressive!", true, "Cantonese equivalent: 係囉!"),
                     ChatReplyOption("no", "我不用語氣詞。", "我不用语气词。", "wǒ bú yòng yǔqìcí.", "我不用语气词。", "No particles for me.", false, "Try adding 吗 or 啊 for natural flow!")
                 ),
                 turn2Groups = simpleLine("你學得好快啊！再來句“是啦”收尾就滿分！", "你学得好快啊！再来句“是啦”收尾就满分！", "nǐ xué de hǎo kuài a! zài lái jù \"shì la\" shōuwěi jiù mǎnfēn!"),
@@ -195,7 +195,7 @@ object Line5Content {
                     ChatReplyOption("work", "唔該晒，辛苦喇！", "唔该晒，辛苦喇！", "m4 goi1 saai3, san1 fu2 laa3!", "唔該晒，辛苦喇！", "Thanks — keep up the hard work!", true, "Instant cultural gold!"),
                     ChatReplyOption("biz", "好呀，祝生意興隆！", "好呀，祝生意兴隆！", "hou2 aa3, zuk1 saang1 ji3 hing1 lung4!", "好呀，祝生意興隆！", "Wishing you great business!", true, "Warm classic blessing!")
                 ),
-                bridgeTurn1 = BridgePreview("朋友，要不要办张健身卡？今天打折！", "péngyou, yào bú yào bàn zhāng jiànshēnkǎ? jīntiān dǎzhé!", "Cantonese 考慮下先 (ho2 leoi6 haa5 sin1) = “let me think” ↔ Mandarin 我考虑考虑 (wǒ kǎolǜ kǎolǜ) = “I'll think about it”", "zh-CN"),
+                bridgeTurn1 = BridgePreview("朋友，要不要办张健身卡？今天打折！", "péngyou, yào bú yào bàn zhāng jiànshēnkǎ? jīntiān dǎzhé!", "Cantonese 考慮下先 (ho2 leoi6 haa5 sin1) = “let me think” ↔ Mandarin 我考虑考虑 (wó kǎolǜ kǎolǜ) = “I'll think about it”", "zh-CN"),
                 bridgeTurn2 = BridgePreview("没关系！随时欢迎来参观，有空常来！", "méi guānxi! suíshí huānyíng lái cānguān, yǒukòng cháng lái!", "Cantonese 辛苦喇 (san1 fu2 laa3) = “thanks for your hard work” ↔ Mandarin 辛苦了 (xīnkǔ le) = “thanks for your hard work”", "zh-CN"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep24_t1_yue", turn2ClipId = "ep24_t2_yue",
@@ -207,7 +207,7 @@ object Line5Content {
                 turn1Tts = "朋友，要不要办张健身卡？今天打折！", turn1Reading = "péngyou, yào bú yào bàn zhāng jiànshēnkǎ? jīntiān dǎzhé!",
                 turn1English = "Hey friend, want a gym card? On sale today!",
                 turn1Options = listOf(
-                    ChatReplyOption("think", "我考慮一下，謝謝您！", "我考虑一下，谢谢您！", "wǒ kǎolǜ yíxià, xièxie nín!", "我考虑一下，谢谢您！", "I'll think about it, thanks!", true, "Saves face smoothly!"),
+                    ChatReplyOption("think", "我考慮一下，謝謝您！", "我考虑一下，谢谢您！", "wó kǎolǜ yíxià, xièxie nín!", "我考虑一下，谢谢您！", "I'll think about it, thanks!", true, "Saves face smoothly!"),
                     ChatReplyOption("busy", "最近比較忙，下次吧！", "最近比较忙，下次吧！", "zuìjìn bǐjiào máng, xiàcì ba!", "最近比较忙，下次吧！", "Pretty busy lately — next time!", true, "Polite & natural."),
                     ChatReplyOption("rude", "滾開！", "滚开！", "gǔnkāi!", "滚开！", "Get lost!", false, "Way too harsh!")
                 ),
@@ -317,9 +317,9 @@ object Line5Content {
     )
 
     val xrayItems: List<XRayLabItem> = listOf(
-        XRayLabItem("x_zung", "中", "中", "zung1 / zung3", "zhōng / zhòng", "center / hit-win", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "中", "Sound core (zung1 / zung3)", "禾/金/心/月", "Meaning radical: 禾 grain, 金 metal/gold, 心 heart, 月 flesh/moon", listOf("種 seed (zhǒng/zung2)", "鐘 clock/bell (zhōng/zung1)", "忠 loyal (zhōng/zung1)", "腫 swollen (zhǒng/zung2)"), "4 strokes", "Shared across HK/TW/SC", "Center (zhōng) vs win lottery (zhòng)!", "Real etymology: 中 (zung1 / zung3) anchors the phonetic series for 種 (zung2, 'seed'), 鐘 (zung1, 'bell'), 忠 (zung1, 'loyal'), and 腫 (zung2, 'swollen')."),
-        XRayLabItem("x_zyu", "主", "主", "zyu2", "zhǔ", "master / host", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "主", "Sound core (zyu2 / zhǔ)", "亻/氵/木/言", "Meaning radical: 亻 person, 氵 water, 木 wood, 言 speech", listOf("住 live (zhù/zyu6)", "注 pour/note (zhù/zyu3)", "柱 pillar (zhù/cyu5)", "註 annotate (zhù/zyu3)"), "5 strokes", "Shared across HK/TW/SC", "Person lives, water pours, wood holds, words annotate.", "Real etymology: 主 (zyu2 / zhǔ) drives the shared -u / -yu phonetic core!"),
-        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "巴", "Sound core (baa1 / bā)", "扌/口/父/疒", "Meaning radical: 扌 hand, 口 mouth, 父 father, 疒 sickness", listOf("把 hold (bǎ/baa2)", "吧 bar (ba/baa1; particle=baa6)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 (baa1 / bā) lends its clean bā/baa sound across everyday words."),
+        XRayLabItem("x_zung", "中", "中", "zung1 / zung3", "zhōng / zhòng", "center / hit-win", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "中", "Sound core (zung1 / zung3)", "禾/金/心/月", "Meaning radical: 禾 wo4 grain, 金 gam1 metal/gold, 心 sam1 heart, 月 jyut6 flesh/moon", listOf("種 seed (zhǒng/zung2)", "鐘 clock/bell (zhōng/zung1)", "忠 loyal (zhōng/zung1)", "腫 swollen (zhǒng/zung2)"), "4 strokes", "Shared across HK/TW/SC", "Center (zhōng) vs win lottery (zhòng)!", "Real etymology: 中 (zung1 / zung3) anchors the phonetic series for 種 (zung2, 'seed'), 鐘 (zung1, 'bell'), 忠 (zung1, 'loyal'), and 腫 (zung2, 'swollen')."),
+        XRayLabItem("x_zyu", "主", "主", "zyu2", "zhǔ", "master / host", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "主", "Sound core (zyu2 / zhǔ)", "亻/氵/木/言", "Meaning radical: 亻 jan4 person, 氵 seoi2 water, 木 muk6 wood, 言 jin4 speech", listOf("住 live (zhù/zyu6)", "注 pour/note (zhù/zyu3)", "柱 pillar (zhù/cyu5)", "註 annotate (zhù/zyu3)"), "5 strokes", "Shared across HK/TW/SC", "Person lives, water pours, wood holds, words annotate.", "Real etymology: 主 (zyu2 / zhǔ) drives the shared -u / -yu phonetic core!"),
+        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "巴", "Sound core (baa1 / bā)", "扌/口/父/疒", "Meaning radical: 扌 sau2 hand, 口 hau2 mouth, 父 fu6 father, 疒 nik6 sickness", listOf("把 hold (bǎ/baa2)", "吧 bar (ba/baa1; particle=baa6)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 (baa1 / bā) lends its clean bā/baa sound across everyday words."),
         XRayLabItem("x_nin", "您", "您", "nei5", "nín", "you (polite)", "Compound ideograph · 會意字 (wui6 ji3 zi6)", false, "你", "You (nei5 / nǐ)", "心", "Heart (sam1 / xīn), below", listOf("你 you (nǐ/nei5)", "心 heart (xīn/sam1)"), "11 strokes", "Shared across HK/TW/SC", "Memory Hook: put 你 (nei5, you) right ON TOP of your 心 (sam1, heart)!", "Memory Hook: literal visual cue for Beijing's respectful 您 (nei5 / nín, polite 'you') — keep people in your heart!")
     )
 

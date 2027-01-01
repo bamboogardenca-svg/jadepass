@@ -268,7 +268,13 @@ fun RailHomeScreen(
                 )
                 Text("${nextEpisode.title}  ${nextEpisode.zhLabel}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 nextEpisode.zhLabelReading?.let { reading ->
-                    Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                    Text(
+                        reading,
+                        color = colors.muted,
+                        fontSize = state.display.readingFontSp.sp,
+                        lineHeight = (state.display.readingFontSp * 1.25f).sp,
+                        fontFamily = FontFamily.Monospace
+                    )
                 }
                 Text("${nextEpisode.stampLabel} · 2-turn live chat", color = colors.muted, fontSize = 12.sp)
             }
@@ -331,6 +337,7 @@ fun RailHomeScreen(
             stations.forEachIndexed { idx, station ->
                 StationRailRow(
                     station = station,
+                    readingFontSp = state.display.readingFontSp,
                     isFirst = idx == 0,
                     isLast = idx == stations.lastIndex,
                     onClick = {
@@ -368,6 +375,7 @@ private fun WeeklyRhythmRing(done: Int, goal: Int, lineLabel: String = "Line 1")
 @Composable
 private fun StationRailRow(
     station: RailStation,
+    readingFontSp: Float,
     isFirst: Boolean,
     isLast: Boolean,
     onClick: () -> Unit
@@ -463,7 +471,8 @@ private fun StationRailRow(
                         Text(
                             reading,
                             color = if (station.isLocked) colors.disabled else colors.muted,
-                            fontSize = 11.sp,
+                            fontSize = readingFontSp.sp,
+                            lineHeight = (readingFontSp * 1.25f).sp,
                             fontFamily = FontFamily.Monospace
                         )
                     }

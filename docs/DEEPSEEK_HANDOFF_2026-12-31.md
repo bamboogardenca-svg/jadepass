@@ -1,30 +1,30 @@
 # JadePass (`玉通`) — Complete Engineering, Audio & Release Handoff (for DeepSeek Agent)
 
-> **Date:** 2026-12-31  
+> **Date:** 2026-12-31 (authored at **rc6**; rc7/rc8 status notes updated 2027-01-01)  
 > **Repo:** `d:\Playground\JadePass` (`https://github.com/bamboogardenca-svg/jadepass`, branch `main`)  
-> **Current HEAD:** `a5a5233` — **`1.0.0-rc6` (`versionCode = 6`)**  
+> **Current state:** HEAD `9f86fd5` (docs) on top of **rc7** commit `8c25834` (`1.0.0-rc7`, `versionCode = 7`); the working tree additionally contains the uncommitted **rc8** work (`versionCode = 8`, `versionName = "1.0.0-rc8"` in `app/build.gradle.kts`) awaiting build + verification. The rc6 facts in this guide are historical; look for the `(2027-01-01)` notes for current values.  
 > **Purpose:** Self-contained takeover guide covering codebase architecture, local build/signing setup, **Colab + Google Drive VoxCPM2 Content Factory coordination**, canonical DSP/audio specs, Google Play status, verified artifacts, known pitfalls, and every remaining P0/P1/P2 item.
 
 ---
 
-## 1. Executive Snapshot (Verified as of `2026-12-31`)
+## 1. Executive Snapshot (Verified as of `2026-12-31`; rc7/rc8 updates noted)
 
 | Item | Verified Value |
 | :--- | :--- |
 | **App / Package ID** | `JadePass: Canto & Mandarin` (`app.jadepass`) |
-| **Latest Release Candidate** | **`1.0.0-rc6` (`versionCode = 6`)**, commit **`a5a5233`** (pushed to `origin/main`) |
-| **Signed AAB (Google Play)** | `app/build/outputs/bundle/release/app-release.aab` — **`50.74 MiB`** (`53,206,717` bytes), signed `META-INF/JADEPASS.RSA` |
-| **Signed APK (sideload / QA)** | `app/build/outputs/apk/release/app-release.apk` — **`51.98 MiB`** (`54,509,031` bytes), `minSdk = 26`, `targetSdk = 36`, `CN=jamescen, O=bamboogarden, SHA-256 08369d5c...` |
+| **Latest Release Candidate** | **`1.0.0-rc7` (`versionCode = 7`)**, commit **`8c25834`** (rc6 commit `a5a5233` was the last pushed release candidate at time of authoring); **rc8** (`versionCode = 8`, `1.0.0-rc8`) source changes are in the working tree — unit tests + signed rc8 AAB built/verified 2027-01-01; emulator A2.8 + owner approvals pending (`docs/qa/rc8/RELEASE.md`, `docs/qa/rc8/RC8_SIGNOFF.md`) |
+| **Signed AAB (Google Play)** | rc6 values were `50.74 MiB` (`53,206,717` bytes), signed `META-INF/JADEPASS.RSA`. On disk now is the **rc8** AAB — `53,615,170` bytes, SHA-256 `7961caae19b630da9ff1042c105efda5af2e34a2a72fe6337af555b1b16554b0`, signed `JADEPASS` — verified 2027-01-01 by `tools/verify_release_aab.py` → `RESULT: PASS` (7/7 checks; 286 `.ogg` / `3,528,372` B; `cmn_ep11_t2_cmn.ogg` SHA matches provenance). *(The earlier rc7 AAB `53,584,238` B was stale and superseded.)* |
+| **Signed APK (sideload / QA)** | rc6-time value was `51.98 MiB` (`54,509,031` bytes), `minSdk = 26`, `targetSdk = 36`, `CN=jamescen, O=bamboogarden`; on-disk `app-release.apk` is now the rc7 build (`54,509,031` B, 2026-12-31) and also predates the 2027-01-01 retakes. |
 | **Offline Dictionary** | `app/src/main/assets/databases/dictionary.db` — **`151,023` entries**, `41,547,786` B compressed / `86,982,656` B raw (`dictionary_manifest.json` alongside); **0 `words.hk` leaks** |
-| **Bundled Opus Audio** | **`312/312` manifest clip IDs** across **`286` unique `.ogg` files** (**`3.36 MiB`** / `3,528,372` B, under `4096 KB` hard cap); zh-HK re-voiced with Pica (129 files, 2026-12-31) + 12 retained VoxCPM2; zh-CN/zh-TW 11 VoxCPM2 retakes merged 2027-01-01 (QA complete 286/286) |
+| **Bundled Opus Audio** | **`312/312` manifest clip IDs** across **`286` unique `.ogg` files** (**`3.36 MiB`** / `3,528,372` B, under `4096 KB` hard cap); zh-HK re-voiced with Pica (129 files, 2026-12-31) + 12 retained VoxCPM2; zh-CN/zh-TW 11 VoxCPM2 retakes merged 2027-01-01 (native-ear review 286/286, 0 review flags pending; 275 accepted + 11 retakes pending owner final audition) |
 | **Audio Coverage (HONEST)** | **100% bundled:** all 25 episodes (5 cities), L0 Sound Lab, all 11 Pocket Cinema stories, all 6 Tri-Bridge share cards, all **`28/28`** share cards, all **`78/78`** review-card sides — zero TTS fallback. Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2 (owner preferred old / fallback); zh-CN/zh-TW = VoxCPM2 (Apache-2.0). See Section 6. |
-| **Latest Build Gate Result** | `:app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 8m 18s` (only expected AGP `8.6.1` vs `compileSdk 36` advisory warning) |
-| **Python Gates (all PASS)** | `check_audio_pack.py --strict`, `lint_content_factory.py` (`0` errors, `3` legacy `yyds` warnings), `verify_kotlin_sync.py --strict-assets` |
-| **CI Status** | `.github/workflows/ci.yml` now enforces `--strict-assets` on `push`/`pull_request` to `main` (verify run for `a5a5233` on GitHub Actions) |
-| **Play Store Screenshots** | `docs/play_store/screenshots/01..08_*.png` — captured on `rc3` (`emulator-5554`), **unchanged through `rc6`** |
+| **Latest Build Gate Result** | rc6-era result: `:app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 8m 18s` (only expected AGP `8.6.1` vs `compileSdk 36` advisory warning). **rc8 build PASSED (2027-01-01):** `./gradlew.bat :core-srs:test :core-dsp:test :feature-social:test :app:testDebugUnitTest :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 5m 40s` (app 30 / feature-social 9 / core-srs 8 / core-dsp 6 tests, 0 failures/errors); `verify_release_aab.py` `RESULT: PASS` (see `docs/qa/rc8/RELEASE.md`); emulator A2.8 + owner approvals pending. |
+| **Python Gates (all PASS)** | `check_audio_pack.py --strict` (`312/312`, `3445.7 KB`, `0` orphans, `0` hash mismatches), `lint_content_factory.py` (`0` errors, `0` warnings after the documented 3-entry `slang_warning_allowlist` in `lexicon_rules.json`), `verify_kotlin_sync.py --strict-assets`; new rc8 gates: `tools/content_factory/check_pack_drift.py` (0 drift) and `tools/content_factory/check_content_manifest_sync.py` (34 checks, 0 failed) |
+| **CI Status** | `.github/workflows/ci.yml` enforces `--strict-assets` on `push`/`pull_request` to `main` (introduced for `a5a5233`); B2.1 shell-test + release-signing CI wiring is still pending |
+| **Play Store Screenshots** | `docs/play_store/screenshots/01..08_*.png` — captured on `rc3` (`emulator-5554`), file dates 2026-12-30, **unchanged through rc7/rc8 working tree** (stale; refresh from rc8 is Wave B B4.1) |
 | **Google Play Status** | Personal dev account `bamboogarden` **verified**; App Content declarations complete; Internal Testing active (`JadePass Testing`); user uploads `.aab` **manually**. See Section 7. |
 
-### Recent Git History (`main`)
+### Recent Git History (`main`) — historical log through rc6 (later commits: `8c25834` rc7, `e2aae29`…`d9d31f5` zh-CN/zh-TW QA & retakes, `6beecc0` Reading & translation size, `3e0f3ff`/`9f86fd5` verification + wave plan)
 ```text
 a5a5233 release: 1.0.0-rc6 (versionCode 6) - wire Line-1 review clips, enforce --strict-assets in CI/preflight, Undo guard, themed Snackbar & honest docs
 c67c7ea release: 1.0.0-rc5 (versionCode 5) — 307/307 polished offline VoxCPM2 clips (281 .ogg, 3.07 MiB)
@@ -44,7 +44,7 @@ bfb9f38 docs: add 3-part content, script & 268-file audio deep-dive audit
 
 ## 2. Hard Rules & Non-Negotiable Constraints
 
-1. **Honest claims only:** Never claim "all 39 review cards, all 28 share cards, zero TTS needed" while `rev_mgoi` Mandarin (`"麻烦你"`) and 3 Line-1 share cards still use TTS fallback. Always state exact counts (`312` clip IDs / `286` `.ogg` files, `78/78` review sides, `28/28` share cards fully offline; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2).
+1. **Honest claims only:** State exact counts: **`286 audio files · 312 clip IDs`** (`3,528,372` B), **`78/78` review sides**, **`28/28` share cards fully offline**, zero TTS fallback; zh-HK = 129 Pica files (140 clip IDs) + 12 retained VoxCPM2 files (13 clip IDs), zh-CN/zh-TW = VoxCPM2. The former Line-1 gap is closed: `rev_mgoi_mafanni_cmn` (麻烦你) + `sc_hk_eat_yue` / `sc_hk_tea_yue` are bundled; manifest `rev_mgoi_cmn` remains as an alias of `sc_gz_thanks_cmn` (shared file says 谢谢) and is not wired to the `麻烦你` side.
 2. **Room database locked at `version = 1`:** Do **not** trigger destructive migrations in `UserDatabase.kt`. Persist new scalar flags (like quota dates or history) in `PrefsStore.kt` + `BackupManager.kt` unless a real Room migration is explicitly planned and tested.
 3. **Keep global `Aa` script toggle:** Users switch `HK Trad` / `TW Trad` / `CN Simp` globally. Keep languages named **`Cantonese`** and **`Mandarin`** everywhere (regional accents/vocab live inside city line scenarios, not separate language silos).
 4. **Never commit secrets or raw assets:** Never stage `keystore.properties`, `*.jks`, `*.keystore`, `local.properties`, raw WAV files, or untracked emulator screenshot dumps.
@@ -68,7 +68,7 @@ bfb9f38 docs: add 3-part content, script & 268-file audio deep-dive audit
 - **JDK 21:** `C:\Users\jcen\tools\jdk-21.0.12.1+1`
 - **Android SDK:** `C:\Users\jcen\AppData\Local\Android\Sdk`
 - **Python 3.14:** `C:\Python314\python.exe`
-- **Emulator (used in `rc3`/`rc4` QA):** `emulator-5554` (`sdk_gphone16k_x86_64`, API 37, `1080×2400`) — note it may still have an older RC (`rc3`/`rc4`) installed unless you reinstall `rc6` APK.
+- **Emulator (used in `rc3`/`rc4` QA):** `emulator-5554` (`sdk_gphone16k_x86_64`, API 37, `1080×2400`) — note it may still have an older RC (`rc3`/`rc4`/`rc6`) installed unless you reinstall the current APK. (2027-01-01 verification also used `Pixel_8_Virtual`, API 37, `1080×2400`.)
 
 ### Toolchain Versions (`gradle/libs.versions.toml` & `app/build.gradle.kts`)
 - **AGP:** `8.6.1` *(advisory warning with `compileSdk = 36`, tested up to `35`)*
@@ -84,7 +84,7 @@ bfb9f38 docs: add 3-part content, script & 268-file audio deep-dive audit
 1. Env vars (highest priority, for CI): `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, `JADEPASS_KEY_PASSWORD`
 2. Git-ignored root file `keystore.properties` (already configured on this machine — **do NOT read/print its passwords into git or logs**)
 
-> **Note:** If signing is absent, `app/build.gradle.kts` currently **silently falls back to `debug` signing**! Always verify `META-INF/JADEPASS.RSA` (AAB) or `apksigner verify --print-certs` (APK) before handing a build to the user for Play upload.
+> **Note (updated rc8, 2027-01-01):** The silent debug fallback is **gone**. In the current working tree, release packaging tasks (`assembleRelease`, `bundleRelease`, `signReleaseBundle`, …) fail via a Gradle `taskGraph.whenReady` guard when release signing is absent unless a local smoke build passes `-PallowDebugRelease=true`; `tools/preflight_check.sh --release` validates the 4 signing inputs first (never prints secrets), and `tools/verify_release_aab.py` checks `jarsigner -verify` + signer alias `JADEPASS` (not debug). Always verify `META-INF/JADEPASS.RSA` (AAB) or `apksigner verify --print-certs` (APK) before handing a build to the user for Play upload.
 
 ### Standard Verification & Build Commands (PowerShell 5.1)
 ```powershell
@@ -103,7 +103,7 @@ $env:ANDROID_HOME = "C:\Users\jcen\AppData\Local\Android\Sdk"
 bash tools/preflight_check.sh
 ```
 
-> **Note on `versionCode`:** Google Play strictly requires incrementing `versionCode` on every upload. Current is **`6`** (`"1.0.0-rc6"`). Next release candidate must be **`7`** (`"1.0.0-rc7"` or `"1.0.0"`).
+> **Note on `versionCode`:** Google Play strictly requires incrementing `versionCode` on every upload. Current `app/build.gradle.kts` in the working tree is **`8`** (`"1.0.0-rc8"`); `7` (`"1.0.0-rc7"`) was the last built/signed candidate (rc6 was `6`, `"1.0.0-rc6"`). The next upload must be built from the rc8 tree.
 
 ---
 
@@ -133,7 +133,7 @@ bash tools/preflight_check.sh
   - `PrefsStore.kt` & `BackupManager.kt` — Preferences, `autoPlayAudio`, `activeLineId`, new-card quota persistence (`newCardQuotaDate`, `newCardsStudiedToday`, `extraNewCardsGranted`), offline backup/restore.
   - `ShareCardExporter.kt` — PNG export (`resolveChooserFlags(context is Activity)` fixes `FLAG_ACTIVITY_NEW_TASK`).
 - **UI Screens (`ui/screens/`):** `RailHomeScreen.kt`, `OnboardingScreen.kt`, `LessonChatScreen.kt`, `PocketCinemaScreen.kt`, `ReviewScreen.kt`, `ShareCardScreen.kt`, `DictionarySearchScreen.kt`, `SoundLabScreen.kt`, `ToneDuelScreen.kt`, `XRayLabScreen.kt`, `CompanionPassScreen.kt`
-- **UI Components (`ui/components/`):** `AudioWaveIcon.kt`, `BottomSheets.kt`, `RubySentenceFlow.kt`, `SettingsAttributionSheet.kt` (`clipCount` default updated to `312`)
+- **UI Components (`ui/components/`):** `AudioWaveIcon.kt`, `BottomSheets.kt`, `RubySentenceFlow.kt`, `SettingsAttributionSheet.kt` (rc8: explicit `fileCount` + `clipIdCount` params, no `clipCount=312` default; About JadePass section)
 - **Tests:** `core-srs/.../FsrsSchedulerTest.kt`, `core-dsp/.../PitchEngineTest.kt`, `feature-social/.../MasteryIncentivesTest.kt`, `app/src/test/.../AudioClipCatalogTest.kt`, `ContentRegistryTest.kt`, `Rc3RegressionTest.kt` *(all pure-helper JVM tests right now)*
 
 ### Key Docs Reference
@@ -255,30 +255,23 @@ All 7 anchors use **Mode 2 Ultimate Cloning (`ultimate_cloning_prompt_wav_and_te
      - `tools/build_audio/audio_manifest.json`
      - `app/src/main/assets/audio/audio_manifest.json`
      *(byte-for-byte identical — `check_audio_pack.py` enforces exact equality!)*
-   - Update `docs/provenance/audio_build_manifest.json` with exact SHA-256 hashes (all `280` files under `clips` dict), `total_clip_ids`, `total_files`, `total_bytes`, `updated_utc`.
+   - Update `docs/provenance/audio_build_manifest.json` with exact SHA-256 hashes (all `286` files under `clips` dict), `total_clip_ids` (`312`), `total_files` (`286`), `total_bytes` (`3,528,372`), `updated_utc`.
    - Wire `clipId`s in Kotlin (`SeedContent.kt`, `Line2–5Content.kt`, `StoryContent.kt`).
 7. **Run all 3 strict Python gates** (`check_audio_pack.py --strict`, `lint_content_factory.py`, `verify_kotlin_sync.py --strict-assets`).
 8. **Native-ear QA** using `qa_<line_id>.html` (update `docs/COMPLIANCE_AND_QA.md` §4 QA log!).
 
 ---
 
-## 6. Exact Remaining TTS-Fallback Items (Optional ~4–5 Clip Batch)
+## 6. TTS-Fallback Closure — CLOSED (no remaining fallback items)
+
+> **Closed 2026-12-31 / 2027-01-01 — this section's former “4 cards / 7 short clips remain” list is obsolete and removed.** The Line-1 review/share-card gap is fully closed:
+> - `rev_mgoi_mafanni_cmn` (`M1_approved`, `"麻烦你"`) was generated in the `line_hk_closure` pack and wired; the old manifest ID `rev_mgoi_cmn` remains in the manifest as an **alias of `sc_gz_thanks_cmn`** only (shared file `cmn_rev_mgoi_cmn.ogg` says `"谢谢"`), and is not wired to the `"麻烦你"` side.
+> - The 3 Line-1 share cards now have bundled Cantonese + Mandarin audio: `sc_hk_eat_yue` + `sc_hk_eat_cmn`, `sc_hk_beibun_yue` + `rev_beibunsyu_cmn`, and `sc_hk_tea_yue` + `sc_hk_tea_cmn` (`SeedContent.kt` shareCards).
+> - Current totals: **`286 audio files · 312 clip IDs`**, `3,528,372` B, all 25 episodes, 11 stories, `78/78` review sides, `28/28` share cards fully offline — **zero TTS fallback**.
 
 > **Update 2026-12-31 (after Pica re-voice):** all zh-HK clips re-voiced — 129 Pica (Apache-2.0) files + 12 retained VoxCPM2 zh-HK files → **`312/312` clip IDs / `286` `.ogg` files / `78/78` review sides / `28/28` share cards fully offline**. `sc_hk_eat_yue` + `sc_hk_tea_yue` merged (Pica). Docs: `docs/PICA_PILOT_RESULTS_2026-12-31.md`, `docs/PICA_FULL_AUDIT_2026-12-31.md`.
 
-> **Update 2027-01-01 (native-ear QA complete):** all **145** zh-CN/zh-TW VoxCPM2 files listened — 134 Good + **11 retakes adopted 2027-01-01** (`zh_retake_2027-01-01`, canonical DSP; `ep11_t2` fixed from male-like old take to female take D; `ep24_t1` candidate C trimmed to matching second half); all **141** zh-HK files verdict-recorded (`rev_wan_yue` keep Pica). **286/286 files accepted**; flags/feedback `tools/build_audio/zh_native_review_2026-12-31/` + `tools/build_audio/zh_retake_2027-01-01/feedback/`; see `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
-
-If you want true 100% offline zero-TTS coverage across Line 1 review & share cards, only **these 4 cards / 7 short clips** remain in `app/src/main/kotlin/app/jadepass/data/SeedContent.kt`:
-
-1. **Review card `rev_mgoi` (line 661) — Mandarin side ONLY (`1/78` review sides):**
-   - Cantonese side already has `clipId = "rev_mgoi_yue"` (`唔該`).
-   - Mandarin side displays `"麻烦你"` — `clipId` is intentionally left `null` because existing manifest entry `rev_mgoi_cmn` (`cmn_rev_mgoi_cmn.ogg`) actually says **`"谢谢"`** (shared with `sc_gz_thanks_cmn`). Generate a new clip ID (e.g. `rev_mgoi_mafanni_cmn`) for `"麻烦你"` (`M1_approved`) instead of overwriting `cmn_rev_mgoi_cmn.ogg`!
-2. **3 Line-1 Share Cards (`SeedContent.kt` lines 789–803; line 805 `埋單，唔該晒！` already has `sc_hk_bill` / `sc_cn_bill`):**
-   - Line 790 (`LINE 01 · MK`): `佢食緊嘢` (`zh-HK` + Mandarin counterpart)
-   - Line 795 (`LINE 01 · HK`): `畀本書你` (`zh-HK` + Mandarin counterpart)
-   - Line 800 (`LINE 01 · CAFÉ`): `凍檸茶，走冰！` (`zh-HK` + Mandarin counterpart)
-
-*(Check exact Mandarin text strings in `SeedContent.kt:789-803` before authoring the pack.)*
+> **Update 2027-01-01 (native-ear review complete; owner final audition of 11 retakes pending):** all **145** zh-CN/zh-TW VoxCPM2 files listened — 134 Good + **11 retakes adopted 2027-01-01, pending owner final audition** (`zh_retake_2027-01-01`, canonical DSP; `ep11_t2` fixed from male-like old take to female take D; `ep24_t1` candidate C trimmed to matching second half); all **141** zh-HK files verdict-recorded (`rev_wan_yue` keep Pica). **286/286 files reviewed, 0 review flags pending — 275 accepted + 11 retakes pending owner final audition** (do not claim “286/286 accepted” until A3.3a sign-off); flags/feedback `tools/build_audio/zh_native_review_2026-12-31/` + `tools/build_audio/zh_retake_2027-01-01/feedback/`; QC evidence `tools/build_audio/zh_retake_2027-01-01/qc/` and `tools/build_audio/pica_full/qc/`; see `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md` and `docs/qa/rc8/RETAKE_SIGNOFF.md`.
 
 ---
 
@@ -301,20 +294,16 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 ## 8. Prioritized Open Work Backlog (Exact Locations)
 
 ### P0 — Largest Remaining Product Risk
-- **Native-ear QA complete (2027-01-01):** **286/286** bundled files accepted, 0 pending. **zh-CN / zh-TW** — 145 files / 159 clip IDs listened 2026-12-31 (134 Good) + **11/11 VoxCPM2 retakes merged 2027-01-01** (35-take pass; feedback `tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json`; canonical DSP; `ep11_t2` old f0 163 Hz male-like → take D 296 Hz; `ep24_t1` = candidate C with non-matching first half cut at 6.45 s); **zh-HK** — 141/141 verdict-recorded (`yue_rev_wan_yue.ogg` 搵: owner confirmed keep Pica). Pack `3,528,372` B (`3445.7 KB`). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
+- **Native-ear review (2027-01-01; owner final audition of 11 retakes pending):** **286/286** bundled files reviewed, 0 review flags pending — **275 accepted + 11 retakes pending owner final audition** (A3.3a, `docs/qa/rc8/RETAKE_SIGNOFF.md`). **zh-CN / zh-TW** — 145 files / 159 clip IDs listened 2026-12-31 (134 Good) + **11/11 VoxCPM2 retakes merged 2027-01-01** (35-take pass; feedback `tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json`; canonical DSP; `ep11_t2` old f0 163 Hz male-like → take D 296 Hz; `ep24_t1` = candidate C with non-matching first half cut at 6.45 s); **zh-HK** — 141/141 verdict-recorded (`yue_rev_wan_yue.ogg` 搵: owner confirmed keep Pica). Pack `3,528,372` B (`3445.7 KB`). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 
 ### P1 — Accuracy, Metrics, Tests & Gates
-1. **Fix `CompanionPassScreen.kt` metrics & naming:**
-   - `CompanionPassScreen.kt:95`: `weeklyActiveDays = if (newCardsTodayReal > 0 || goodReviewsSession > 0) 1 else 0` → **`+50` rhythm bonus (`MasteryIncentives.kt:139`, `>= 5`) is unreachable!** Fix by persisting active study dates in `PrefsStore.kt` + `BackupManager.kt` (keep Room at `version = 1`).
-   - `MasteryIncentives.kt:95`: `MAX_CREDITED_REVIEWS_PER_DAY = 30` constant/KDoc still say `/DAY` though fed by session counts.
-   - `CompanionPassScreen.kt:93`: `bridgeCards` is track-conditional `state.stableCardsCount`, not tracked cross-bridge milestones.
-   - `CompanionPassScreen.kt:91`: `quietModeSessions` checks current toggle (`if (quietMode) 1 else 0`), not a session count.
-2. **Optional 100% Line-1 audio closure:** Generate the 7 short clips in Section 6 (`rev_mgoi` Mandarin `"麻烦你"` + 3 Line-1 share cards) and update honest claims once bundled.
-3. **Verify GitHub Actions CI run for `a5a5233`:** Confirm `--strict-assets` passes on Ubuntu CI runner.
-4. **Extend `verify_kotlin_sync.py --strict-assets`:** Cover remaining Line-1, L0 Sound Lab, and Line-1 story IDs that currently resolve implicitly by text.
-5. **Harden `tools/preflight_check.sh`:** Make missing release signing fail hard when running release checks (currently warns and exits `0`), and optionally gate on `:app:assembleRelease`.
-6. **Deepen automated tests:** Current unit tests cover pure helpers only. Add ViewModel/DAO/Prefs undo integration tests, `BackupManager` round-trip tests, `DictionaryRepository` extraction/search tests, and Compose UI / instrumented tests.
-7. **Provenance & Repo hygiene:** Unify the mixed schema inside `docs/provenance/audio_build_manifest.json` (`total_clips` vs `total_clip_ids` / alias listing), note transcripts/anchor SHA-256 refs consistently, and add a root `LICENSE` file.
+1. **`CompanionPassScreen.kt` metrics & naming — FIXED in rc7** (commit `1ee846c`: persisted weekly active days, quiet-mode sessions and cross-bridge cards; `a30f4a2`: plain-English copy/criteria/radar; `AudioPlayer` etc. still carry known P2 items). Keep Room at `version = 1`.
+2. **Optional 100% Line-1 audio closure — DONE** (Pica zh-HK pass + `line_hk_closure`: `rev_mgoi_mafanni_cmn`, `sc_hk_eat_yue`, `sc_hk_tea_yue` bundled → `286 audio files · 312 clip IDs`, `78/78` review sides, `28/28` share cards offline, zero TTS fallback). See Section 6.
+3. **GitHub Actions CI run for `a5a5233`:** historical rc6 check; `--strict-assets` is enforced in `.github/workflows/ci.yml`. Re-verify the workflow run for the rc8 commit when pushed.
+4. **Extend `verify_kotlin_sync.py --strict-assets`:** still open (Wave B B2.2) — currently checks 98 Lines 2–5 clip IDs + 286 pack entries; Line-1/L0/story IDs resolve implicitly.
+5. **Harden `tools/preflight_check.sh` — DONE tool-side (rc8 work):** `--release` validates all 4 signing values + storeFile exists/readable (exit non-zero on failure, never prints secrets); `app/build.gradle.kts` task-graph guard refuses release packaging tasks without signing unless `-PallowDebugRelease=true`; `tools/verify_release_aab.py` added (AAB audio count/bytes, provenance SHA-256, `jarsigner` + `JADEPASS` alias). B2.1 shell tests are still pending.
+6. **Deepen automated tests:** still open — ViewModel/DAO/Prefs undo integration tests, `BackupManager` round-trip tests, `DictionaryRepository` extraction/search tests, and Compose UI / instrumented tests. New pure-JVM tests added in rc8 work: `DictionaryDisplayReadingsTest`, updated `MasteryIncentivesTest`.
+7. **Provenance & Repo hygiene:** partially done — 2027-01-01 hygiene aligned manifest `lang`/`speaker_id`s and provenance QA fields (`qa_status` on all 286 entries: 275 `native_ear_reviewed_ok` + 11 `owner_final_audition_pending`), but unifying the mixed schema (`total_clips` vs `total_clip_ids` / alias listing) and adding a root `LICENSE` file are still open.
 
 ### P2 — Non-Blocking Polish & Tech Debt
 - **Light-theme splash screen:** Still flashes dark (`res/values/themes.xml`).
@@ -323,7 +312,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 - **`cmn-tw` fallback nuance:** `AudioPlayer.kt:125–126` falls back from `cmn-tw` to `cmn` when exact text matches and no TW clip exists (keep documented honestly).
 - **AGP upgrade:** Upgrade AGP `8.6.1` → `8.9+` / `8.10+` to cleanly remove the `compileSdk = 36` advisory warning (also check `AndroidX` compatibility and re-verify R8).
 - **Widget & misc UI:** `WordOfTheDayWidget.kt` is dark-only with no preview; `SettingsAttributionSheet.kt` naming + unused imports/stamps cleanup; raw backup error strings in Snackbars.
-- **Next packaging (rc8+) — in-app About block:** in `SettingsAttributionSheet.kt` (Pass sheet, "Passport, Backup & Credits") show app version/build (`1.0.0-rcX`, versionCode), explicit "About JadePass" label, tappable repo + privacy-policy URLs, and a concise changelog/credits line. (Requested by owner 2027-01-01.)
+- **Next packaging (rc8+) — in-app About block — IMPLEMENTED in rc8 work (2027-01-01), pending build/emulator verification:** `SettingsAttributionSheet.kt` now has an always-visible **About JadePass** section (brand, `BuildConfig.VERSION_NAME`/`VERSION_CODE`, canonical `286 audio files · 312 clip IDs`, Pica + VoxCPM2 attribution, credits line, tappable repo + privacy-policy URL rows via `LocalUriHandler` in `runCatching` with visible plain-text URLs/TalkBack text); `app/build.gradle.kts` enables `buildConfig = true`. Owner approval of user-facing copy + LICENSE scope still required.
 - **Screenshot reproducibility:** `tools/build_store_assets.py` expects untracked `rc3_*.png` captures (now exits `1` cleanly unless `--allow-partial` is passed).
 - **Backlog items (`docs/DESIGN_AND_CONTENT_BACKLOG.md`):** Check off completed items and design the 2-tier `char_xray.db` hybrid dictionary integration.
 
@@ -349,7 +338,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 ## 10. Ready-to-Paste Starter Prompt for DeepSeek Agent
 
 ```text
-You are taking over the JadePass (玉通) Android project at d:\Playground\JadePass (repo https://github.com/bamboogardenca-svg/jadepass, branch main, HEAD a5a5233 = 1.0.0-rc6 / versionCode 6).
+You are taking over the JadePass (玉通) Android project at d:\Playground\JadePass (repo https://github.com/bamboogardenca-svg/jadepass, branch main; rc7 is commit 8c25834 = 1.0.0-rc7 / versionCode 7; the working tree carries uncommitted rc8 changes targeting 1.0.0-rc8 / versionCode 8 — unit tests + signed AAB built/verified 2027-01-01; emulator A2.8 + owner approvals pending).
 
 Start by reading:
 1. docs/DEEPSEEK_HANDOFF_2026-12-31.md (complete takeover guide — Colab/Drive IDs, DSP spec, gates, rules, open P0/P1/P2 backlog)
@@ -357,10 +346,10 @@ Start by reading:
 3. git status && git log -n 5 --oneline
 
 Follow all rules in Section 2 of docs/DEEPSEEK_HANDOFF_2026-12-31.md strictly:
-- Never overstate audio coverage (current truth: 312/312 clip IDs, 286 .ogg files, 3.36 MiB / 3,528,372 B, 78/78 review sides, 28/28 share cards fully offline — zero TTS fallback; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2; native-ear QA complete 286/286 on 2027-01-01).
+- Never overstate audio coverage (current truth: 312/312 clip IDs, 286 .ogg files, 3.36 MiB / 3,528,372 B, 78/78 review sides, 28/28 share cards fully offline — zero TTS fallback; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2; native-ear review 286/286 on 2027-01-01, 0 review flags pending — 275 accepted + 11 retake files pending owner final audition).
 - Keep Room at version = 1, keep global Aa toggle, keep excluded sources quarantined (no words.hk, no self-hosted fishaudio/s2-pro weights, no espeak-ng/edge-tts).
 - On Windows PowerShell 5.1, use `;` (not `&&`) and C:\Python314\python.exe.
 - Do not mutate Google Drive or commit secrets/keystores/WAVs.
 
-Confirm you have read the handoff, report git status, and ask which priority item we should tackle first (recommended: P1 CompanionPassScreen weeklyActiveDays/metrics fix + Line-1 4-card TTS closure, or checking CI / native-ear QA sheet).
+Confirm you have read the handoff, report git status, and ask which priority item we should tackle first (recommended: build + verify rc8 — run the unit tests/AAB build/gates in docs/qa/rc8/RELEASE.md — then Wave B device QA).
 ```

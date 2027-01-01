@@ -24,3 +24,6 @@ __pycache__/
 # IDE metadata
 .idea/
 *.iml
+
+# Scratch staging / raw WAVs / untracked evidence (never commit)
+_staging/

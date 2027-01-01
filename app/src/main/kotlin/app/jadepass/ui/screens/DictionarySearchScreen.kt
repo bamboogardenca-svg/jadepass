@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +27,6 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.DictFilter
 import app.jadepass.data.DictSearchEntry
+import app.jadepass.data.displayReadings
 import java.util.Locale
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
@@ -52,6 +54,7 @@ import app.jadepass.vm.JadePassUiState
  * Offline instant dictionary search powered by isolated read-only dictionary.db (SQLite FTS5).
  * Supports Hanzi (unigram + bigram), toneless Jyutping/Pinyin (ü/v normalized), and English.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DictionarySearchScreen(
     state: JadePassUiState,
@@ -148,7 +151,7 @@ fun DictionarySearchScreen(
             if (state.searchQuery.isNotEmpty()) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .clickable { onQueryChange("") }
                         .semantics { contentDescription = "Clear search" },
@@ -253,13 +256,16 @@ fun DictionarySearchScreen(
                         entry.regionTag == "Pan-Chinese" -> "Mandarin"
                         else -> entry.regionTag
                     }
-                    val readings = listOf(entry.jyutping, entry.pinyinMark)
-                        .filter { it.isNotBlank() }
-                        .joinToString("  ·  ")
+                    val readings = displayReadings(entry)
+                    val readingsText = readings.joinToString("  ·  ") { reading ->
+                        if (reading.isLiteralReading) "literal reading: ${reading.text}" else reading.text
+                    }
+                    val readingFontSp = state.display.readingFontSp
+                    val translationFontSp = state.display.translationFontSp
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onOpenEntry(entry) }
+                            .clickable(onClickLabel = "Open word details and audio") { onOpenEntry(entry) }
                             .padding(vertical = 12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
@@ -268,15 +274,15 @@ fun DictionarySearchScreen(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(mainText, color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                                 Text(
                                     regionLabel,
                                     color = if (isCantonese) colors.jade else colors.muted,
-                                    fontSize = 10.sp,
+                                    fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -286,57 +292,52 @@ fun DictionarySearchScreen(
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
                             }
-                            if (readings.isNotEmpty()) {
+                            if (readingsText.isNotEmpty()) {
                                 Text(
-                                    readings,
+                                    readingsText,
                                     color = colors.muted,
-                                    fontSize = 11.sp,
+                                    fontSize = readingFontSp.sp,
+                                    lineHeight = (readingFontSp * 1.25f).sp,
                                     fontFamily = FontFamily.Monospace,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
                             Text(
                                 entry.english,
                                 color = colors.text,
-                                fontSize = 13.sp,
-                                maxLines = 2,
+                                fontSize = translationFontSp.sp,
+                                lineHeight = (translationFontSp * 1.3f).sp,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
                             if (!entry.bridgeShift.isNullOrBlank()) {
                                 Text(
                                     entry.bridgeShift,
                                     color = colors.amber,
-                                    fontSize = 11.sp,
-                                    maxLines = 1,
+                                    fontSize = translationFontSp.sp,
+                                    lineHeight = (translationFontSp * 1.3f).sp,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onToggleSave(entry.entryUid) }
+                                .semantics {
+                                    contentDescription = if (isSaved) "Remove from saved deck" else "Save to review deck"
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
                             Icon(
-                                Icons.Rounded.VolumeUp,
-                                contentDescription = "Tap for word audio and details",
-                                tint = colors.muted,
-                                modifier = Modifier.size(18.dp)
+                                if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                contentDescription = null,
+                                tint = if (isSaved) colors.jade else colors.muted,
+                                modifier = Modifier.size(20.dp)
                             )
-                            Box(
-                                modifier = Modifier
-                                    .size(44.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .clickable { onToggleSave(entry.entryUid) }
-                                    .semantics {
-                                        contentDescription = if (isSaved) "Remove from saved deck" else "Save to review deck"
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                                    contentDescription = null,
-                                    tint = if (isSaved) colors.jade else colors.muted,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
                         }
                     }
                     HorizontalDivider(color = colors.border)

@@ -2,19 +2,21 @@
 
 > **Purpose:** Same exercise as `docs/CANTONESE_TTS_MODEL_RESEARCH_2026-12-31.md`, but for the Mandarin half of the JadePass pack: which free/open-weight, commercially licensed TTS models fit **zh-CN (Mandarin)** and **zh-TW (Taiwan Guoyu)** lines — and whether we should unify with the Cantonese pick (Qwen3-TTS family).
 > **Scope of evidence:** Hugging Face / GitHub model cards, public benchmarks, and a June-2026 independent Taiwan-Mandarin comparison (`JacobLinCool/zh-tw-tts-comparison`), retrieved 2026-12-31. Benchmark numbers are **as reported by each project**; different test sets are **not** directly comparable.
-> **Current baseline:** `openbmb/VoxCPM2` (Apache-2.0, 2B, 48 kHz, Mode 2 Ultimate Cloning, `306` clip IDs / `280` `.ogg`).
+> **Baseline at authoring time (pre-Pica / pre-rc7 historical):** `openbmb/VoxCPM2` (Apache-2.0, 2B, 48 kHz, Mode 2 Ultimate Cloning, `306` clip IDs / `280` `.ogg`). **Current (2027-01-01, after Pica zh-HK pass + 6-file lang fix + 2027-01-01 retakes):** `312` clip IDs / `286` audio files / `3,528,372` B — clip-ID buckets `153 zh-HK / 129 zh-CN / 30 zh-TW`; file buckets `141 zh-HK / 120 zh-CN / 25 zh-TW`; zh-HK is `129 Pica files + 12 retained VoxCPM2 files`, zh-CN/zh-TW remain VoxCPM2 (`145` files / `159` clip IDs, all native-ear accepted 2026-12-31 + 11 retakes 2027-01-01).
 
 ---
 
-## 0. Pack split & requirements
+## 0. Pack split & requirements (historical baseline at authoring time)
 
-From `tools/build_audio/audio_manifest.json` (clip IDs / unique files):
+From `tools/build_audio/audio_manifest.json` at authoring time (clip IDs / unique files; **historical snapshot — see current buckets above**):
 
 | Lang | Clip IDs | Unique `.ogg` | Speakers (clip IDs) |
 | :--- | ---: | ---: | :--- |
 | **zh-CN** | **126** | 117 | `M1_approved` 81, `B1_auntie_zhang` 21, `M2_male_clear` 13, `None`/legacy 11 |
 | **zh-TW** | **30** | 25 | `T1_xiao_lin` 30 |
 | **Mandarin total** | **156** | **142** | 4 anchors (+ legacy) vs 150 zh-HK |
+
+*Current Mandarin bucket (after the 2027-01-01 lang fix on 6 T1 files and the 11 retakes): `129` zh-CN clip IDs / `120` files + `30` zh-TW clip IDs / `25` files = `159` clip IDs / `145` files; all 26 formerly-null `speaker_id`s are backfilled (`14 legacy_v1_1`, `10 A1_male_clear`, `2 A2_female_news`).*
 
 Requirements (same as Cantonese research, plus Mandarin specifics):
 1. **Commercial-friendly license** (Apache-2.0 / MIT) + audio redistribution.

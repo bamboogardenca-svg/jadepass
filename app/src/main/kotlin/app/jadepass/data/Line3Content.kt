@@ -177,7 +177,7 @@ object Line3Content {
             zhLabelReading = "jiā ge Wēixìn",
             sceneHeader = "A-Mei · Guijie · 8:20 pm", senderName = "A-Mei", stampLabel = "Dumpling",
             lineId = "line_bj", speakerId = "M1_approved", stampGlyph = "餃",
-            didYouKnow = DidYouKnowPill("dyk_ep14", "QR codes & sticker icebreakers", "In Chinese chat culture, 扫你 (\"I'll scan you\") replaced swapping phone numbers — and a funny 表情包 (CN) / 貼圖 (HK/TW) sticker breaks the ice faster than any textbook greeting!", "Slang"),
+            didYouKnow = DidYouKnowPill("dyk_ep14", "QR codes & sticker icebreakers", "In Chinese chat culture, 扫你 (sǎo nǐ, \"I'll scan you\") replaced swapping phone numbers — and a funny 表情包 (biǎoqíngbāo, CN meme sticker) / 貼圖 (tip3 tou4, HK/TW sticker) breaks the ice faster than any textbook greeting!", "Slang"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("呢間餃子好正！不如加個微信啦？", "呢间饺子好正！不如加个微信啦？", "ni1 gaan1 gaau2 zi2 hou2 zeng3! bat1 jyu4 gaa1 go3 mei4 seon3 laa1?"),
@@ -230,7 +230,7 @@ object Line3Content {
             zhLabelReading = "jiè chōngdiànbǎo",
             sceneHeader = "A-Mei · Wangfujing · 9:45 pm", senderName = "A-Mei", stampLabel = "BJ Pass",
             lineId = "line_bj", speakerId = "M1_approved", stampGlyph = "北",
-            didYouKnow = DidYouKnowPill("dyk_ep15", "Why HK jokes about a \"urine bag\" (尿袋)", "HK Cantonese humorously calls a portable power bank 尿袋 (niu6 doi2) because the dangling cable reminded people of an IV bag! Mainland says 充电宝 and Guangzhou also uses 充電寶.", "Slang"),
+            didYouKnow = DidYouKnowPill("dyk_ep15", "Why HK jokes about a \"urine bag\" (尿袋 niu6 doi2)", "HK Cantonese humorously calls a portable power bank 尿袋 (niu6 doi2, \"urine bag\") because the dangling cable reminded people of an IV bag! Mainland says 充电宝 (chōngdiànbǎo, \"charge treasure\") and Guangzhou also uses 充電寶 (chōngdiànbǎo).", "Slang"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("死啦，電話就嚟冇電！附近有冇尿袋呀？", "死啦，电话就嚟冇电！附近有冇尿袋呀？", "sei2 laa1, din6 waa2 zau6 lai4 mou5 din6! fu6 gan6 jau5 mou5 niu6 doi2 aa3?"),

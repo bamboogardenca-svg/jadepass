@@ -85,7 +85,7 @@ object Line2Content {
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "禮",
             didYouKnow = DidYouKnowPill(
                 "dyk_ep07",
-                "叩指禮 — the silent two-finger bow",
+                "叩指禮 (kau3 zi2 lai5) — the silent two-finger bow",
                 "Legend says Emperor Qianlong disguised himself and poured tea for his guard. Unable to kneel in public, the guard bent two fingers and tapped the table! Today: 2 fingers for peers, 5 for elders, 1 for juniors.",
                 "Culture"
             ),
@@ -223,7 +223,7 @@ object Line2Content {
                     ChatReplyOption("again", "唔該，下次再嚟！", "唔该，下次再嚟！", "m4 goi1, haa6 ci3 zoi3 lai4!", "唔該，下次再嚟！", "Thanks — I'll be back!", true, "Warm neighborhood sign-off.")
                 ),
                 bridgeTurn1 = BridgePreview("这盘萝卜糕刚煎好，二十块一份！", "zhè pán luóbogāo gāng jiān hǎo, èrshí kuài yí fèn!", "Cantonese 廿蚊 (jaa6 man1) = “20 dollars” ↔ Mandarin 二十块 (èrshí kuài) = “20 yuan”; 蘿蔔糕 (lo4 baak6 gou1) = “radish cake” ↔ 萝卜糕 (luóbogāo) = “radish cake”", "zh-CN"),
-                bridgeTurn2 = BridgePreview("没问题，算你十八块吧，谢谢惠顾。", "méi wèntí, suàn nǐ shíbā kuài ba, xièxie huìgù.", "Cantonese 幫襯 (bong1 can3) = “patronize” ↔ Mandarin 惠顾 (huìgù) = “patronize”", "zh-CN"),
+                bridgeTurn2 = BridgePreview("行，算你十八块吧，拿好啊！", "xíng, suàn nǐ shíbā kuài ba, ná hǎo a!", "Cantonese 多謝幫襯 (do1 ze6 bong1 can3) = “thanks for coming” ↔ Mandarin 拿好 (ná hǎo) = “here you go”", "zh-CN"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep09_t1_yue", turn2ClipId = "ep09_t2_yue",
                 bridgeTurn1ClipId = "ep09_t1_cmn", bridgeTurn2ClipId = "ep09_t2_cmn"
@@ -259,8 +259,8 @@ object Line2Content {
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "茶",
             didYouKnow = DidYouKnowPill(
                 "dyk_ep10",
-                "How 埋單 traveled from Cantonese to all of China",
-                "埋單 (\"tally the bill\") originated in Cantonese (HK & Guangzhou) and spread nationwide into Mandarin as 买单 (mǎidān), right alongside 结账! Next stop: Line 3 Beijing (Mandarin-first with Cantonese Bridge!).",
+                "How 埋單 (maai4 daan1) traveled from Cantonese to all of China",
+                "埋單 (maai4 daan1, \"tally the bill\") originated in Cantonese (HK & Guangzhou) and spread nationwide into Mandarin as 买单 (mǎidān), right alongside 结账 (jiézhàng)! Next stop: Line 3 Beijing (Mandarin-first with Cantonese Bridge!).",
                 "Culture"
             ),
             canto = ChatLessonData(
@@ -340,21 +340,21 @@ object Line2Content {
     )
 
     val shareCards: List<BridgeSharePayload> = listOf(
-        BridgeSharePayload("GZ · 走 = HOLD", "走辣 / 走甜", "zau2 laat6 / zau2 tim4", "不要辣 / 不加糖", "不要辣 / 不加糖", "búyào là / bù jiā táng", listOf("走 (zau2) = leave off / hold", "NOT walk!"), "“No chili / no sugar!”", "line_gz", "False Friend", "sc_gz_zau_yue", "sc_gz_zau_cmn"),
+        BridgeSharePayload("GZ · 走 (zau2) = HOLD", "走辣 / 走甜", "zau2 laat6 / zau2 tim4", "不要辣 / 不加糖", "不要辣 / 不加糖", "búyào là / bù jiā táng", listOf("走 (zau2) = leave off / hold", "NOT walk!"), "“No chili / no sugar!”", "line_gz", "False Friend", "sc_gz_zau_yue", "sc_gz_zau_cmn"),
         BridgeSharePayload("GZ · FIND", "搵朋友", "wan2 pang4 jau5", "找朋友", "找朋友", "zhǎo péngyou", listOf("搵 (wan2) ↔ 找 (zhǎo) = look for", "colloquial verb"), "“Looking for a friend.”", "line_gz", "Word Swap", "sc_gz_wan_yue", "sc_gz_wan_cmn"),
         BridgeSharePayload("GZ · SLEEP", "瞓覺", "fan3 gaau3", "睡觉", "睡覺", "shuìjiào", listOf("瞓 (fan3) ↔ 睡 (shuì) = sleep", "覺 (gaau3) = sleep (in 瞓覺)"), "“Going to sleep.”", "line_gz", "Word Swap", "sc_gz_fan_yue", "sc_gz_fan_cmn"),
         BridgeSharePayload("GZ · THANKS", "唔該 vs 多謝", "m4 goi1 vs do1 ze6", "谢谢", "謝謝", "xièxie", listOf("service vs gift", "2 words!"), "“Picking the right thank you.”", "line_gz", "Culture", "sc_gz_thanks_yue", "sc_gz_thanks_cmn"),
-        BridgeSharePayload("ORDER FLIP · 先", "叫蝦餃先", "giu3 haa1 gaau2 sin1", "先点虾饺", "先點蝦餃", "xiān diǎn xiājiǎo", listOf("V + 先 (sin1) = do V first (Canto)", "先 (xiān) + V = first do V (Mando)"), "“Order shrimp dumplings first.”", "line_gz", "Grammar", "sc_gz_sin_yue", "sc_gz_sin_cmn"),
+        BridgeSharePayload("ORDER FLIP · 先 (sin1)", "叫蝦餃先", "giu3 haa1 gaau2 sin1", "先点虾饺", "先點蝦餃", "xiān diǎn xiājiǎo", listOf("V + 先 (sin1) = do V first (Cantonese)", "先 (xiān) + V = first do V (Mandarin)"), "“Order shrimp dumplings first.”", "line_gz", "Grammar", "sc_gz_sin_yue", "sc_gz_sin_cmn"),
         BridgeSharePayload("HK ↔ GZ", "雪櫃", "syut3 gwai6", "冰箱", "冰箱", "bīngxiāng", listOf("snow cabinet", "ice box"), "“Refrigerator (HK vs GZ/CN).”", "line_gz", "HK vs GZ", "sc_gz_fridge_yue", "sc_gz_fridge_cmn")
     )
 
     val xrayItems: List<XRayLabItem> = listOf(
         XRayLabItem("x_ma", "馬", "马", "maa5", "mǎ", "horse", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "馬", "Sound core (maa5 / mǎ)", "女/口/石", "Meaning radical: 女 neoi5 woman, 口 hau2 mouth, 石 sek6 stone", listOf("媽 mom (mā/maa1)", "嗎 question (ma/maa3)", "罵 scold (mà/maa6)", "碼 number/pier (mǎ/maa5)"), "10 strokes", "HK/TW traditional 馬 (maa5, horse) · SC simplified 马 (maa5, horse)", "One sound core unlocks 5 everyday words!", "Real etymology: 馬 (maa5 / mǎ, 'horse') serves as the phonetic hint across mom, question, scold, and pier!"),
-        XRayLabItem("x_baau", "包", "包", "baau1", "bāo", "wrap / bun", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "包", "Sound core (baau1 / bāo)", "扌/足/食/氵", "Meaning radical: 扌 hand, 足 foot, 食 food, 氵 water", listOf("抱 hug (bào/pou5)", "跑 run (pǎo/paau2)", "飽 full (bǎo/baau2)", "泡 bubble (pào/pou5; brew=pou3)"), "5 strokes", "Shared across HK/TW/SC", "Hand hugs, feet run, food fills, water bubbles!", "Memory boost: every radical tells you *how* it's wrapped — hand, foot, stomach, or bubble tea!"),
-        XRayLabItem("x_fong", "方", "方", "fong1", "fāng", "direction / square", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "方", "Sound core (fong1 / fāng)", "戶/攵/訁/阝", "Meaning radical: 戶 door, 攵 action, 訁 speech, 阝 place", listOf("房 room (fáng/fong4*2)", "放 release (fàng/fong3)", "訪 visit (fǎng/fong2)", "防 guard (fáng/fong4)"), "4 strokes", "Shared across HK/TW/SC", "Spot 方 (fong1, square/direction) inside room, release, visit, and defend.", "Real etymology: 方 (fong1 / fāng) carries the shared -ang/-ong rhyme across the whole family."),
-        XRayLabItem("x_ho", "可", "可", "ho2", "kě", "able / okay", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "可", "Sound core (ho2 / kě)", "氵/亻/欠", "Meaning radical: 氵 water, 亻 person, 欠 breath", listOf("河 river (hé/ho4)", "何 what (hé/ho4)", "哥 older bro (gē/go1)", "歌 song (gē/go1)"), "5 strokes", "Shared across HK/TW/SC", "Double 可 (ho2) to sing like an older brother 哥 (go1) → 歌 (go1)!", "Real etymology: 可 (ho2 / kě) supplies the phonetic core for river, what/who, brother, and song."),
-        XRayLabItem("x_gung", "工", "工", "gung1", "gōng", "work / craft", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "工", "Sound core (gung1 / gōng)", "糹/穴/氵/力", "Meaning radical: 糹 silk, 穴 cave, 氵 water, 力 strength", listOf("紅 red (hóng/hung4)", "空 empty (kōng/hung1)", "江 river (jiāng/gong1)", "功 effort (gōng/gung1)"), "3 strokes", "Shared across HK/TW/SC", "3 strokes that power red, empty, river, and skill.", "Real etymology: 工 (gung1 / gōng) anchors the phonetic series for 紅 (hung4, 'red'), 空 (hung1, 'empty'), 江 (gong1, 'river'), and 功 (gung1, 'effort')."),
-        XRayLabItem("x_gaau", "交", "交", "gaau1", "jiāo", "cross / exchange", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "交", "Sound core (gaau1 / jiāo)", "車/木/口/月", "Meaning radical: 車 car, 木 wood/tree, 口 mouth, 月 moon", listOf("較 compare (jiào/gaau3)", "校 school (xiào/haau6)", "咬 bite (yǎo/ngaau5)", "膠 plastic (jiāo/gaau1)"), "6 strokes", "Shared across HK/TW/SC", "Crossing ideas: compare, school, bite, glue/plastic!", "Real etymology: 交 (gaau1 / jiāo) links the phonetic stem behind 校 (haau6, 'school'), 較 (gaau3, 'compare'), 咬 (ngaau5, 'bite'), and 膠 (gaau1, 'plastic'), as in 膠袋 (gaau1 doi2, 'plastic bag')!")
+        XRayLabItem("x_baau", "包", "包", "baau1", "bāo", "wrap / bun", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "包", "Sound core (baau1 / bāo)", "扌/足/食/氵", "Meaning radical: 扌 sau2 hand, 足 zuk1 foot, 食 sik6 food, 氵 seoi2 water", listOf("抱 hug (bào/pou5)", "跑 run (pǎo/paau2)", "飽 full (bǎo/baau2)", "泡 bubble (pào/pou5; brew=pou3)"), "5 strokes", "Shared across HK/TW/SC", "Hand hugs, feet run, food fills, water bubbles!", "Memory boost: every radical tells you *how* it's wrapped — hand, foot, stomach, or bubble tea!"),
+        XRayLabItem("x_fong", "方", "方", "fong1", "fāng", "direction / square", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "方", "Sound core (fong1 / fāng)", "戶/攵/訁/阝", "Meaning radical: 戶 wu6 door, 攵 pok3 action, 訁 jin4 speech, 阝 fau6 place", listOf("房 room (fáng/fong4*2)", "放 release (fàng/fong3)", "訪 visit (fǎng/fong2)", "防 guard (fáng/fong4)"), "4 strokes", "Shared across HK/TW/SC", "Spot 方 (fong1, square/direction) inside room, release, visit, and defend.", "Real etymology: 方 (fong1 / fāng) carries the shared -ang/-ong rhyme across the whole family."),
+        XRayLabItem("x_ho", "可", "可", "ho2", "kě", "able / okay", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "可", "Sound core (ho2 / kě)", "氵/亻/欠", "Meaning radical: 氵 seoi2 water, 亻 jan4 person, 欠 him3 breath", listOf("河 river (hé/ho4)", "何 what (hé/ho4)", "哥 older bro (gē/go1)", "歌 song (gē/go1)"), "5 strokes", "Shared across HK/TW/SC", "Double 可 (ho2) to sing like an older brother 哥 (go1) → 歌 (go1)!", "Real etymology: 可 (ho2 / kě) supplies the phonetic core for river, what/who, brother, and song."),
+        XRayLabItem("x_gung", "工", "工", "gung1", "gōng", "work / craft", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "工", "Sound core (gung1 / gōng)", "糹/穴/氵/力", "Meaning radical: 糹 si1 silk, 穴 jyut6 cave, 氵 seoi2 water, 力 lik6 strength", listOf("紅 red (hóng/hung4)", "空 empty (kōng/hung1)", "江 river (jiāng/gong1)", "功 effort (gōng/gung1)"), "3 strokes", "Shared across HK/TW/SC", "3 strokes that power red, empty, river, and skill.", "Real etymology: 工 (gung1 / gōng) anchors the phonetic series for 紅 (hung4, 'red'), 空 (hung1, 'empty'), 江 (gong1, 'river'), and 功 (gung1, 'effort')."),
+        XRayLabItem("x_gaau", "交", "交", "gaau1", "jiāo", "cross / exchange", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "交", "Sound core (gaau1 / jiāo)", "車/木/口/月", "Meaning radical: 車 ce1 car, 木 muk6 wood/tree, 口 hau2 mouth, 月 jyut6 moon", listOf("較 compare (jiào/gaau3)", "校 school (xiào/haau6)", "咬 bite (yǎo/ngaau5)", "膠 plastic (jiāo/gaau1)"), "6 strokes", "Shared across HK/TW/SC", "Crossing ideas: compare, school, bite, glue/plastic!", "Real etymology: 交 (gaau1 / jiāo) links the phonetic stem behind 校 (haau6, 'school'), 較 (gaau3, 'compare'), 咬 (ngaau5, 'bite'), and 膠 (gaau1, 'plastic'), as in 膠袋 (gaau1 doi2, 'plastic bag')!")
     )
 
     val reviewCards: List<ReviewCardItem> = listOf(

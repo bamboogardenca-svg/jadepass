@@ -2,6 +2,8 @@
 
 > **Working Document (Living Spec):** Captures gesture-first UX improvements, curiosity-driven content expansion ideas, multi-city theme scenarios, and the scalable **VoxCPM2 Content Factory** architecture. No code changes are required until items are pulled into an implementation wave.
 >
+> **Status note (updated 2027-01-01):** Sections 1–7 are the original Wave 7a planning notes (historical). Section 8's checkboxes carry 2027-01-01 status annotations; shipped state is tracked in `docs/COMPLIANCE_AND_QA.md` and `docs/ROADMAP_AND_DECISIONS.md`.
+>
 > **Core North Star:** *Fun, memorable, and easy to spark curiosity*—make every tap teach something surprising while keeping interactions effortless for one-handed use.
 
 ---
@@ -59,7 +61,7 @@ Follows the locked naming decision: languages stay **`Cantonese`** and **`Mandar
 
 ## 4. High-Curiosity Content Additions (Inside Existing Features)
 
-### A. Expand Pocket Cinema Stories (Currently 3: `rainy_tram`, `night_photo`, `last_ferry`)
+### A. Expand Pocket Cinema Stories — **DONE**: 11 stories shipped (`Easy` / `Mid` / `Challenging`) across all 5 lines; the 3 below (`rainy_tram`, `night_photo`, `last_ferry`) were the original starting set, and the 5 ideas in this list plus 3 more were delivered in rc3–rc5
 - **The Tea-Tapping Secret (L1, Guangzhou):** Why diners silently tap two fingers on the table when A-Mei pours jasmine tea.
 - **The Two-Dollar Receipt Fortune (L2, Taipei):** Checking convenience-store `發票` lottery numbers over night-market soup.
 - **Wrong Gate, Best Dumplings (L2, Beijing):** Taking the wrong hutong turn and accidentally finding a 60-year-old grandma's stall.
@@ -97,8 +99,8 @@ Short 1–2 sentence unlockable notes tucked behind episode completion stamps:
 - How Taiwan's `便當` and HK's `菠蘿油` evolved from local food culture.
 
 ### E. Extra Episode Audio Polish (Small Backlog)
-- Generate **2 missing Ep. 03 Turn 2 Bridge clips** (currently fall back to TTS) during the next VoxCPM2 batch.
-- Add **Guangzhou/Taiwan accent notes** without changing core `zh-HK`/`zh-CN` locale safety.
+- ~~Generate **2 missing Ep. 03 Turn 2 Bridge clips** (currently fall back to TTS)~~ — **DONE**: `ep03_t1_cmn`/`ep03_t2_cmn_bridge` and `ep03_t1_yue`/`ep03_t2_yue` are bundled (`SeedContent.kt:348-351,399-402`); zero TTS fallback across all 312 clip IDs.
+- Add **Guangzhou/Taiwan accent notes** without changing core `zh-HK`/`zh-CN` locale safety (optional, open).
 
 ---
 
@@ -114,8 +116,9 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
        ├── Golden Voice Design anchors (A1_male_clear, A2_female_news, M1_approved, M2_male_clear, + new city hosts)
        └── VoxCPM2 @ 7936080b4116 (Mode 2 Ultimate Cloning, cfg=1.6, steps=20, retry_badcase=True)
              ├── Run on Colab T4 (free/AI Pro) or Modal ($30/mo free credits for headless batch)
-             ├── Smart leading-silence trim (-35 dB, skip 60 ms pop, 40 ms pre-pad, 5 ms fade-in)
-             ├── Speaker-level uniform loudness (-18 dBFS RMS target, -1 dBTP cap)
+             ├── Canonical DSP v2 (see docs/COMPLIANCE_AND_QA.md §3): 0–15 ms transient guard only,
+             │     -48 dB trim + 25 ms collar, 8 ms cosine fade-in, 140 ms post-pad
+             ├── Speaker-level BS.1770 uniform loudness (-16 to -18 LUFS, -17 default, -1 dBTP cap)
              ├── Mono 48 kHz Opus (.ogg, 48 kbps VBR)
              └── Outputs: assets/audio/*.ogg + docs/provenance/audio_build_manifest.json + HTML A/B QA sheet
 
@@ -158,16 +161,16 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
 
 ## 8. Next Release Backlog (`1.0.0-rc3` / `1.0.0` Public Launch)
 
-*(Logged 2026-12-30 after launching `1.0.0-rc2` (`versionCode = 2`, API 36, 130 offline VoxCPM2 clips) to Google Play Internal Testing.)*
+*(Logged 2026-12-30 after launching `1.0.0-rc2` (`versionCode = 2`, API 36, 130 offline VoxCPM2 clips) to Google Play Internal Testing. Items marked `[x]` landed in rc3–rc8; unchecked items are still open as of 2027-01-01.)*
 
 ### A. Read Tab, X-Ray Lab & Filter UX
-- [ ] **Wire all 16 X-Ray characters in `XRayLabScreen.kt:71`:** Switch `StoryContent.xrayLabItems` (6 items) → `ContentRegistry.allXRayItems` (16 items — unlocks `Line2Content` `x_ma`/`x_baau`/`x_fong`/`x_ho`/`x_gung`/`x_gaau` + `Line5Content` `x_zung`/`x_zyu`/`x_baa`/`x_nin`).
-- [ ] **X-Ray Lab 2-Tier Hybrid Architecture (Future Expansion):**
+- [x] **Wire all 16 X-Ray characters in `XRayLabScreen.kt:71` — DONE, then expanded to 26:** `ContentRegistry.allXRayItems` drives the picker (16 wired in rc3, 26 in rc7 via `XRayMoreContent.kt`; `ContentRegistryTest` asserts 26).
+- [ ] **X-Ray Lab 2-Tier Hybrid Architecture (Future Expansion — open, Wave D):**
   - **Tier 1 — Curated Hero Families (~30–40 total):** Hand-crafted curiosity cards with honest **Real Etymology** vs. **Memory Hook** badges tied to city lines. Next 10 planned: `票`, `白`, `口`, `皮`, `台`, `分`, `丁`, `同`, `司`, and false-friend spotlight `走`.
   - **Tier 2 — Scalable `char_xray.db` (~1–2 MB, 3,500–9,000 chars):** Companion read-only SQLite built offline from open-license data (verify commercial license of Unicode Unihan + IDS decomposition + stroke-order graphics before bundling — never attach to `user_data.db`). Tap any single character in dictionary/lessons/stories to open an **X-Ray** tab in `WordGlossSheet` showing component split, live "shared sound core" cross-query into `dictionary.db` (Jyutping + Pinyin), stroke count + animated trace pad, with Tier 1 curiosity card pinned on top when available.
-- [ ] **Rename `L1 / L2 / L3` → `Easy / Mid / Challenging`** (`StoryLevel` labels) so difficulty is unmistakable and never confused with Metro Line 1/2/3 (`HK`, `GZ`, `BJ`).
-- [ ] **Separate Difficulty vs. City filters visually** in `PocketCinemaScreen.kt` (subtle vertical divider or two compact labeled rows instead of one unseparated chip strip).
-- [ ] **Resolve `story_receipt_fortune` city placement:** Decide whether to move *The Two-Dollar Receipt Fortune* (`cityTag = "TW"`, `lineId = "line_gz"`) under `TW` or tag it clearly as a `GZ → TW` teaser.
+- [x] **Rename `L1 / L2 / L3` → `Easy / Mid / Challenging`** (`StoryLevel` labels) — DONE (rc3).
+- [x] **Separate Difficulty vs. City filters visually** in `PocketCinemaScreen.kt` — DONE: difficulty chips + 1dp vertical divider + amber city chips, all 48dp min height (`PocketCinemaScreen.kt:160-215`).
+- [ ] **Resolve `story_receipt_fortune` city placement (open, Wave D — non-regression):** still `lineId = "line_gz"`, `cityTag = "TW"`, `setting = "Taipei Teaser · TW"` (`Line2Content.kt:329-332`); decide whether to move it under `TW` or label it clearly as a `GZ → TW` teaser.
 
 ### B. Script Consistency (Keeping Global `Aa` Toggle!)
 - [x] **Locked decision:** Keep the **global `Aa` Character Script toggle** (`HK Trad` / `TW Trad` / `CN Simp`). The offline dictionary (`dictionary.db`, 151,023 entries) already stores all 3 variants and follows `Aa` automatically via `resolveDisplayText(script)`.
@@ -177,9 +180,9 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
   - Share Card Cantonese row (`BridgeSharePayload.cantoText` — decide whether to follow `Aa` or stay Traditional)
 
 ### C. Audio Alignment & Completion (Before Public Production)
-- [ ] **Phone native-ear QA sign-off** on the `98` clips marked `automated_acoustic_audit_ok_pending_native_ear` in `docs/provenance/audio_build_manifest.json` (update `qa_listener` per pack/clip once passed).
-- [ ] **Run `tools/content_factory/packs/line_01_story_fix.json` (`11` clips):** Replace the `10` mismatched Line 1 `story_np`/`story_lf` `.ogg` files (so those 2 stories stop falling back to TTS) + optional male `M2_male_clear` re-take of `ep09_t2_cmn` (currently female `M1_approved` on turn 2 while turn 1 is male `M2_male_clear`).
-- [ ] **Optional zero-TTS-fallback batch:** Generate the remaining `158` Lines 2–5 story/share-card/review-card clips (`Line2`: 40, `Line3`: 40, `Line4`: 38, `Line5`: 40) so `verify_kotlin_sync.py --strict-assets` exits `0`.
+- [ ] **Phone native-ear QA sign-off — PENDING owner final audition of 11 retake files (2026-12-31 review / 2027-01-01 retakes merged):** **286/286 files reviewed, 0 review flags pending — 275 accepted** (zh-HK 141/141 Pica review + `rev_wan_yue` keep Pica; zh-CN/zh-TW 134 Good) **+ 11 VoxCPM2 retake files adopted 2027-01-01 pending owner final audition** (`docs/qa/rc8/RETAKE_SIGNOFF.md`). All 286 provenance entries carry `qa_status` (275 `native_ear_reviewed_ok` + 11 `owner_final_audition_pending`; 3 legacy entries backfilled from `qa_listener`); caveat: 128/129 Pica entries carry `qa_status` only (archived feedback backs them; see `docs/COMPLIANCE_AND_QA.md` §4, `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`, `docs/qa/rc8/RETAKE_SIGNOFF.md`).
+- [x] **Run `tools/content_factory/packs/line_01_story_fix.json` (`11` clips) — DONE (rc4):** Line-1 story fixes merged (8 silent/truncated re-runs + lead trims + dedupe); `ep09_t2_cmn` is now male `M2_male_clear` (text `行，算你十八块吧，拿好啊！`).
+- [x] **Zero-TTS-fallback batch — DONE:** all Lines 2–5 story/share-card/review-card clips bundled → `286 audio files · 312 clip IDs`, `78/78` review sides and `28/28` share cards fully offline; `verify_kotlin_sync.py --strict-assets` exits `0`, `check_audio_pack.py --strict` passes `312/312` (`3,528,372` B).
 
 ### D. Accessibility & P2 Polish (From 5-City Expert Audits)
 - [ ] Add `Role.Tab` + `selected` semantics on Metro Line Strip, Lesson Chat Switchboard, and Review / Share / Pocket Cinema filter chips.
@@ -193,6 +196,6 @@ Learned directly from the verified **VoxCPM2 Rounds 1–4** pipeline (commit `93
 ### E. Store Listing & Launch Readiness
 - [ ] Refresh `docs/play_store/screenshots/` (`01`–`08`) to showcase the **5-city Metro Line Strip**, **Guangzhou / Beijing / Taipei**, and the **3-row `土豆` Tri-Bridge card**.
 - [ ] Remove stale `Line2Content`–`Line5Content` line-9 comments claiming those lines are still gated out of `activeLineIds`.
-- [ ] Track Google Play **Closed Testing** (**12+ opted-in testers for 14 continuous days**) before applying for Public Production.
+- [ ] Track Google Play **Closed Testing** (**12+ opted-in testers for 14 continuous days**) before applying for Public Production — **pending owner** (tester recruitment + opt-in dates logged in `docs/qa/rc8/PLAY_ROLLOUT.md`; 14 continuous days count from the 12th tester's opt-in).
 - [ ] Update `app/build.gradle.kts` AGP version when ready to silence the `compileSdk = 36` AGP `8.6.1` advisory warning.
 

@@ -296,8 +296,8 @@ fun ToneDuelScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.Bottom
                         ) {
-                            Text(target.reading, color = colors.amber, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
-                            Text("· ${target.gloss}", color = colors.muted, fontSize = 12.sp)
+                            Text(target.reading, color = colors.amber, fontSize = state.display.readingFontSp.sp, lineHeight = (state.display.readingFontSp * 1.25f).sp, fontFamily = FontFamily.Monospace)
+                            Text("· ${target.gloss}", color = colors.muted, fontSize = state.display.translationFontSp.sp)
                         }
                     }
                     Row(
@@ -523,11 +523,11 @@ fun ToneDuelScreen(
                 )
                 PackRow(
                     title = "Cantonese & Mandarin Voice Pack",
-                    subtitle = "${state.totalClipCount} AI voice clips · 0.75× slow playback",
+                    subtitle = "${state.totalFileCount} audio files · ${state.totalClipIdCount} clip IDs · 0.75× slow playback",
                     sizeLabel = "Bundled",
                     actionLabel = "Active",
                     isInstalled = true,
-                    onClick = { onShowNotice("All ${state.totalClipCount} Cantonese & Mandarin audio clips are bundled offline.") }
+                    onClick = { onShowNotice("All ${state.totalFileCount} Cantonese & Mandarin audio files (${state.totalClipIdCount} clip IDs) are bundled offline.") }
                 )
                 PackRow(
                     title = "Live Mic Pitch Coach",

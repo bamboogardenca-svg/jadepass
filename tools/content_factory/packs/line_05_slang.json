@@ -3,6 +3,7 @@
   "line_id": "line_slang",
   "theme_id": "cross_border_slang",
   "primary_track": "bridge",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (ep21_t2_cmn, ep22_t1_cmn, ep22_t2_cmn, ep23_t1_cmn, ep23_t2_cmn). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "ep21_t1_yue",
@@ -41,18 +42,6 @@
       "qa_note": null
     },
     {
-      "clip_id": "ep21_t2_cmn",
-      "file": "cmn_ep21_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "过了关还可以广东话普通话切换着聊！",
-      "synth_text": "过了关还可以广东话普通话切换着聊！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
       "clip_id": "ep22_t1_yue",
       "file": "yue_ep22_t1_yue.ogg",
       "lang": "zh-HK",
@@ -77,30 +66,6 @@
       "qa_note": null
     },
     {
-      "clip_id": "ep22_t1_cmn",
-      "file": "cmn_ep22_t1_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "这家奶茶yyds！大家快刷666！",
-      "synth_text": "这家奶茶yyds！大家快刷六六六！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "Slang expansion 666->六六六."
-    },
-    {
-      "clip_id": "ep22_t2_cmn",
-      "file": "cmn_ep22_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "今晚约吗？行就扣1，88！",
-      "synth_text": "今晚约吗？行就扣1，八八！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "Slang expansion 88->八八."
-    },
-    {
       "clip_id": "ep23_t1_yue",
       "file": "yue_ep23_t1_yue.ogg",
       "lang": "zh-HK",
@@ -119,30 +84,6 @@
       "speaker_id": "A1_male_clear",
       "display_text": "你學得好快㗎！再講句係啦收尾就滿分！",
       "synth_text": "你學得好快㗎！再講句係啦收尾就滿分！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep23_t1_cmn",
-      "file": "cmn_ep23_t1_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "你知道吗，一个是换个语气词，感觉差好远！",
-      "synth_text": "你知道吗，一个是换个语气词，感觉差好远！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep23_t2_cmn",
-      "file": "cmn_ep23_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "你学得好快啊！再来句收尾就满分！",
-      "synth_text": "你学得好快啊！再来句收尾就满分！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,

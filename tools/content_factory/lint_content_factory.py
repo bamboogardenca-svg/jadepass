@@ -71,6 +71,10 @@ def lint_pack(pack_path: Path, rules: dict, known_speakers: set[str]) -> tuple[l
     seen_ids: set[str] = set()
     seen_files: set[str] = set()
     stage_res = [re.compile(p, re.IGNORECASE) for p in rules.get("stage_direction_patterns", [])]
+    slang_allowlist = {
+        (item.get("clip_id"), item.get("term"))
+        for item in rules.get("slang_warning_allowlist", [])
+    }
 
     for c in clips:
         cid = c.get("clip_id", "")
@@ -129,6 +133,8 @@ def lint_pack(pack_path: Path, rules: dict, known_speakers: set[str]) -> tuple[l
             term = sl["term"]
             if term in synth:
                 if sl.get("warn_only"):
+                    if (cid, term) in slang_allowlist:
+                        continue
                     warnings.append(f"{pack_path.name} [{cid}]: slang '{term}' — {sl['note']}")
                 else:
                     errors.append(

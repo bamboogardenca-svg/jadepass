@@ -3,6 +3,7 @@
   "line_id": "polish_rc5",
   "theme_id": "polish_rc5",
   "primary_track": "mixed",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): polish_rc5.json has precedence over older per-line/batch packs for every clip_id it contains. When a clip_id duplicated an older pack entry, ONLY the superseded duplicate was archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (every unique clip_id stays in an active packs/*.json file). tools/build_audio/audio_manifest.json is the source of truth for text/speaker/lang. check_pack_drift.py compares display_text Hanzi-normalized against manifest text and ignores punctuation, intentional TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一), historical pack generation filenames, and underscore metadata keys. Accepted exception/annotation: rev_mgoi_cmn remains a manifest clip ID (312 total) and is annotated here as alias_of sc_gz_thanks_cmn only (shared cmn_rev_mgoi_cmn.ogg '谢谢'). The 3 yyds smoke-test warnings are documented in lexicon_rules.json slang_warning_allowlist; manifest/audio text was not changed.",
   "clips": [
     {
       "clip_id": "story_lf_2_cmn",
@@ -542,7 +543,8 @@
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
-      "qa_note": "Line 1 review card"
+      "qa_note": "Line 1 review card; manifest keeps rev_mgoi_cmn (312 clip IDs) and this pack duplicate is annotated as alias of sc_gz_thanks_cmn only (both share cmn_rev_mgoi_cmn.ogg '谢谢').",
+      "alias_of": "sc_gz_thanks_cmn"
     },
     {
       "clip_id": "rev_pengdi_yue",

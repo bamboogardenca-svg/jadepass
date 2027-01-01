@@ -3,19 +3,8 @@
   "line_id": "line_bj",
   "theme_id": "bj_hutong",
   "primary_track": "mando",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (ep11_t1_yue, ep11_t2_cmn, ep12_t2_cmn). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
-    {
-      "clip_id": "ep11_t1_yue",
-      "file": "yue_ep11_t1_yue.ogg",
-      "lang": "zh-HK",
-      "speaker_id": "A2_female_news",
-      "display_text": "你好，今日食啲咩？",
-      "synth_text": "你好，今日食啲咩？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
     {
       "clip_id": "ep11_t2_yue",
       "file": "yue_ep11_t2_yue.ogg",
@@ -35,18 +24,6 @@
       "speaker_id": "B1_auntie_zhang",
       "display_text": "您好，今天吃点儿啥？",
       "synth_text": "您好，今天吃点儿啥？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep11_t2_cmn",
-      "file": "cmn_ep11_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "B1_auntie_zhang",
-      "display_text": "得了！要试试豆汁儿吗？",
-      "synth_text": "得了！要试试豆汁儿吗？",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -83,18 +60,6 @@
       "speaker_id": "M2_male_clear",
       "display_text": "您好，请问手机尾号多少？",
       "synth_text": "您好，请问手机尾号多少？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep12_t2_cmn",
-      "file": "cmn_ep12_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "好嘞，您系好安全带，咱们走啦！",
-      "synth_text": "好嘞，您系好安全带，咱们走啦！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,

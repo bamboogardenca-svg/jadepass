@@ -19,9 +19,9 @@ enum class CompanionType(val titleEn: String, val titleZh: String, val tagline: 
 enum class EvolutionStage(val stageNum: Int, val titleEn: String, val titleZh: String, val unlockHint: String) {
     TOURIST(1, "Tourist", "遊客", "Finish Day 1 onboarding"),
     COMMUTER(2, "Commuter", "常客", "Complete 3+ episodes"),
-    LOCAL(3, "Local", "街坊", "Know 25 review cards well, or finish 2 stories + Sound Lab"),
-    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "Know 600+ review cards well & 50+ in both Cantonese and Mandarin"),
-    MASTER(5, "JadePass Master", "玉通", "Know 1,200+ review cards well & read 10+ stories")
+    LOCAL(3, "Local", "街坊", "Keep 25 review-card sides in review, or finish 2 stories + Sound Lab"),
+    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "Keep 50 review-card sides in review and complete 20 cards in both Cantonese and Mandarin"),
+    MASTER(5, "JadePass Master", "玉通", "Keep 70 review-card sides in review, including 30 cards in both languages, and finish 10 stories")
 }
 
 enum class CosmeticSlot { ACCESSORY, CARD_SKIN }
@@ -95,6 +95,16 @@ object MasteryIncentives {
     /** Anti-cramming cap for one review session (Good/Easy grades beyond 30 in a session do not score). */
     const val MAX_CREDITED_REVIEWS_PER_SESSION = 30
 
+    // Stage thresholds. MasterySnapshot.stableCards counts stable review-card SIDES (max 78:
+    // 39 paired cards x _yue/_cmn); bridgeCards counts cards whose _yue and _cmn sides are both stable (max 39).
+    const val LOCAL_MIN_STABLE_SIDES = 25
+    const val LOCAL_MIN_STORIES = 2
+    const val BRIDGE_MIN_STABLE_SIDES = 50
+    const val BRIDGE_MIN_BRIDGE_CARDS = 20
+    const val MASTER_MIN_STABLE_SIDES = 70
+    const val MASTER_MIN_BRIDGE_CARDS = 30
+    const val MASTER_MIN_STORIES = 10
+
     val cosmetics: List<CosmeticItem> = listOf(
         CosmeticItem("acc_tea", CosmeticSlot.ACCESSORY, "Iced Lemon Tea", "檸", 0),
         CosmeticItem("acc_phones", CosmeticSlot.ACCESSORY, "Studio Headphones", "♪", 40),
@@ -120,9 +130,13 @@ object MasteryIncentives {
         EvolutionStage.entries.firstOrNull { it.stageNum == current.stageNum + 1 }
 
     fun computeStage(snapshot: MasterySnapshot): EvolutionStage = when {
-        snapshot.stableCards >= 1200 && snapshot.completedStories >= 10 -> EvolutionStage.MASTER
-        snapshot.stableCards >= 600 && snapshot.bridgeCards >= 50 -> EvolutionStage.BRIDGE_WALKER
-        snapshot.stableCards >= 25 || (snapshot.completedStories >= 2 && snapshot.soundLabDone) -> EvolutionStage.LOCAL
+        snapshot.stableCards >= MASTER_MIN_STABLE_SIDES &&
+            snapshot.bridgeCards >= MASTER_MIN_BRIDGE_CARDS &&
+            snapshot.completedStories >= MASTER_MIN_STORIES -> EvolutionStage.MASTER
+        snapshot.stableCards >= BRIDGE_MIN_STABLE_SIDES &&
+            snapshot.bridgeCards >= BRIDGE_MIN_BRIDGE_CARDS -> EvolutionStage.BRIDGE_WALKER
+        snapshot.stableCards >= LOCAL_MIN_STABLE_SIDES ||
+            (snapshot.completedStories >= LOCAL_MIN_STORIES && snapshot.soundLabDone) -> EvolutionStage.LOCAL
         snapshot.completedEpisodes >= 3 -> EvolutionStage.COMMUTER
         else -> EvolutionStage.TOURIST
     }

@@ -1,7 +1,7 @@
 # JadePass — Delivery Verification vs UI & Content Analysis + Next-Wave Plan (`2027-01-01`)
 
 > **Scope:** independently verify the rc7/post-rc7 deliverables against the UI review, content/audio audit, and backlog docs; cross-check `ROADMAP_AND_DECISIONS.md` / `DESIGN_DETAIL_V2.md` / `DESIGN_AND_CONTENT_BACKLOG.md`; propose the next waves in priority order.
-> **Baseline:** `main` @ `6beecc0` (17 commits ahead of `origin/main`, not pushed) · pack `312` clip IDs / `286` `.ogg` / `3,528,372` B · native-ear QA `286/286` files accepted.
+> **Baseline:** `main` @ `6beecc0` (17 commits ahead of `origin/main`, not pushed) · pack `312` clip IDs / `286` `.ogg` / `3,528,372` B · native-ear review `286/286` files (0 review flags pending; 275 accepted + 11 retake files pending owner final audition — `docs/qa/rc8/RETAKE_SIGNOFF.md`).
 > **Method:** four independent read-only expert subagent audits (UI, content, audio/QA/doc truthfulness, roadmap/design) + main-agent live re-tests on `Pixel_8_Virtual` (API 37, fresh debug build from current source). No source files were edited by the audits; this report records findings only.
 > **Bottom line:** the substance of the UI, content and native-ear work is real and the audio gates pass, but **“all UI packets complete” is overstated** (partial items + 2 missed sub-requirements), several learner-facing content strings and factory packs lag the audio that was actually fixed, and multiple live docs are stale. Fix those in the rc8 wave before upload.
 
@@ -13,7 +13,7 @@
 | :--- | :--- | :--- |
 | **UI review deliveries** | **Conditional pass — not “all complete”** | 7 Done · 7 Partial · 0 whole packet missing; 2 missed sub-requirements (warn before `Hidden`; `Aa` on onboarding track picker) + several residual small-text/jargon items. |
 | **Content analysis deliveries** | **Mostly genuine, residual debt** | 21 Done · 7 Partial · 2 Open · 5 stale-doc. Core P0/P1 content fixes, 26 X-Ray, 11 stories, 78/78 + 28/28 wiring verified; factory packs drift from final manifest; a few Kotlin strings lag audio; P2 residuals. |
-| **Audio / provenance / doc truthfulness** | **Audio pack PASS; truth-sync partial** | 312/312 clip IDs, 286 `.ogg`, 3,528,372 B, all 286 SHA-256 match, 0 orphans, gates exit 0; 0 pending; but in-app count = 286 (files, not 312 IDs), 6-file `zh-TW`/`zh-CN` manifest drift, 26 null manifest `speaker_id`s, `pica_run` says 141 flagged (actual 140 + rev_wan), several live docs stale. |
+| **Audio / provenance / doc truthfulness** | **Audio pack PASS; truth-sync partial** | 312/312 clip IDs, 286 `.ogg`, 3,528,372 B, all 286 SHA-256 match, 0 orphans, gates exit 0; 0 review flags pending (275 accepted + 11 retakes pending owner final audition); but in-app count = 286 (files, not 312 IDs), 6-file `zh-TW`/`zh-CN` manifest drift, 26 null manifest `speaker_id`s, `pica_run` says 141 flagged (actual 140 + rev_wan), several live docs stale. |
 | **Live emulator re-test** | **Pass on tested flows** | Home, Aa (incl. new size control), Pass sheet, Search `zau bing`→走冰, Share Cards, Read/X-Ray, Sound Lab, Tone Duel, Episode 02 Bridge + reply, Review, StoryReader — no P0 blocker. |
 
 ---
@@ -79,7 +79,7 @@
 ### 4.1 Passes (verified by independent hash/count sweep + gates)
 - `312` manifest clip IDs, `286` unique `.ogg`, `0` orphans, `0` duplicate IDs, both `audio_manifest.json` copies byte-identical, total bytes `3,528,372` == provenance `total_bytes`.
 - **286/286 SHA-256 hashes match** actual files; `check_audio_pack.py --strict` exit 0 (`312/312`, `3445.7 KB`, `hash_mismatches=0`); `verify_kotlin_sync.py --strict-assets` exit 0 (286 pack entries).
-- Native-ear status: 283 `native_ear_reviewed_ok` + 3 legacy `qa_listener="User (native)"`, **0 pending**; zh-HK 141 files = 129 Pica + 12 retained VoxCPM2; zh-CN/TW 145 = 134 Good + 11 retakes with `retake_take_id`/`seed`/gain/LUFS/true-peak; `rev_wan_yue` note keep Pica; `ep24_t1` `retake_cut_start_s: 6.45`, `duration_s: 3.079`; `ep11_t2` retake D.
+- Native-ear status (updated 2027-01-01 after A3.3a matrix): 286/286 carry `qa_status` — 275 `native_ear_reviewed_ok` (incl. 3 legacy backfilled) + 11 `owner_final_audition_pending`; **0 review flags pending**; zh-HK 141 files = 129 Pica + 12 retained VoxCPM2; zh-CN/TW 145 = 134 Good + 11 retakes with `retake_take_id`/`seed`/gain/LUFS/true-peak (final DSP files pending owner audition per `docs/qa/rc8/RETAKE_SIGNOFF.md`); `rev_wan_yue` note keep Pica; `ep24_t1` `retake_cut_start_s: 6.45`, `duration_s: 3.079`; `ep11_t2` retake D.
 - Retake QC: gains M1 −7.70 / M2 +1.60 / B1 −3.00 / T1 +5.70 dB; 3 TP-capped; decoded TP max −1.2 dBTP; clipped 0; per-clip LUFS outliers (`rev_zanmen` −21.0, `rev_juele` −15.2, `ep06_t2` −18.3) are expected from speaker-batch leveling (same as prior batches).
 
 ### 4.2 Discrepancies / overclaims
@@ -123,7 +123,7 @@
 ## 6. Roadmap & Design Cross-Check → Next Waves in Priority
 
 ### 6.1 Current state reconciliation
-- **Done:** Waves 0–4 core + Waves 7b–9 five-city content (25 episodes, 11 stories, 28 share cards, 39 review cards, 26 X-Ray); rc3–rc7 + English-learner U1–U4/C1/C2/P2 + Reading & translation size; native-ear QA 286/286, 11 retakes, Line-1 closure; P1 Companion metrics (`1ee846c`).
+- **Done:** Waves 0–4 core + Waves 7b–9 five-city content (25 episodes, 11 stories, 28 share cards, 39 review cards, 26 X-Ray); rc3–rc7 + English-learner U1–U4/C1/C2/P2 + Reading & translation size; native-ear review 286/286 (0 review flags pending; 275 accepted + 11 retakes pending owner final audition), Line-1 closure; P1 Companion metrics (`1ee846c`).
 - **Open:** rc8 packaging + About block; Stage 4/5 thresholds (bug: `600 stable` + `50 bridge` and `1,200 stable` exceed 78 card-sides / 39 cross-bridge pairs — unreachable); physical-device QA; Play Closed Testing (12+ testers/14 days); stale store screenshots (Dec 30/rc3); release gates (preflight only warns on missing signing; `verify_kotlin_sync` covers only 98 Lines 2–5 IDs); P2 tech debt; post-1.0 social/`char_xray.db`/fonts/etc.
 
 ### 6.2 Recommended waves (priority order)
@@ -155,7 +155,7 @@
 1. **Push `origin/main`?** (17 commits ahead) — recommend yes after rc8 commit; never stage `_staging/`.
 2. **Stage 4/5 threshold numbers** — choose above proposal (current 600/50 & 1,200 impossible).
 3. **Play rollout timing** — start Closed Testing with rc8 now (12+ testers / 14 days), promote after Wave B device QA; staged rollout 10% → 50% → 100%.
-4. **Accept 8 Good-with-note audio clips as-is** — recommend yes (owner marked Good in 286/286 QA; notes recorded).
+4. **Accept 8 Good-with-note audio clips as-is** — recommend yes (owner marked Good in the 286-file review; notes recorded; the 11 retake files still need owner final audition).
 5. **Launch scope freeze** — no new content/social/optional TTS before Production; optional DYK/false-friend and 8 clips wait.
 6. **App clip-count wording** — prefer “286 audio files · 312 clip IDs” over calling them 286 clips or 312 clips.
 

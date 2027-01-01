@@ -1,9 +1,9 @@
 # JadePass (`玉通`) — Master Design Detail Document v2 (Lines 1–5)
 
-> **Status:** Complete reviewed specification (**0 Kotlin edits · 0 Gradle compiles**).
+> **Status (historical — pre-Wave-7b planning spec, superseded):** Written before Wave 7b and retained for design rationale. Its P0 fix list and batch plan were implemented across Waves 7b–9 and rc3–rc8 (see `docs/ROADMAP_AND_DECISIONS.md`, `docs/COMPLIANCE_AND_QA.md`, `docs/DELIVERY_VERIFICATION_AND_NEXT_WAVES_2027-01-01.md`); where this document differs from `docs/COMPLIANCE_AND_QA.md` §3 (DSP) or current counts (`286 audio files · 312 clip IDs`, 26 X-Ray, 11 stories, 28/28 share cards), the newer documents win.
 > Synthesizes **3 independent specialist reviews** across the entire 5-line universe (**Line 1 Hong Kong → Line 2 Guangzhou → Line 3 Beijing → Line 4 Taipei → Line 5 Cross-Border & Slang**), Gesture-First Audio UX, Multi-Line Architecture, and the VoxCPM2 Content Factory.
 >
-> **Working Rule:** Review & lock this document first, then execute **1 single compile gate per wave** (`7b` → `7c` → `8` → `9`).
+> **Working Rule (historical):** Review & lock this document first, then execute **1 single compile gate per wave** (`7b` → `7c` → `8` → `9`).
 
 ---
 
@@ -11,7 +11,7 @@
 
 Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX & Curiosity**, **Principal Android Architecture & ML Pipeline**) audited all live Kotlin files and planning docs. **Total verdict:** The concept, narrative arc, and curiosity-first design are genuinely standout—and fixing the P0 items below *before* writing Lines 2–5 prevents major bugs, wasted compiles, and awkward linguistic slips.
 
-### P0 Architectural & UX Blockers (Must Land in Wave 7b)
+### P0 Architectural & UX Blockers (Must Land in Wave 7b) — **historical: all 7 shipped in Wave 7b+ / rc3–rc8** (no action needed; kept for audit trail)
 | # | Area | Exact Finding | Required Fix |
 | :-: | :--- | :--- | :--- |
 | **1** | **Audio Locale Bug** | `AudioLocale.isMandarin()` (`AudioPlayer.kt:23-39`) rejects `zh-TW` / `zh-Hant-TW` (`strictBucket("zh-TW") == null`), silently dropping every Taipei clip! | Add `zh-tw`/`zh-hant-tw` to `isMandarin()` + distinct `"cmn-tw"` bucket for catalog lookup. |
@@ -142,7 +142,7 @@ Three read-only specialist reviewers (**Linguistics & Pedagogy**, **Product UX &
 
 ### Canonical Encoding Spec (DSP-Hardened — Resolve Current Drift!)
 Align `audio_manifest.json`, `encode_audio_pack.ps1`, and `CONTENT_FACTORY_SCHEMA.md` to **one single standard**:
-> **Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR; leading trim threshold **`-48 dB`** (protects quiet voiceless fricatives `s-/sh-/f-/x-/h-`) with **`25 ms` pre-onset collar** (no blind `60 ms` pop skip — only trim a detected DC/impulse transient in `0–15 ms` + **`5–10 ms` cosine fade-in**); **`120–150 ms` post-pad** (Bluetooth A2DP/LE Audio safe for abrupt `-p/-t/-k` stops); **speaker-level gated integrated loudness: concatenate all voice-active clips from one speaker → measure integrated loudness per ITU-R BS.1770 (`-16` to `-18 LUFS`) → apply one uniform static gain offset to every clip from that voice → cap at `-1 dBTP`. Never measure LUFS per clip** (`0.4s` entering-tone clips cannot be validly measured with BS.1770's `400 ms` blocks!).
+> **Mono `48 kHz` Opus `.ogg`, `48 kbps` VBR; leading trim threshold **`-48 dB`** (protects quiet voiceless fricatives `s-/sh-/f-/x-/h-`) with **`25 ms` pre-onset collar** (no blind `60 ms` pop skip — only trim a detected DC/impulse transient in `0–15 ms` + **`5–10 ms` cosine fade-in**); **`120–150 ms` post-pad** (Bluetooth A2DP/LE Audio safe for abrupt `-p/-t/-k` stops); **speaker-level gated integrated loudness: concatenate all voice-active clips from one speaker → measure integrated loudness per ITU-R BS.1770 (`-16` to `-18 LUFS`) → apply one uniform static gain offset to every clip from that voice → cap at `-1 dBTP`. Never measure LUFS per clip** (`0.4s` entering-tone clips cannot be validly measured with BS.1770's `400 ms` blocks!). **Canonical locked values (2027-01-01, `docs/COMPLIANCE_AND_QA.md` §3): 8 ms cosine fade-in, 140 ms post-pad, -17 LUFS default, -1 dBTP cap, Opus 48 kHz / 48 kbps VBR.**
 
 ### Regional Dialect Reality & Guest Anchor Plan B (Before Burning Colab Hours!)
 VoxCPM2's **9 official named dialects** include Cantonese (`粤语`) but do **NOT** officially list **Taiwanese Mandarin (`台湾国语`)** or **Beijing dialect (`北京话`)** — and external Cantonese benchmarks put VoxCPM2's WER higher than FishAudio S2 / Minimax even though its entering-tone preservation is strong. Treat **native-listener pass/fail** (not duration!) as the real gate:
@@ -172,7 +172,9 @@ Run locally before firing any GPU batch:
 
 ---
 
-## 6. Final Batch-First Wave Plan (Reordered & De-Risked!)
+## 6. Final Batch-First Wave Plan (Reordered & De-Risked!) — **historical pre-7b plan; superseded by shipped rc5–rc8**
+
+> **Superseded (2027-01-01):** Waves 7b–9 all shipped (rc3–rc5), and rc7–rc8 added the Pica zh-HK voice pass, English-learner readability, Reading & translation size, native-ear QA + 11 retakes, and (rc8 work) About block, hard release-signing gate and `versionCode 8` / `1.0.0-rc8`. Current totals: 25 episodes, 11 stories, 26 X-Ray families, 39 review cards (`78/78` sides), `28/28` share cards offline, `286 audio files · 312 clip IDs` (`3,528,372` B). This table is retained as the original plan, not as current work.
 
 | Wave | Exact Batched Scope | Compile / Release Gate |
 | :--- | :--- | :---: |

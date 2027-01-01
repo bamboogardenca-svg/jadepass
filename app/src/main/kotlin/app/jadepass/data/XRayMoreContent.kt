@@ -93,7 +93,7 @@ object XRayMoreContent {
             strokeCountLabel = "5 strokes",
             strokeStandardNote = "Same 5-stroke form in HK/TW/SC; 皮 (pei4) is its own radical (107).",
             strokeOrderCue = "乛 → 丿 → 丨 → ㇇ → ㇏",
-            deepNote = "Real etymology: oracle-bone 皮 (pei4 / pí) showed a hand (又 jau6) stripping hide from an animal, giving 'skin/hide'; Shuowen also mentions a phonetic element, so it sits between 會意 (wui6 ji3, compound ideograph) and 形聲 (jing4 sing1, phono-semantic). It is radical 107 itself. Its phonetic family swings between Canto b- and p-: 波 (bo1, wave), 坡 (bo1, slope) vs 破 (po3, break), 披 (pei1, drape), 疲 (pei4, tired), and 被 (pei5, quilt / bei6, passive 'by')."
+            deepNote = "Real etymology: oracle-bone 皮 (pei4 / pí) showed a hand (又 jau6) stripping hide from an animal, giving 'skin/hide'; Shuowen also mentions a phonetic element, so it sits between 會意 (wui6 ji3, compound ideograph) and 形聲 (jing4 sing1, phono-semantic). It is radical 107 itself. Its phonetic family swings between Cantonese b- and p-: 波 (bo1, wave), 坡 (bo1, slope) vs 破 (po3, break), 披 (pei1, drape), 疲 (pei4, tired), and 被 (pei5, quilt / bei6, passive 'by')."
         ),
         XRayLabItem(
             charId = "x_toi",

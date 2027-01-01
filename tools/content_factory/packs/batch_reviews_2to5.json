@@ -3,19 +3,8 @@
   "line_id": "lines_2to5_reviews",
   "theme_id": "lines_2to5_reviews",
   "primary_track": "mixed",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (rev_daaptoi_yue, rev_xing_cmn, rev_yp_yue, rev_sj_cmn, rev_hg_cmn, rev_gb_yue). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
-    {
-      "clip_id": "rev_daaptoi_yue",
-      "file": "yue_rev_daaptoi_yue.ogg",
-      "lang": "zh-HK",
-      "speaker_id": "G1_uncle_bo",
-      "display_text": "搭檯",
-      "synth_text": "搭檯",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_gz review card"
-    },
     {
       "clip_id": "rev_daaptoi_cmn",
       "file": "cmn_rev_daaptoi_cmn.ogg",
@@ -227,18 +216,6 @@
       "speaker_id": "A1_male_clear",
       "display_text": "得",
       "synth_text": "得",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_bj review card"
-    },
-    {
-      "clip_id": "rev_xing_cmn",
-      "file": "cmn_rev_xing_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "B1_auntie_zhang",
-      "display_text": "行",
-      "synth_text": "行",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -557,18 +534,6 @@
       "qa_note": "line_tw review card"
     },
     {
-      "clip_id": "rev_yp_yue",
-      "file": "yue_rev_yp_yue.ogg",
-      "lang": "zh-HK",
-      "speaker_id": "A1_male_clear",
-      "display_text": "條片",
-      "synth_text": "條片",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw review card"
-    },
-    {
       "clip_id": "rev_yp_tw",
       "file": "tw_rev_yp_tw.ogg",
       "lang": "zh-TW",
@@ -611,18 +576,6 @@
       "speaker_id": "A1_male_clear",
       "display_text": "世一",
       "synth_text": "世一",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_slang review card"
-    },
-    {
-      "clip_id": "rev_sj_cmn",
-      "file": "cmn_rev_sj_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "yyds",
-      "synth_text": "yyds",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -713,18 +666,6 @@
       "qa_note": "line_slang review card"
     },
     {
-      "clip_id": "rev_hg_cmn",
-      "file": "cmn_rev_hg_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "是的呀",
-      "synth_text": "是的呀",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_slang review card"
-    },
-    {
       "clip_id": "rev_sf_yue",
       "file": "yue_rev_sf_yue.ogg",
       "lang": "zh-HK",
@@ -743,18 +684,6 @@
       "speaker_id": "M1_approved",
       "display_text": "辛苦了",
       "synth_text": "辛苦了",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_slang review card"
-    },
-    {
-      "clip_id": "rev_gb_yue",
-      "file": "yue_rev_gb_yue.ogg",
-      "lang": "zh-HK",
-      "speaker_id": "A1_male_clear",
-      "display_text": "乾杯！",
-      "synth_text": "乾杯！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,

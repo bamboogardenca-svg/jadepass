@@ -123,7 +123,7 @@ object Line4Content {
             episodeId = "ep_18", num = "18", title = "MRT vs Subway", zhLabel = "捷運怎麼走",
             zhLabelReading = "jiéyùn zěnme zǒu",
             sceneHeader = "Traveler · Zhongshan · 6:05 pm", senderName = "Traveler", stampLabel = "MRT",
-            lineId = "line_tw", speakerId = "M2_male_clear", stampGlyph = "捷",
+            lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "捷",
             didYouKnow = DidYouKnowPill("dyk_ep18", "Taiwan's superpower reply: 不會! (búhuì, 'no trouble!')", "Mainland China says 不客气 (bú kèqi) for \"you're welcome\" — Taiwan says 不會! (búhuì, literally \"won't / no trouble!\") ten times more often. Try it and watch locals smile!", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
@@ -135,15 +135,15 @@ object Line4Content {
                     ChatReplyOption("water", "記得入去唔好飲水！", "记得入去唔好饮水！", "gei3 dak1 jap6 heoi3 m4 hou2 jam2 seoi2!", "記得入去唔好飲水！", "Remember: no drinking inside Taipei MRT!", true, "Strict & famous MRT rule!"),
                     ChatReplyOption("name", "我唔知你叫咩名。", "我唔知你叫咩名。", "ngo5 m4 zi1 nei5 giu3 me1 meng2.", "我唔知你叫咩名。", "I don't know your name.", false, "They asked for directions!")
                 ),
-                turn2Groups = simpleLine("真㗎？唔該提我，爭啲畀人罰錢！", "真㗎？唔该提我，争啲畀人罰钱！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin2!"),
-                turn2Tts = "真㗎？唔該提我，爭啲畀人罰錢！", turn2Reading = "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin2!",
+                turn2Groups = simpleLine("真㗎？唔該提我，爭啲畀人罰錢！", "真㗎？唔该提我，争啲畀人罚钱！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin4*2!"),
+                turn2Tts = "真㗎？唔該提我，爭啲畀人罰錢！", turn2Reading = "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin4*2!",
                 turn2English = "Really? Thanks — almost got fined!",
                 turn2Options = listOf(
                     ChatReplyOption("yw", "唔使客氣，玩得開心啲！", "唔使客气，玩得开心啲！", "m4 sai2 haak3 hei3, waan2 dak1 hoi1 sam1 di1!", "唔使客氣，玩得開心啲！", "No problem, have fun!", true, "Warm close."),
                     ChatReplyOption("ok", "唔使多謝啦！", "唔使多谢啦！", "m4 sai2 do1 ze6 laa1!", "唔使多謝啦！", "Don't mention it!", true, "Natural reply.")
                 ),
                 bridgeTurn1 = BridgePreview("請問一下，捷運站怎麼走？", "qǐngwèn yíxià, jiéyùn zhàn zěnme zǒu?", "Cantonese 地鐵 (dei6 tit3) = “metro” ↔ Mandarin (TW) 捷運 (jiéyùn) = “MRT”", "zh-TW"),
-                bridgeTurn2 = BridgePreview("真的嗎？謝謝提醒，差點被罰錢！", "zhēn de ma? xièxie tíxǐng, chàdiǎn bèi fáqián!", "Cantonese 爭啲 (zaang1 di1) = “almost” ↔ Mandarin 差點 (chàdiǎn) = “almost”; 罰錢 (fat6 cin2) = “get fined” ↔ 罚钱 (fáqián) = “get fined”", "zh-TW"),
+                bridgeTurn2 = BridgePreview("真的嗎？謝謝提醒，差點被罰錢！", "zhēn de ma? xièxie tíxǐng, chàdiǎn bèi fáqián!", "Cantonese 爭啲 (zaang1 di1) = “almost” ↔ Mandarin 差點 (chàdiǎn) = “almost”; 罰錢 (fat6 cin4*2) = “get fined” ↔ 罚钱 fáqián (cin4*2) = “get fined”", "zh-TW"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep18_t1_yue", turn2ClipId = "ep18_t2_yue",
                 bridgeTurn1ClipId = "ep18_t1_tw", bridgeTurn2ClipId = "ep18_t2_tw"
@@ -166,8 +166,8 @@ object Line4Content {
                     ChatReplyOption("ok", "不用客氣喔！", "不用客气喔！", "búyòng kèqì o!", "不用客氣喔！", "Don't mention it!", true, "TW standard: kèqì (CN: kèqi)!")
                 ),
                 bridgeTurn1 = BridgePreview("請問地鐵站點行呀？", "cing2 man6 dei6 tit3 zaam6 dim2 haang4 aa3?", "Mandarin (TW) 捷運 (jiéyùn) = “MRT” ↔ Cantonese 地鐵 (dei6 tit3) = “metro”", "zh-HK"),
-                bridgeTurn2 = BridgePreview("真㗎？唔該提我，爭啲畀人罰錢！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin2!", "Mandarin 差點 (chàdiǎn) = “almost” ↔ Cantonese 爭啲 (zaang1 di1) = “almost”", "zh-HK"),
-                turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
+                bridgeTurn2 = BridgePreview("真㗎？唔該提我，爭啲畀人罰錢！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin4*2!", "Mandarin 差點 (chàdiǎn) = “almost” ↔ Cantonese 爭啲 (zaang1 di1) = “almost”", "zh-HK"),
+                turn1SpeakerId = "T1_xiao_lin", turn2SpeakerId = "T1_xiao_lin",
                 turn1ClipId = "ep18_t1_tw", turn2ClipId = "ep18_t2_tw",
                 bridgeTurn1ClipId = "ep18_t1_yue", bridgeTurn2ClipId = "ep18_t2_yue"
             )
@@ -249,7 +249,7 @@ object Line4Content {
                     ChatReplyOption("bye", "下次見，拜拜！", "下次见，拜拜！", "haa6 ci3 gin3, baai1 baai3!", "下次見，拜拜！", "See you next time!", true, "On to Line 5 finale!")
                 ),
                 bridgeTurn1 = BridgePreview("這個夜景超讚，要不要拍個影片？", "zhège yèjǐng chāo zàn, yào bú yào pāi ge yǐngpiàn?", "Cantonese (HK) 條片 (tiu4 pin2) = “video clip” ↔ Mandarin (TW) 影片 (yǐngpiàn) = “video clip” ↔ Mandarin (CN) 视频 (shìpín) = “video clip”", "zh-TW"),
-                bridgeTurn2 = BridgePreview("不會！下次一起去深圳跟香港跨城玩！", "búhuì! xiàcì yìqǐ qù Shēnzhèn gēn Xiānggǎng kuàchéng wán!", "Next stop: Line 5 — the Shenzhen–HK border hop!", "zh-TW"),
+                bridgeTurn2 = BridgePreview("不會！下次一起去深圳跟香港玩！", "búhuì! xiàcì yìqǐ qù Shēnzhèn gēn Xiānggǎng wán!", "Next stop: Line 5 — the Shenzhen–HK border hop!", "zh-TW"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep20_t1_yue", turn2ClipId = "ep20_t2_yue",
                 bridgeTurn1ClipId = "ep20_t1_tw", bridgeTurn2ClipId = "ep20_t2_tw"

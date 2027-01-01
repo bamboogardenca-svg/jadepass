@@ -152,7 +152,7 @@
       "bytes": 18975,
       "duration_s": 3.209,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -323,7 +323,7 @@
       "bytes": 15272,
       "duration_s": 2.558,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -495,7 +495,7 @@
       "bytes": 15029,
       "duration_s": 2.527,
       "sha256": "199b51279d2486a74b779b913c42267f6f1aa2542a365be8bc526ad18b093ee2",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -1319,7 +1319,7 @@
       "bytes": 18038,
       "duration_s": 3.079,
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "pack": "zh_retake_2027-01-01.json",
@@ -1395,7 +1395,7 @@
       "engine": "openbmb/VoxCPM2",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "qa_review_source": "tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "bytes": 17554,
@@ -1814,7 +1814,10 @@
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_note": "Pica review 2026-12-31: owner kept legacy VoxCPM2 take",
+      "qa_reviewed_on": "2026-12-31"
     },
     "yue_ep03_t2.ogg": {
       "clip_id": "ep03_t2_yue",
@@ -2014,7 +2017,10 @@
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_note": "Pica review 2026-12-31: owner kept legacy VoxCPM2 take",
+      "qa_reviewed_on": "2026-12-31"
     },
     "yue_l0_dip2.ogg": {
       "clip_id": "l0_dip2",
@@ -2043,7 +2049,10 @@
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_note": "Pica review 2026-12-31: owner kept legacy VoxCPM2 take",
+      "qa_reviewed_on": "2026-12-31"
     },
     "cmn_l0_nihao.ogg": {
       "clip_id": "l0_nihao",
@@ -2441,7 +2450,7 @@
       "bytes": 3735,
       "duration_s": 0.645,
       "sha256": "93a35d5f47859fd301d808d90560e56a4049b021cb2ffa6e3e63620997c9ac70",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -2580,7 +2589,7 @@
       "bytes": 4867,
       "duration_s": 0.616,
       "sha256": "39f9b6442425e5aabd1c822b34f68573fdf4fa47ba7e41f0be481fdf7deebce3",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -2687,7 +2696,7 @@
       "bytes": 5580,
       "duration_s": 0.955,
       "sha256": "bc74c8d9dd60a1247cbf527ba1e5e51ec604bbd4c33a453df8f46b18bdd9b133",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -3681,14 +3690,14 @@
     },
     "cmn_nm_1_cmn.ogg": {
       "clip_id": "nm_1_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
       "bytes": 23068,
       "duration_s": 3.773,
       "sha256": "13adb36971c774f7a105a48682e864ea0f0aee39d2b1ec048c9555d22635cfdc",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -3721,7 +3730,7 @@
     },
     "cmn_nm_2_cmn.ogg": {
       "clip_id": "nm_2_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
@@ -3755,7 +3764,7 @@
     },
     "cmn_nm_3_cmn.ogg": {
       "clip_id": "nm_3_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
@@ -3789,7 +3798,7 @@
     },
     "cmn_m7_1_cmn.ogg": {
       "clip_id": "m7_1_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
@@ -3824,7 +3833,7 @@
     },
     "cmn_m7_2_cmn.ogg": {
       "clip_id": "m7_2_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
@@ -3857,7 +3866,7 @@
     },
     "cmn_m7_3_cmn.ogg": {
       "clip_id": "m7_3_cmn",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "engine": "openbmb/VoxCPM2",
       "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
@@ -4096,7 +4105,7 @@
       "bytes": 8151,
       "duration_s": 1.425,
       "sha256": "5071be985af5ef48d5759972e4dc53f59efeec9359959eba36d2b449bc9fe755",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -4136,7 +4145,7 @@
       "bytes": 4760,
       "duration_s": 0.819,
       "sha256": "52ef5017477175b647119a78cdf2ad03aa959f011b26b8ab090d7048658e513c",
-      "qa_status": "native_ear_reviewed_ok",
+      "qa_status": "owner_final_audition_pending",
       "pack": "zh_retake_2027-01-01.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2027-01-01",
@@ -4878,6 +4887,6 @@
       "G1_uncle_bo": 2.0
     },
     "anchors": "self-recorded A1_male_clear / A2_female_news / G1_uncle_bo (G1 level-normalised -6.3 dB -> -17.0 LUFS in Pica run)",
-    "native_ear_review": "project owner, 2026-12-31: 141 zh-HK plain clips flagged (pica 87 / tie 38 / vox 11 / bad 4); retakes picked 2026-12-31; 129 Pica files adopted, 12 old VoxCPM2 retained"
+    "native_ear_review": "owner, 2026-12-31: 140 zh-HK plain clips flagged (pica 87 / tie 38 / vox 11 / bad 4) + rev_wan_yue unflagged; rev_wan_yue confirmed keep Pica 2027-01-01; retakes picked 2026-12-31; 129 Pica files adopted, 12 old VoxCPM2 retained"
   }
 }

@@ -124,7 +124,10 @@ data class JadePassUiState(
     val shareDarkOverride: Boolean? = null,
     // Audio & toast
     val playingId: String? = null,
-    val totalClipCount: Int = 0,
+    /** Unique bundled audio files present (286). */
+    val totalFileCount: Int = 0,
+    /** Distinct manifest clip IDs (312); a single file may serve several clip IDs. */
+    val totalClipIdCount: Int = 0,
     val toastMessage: String? = null
 ) {
     val ep2Completed: Boolean
@@ -162,7 +165,12 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     private var wordLookupJob: Job? = null
     private var previewJob: Job? = null
 
-    private val _uiState = MutableStateFlow(JadePassUiState(totalClipCount = audioPlayer.clipCount))
+    private val _uiState = MutableStateFlow(
+        JadePassUiState(
+            totalFileCount = audioPlayer.clipCount,
+            totalClipIdCount = audioPlayer.clipIdCount
+        )
+    )
     val uiState: StateFlow<JadePassUiState> = _uiState.asStateFlow()
 
     init {

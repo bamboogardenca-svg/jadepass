@@ -26,8 +26,8 @@ class MasteryIncentivesTest {
         val tourist = MasterySnapshot(1, 0, false, 0, 0, 0, 0, 0, 1, 0, 0)
         val commuter = tourist.copy(completedEpisodes = 4)
         val local = commuter.copy(completedStories = 2, soundLabDone = true)
-        val bridge = local.copy(stableCards = 650, bridgeCards = 60)
-        val master = bridge.copy(stableCards = 1250, completedStories = 12)
+        val bridge = local.copy(stableCards = 50, bridgeCards = 20)
+        val master = bridge.copy(stableCards = 70, bridgeCards = 30, completedStories = 10)
 
         assertEquals(EvolutionStage.TOURIST, MasteryIncentives.computeStage(tourist))
         assertEquals(EvolutionStage.COMMUTER, MasteryIncentives.computeStage(commuter))
@@ -37,6 +37,75 @@ class MasteryIncentivesTest {
         assertEquals(EvolutionStage.COMMUTER, MasteryIncentives.nextStage(EvolutionStage.TOURIST))
         assertEquals(EvolutionStage.LOCAL, MasteryIncentives.nextStage(EvolutionStage.COMMUTER))
         assertEquals(null, MasteryIncentives.nextStage(EvolutionStage.MASTER))
+    }
+
+    @Test
+    fun stageBoundariesMatchReachableSideAndBridgeCounts() {
+        val blank = MasterySnapshot(0, 0, false, 0, 0, 0, 0, 0, 0, 0, 0)
+
+        // LOCAL: 25 stable sides, or 2 stories + Sound Lab.
+        assertEquals(EvolutionStage.TOURIST, MasteryIncentives.computeStage(blank.copy(stableCards = 24)))
+        assertEquals(EvolutionStage.LOCAL, MasteryIncentives.computeStage(blank.copy(stableCards = 25)))
+        assertEquals(
+            EvolutionStage.TOURIST,
+            MasteryIncentives.computeStage(blank.copy(completedStories = 1, soundLabDone = true))
+        )
+        assertEquals(
+            EvolutionStage.LOCAL,
+            MasteryIncentives.computeStage(blank.copy(completedStories = 2, soundLabDone = true))
+        )
+
+        // BRIDGE_WALKER: 50 stable sides AND 20 bridge cards (both sides stable).
+        assertEquals(
+            EvolutionStage.LOCAL,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 49, bridgeCards = 20))
+        )
+        assertEquals(
+            EvolutionStage.LOCAL,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 50, bridgeCards = 19))
+        )
+        assertEquals(
+            EvolutionStage.BRIDGE_WALKER,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 50, bridgeCards = 20))
+        )
+
+        // MASTER: 70 stable sides AND 30 bridge cards AND 10 stories.
+        assertEquals(
+            EvolutionStage.BRIDGE_WALKER,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 69, bridgeCards = 30, completedStories = 10))
+        )
+        assertEquals(
+            EvolutionStage.BRIDGE_WALKER,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 70, bridgeCards = 29, completedStories = 10))
+        )
+        assertEquals(
+            EvolutionStage.BRIDGE_WALKER,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 70, bridgeCards = 30, completedStories = 9))
+        )
+        assertEquals(
+            EvolutionStage.MASTER,
+            MasteryIncentives.computeStage(blank.copy(stableCards = 70, bridgeCards = 30, completedStories = 10))
+        )
+
+        // Reachable content maxima (78 sides / 39 cards / 11 stories) clear MASTER.
+        val maxed = blank.copy(stableCards = 78, bridgeCards = 39, completedStories = 11)
+        assertEquals(EvolutionStage.MASTER, MasteryIncentives.computeStage(maxed))
+    }
+
+    @Test
+    fun stageHintsStateSideAndBridgeThresholdsInPlainEnglish() {
+        assertEquals(
+            "Keep 25 review-card sides in review, or finish 2 stories + Sound Lab",
+            EvolutionStage.LOCAL.unlockHint
+        )
+        assertEquals(
+            "Keep 50 review-card sides in review and complete 20 cards in both Cantonese and Mandarin",
+            EvolutionStage.BRIDGE_WALKER.unlockHint
+        )
+        assertEquals(
+            "Keep 70 review-card sides in review, including 30 cards in both languages, and finish 10 stories",
+            EvolutionStage.MASTER.unlockHint
+        )
     }
 
     @Test

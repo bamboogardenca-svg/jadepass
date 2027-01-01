@@ -84,6 +84,47 @@ data class DictSearchEntry(
 }
 
 /**
+ * One reading shown in a dictionary search row.
+ * [isLiteralReading] is true only when the text is a character-by-character Mandarin reading
+ * kept as a labelled fallback; it must never be presented as a Mandarin equivalent.
+ */
+@Immutable
+data class DisplayReading(
+    val text: String,
+    val isLiteralReading: Boolean = false
+)
+
+/**
+ * Android-free policy for which readings a Search row may show.
+ *
+ * - Cantonese Jyutping is shown whenever present.
+ * - Mandarin Pinyin (`pinyinMark`) is shown unflagged only for Pan-Chinese rows (shared or
+ *   Mandarin-only) and for Cantonese rows whose `mandarinEquivHk` / `mandarinEquivSc` is
+ *   non-blank, i.e. when a real Mandarin equivalent exists.
+ * - Cantonese-only rows without an equivalent have only a literal character-by-character
+ *   pinyin column; that misleading reading is omitted (or, if the row has no Jyutping either,
+ *   returned with `isLiteralReading = true` so the UI can label it explicitly).
+ */
+fun displayReadings(entry: DictSearchEntry): List<DisplayReading> {
+    val readings = ArrayList<DisplayReading>(2)
+    val jyutping = entry.jyutping.trim()
+    val pinyin = entry.pinyinMark.trim()
+    val hasMandarinEquiv = !entry.mandarinEquivHk.isNullOrBlank() || !entry.mandarinEquivSc.isNullOrBlank()
+    val isPanChinese = entry.regionTag == "Pan-Chinese"
+    if (jyutping.isNotEmpty()) {
+        readings.add(DisplayReading(text = jyutping))
+    }
+    if (pinyin.isNotEmpty()) {
+        when {
+            isPanChinese || hasMandarinEquiv -> readings.add(DisplayReading(text = pinyin))
+            jyutping.isEmpty() -> readings.add(DisplayReading(text = pinyin, isLiteralReading = true))
+            // Cantonese-only row without a Mandarin equivalent: omit the misleading pinyin.
+        }
+    }
+    return readings
+}
+
+/**
  * Pure, Android-free dictionary query normalization and classification.
  *
  * Romanization input is decomposed with NFD, stripped of combining marks, lowercased,
@@ -306,7 +347,7 @@ private val CURATED_SUPPLEMENTS: List<DictSearchEntry> = listOf(
         registerTag = "Colloquial",
         mandarinEquivHk = "不要辣",
         mandarinEquivSc = "不要辣",
-        bridgeShift = "Canto 走辣 ↔ Putonghua 不要辣",
+        bridgeShift = "Cantonese 走辣 ↔ Mandarin 不要辣",
         editorialNote = "走 = hold/leave out in HK food orders (走冰, 走甜, 走辣)."
     ),
     DictSearchEntry(
@@ -322,7 +363,7 @@ private val CURATED_SUPPLEMENTS: List<DictSearchEntry> = listOf(
         registerTag = "Colloquial",
         mandarinEquivHk = "無糖",
         mandarinEquivSc = "无糖",
-        bridgeShift = "Canto 走甜 ↔ Putonghua 无糖 / 去糖",
+        bridgeShift = "Cantonese 走甜 ↔ Mandarin 无糖 / 去糖",
         editorialNote = "走 = hold/leave out in HK food orders (走冰, 走辣, 走甜)."
     )
 )

@@ -43,7 +43,7 @@ object SeedContent {
             entryUid = "yue_zau2bing1", hk = "走冰", tw = "去冰", sc = "去冰",
             mandarinEquivHk = "去冰", mandarinEquivSc = "去冰",
             jyutping = "zau2 bing1", pinyin = "qùbīng", english = "no ice", pos = "Café phrase",
-            note = "In HK eateries, 走 means \"leave out / hold\" (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
+            note = "In HK eateries, 走 (zau2) means \"leave out / hold\" (走甜 zau2 tim4 no sugar, 走青 zau2 ceng1 no scallions) — NOT \"walk\"!",
             bridgeShift = "Cantonese 走冰 (zau2 bing1) = “no ice” ↔ Mandarin 去冰 (qùbīng) = “no ice” / 少冰 (shǎo bīng) ≈ “less ice”"
         ),
         "yue_siu1maai2" to WordEntry(
@@ -91,11 +91,11 @@ object SeedContent {
             jyutping = "wu4", pinyin = "hú", english = "lake", pos = "Character · X-Ray",
             note = "Phono-semantic character showing sound series transfer across both languages.",
             xray = CharacterXRay(
-                classification = "Phono-Semantic (形聲字)",
-                leftComponent = "氵", leftRole = "Meaning: water",
-                rightComponent = "胡", rightRole = "Sound: hú / wu4",
-                soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2, e.g. 芝麻糊 wu4*2)", "蝴 butterfly", "葫 gourd"),
-                deepNote = "Historical note: inside 胡, the right side is ⺼ (flesh/meat radical — ox dewlap), NOT 月 (moon)."
+                classification = "Phono-Semantic · 形聲字 (jing4 sing1 zi6)",
+                leftComponent = "氵", leftRole = "Meaning: water (氵 seoi2 = water radical)",
+                rightComponent = "胡", rightRole = "Sound: 胡 (wu4 / hú)",
+                soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2, e.g. 芝麻糊 zi1 maa4 wu4*2)", "蝴 butterfly (hú/wu4)", "葫 gourd (hú/wu4)"),
+                deepNote = "Historical note: inside 胡 (wu4 / hú), the right side is ⺼ (flesh/meat radical — ox dewlap), NOT 月 (jyut6, moon)."
             )
         ),
         "yue_keoi5" to WordEntry(
@@ -605,6 +605,12 @@ object SeedContent {
     val chatMando: ChatLessonData = ep02.mando
 
     // ---------- L0 Sound Lab (HVPT Minimal Pairs, Checked Tones, Changed Tones & Sandhi) ----------
+    // SoundDrillOption field semantics (shared by all 16 options across HK + Mandarin drills):
+    // - hanzi   = real Hanzi shown as the primary glyph (e.g. 你, 北京, 你好)
+    // - reading = reading/pronunciation label (e.g. "lei5", "low 21", "2 + 3 (surface)")
+    // - toneTag = concise tone/rule tag (e.g. "Mid checked (-t)", "Spoken sandhi")
+    // - gloss   = concise English gloss (e.g. "eight", "Beijing (natural)")
+    // - ttsText = real Hanzi sent to TTS (always non-null, never romanization)
     val soundDrillsCanto: List<SoundDrill> = listOf(
         SoundDrill(
             drillId = "c_check_baat",
@@ -639,7 +645,7 @@ object SeedContent {
             tip = "Everyday Cantonese raises 碟 from citation dip6 → colloquial high-rising dip2!",
             options = listOf(
                 SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true, ttsText = "一碟"),
-                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level", "dictionary tone", false, ttsText = "碟")
+                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level · citation", "dish / plate", false, ttsText = "碟")
             )
         ),
         SoundDrill(
@@ -650,8 +656,8 @@ object SeedContent {
             promptTts = "你",
             tip = "Recognize both! Prescriptive Jyutping writes nei5, everyday HK speech says lei5 (n- → l-).",
             options = listOf(
-                SoundDrillOption("lei5", "lei5", "n → l merger", "Spoken HK", "everyday pronunciation", true, ttsText = "你"),
-                SoundDrillOption("nei1", "nei1", "High level", "Wrong tone", "different meaning", false, ttsText = "呢")
+                SoundDrillOption("lei5", "你", "lei5", "n → l merger", "you (everyday HK)", true, ttsText = "你"),
+                SoundDrillOption("nei1", "呢", "nei1", "High level · wrong tone", "this / particle", false, ttsText = "呢")
             )
         )
     )
@@ -665,8 +671,8 @@ object SeedContent {
             promptTts = "你好",
             tip = "Two 3rd tones in a row flip the FIRST to rising 2nd tone (ní hǎo), never two full dips!",
             options = listOf(
-                SoundDrillOption("ni2hao3", "ní hǎo", "2 + 3 (surface)", "Spoken sandhi", "natural Mandarin", true, ttsText = "你好"),
-                SoundDrillOption("ni3hao3", "nǐ hǎo", "3 + 3 (both dip)", "Citation only", "sounds robotic", false, ttsText = "你好")
+                SoundDrillOption("ni2hao3", "你好", "2 + 3 (surface)", "Spoken sandhi", "hello (natural)", true, ttsText = "你好"),
+                SoundDrillOption("ni3hao3", "你好", "3 + 3 (both dip)", "Citation only", "hello (robotic)", false, ttsText = "你好")
             )
         ),
         SoundDrill(
@@ -677,8 +683,8 @@ object SeedContent {
             promptTts = "不是",
             tip = "不 stays bù before tones 1/2/3, and flips to rising bú before 4th tone (bú shì, bú qù)!",
             options = listOf(
-                SoundDrillOption("bushi24", "bú shì", "2 + 4 (sandhi)", "Before T4", "correct spoken form", true, ttsText = "不是"),
-                SoundDrillOption("bushi44", "bù shì", "4 + 4 (citation)", "Unchanged", "dictionary form", false, ttsText = "不是")
+                SoundDrillOption("bushi24", "不是", "2 + 4 (sandhi)", "Before T4", "is not (natural)", true, ttsText = "不是"),
+                SoundDrillOption("bushi44", "不是", "4 + 4 (citation)", "Unchanged", "is not (dictionary)", false, ttsText = "不是")
             )
         ),
         SoundDrill(
@@ -689,8 +695,8 @@ object SeedContent {
             promptTts = "一杯",
             tip = "一 becomes 4th tone yì before tones 1/2/3, and 2nd tone yí before tone 4 (yígè)!",
             options = listOf(
-                SoundDrillOption("yibei41", "yì bēi", "4 + 1 (sandhi)", "Before T1", "natural spoken", true, ttsText = "一杯"),
-                SoundDrillOption("yibei11", "yī bēi", "1 + 1 (counting)", "Unchanged", "counting/ordinals only", false, ttsText = "一杯")
+                SoundDrillOption("yibei41", "一杯", "4 + 1 (sandhi)", "Before T1", "one cup (natural)", true, ttsText = "一杯"),
+                SoundDrillOption("yibei11", "一杯", "1 + 1 (counting)", "Unchanged", "one cup (counting)", false, ttsText = "一杯")
             )
         ),
         SoundDrill(
@@ -701,8 +707,8 @@ object SeedContent {
             promptTts = "北京",
             tip = "Before T1/T2/T4, Tone 3 stays LOW (21) — no bouncy rise at the end!",
             options = listOf(
-                SoundDrillOption("low21", "low 21", "Half-third", "Before T1", "fast & natural", true, ttsText = "北京"),
-                SoundDrillOption("full214", "full 214", "Dipping rise", "Pause-final only", "too slow mid-word", false, ttsText = "北")
+                SoundDrillOption("low21", "北京", "low 21", "Half-third · before T1", "Beijing (natural)", true, ttsText = "北京"),
+                SoundDrillOption("full214", "北", "full 214", "Dipping rise · pause-final", "north (citation)", false, ttsText = "北")
             )
         )
     )
@@ -778,7 +784,7 @@ object SeedContent {
                 RubySyllable("冰", citationReading = "bīng", tone = AcousticTone.HIGH)
             ))), clipId = "rev_zaubing_cmn"),
             english = "No ice (hold the ice)",
-            nuanceCanto = "走 means \"hold / leave out\" in HK orders (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
+            nuanceCanto = "走 (zau2) means \"hold / leave out\" in HK orders (走甜 zau2 tim4 no sugar, 走青 zau2 ceng1 no scallions) — NOT \"walk\"!",
             nuanceMando = "Use 去冰 (no ice) or 少冰 (less ice) across Mainland & Taiwan.",
             bridgeToMando = "Mandarin: 去冰 (qùbīng).",
             bridgeToCanto = "Cantonese: 走冰 (zau2 bing1)."

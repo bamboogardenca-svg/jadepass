@@ -3,6 +3,7 @@
   "line_id": "lines_2to5_stories",
   "theme_id": "lines_2to5_stories",
   "primary_track": "mixed",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (rf_2_cmn, pb_1_cmn). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "tt_1_yue",
@@ -107,18 +108,6 @@
       "speaker_id": "G1_uncle_bo",
       "display_text": "買杯奶茶嘅發票可以對獎㗎！",
       "synth_text": "買杯奶茶嘅發票可以對獎㗎！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_gz story paragraph"
-    },
-    {
-      "clip_id": "rf_2_cmn",
-      "file": "cmn_rf_2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M1_approved",
-      "display_text": "買杯奶茶的發票可以對獎喔！",
-      "synth_text": "買杯奶茶的發票可以對獎喔！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -233,18 +222,6 @@
       "qa_note": "line_bj story paragraph"
     },
     {
-      "clip_id": "pb_1_cmn",
-      "file": "cmn_pb_1_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "B1_auntie_zhang",
-      "display_text": "手机只剩百分之一，地图突然黑屏。",
-      "synth_text": "手机只剩百分之一，地图突然黑屏。",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_bj story paragraph"
-    },
-    {
       "clip_id": "pb_2_yue",
       "file": "yue_pb_2_yue.ogg",
       "lang": "zh-HK",
@@ -307,7 +284,7 @@
     {
       "clip_id": "nm_1_cmn",
       "file": "cmn_nm_1_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "突然飄小雨，夜市裡大家都撐起傘。",
       "synth_text": "突然飄小雨，夜市裡大家都撐起傘。",
@@ -331,7 +308,7 @@
     {
       "clip_id": "nm_2_cmn",
       "file": "cmn_nm_2_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "不好意思，借我躲一下雨，這攤便當超好吃！",
       "synth_text": "不好意思，借我躲一下雨，這攤便當超好吃！",
@@ -355,7 +332,7 @@
     {
       "clip_id": "nm_3_cmn",
       "file": "cmn_nm_3_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "雨停前先吃一口，旅行就是要這樣！",
       "synth_text": "雨停前先吃一口，旅行就是要這樣！",
@@ -379,7 +356,7 @@
     {
       "clip_id": "m7_1_cmn",
       "file": "cmn_m7_1_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "半夜十二點，台北的便利商店還亮著燈。",
       "synth_text": "半夜十二點，台北的便利商店還亮著燈。",
@@ -403,7 +380,7 @@
     {
       "clip_id": "m7_2_cmn",
       "file": "cmn_m7_2_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "可以寄包裹、印文件、繳電費，還能買宵夜！",
       "synth_text": "可以寄包裹、印文件、繳電費，還能買宵夜！",
@@ -427,7 +404,7 @@
     {
       "clip_id": "m7_3_cmn",
       "file": "cmn_m7_3_cmn.ogg",
-      "lang": "zh-CN",
+      "lang": "zh-TW",
       "speaker_id": "T1_xiao_lin",
       "display_text": "簡直是萬能基地啊！",
       "synth_text": "簡直是萬能基地啊！",

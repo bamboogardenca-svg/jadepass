@@ -27,6 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +46,7 @@ import app.jadepass.vm.JadePassUiState
 fun OnboardingTrackScreen(
     state: JadePassUiState,
     onBack: (() -> Unit)? = null,
+    onOpenAa: (() -> Unit)? = null,
     onPickTrack: (StudyTrack) -> Unit
 ) {
     val colors = LocalJadePassColors.current
@@ -68,18 +71,41 @@ fun OnboardingTrackScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            if (onBack != null) {
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(onClick = onBack)
-                        .padding(end = 12.dp),
-                    contentAlignment = Alignment.CenterStart
-                ) {
-                    Text("← Home", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (onBack != null) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(onClick = onBack)
+                            .padding(end = 12.dp),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        Text("← Home", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    }
+                } else {
+                    Spacer(Modifier.height(10.dp))
                 }
-            } else {
-                Spacer(Modifier.height(10.dp))
+                if (onOpenAa != null) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(colors.surface)
+                            .border(1.dp, colors.border, RoundedCornerShape(10.dp))
+                            .clickable(onClickLabel = "Reading display settings", onClick = onOpenAa)
+                            .padding(horizontal = 12.dp)
+                            .semantics(mergeDescendants = true) {
+                                contentDescription = "Reading display settings"
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -325,9 +351,9 @@ fun OnboardingOrderScreen(
                         }
                         if (state.onboardBridged) {
                             HorizontalDivider(color = colors.border)
-                            Text("Cantonese: 凍檸茶，唔該 · dung3 ling4 caa4 m4 goi1 — “Iced lemon tea, please”", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("Mandarin: 一杯冰柠檬茶，谢谢 · yì bēi bīng níngméngchá, xièxie — “One iced lemon tea, thank you”", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("False friend: 凍 (dung3) means “cold / iced” in HK, vs. “frozen” in Mandarin!", color = colors.muted, fontSize = 12.sp)
+                            Text("Cantonese: 凍檸茶，唔該 · dung3 ling4 caa4 m4 goi1 — “Iced lemon tea, please”", color = colors.text, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.35f).sp, fontFamily = FontFamily.Monospace)
+                            Text("Mandarin: 一杯冰柠檬茶，谢谢 · yì bēi bīng níngméngchá, xièxie — “One iced lemon tea, thank you”", color = colors.text, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.35f).sp, fontFamily = FontFamily.Monospace)
+                            Text("False friend: 凍 (dung3) means “cold / iced” in HK, vs. “frozen” in Mandarin!", color = colors.muted, fontSize = state.display.translationFontSp.sp)
                         } else {
                             Text("Compare both languages in 1 tap.", color = colors.muted, fontSize = 12.sp)
                         }

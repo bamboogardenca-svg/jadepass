@@ -3,6 +3,7 @@
   "line_id": "line_tw",
   "theme_id": "tw_night_market",
   "primary_track": "mando",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (ep17_t1_yue, ep17_t2_tw, ep18_t1_tw, ep18_t2_tw, ep20_t2_tw). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "ep16_t1_yue",
@@ -53,18 +54,6 @@
       "qa_note": null
     },
     {
-      "clip_id": "ep17_t1_yue",
-      "file": "yue_ep17_t1_yue.ogg",
-      "lang": "zh-HK",
-      "speaker_id": "A2_female_news",
-      "display_text": "唔好意思，張單要唔要儲電子單？",
-      "synth_text": "唔好意思，張單要唔要儲電子單？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
       "clip_id": "ep17_t2_yue",
       "file": "yue_ep17_t2_yue.ogg",
       "lang": "zh-HK",
@@ -89,18 +78,6 @@
       "qa_note": "TW override 載具->{zai4}{ju4}."
     },
     {
-      "clip_id": "ep17_t2_tw",
-      "file": "tw_ep17_t2_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "沒問題！祝你對獎中大獎喔！",
-      "synth_text": "沒問題！祝你對獎中大獎喔！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
       "clip_id": "ep18_t1_yue",
       "file": "yue_ep18_t1_yue.ogg",
       "lang": "zh-HK",
@@ -119,30 +96,6 @@
       "speaker_id": "A1_male_clear",
       "display_text": "真㗎？唔該提我，爭啲畀人罰錢！",
       "synth_text": "真㗎？唔該提我，爭啲畀人罰錢！",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep18_t1_tw",
-      "file": "tw_ep18_t1_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "M2_male_clear",
-      "display_text": "請問一下，捷運站怎麼走？",
-      "synth_text": "請問一下，捷運站怎麼走？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep18_t2_tw",
-      "file": "tw_ep18_t2_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "M2_male_clear",
-      "display_text": "真的嗎？謝謝提醒，差點被罰錢！",
-      "synth_text": "真的嗎？謝謝提醒，差點被罰錢！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -227,18 +180,6 @@
       "speaker_id": "T1_xiao_lin",
       "display_text": "這個夜景超讚，要不要拍個影片？",
       "synth_text": "這個夜景超讚，要不要拍個影片？",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": null
-    },
-    {
-      "clip_id": "ep20_t2_tw",
-      "file": "tw_ep20_t2_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "不會！下次一起去深圳跟香港跨城玩！",
-      "synth_text": "不會！下次一起去深圳跟香港跨城玩！",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,

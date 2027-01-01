@@ -45,7 +45,7 @@ internal object AudioLocale {
             isTaiwanMandarin(lower)
     }
 
-    /** Sub-bucket preserves Taiwan Guoyu (cmn-tw) separately from Mainland Putonghua (cmn). */
+    /** Sub-bucket preserves Taiwan Mandarin (cmn-tw) separately from Mainland Putonghua (cmn). */
     fun strictBucket(langTag: String): String? = when {
         isCantonese(langTag) -> "yue"
         isTaiwanMandarin(langTag) -> "cmn-tw"
@@ -102,7 +102,14 @@ internal class AudioClipCatalog(
         }
     }
 
+    /** Unique bundled audio files present on disk (e.g. 286 .ogg files). */
     val presentClipCount: Int = availableFiles.count { isSafeAudioFileName(it) }
+
+    /** Distinct manifest clip IDs (e.g. 312); several IDs may share one audio file. */
+    val clipIdCount: Int = entries
+        .mapNotNull { it.clipId?.trim()?.takeIf { id -> id.isNotEmpty() } }
+        .distinct()
+        .size
 
     fun resolveAssetPath(
         langTag: String,
@@ -161,7 +168,11 @@ class AudioPlayer(context: Context) {
     val lastNotice: StateFlow<String?> = _lastNotice.asStateFlow()
 
     private val clipCatalog: AudioClipCatalog by lazy { loadClipCatalog() }
+    /** Unique bundled audio files present (286). Prefer pairing with [clipIdCount] in user-facing copy. */
     val clipCount: Int get() = clipCatalog.presentClipCount
+
+    /** Distinct manifest clip IDs (312). */
+    val clipIdCount: Int get() = clipCatalog.clipIdCount
 
     private var exoPlayerInstance: ExoPlayer? = null
     private var tts: TextToSpeech? = null

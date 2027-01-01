@@ -342,7 +342,7 @@ fun LessonChatScreen(
                                 Text(item.english, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                             }
                             if (item.note.isNotBlank()) {
-                                Text(item.note, color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                                Text(item.note, color = colors.muted, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.3f).sp)
                             }
                         }
                     }
@@ -780,8 +780,19 @@ private fun IncomingMessageBubble(
                     Text(bridge.text, color = colors.amber, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     AudioWaveIcon(isPlaying = isBridgePlaying, color = colors.amber)
                 }
-                Text(bridge.reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
-                Text(bridge.shiftSummary, color = colors.muted, fontSize = 12.sp)
+                Text(
+                    bridge.reading,
+                    color = colors.muted,
+                    fontSize = display.readingFontSp.sp,
+                    lineHeight = (display.readingFontSp * 1.25f).sp,
+                    fontFamily = FontFamily.Monospace
+                )
+                Text(
+                    bridge.shiftSummary,
+                    color = colors.muted,
+                    fontSize = display.translationFontSp.sp,
+                    lineHeight = (display.translationFontSp * 1.35f).sp
+                )
             }
         }
     }

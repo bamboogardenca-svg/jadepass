@@ -49,13 +49,15 @@
       "id": "ep01_tea_cmn",
       "file": "cmn_ep01_tea.ogg",
       "lang": "zh-CN",
-      "text": "一杯冰柠檬茶，谢谢"
+      "text": "一杯冰柠檬茶，谢谢",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep01_tea_yue",
       "file": "yue_ep01_tea.ogg",
       "lang": "zh-HK",
-      "text": "凍檸茶，唔該"
+      "text": "凍檸茶，唔該",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep01_waiter_cmn",
@@ -82,31 +84,36 @@
       "id": "ep02_t1_yue",
       "file": "yue_ep02_t1.ogg",
       "lang": "zh-HK",
-      "text": "你今晚得唔得閒呀？"
+      "text": "你今晚得唔得閒呀？",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep02_t2_cmn",
       "file": "cmn_ep02_t2.ogg",
       "lang": "zh-CN",
-      "text": "太好了！九点庙街见？"
+      "text": "太好了！九点庙街见？",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep02_t2_yue",
       "file": "yue_ep02_t2.ogg",
       "lang": "zh-HK",
-      "text": "正！九點廟街見？"
+      "text": "正！九點廟街見？",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep03_t1_cmn",
       "file": "cmn_ep03_t1.ogg",
       "lang": "zh-CN",
-      "text": "热柠檬茶，对吗？"
+      "text": "热柠檬茶，对吗？",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep03_t1_yue",
       "file": "yue_ep03_t1.ogg",
       "lang": "zh-HK",
-      "text": "熱檸茶，係唔係？"
+      "text": "熱檸茶，係唔係？",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep03_t2_cmn_bridge",
@@ -119,7 +126,8 @@
       "id": "ep03_t2_yue",
       "file": "yue_ep03_t2.ogg",
       "lang": "zh-HK",
-      "text": "唔好意思！加一碟燒賣？"
+      "text": "唔好意思！加一碟燒賣？",
+      "speaker_id": "A2_female_news"
     },
     {
       "id": "ep04_t1_cmn",
@@ -132,19 +140,22 @@
       "id": "ep04_t1_yue",
       "file": "yue_ep04_t1.ogg",
       "lang": "zh-HK",
-      "text": "呢間好平呀！"
+      "text": "呢間好平呀！",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep04_t2_cmn",
       "file": "cmn_ep04_t2.ogg",
       "lang": "zh-CN",
-      "text": "点小份还是大份？"
+      "text": "点小份还是大份？",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep04_t2_yue",
       "file": "yue_ep04_t2.ogg",
       "lang": "zh-HK",
-      "text": "叫細份定大份？"
+      "text": "叫細份定大份？",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep05_t1_cmn",
@@ -157,19 +168,22 @@
       "id": "ep05_t1_yue",
       "file": "yue_ep05_t1.ogg",
       "lang": "zh-HK",
-      "text": "埋單，我請你！"
+      "text": "埋單，我請你！",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep05_t2_cmn",
       "file": "cmn_ep05_t2.ogg",
       "lang": "zh-CN",
-      "text": "下次你请！"
+      "text": "下次你请！",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "ep05_t2_yue",
       "file": "yue_ep05_t2.ogg",
       "lang": "zh-HK",
-      "text": "下次你請！拜拜！"
+      "text": "下次你請！拜拜！",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "ep06_t1_cmn",
@@ -777,49 +791,57 @@
       "id": "l0_baat3",
       "file": "yue_l0_baat3.ogg",
       "lang": "zh-HK",
-      "text": "八"
+      "text": "八",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "l0_beijing",
       "file": "cmn_l0_beijing.ogg",
       "lang": "zh-CN",
-      "text": "北京"
+      "text": "北京",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "l0_bushi",
       "file": "cmn_l0_bushi.ogg",
       "lang": "zh-CN",
-      "text": "不是"
+      "text": "不是",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "l0_dip2",
       "file": "yue_l0_dip2.ogg",
       "lang": "zh-HK",
-      "text": "一碟"
+      "text": "一碟",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "l0_nei5",
       "file": "yue_l0_nei5.ogg",
       "lang": "zh-HK",
-      "text": "你"
+      "text": "你",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "l0_nihao",
       "file": "cmn_l0_nihao.ogg",
       "lang": "zh-CN",
-      "text": "你好"
+      "text": "你好",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "l0_sik6",
       "file": "yue_l0_sik6.ogg",
       "lang": "zh-HK",
-      "text": "食"
+      "text": "食",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "l0_yibei",
       "file": "cmn_l0_yibei.ogg",
       "lang": "zh-CN",
-      "text": "一杯"
+      "text": "一杯",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "m7_1_cmn",
@@ -2043,13 +2065,15 @@
       "id": "story_rt_1_cmn",
       "file": "cmn_story_rt_1.ogg",
       "lang": "zh-CN",
-      "text": "今晚下雨，电车很慢。"
+      "text": "今晚下雨，电车很慢。",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "story_rt_1_yue",
       "file": "yue_story_rt_1.ogg",
       "lang": "zh-HK",
-      "text": "今晚落雨，電車好慢。"
+      "text": "今晚落雨，電車好慢。",
+      "speaker_id": "A2_female_news"
     },
     {
       "id": "story_rt_2_cmn",
@@ -2069,13 +2093,15 @@
       "id": "story_rt_3_cmn",
       "file": "cmn_story_rt_3.ogg",
       "lang": "zh-CN",
-      "text": "谢谢，我回家很近！"
+      "text": "谢谢，我回家很近！",
+      "speaker_id": "legacy_v1_1"
     },
     {
       "id": "story_rt_3_yue",
       "file": "yue_story_rt_3.ogg",
       "lang": "zh-HK",
-      "text": "唔該，我返屋企好近！"
+      "text": "唔該，我返屋企好近！",
+      "speaker_id": "A1_male_clear"
     },
     {
       "id": "tt_1_cmn",

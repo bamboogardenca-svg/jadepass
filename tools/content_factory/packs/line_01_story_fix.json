@@ -3,6 +3,7 @@
   "line_id": "line_hk_story_fix",
   "theme_id": "hk_story_alignment_fix",
   "primary_track": "canto",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (story_lf_2_cmn, ep09_t2_cmn). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "story_np_1_yue",
@@ -111,30 +112,6 @@
       "cfg_value": 1.6,
       "carrier_target": null,
       "qa_note": "Matches StoryContent.kt lf_2 cantoTts."
-    },
-    {
-      "clip_id": "story_lf_2_cmn",
-      "file": "cmn_story_lf_2.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "记得谢谢明天的你。",
-      "synth_text": "记得谢谢明天的你。",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "Matches StoryContent.kt lf_2 mandoTts."
-    },
-    {
-      "clip_id": "ep09_t2_cmn",
-      "file": "cmn_ep09_t2_cmn.ogg",
-      "lang": "zh-CN",
-      "speaker_id": "M2_male_clear",
-      "display_text": "没问题，算你十八块吧，谢谢惠顾。",
-      "synth_text": "没问题，算你十八块吧，谢谢惠顾。",
-      "normalize": true,
-      "cfg_value": 1.7,
-      "carrier_target": null,
-      "qa_note": "Optional male M2_male_clear re-take to match ep_09 turn 1 speaker."
     }
   ]
 }

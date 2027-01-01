@@ -31,12 +31,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.jadepass.BuildConfig
 import app.jadepass.data.CityLine
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.DictionaryMeta
@@ -56,8 +58,9 @@ import app.jadepass.ui.theme.LocalJadePassColors
 fun PassSettingsSheet(
     stamps: List<PassportStamp>,
     savedCount: Int,
+    fileCount: Int,
+    clipIdCount: Int,
     dictMeta: DictionaryMeta = DictionaryMeta(),
-    clipCount: Int = 312,
     completedEpisodeIds: Set<String> = emptySet(),
     onOpenCompanion: () -> Unit = {},
     onExportBackup: () -> Unit,
@@ -71,6 +74,10 @@ fun PassSettingsSheet(
     var selectedLore by remember { mutableStateOf<DidYouKnowPill?>(null) }
     var showBackup by remember { mutableStateOf(false) }
     var showNotices by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
+    val repoUrl = "https://github.com/bamboogardenca-svg/jadepass"
+    val privacyUrl = "https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html"
+    val audioCountLabel = "$fileCount audio files · $clipIdCount clip IDs"
     val grouped = ContentRegistry.groupedStamps(completedEpisodeIds)
     val totalUnlocked = grouped.sumOf { (_, list) -> list.count { it.unlocked } }
     val totalPossible = grouped.sumOf { it.second.size }
@@ -249,7 +256,7 @@ fun PassSettingsSheet(
                 }
                 if (showBackup) {
                     Text(
-                        "Export your FSRS-6 progress, saved words, settings, and completed episodes as JSON — no account required.",
+                        "Export your study progress, saved words, settings, and completed episodes as JSON — no account required.",
                         color = colors.muted,
                         fontSize = 12.sp,
                         lineHeight = 17.sp
@@ -297,6 +304,55 @@ fun PassSettingsSheet(
 
             HorizontalDivider(color = colors.border)
 
+            // About JadePass: brand, version, audio pack counts, attribution & links
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("About JadePass", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(
+                    "JadePass · 玉通 (Yuk6 Tung1) — Cantonese & Mandarin in 15-second orders.",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                )
+                Text(
+                    "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                )
+                Text(
+                    "Audio Pack · $audioCountLabel",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                )
+                Text(
+                    "Audio: Cantonese takes synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0); Mandarin, Taiwanese and retained takes with openbmb/VoxCPM2 (Apache 2.0) — voice-cloned from our own anchor voices.",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                )
+                Text(
+                    "What's new in this release: updated audio retakes (final listening check pending), Reading & translation size options (Standard / Large / Extra large), and clearer audio file counts.",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                )
+                AboutLinkRow(
+                    title = "Project source code",
+                    url = repoUrl,
+                    contentDescription = "Project source code on GitHub, opens in browser: $repoUrl",
+                    onClick = { runCatching { uriHandler.openUri(repoUrl) } }
+                )
+                AboutLinkRow(
+                    title = "Privacy policy",
+                    url = privacyUrl,
+                    contentDescription = "Privacy policy, opens in browser: $privacyUrl",
+                    onClick = { runCatching { uriHandler.openUri(privacyUrl) } }
+                )
+            }
+
+            HorizontalDivider(color = colors.border)
+
             // Expandable Open-Source & Data Attribution Notices
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
@@ -324,11 +380,39 @@ fun PassSettingsSheet(
                         lineHeight = 16.sp
                     )
                     Text("• Source & build script (CC BY-SA 4.0): github.com/bamboogardenca-svg/jadepass", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
-                    Text("• Audio Pack ($clipCount clips): AI-generated offline speech synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0) for Cantonese takes and openbmb/VoxCPM2 (Apache 2.0) for Mandarin, Taiwanese and retained takes — voice-cloned from our own anchor voices (no third-party voice cloning).", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                    Text("• Audio Pack ($audioCountLabel): AI-generated offline speech synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0) for Cantonese takes and openbmb/VoxCPM2 (Apache 2.0) for Mandarin, Taiwanese and retained takes — voice-cloned from our own anchor voices (no third-party voice cloning).", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                     Text("• Licenses: creativecommons.org/licenses/by-sa/4.0/ · by-sa/3.0/ · by/4.0/", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                     Text("• Privacy: 100% offline. No accounts, no tracking, zero bundled words.hk data (Non-Commercial excluded). Policy: bamboogardenca-svg.github.io/jadepass/privacy-policy.html", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 }
             }
         }
+    }
+}
+
+/** Tappable link row; shows the full URL as plain-text fallback for TalkBack / copy. */
+@Composable
+private fun AboutLinkRow(
+    title: String,
+    url: String,
+    contentDescription: String,
+    onClick: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.bg)
+            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+            .clickable(onClickLabel = "Open in browser", onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .semantics(mergeDescendants = true) {
+                this.contentDescription = contentDescription
+            },
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(title, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        Text(url, color = colors.jade, fontSize = 12.sp, lineHeight = 16.sp)
     }
 }

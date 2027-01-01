@@ -43,6 +43,23 @@
     { "term": "1%", "replacement": "百分之一", "note": "Avoid normalize ambiguity" },
     { "term": "yyds", "warn_only": true, "note": "Smoke-test English letter pronunciation or replace with 永远的神 / 歪歪滴艾斯" }
   ],
+  "slang_warning_allowlist": [
+    {
+      "clip_id": "sc_sl_sai_cmn",
+      "term": "yyds",
+      "note": "Documented smoke-test English-letter pronunciation; manifest/audio text intentionally kept 'yyds' (do not edit manifest/audio). Audio cmn_rev_sj_cmn.ogg is the shared recording; synth_text 'yyds' kept for reference."
+    },
+    {
+      "clip_id": "rev_sj_cmn",
+      "term": "yyds",
+      "note": "Documented smoke-test English-letter pronunciation; manifest/audio text intentionally kept 'yyds' (do not edit manifest/audio). polish_rc5.json speaks '永远的神'; old duplicate archived from batch_reviews_2to5.json."
+    },
+    {
+      "clip_id": "ep22_t1_cmn",
+      "term": "yyds",
+      "note": "Documented smoke-test English-letter pronunciation; manifest text intentionally contains 'yyds' (do not edit manifest/audio). polish_rc5.json speaks '永远的神'; old duplicate archived from line_05_slang.json."
+    }
+  ],
   "cantonese_homograph_warnings": [
     { "term": "正", "note": "Verify zeng3 (awesome) vs zing3 (correct/proper)." },
     { "term": "平", "note": "Verify peng4 (cheap) vs ping4 (flat/peaceful)." },

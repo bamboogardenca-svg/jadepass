@@ -373,16 +373,17 @@ fun CompanionPassScreen(
 
             HorizontalDivider(color = colors.border)
 
-            // 5-Axis Progress Radar (derived honestly from completed milestones — zero fake baseline)
+            // 5-Axis Progress Radar (derived honestly from completed milestones — zero fake baseline).
+            // Axis labels name the exact milestones feeding each value; never imply unmeasured skills.
             val totalStories = ContentRegistry.activeStories.size.coerceAtLeast(1)
             val totalEpisodes = ContentRegistry.activeEpisodeIds.size.coerceAtLeast(1)
             val duelTargets = if (state.primaryTrack == StudyTrack.MANDO) 4f else 7f
             val radarValues = listOf(
-                if (state.soundLabCompleted) 1.0f else 0f,
-                (state.toneDuelPasses / duelTargets).coerceIn(0f, 1f),
-                (storiesDone.toFloat() / totalStories.toFloat()).coerceIn(0f, 1f),
-                (state.savedWordUids.size / 15f).coerceIn(0f, 1f),
-                (episodesDone.toFloat() / totalEpisodes.toFloat()).coerceIn(0f, 1f)
+                if (state.soundLabCompleted) 1.0f else 0f, // Sound Lab drills completed
+                (state.toneDuelPasses / duelTargets).coerceIn(0f, 1f), // Tone-duel passes vs target
+                (storiesDone.toFloat() / totalStories.toFloat()).coerceIn(0f, 1f), // Stories read
+                (state.savedWordUids.size / 15f).coerceIn(0f, 1f), // Words saved (15 = full)
+                (episodesDone.toFloat() / totalEpisodes.toFloat()).coerceIn(0f, 1f) // City-line episodes done
             )
             Column(
                 modifier = Modifier
@@ -397,7 +398,7 @@ fun CompanionPassScreen(
                 Text("Progress radar (estimated)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 FluencyRadarChart(
                     values = radarValues,
-                    labels = listOf("Listen", "Speak", "Read", "Characters", "City lines")
+                    labels = listOf("Sound Lab", "Tone duels", "Stories", "Words saved", "Episodes")
                 )
             }
 

@@ -139,7 +139,7 @@ fun ReviewScreen(
                         if (filteredLine != null && state.unlockedReviewCount == 0) {
                             "Complete an episode in ${filteredLine.cityEn} to unlock its review cards."
                         } else {
-                            "No FSRS-6 cards are due right now in your ${if (useMando) "Mandarin" else "Cantonese"} deck."
+                            "No due review cards right now in your ${if (useMando) "Mandarin" else "Cantonese"} deck — spaced repetition will bring them back on schedule."
                         }
                     } else {
                         "Smart spaced repetition scheduled your next review automatically."
@@ -548,7 +548,7 @@ fun ReviewScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Pinned FSRS-6 Rating Row (stays in thumb zone; wraps cleanly to 2x2 at fontScale >= 1.4f!)
+        // Pinned spaced-repetition rating row (stays in thumb zone; wraps cleanly to 2x2 at fontScale >= 1.4f!)
         if (state.reviewFlipped) {
             val buttons = listOf(
                 Triple(FsrsRating.AGAIN, "Again", preview?.again?.intervalLabel ?: "10m") to Pair(colors.coral, colors.coralSoft),

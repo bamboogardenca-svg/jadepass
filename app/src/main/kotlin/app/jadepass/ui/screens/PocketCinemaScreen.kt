@@ -9,6 +9,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.ContentRegistry
+import app.jadepass.data.DisplaySettings
 import app.jadepass.data.PlaybackEndedEvent
 import app.jadepass.data.PocketStory
 import app.jadepass.data.StoryLevel
@@ -246,7 +249,7 @@ fun PocketCinemaShelfScreen(
             } else {
                 items(filtered, key = { it.storyId }) { story ->
                     val isDone = story.storyId in state.completedEpisodeIds
-                    StoryShelfCard(story = story, isDone = isDone, onClick = { onOpenStory(story.storyId) })
+                    StoryShelfCard(story = story, display = state.display, isDone = isDone, onClick = { onOpenStory(story.storyId) })
                 }
             }
             item { Spacer(Modifier.height(10.dp)) }
@@ -254,9 +257,29 @@ fun PocketCinemaShelfScreen(
     }
 }
 
+/** Full city name for a story chip/header (story.cityTag uses short codes such as HK/GZ/BJ/TW). */
+private fun storyCityDisplay(story: PocketStory): String = when (story.cityTag) {
+    "HK" -> "Hong Kong"
+    "GZ" -> "Guangzhou"
+    "BJ" -> "Beijing"
+    "TW" -> "Taipei"
+    "SZ/HK" -> "Hong Kong ↔ Shenzhen"
+    "ALL" -> "All cities"
+    else -> ContentRegistry.lineById(story.lineId).cityEn
+}
+
+/** Speed chip wording shared with the top-bar SpeedChip ("Speed 1.0×" / "Slow 0.75×"). */
+private fun storySpeedLabel(speed: Float): String = when {
+    speed < 0.9f -> "Slow 0.75×"
+    speed > 1.1f -> "Fast 1.25×"
+    else -> "Speed 1.0×"
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StoryShelfCard(
     story: PocketStory,
+    display: DisplaySettings,
     isDone: Boolean,
     onClick: () -> Unit
 ) {
@@ -273,10 +296,14 @@ private fun StoryShelfCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 Text(
                     story.level.label,
                     color = colors.jade,
@@ -288,7 +315,7 @@ private fun StoryShelfCard(
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 )
                 Text(
-                    story.cityTag,
+                    storyCityDisplay(story),
                     color = colors.amber,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -319,16 +346,27 @@ private fun StoryShelfCard(
             Text(story.titleEn, color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Text("${story.titleZh}  ·  ${story.setting}", color = colors.muted, fontSize = 12.sp)
             story.titleReading?.let { reading ->
-                Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                Text(
+                    reading,
+                    color = colors.muted,
+                    fontSize = display.readingFontSp.sp,
+                    lineHeight = (display.readingFontSp * 1.25f).sp,
+                    fontFamily = FontFamily.Monospace
+                )
             }
         }
-        Text(story.hook, color = colors.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        Text(
+            story.hook,
+            color = colors.muted,
+            fontSize = display.translationFontSp.sp,
+            lineHeight = (display.translationFontSp * 1.35f).sp
+        )
     }
 }
 
 /**
  * Full-screen Pocket Cinema Reader:
- * - Combined sticky two-row dock (Play All queue + Canto | Mando | Bridge Switchboard, 48dp each)
+ * - Combined sticky two-row dock (Play All queue + Cantonese | Mandarin | Bridge Switchboard, 48dp each)
  * - Token-guarded PlaybackEndedEvent auto-advancement so manual taps never double-advance Play All
  * - Tap paragraph = play at selected speed; hold paragraph = 0.75× slow replay
  * - Tap word = gloss sheet (dictionary.db + SeedContent X-Ray)
@@ -427,8 +465,11 @@ fun StoryReaderScreen(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    if (story.setting.contains(story.cityTag)) "${story.level.label} · ${story.setting}"
-                    else "${story.level.label} · ${story.cityTag} · ${story.setting}",
+                    if (story.setting.contains(storyCityDisplay(story)) || story.setting.contains(story.cityTag)) {
+                        "${story.level.label} · ${story.setting}"
+                    } else {
+                        "${story.level.label} · ${storyCityDisplay(story)} · ${story.setting}"
+                    },
                     color = colors.muted,
                     fontSize = 11.sp
                 )
@@ -451,7 +492,7 @@ fun StoryReaderScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    if (speed == 1.0f) "1.0×" else "${speed}×",
+                    storySpeedLabel(speed),
                     color = if (speed != 1.0f) colors.amber else colors.text,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -487,7 +528,13 @@ fun StoryReaderScreen(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(story.titleZh, color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     story.titleReading?.let { reading ->
-                        Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                        Text(
+                            reading,
+                            color = colors.muted,
+                            fontSize = state.display.readingFontSp.sp,
+                            lineHeight = (state.display.readingFontSp * 1.25f).sp,
+                            fontFamily = FontFamily.Monospace
+                        )
                     }
                 }
                 Box(
@@ -681,7 +728,7 @@ fun StoryReaderScreen(
                 Spacer(Modifier.size(8.dp))
                 Text(
                     if (playAllActive) "Stop · Playing ${playAllIndex + 1} of ${story.paragraphs.size}"
-                    else "Play All (${story.paragraphs.size} lines · ${if (speed == 1.0f) "1.0×" else "${speed}×"})",
+                    else "Play All (${story.paragraphs.size} lines · ${storySpeedLabel(speed)})",
                     color = if (playAllActive) colors.inkOnAccent else colors.text,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
@@ -697,7 +744,7 @@ fun StoryReaderScreen(
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                listOf(StudyTrack.CANTO to "Canto", StudyTrack.MANDO to "Mando", StudyTrack.BRIDGE to "Bridge").forEach { (lens, label) ->
+                listOf(StudyTrack.CANTO to "Cantonese", StudyTrack.MANDO to "Mandarin", StudyTrack.BRIDGE to "Bridge").forEach { (lens, label) ->
                     val active = state.peekLens == lens
                     val activeColor = if (lens == StudyTrack.BRIDGE) colors.amber else colors.jade
                     Box(

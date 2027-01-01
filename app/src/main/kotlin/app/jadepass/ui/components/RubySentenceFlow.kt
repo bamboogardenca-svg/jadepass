@@ -205,7 +205,7 @@ private fun SyllableStack(
                 fontWeight = FontWeight.Medium,
                 lineHeight = hanziFontSize * 1.28f,
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+                overflow = TextOverflow.Ellipsis,
                 style = TextStyle(fontFeatureSettings = "tnum"),
                 modifier = tappableHintModifier
             )
@@ -216,7 +216,7 @@ private fun SyllableStack(
                 fontSize = readingFontSize,
                 lineHeight = readingFontSize * 1.25f,
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+                overflow = TextOverflow.Ellipsis,
                 style = TextStyle(fontFeatureSettings = "tnum"),
                 modifier = Modifier
                     .graphicsLayer { alpha = if (isFaded) 0f else 1f }

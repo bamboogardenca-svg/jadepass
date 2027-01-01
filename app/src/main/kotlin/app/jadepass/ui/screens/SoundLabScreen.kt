@@ -269,11 +269,22 @@ fun SoundLabScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(opt.hanzi, color = colors.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                            Text(opt.reading, color = colors.muted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text(
+                                opt.reading,
+                                color = colors.muted,
+                                fontSize = state.display.readingFontSp.sp,
+                                lineHeight = (state.display.readingFontSp * 1.25f).sp,
+                                fontFamily = FontFamily.Monospace
+                            )
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(opt.toneTag, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                            Text(opt.gloss, color = colors.muted, fontSize = 12.sp)
+                            Text(
+                                opt.gloss,
+                                color = colors.muted,
+                                fontSize = state.display.translationFontSp.sp,
+                                lineHeight = (state.display.translationFontSp * 1.3f).sp
+                            )
                         }
                     }
                 }

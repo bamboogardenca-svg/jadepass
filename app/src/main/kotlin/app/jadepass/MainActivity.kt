@@ -26,8 +26,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Style
@@ -211,6 +211,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                 Route.ONBOARD_PICK -> OnboardingTrackScreen(
                     state = state,
                     onBack = if (state.hasOnboarded) { { route = Route.HOME } } else null,
+                    onOpenAa = { vm.setAaSheetOpen(true) },
                     onPickTrack = { track ->
                         vm.selectPrimaryTrack(track)
                         route = if (state.hasOnboarded) Route.HOME else Route.ONBOARD_ORDER
@@ -460,7 +461,8 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     stamps = state.stamps(),
                     savedCount = state.savedWordUids.size,
                     dictMeta = state.dictMeta,
-                    clipCount = state.totalClipCount,
+                    fileCount = state.totalFileCount,
+                    clipIdCount = state.totalClipIdCount,
                     completedEpisodeIds = state.completedEpisodeIds,
                     onOpenCompanion = {
                         vm.stopAudio()
@@ -526,7 +528,7 @@ private fun MainBottomNav(
                 .padding(horizontal = 4.dp, vertical = 4.dp)
         ) {
             NavTabItem("Home", active == Route.HOME, null, Modifier.weight(1f), {
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
+                Icon(Icons.Rounded.Home, contentDescription = null)
             }) { onNavigate(Route.HOME) }
             NavTabItem("Read", active == Route.CINEMA, null, Modifier.weight(1f), {
                 Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = null)

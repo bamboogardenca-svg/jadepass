@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -188,14 +189,23 @@ fun ShareCardScreen(
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 JadePassLogoBadge(backgroundColor = jade, modifier = Modifier.size(28.dp))
                                 Text("JadePass · 玉通", color = cardText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
-                            Text(payload.lineLabel, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text(
+                                payload.lineLabel,
+                                color = cardMuted,
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Monospace,
+                                textAlign = TextAlign.End,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
 
                         val hkPlayId = payload.cantoClipId ?: "sc_hk_${payload.lineId}_$page"
@@ -290,8 +300,19 @@ fun ShareCardScreen(
                             }
                         }
 
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Meaning: ${payload.gloss}", color = cardMuted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Text(
+                                "Meaning: ${payload.gloss}",
+                                color = cardMuted,
+                                fontSize = 15.sp,
+                                lineHeight = 20.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.weight(1f)
+                            )
                             Text("jadepass.app", color = cardMuted, fontSize = 12.sp)
                         }
                     }
@@ -430,7 +451,13 @@ private fun CardPhraseRow(
             AudioWaveIcon(isPlaying = isPlaying, color = accent)
         }
         Text(text, color = cardText, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
-        Text(reading, color = cardMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+        Text(
+            reading,
+            color = cardMuted,
+            fontSize = 14.sp,
+            lineHeight = 18.sp,
+            fontFamily = FontFamily.Monospace
+        )
     }
 }
 

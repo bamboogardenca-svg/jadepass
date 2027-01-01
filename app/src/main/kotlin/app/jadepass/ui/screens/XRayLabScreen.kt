@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -136,8 +136,8 @@ fun XRayLabScreen(
                     val gloss = pickerGloss(entry.meaning)
                     Box(
                         modifier = Modifier
-                            .width(156.dp)
-                            .height(58.dp)
+                            .widthIn(min = 156.dp)
+                            .heightIn(min = 58.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (active) colors.jade else colors.surface)
                             .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(14.dp))
@@ -162,17 +162,18 @@ fun XRayLabScreen(
                                 Text(
                                     entry.jyutping,
                                     color = if (active) colors.inkOnAccent else colors.muted,
-                                    fontSize = 10.sp,
+                                    fontSize = state.display.readingFontSp.sp,
+                                    lineHeight = (state.display.readingFontSp * 1.25f).sp,
                                     fontFamily = FontFamily.Monospace,
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false)
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                             Text(
                                 gloss,
                                 color = if (active) colors.inkOnAccent else colors.muted,
-                                fontSize = 10.sp,
+                                fontSize = state.display.translationFontSp.sp,
+                                lineHeight = (state.display.translationFontSp * 1.25f).sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -210,9 +211,10 @@ fun XRayLabScreen(
                         Spacer(Modifier.height(2.dp))
                         Text("$glyph · ${item.meaning}", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                         Text(
-                            "Canto ${item.jyutping}  ·  Mando ${item.pinyin}",
+                            "Cantonese ${item.jyutping}  ·  Mandarin ${item.pinyin}",
                             color = colors.muted,
-                            fontSize = 12.sp,
+                            fontSize = state.display.readingFontSp.sp,
+                            lineHeight = (state.display.readingFontSp * 1.3f).sp,
                             fontFamily = FontFamily.Monospace
                         )
                     }
@@ -222,7 +224,7 @@ fun XRayLabScreen(
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(colors.jadeSoft)
                                 .clickable { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
-                                .heightIn(min = 40.dp)
+                                .heightIn(min = 48.dp)
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -236,7 +238,7 @@ fun XRayLabScreen(
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(colors.amberSoft)
                                 .clickable { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
-                                .heightIn(min = 40.dp)
+                                .heightIn(min = 48.dp)
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -249,7 +251,7 @@ fun XRayLabScreen(
                 }
 
                 // Component decomposition
-                Text(item.classification, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Text(item.classification, color = colors.muted, fontSize = state.display.translationFontSp.sp, fontWeight = FontWeight.Medium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(
                         modifier = Modifier
@@ -259,7 +261,7 @@ fun XRayLabScreen(
                             .padding(12.dp)
                     ) {
                         Text(item.leftComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                        Text(item.leftRole, color = colors.muted, fontSize = 12.sp)
+                        Text(item.leftRole, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                     }
                     Column(
                         modifier = Modifier
@@ -269,12 +271,12 @@ fun XRayLabScreen(
                             .padding(12.dp)
                     ) {
                         Text(item.rightComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                        Text(item.rightRole, color = colors.muted, fontSize = 12.sp)
+                        Text(item.rightRole, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                     }
                 }
 
-                Text("Sound family: ${item.soundFamily.joinToString(" · ")}", color = colors.text, fontSize = 12.sp, lineHeight = 17.sp)
-                Text(item.deepNote, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
+                Text("Sound family: ${item.soundFamily.joinToString(" · ")}", color = colors.text, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.35f).sp)
+                Text(item.deepNote, color = colors.muted, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.4f).sp)
             }
 
             // Interactive Mi-Zi-Ge (米字格) Trace Pad
@@ -302,7 +304,7 @@ fun XRayLabScreen(
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.jadeSoft)
                             .clickable { showGuide = !showGuide }
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -386,7 +388,7 @@ fun XRayLabScreen(
                             .background(colors.bg)
                             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
                             .clickable(enabled = strokes.isNotEmpty()) { strokes.removeAt(strokes.lastIndex) }
-                            .heightIn(min = 44.dp),
+                            .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -403,7 +405,7 @@ fun XRayLabScreen(
                             .background(colors.bg)
                             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
                             .clickable(enabled = strokes.isNotEmpty()) { strokes.clear() }
-                            .heightIn(min = 44.dp),
+                            .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(

@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,20 +15,31 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.AcousticTone
@@ -57,6 +69,7 @@ fun AaReadingSettingsSheet(
 ) {
     val colors = LocalJadePassColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showHiddenConfirm by remember { mutableStateOf(false) }
 
     val previewGroups = if (peekLens == StudyTrack.MANDO) {
         listOf(WordGroup(syllables = listOf(
@@ -134,13 +147,19 @@ fun AaReadingSettingsSheet(
                 options = RubyDisplayMode.entries,
                 selected = display.rubyMode,
                 label = { it.label },
-                onSelect = { mode -> onUpdate { it.copy(rubyMode = mode) } }
+                onSelect = { mode ->
+                    if (mode == RubyDisplayMode.HIDDEN && display.rubyMode != RubyDisplayMode.HIDDEN) {
+                        showHiddenConfirm = true
+                    } else {
+                        onUpdate { it.copy(rubyMode = mode) }
+                    }
+                }
             )
             Text(
                 "Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing).",
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+                fontSize = display.translationFontSp.sp,
+                lineHeight = (display.translationFontSp * 1.35f).sp
             )
 
             SegmentedSettingRow(
@@ -153,8 +172,8 @@ fun AaReadingSettingsSheet(
             Text(
                 "Controls the Jyutping/Pinyin line above characters and English translations (Standard starts at 14sp — choose Large or Extra large for small screens or low vision).",
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+                fontSize = display.translationFontSp.sp,
+                lineHeight = (display.translationFontSp * 1.35f).sp
             )
 
             SegmentedSettingRow(
@@ -167,8 +186,8 @@ fun AaReadingSettingsSheet(
             Text(
                 "Colored syllables + contour shapes help you see tones; Colorblind safe adds shape patterns.",
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+                fontSize = display.translationFontSp.sp,
+                lineHeight = (display.translationFontSp * 1.35f).sp
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -182,14 +201,15 @@ fun AaReadingSettingsSheet(
                 Text(
                     "Hong Kong & Taiwan use Traditional characters; Mainland China uses Simplified.",
                     color = colors.muted,
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp
+                    fontSize = display.translationFontSp.sp,
+                    lineHeight = (display.translationFontSp * 1.35f).sp
                 )
                 if (display.script == ScriptProfile.CN_SIMP && peekLens != StudyTrack.MANDO) {
                     Text(
                         "Colloquial HK characters (keoi5 佢, zo2 咗, di1 啲, je5 嘢) stay Traditional.",
                         color = colors.amber,
-                        fontSize = 12.sp
+                        fontSize = display.translationFontSp.sp,
+                        lineHeight = (display.translationFontSp * 1.35f).sp
                     )
                 }
             }
@@ -260,6 +280,35 @@ fun AaReadingSettingsSheet(
                 }
             }
         }
+    }
+
+    if (showHiddenConfirm) {
+        AlertDialog(
+            onDismissRequest = { showHiddenConfirm = false },
+            containerColor = colors.surface,
+            titleContentColor = colors.text,
+            textContentColor = colors.muted,
+            title = { Text("Hide readings?", fontSize = 16.sp, fontWeight = FontWeight.SemiBold) },
+            text = {
+                Text(
+                    "Hides reading — you can switch back in Aa anytime",
+                    fontSize = 14.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showHiddenConfirm = false
+                    onUpdate { it.copy(rubyMode = RubyDisplayMode.HIDDEN) }
+                }) {
+                    Text("Hide readings", color = colors.amber, fontWeight = FontWeight.SemiBold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showHiddenConfirm = false }) {
+                    Text("Cancel", color = colors.muted)
+                }
+            }
+        )
     }
 }
 
@@ -391,7 +440,7 @@ fun WordGlossSheet(
                                 .padding(10.dp)
                         ) {
                             Text(xray.leftComponent, color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                            Text(xray.leftRole, color = colors.muted, fontSize = 12.sp)
+                            Text(xray.leftRole, color = colors.muted, fontSize = display.translationFontSp.sp)
                         }
                         Column(
                             modifier = Modifier
@@ -401,14 +450,24 @@ fun WordGlossSheet(
                                 .padding(10.dp)
                         ) {
                             Text(xray.rightComponent, color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                            Text(xray.rightRole, color = colors.muted, fontSize = 12.sp)
+                            Text(xray.rightRole, color = colors.muted, fontSize = display.translationFontSp.sp)
                         }
                     }
-                    Text("Sound family: ${xray.soundFamily.joinToString(" · ")}", color = colors.muted, fontSize = 12.sp)
-                    Text(xray.deepNote, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
+                    Text("Sound family: ${xray.soundFamily.joinToString(" · ")}", color = colors.muted, fontSize = display.translationFontSp.sp)
+                    Text(
+                        xray.deepNote,
+                        color = colors.muted,
+                        fontSize = display.translationFontSp.sp,
+                        lineHeight = (display.translationFontSp * 1.4f).sp
+                    )
                 }
             } else {
-                Text(word.note, color = colors.muted, fontSize = 13.sp, lineHeight = 19.sp)
+                Text(
+                    word.note,
+                    color = colors.muted,
+                    fontSize = display.translationFontSp.sp,
+                    lineHeight = (display.translationFontSp * 1.4f).sp
+                )
                 if (word.bridgeShift != null) {
                     Box(
                         modifier = Modifier
@@ -417,7 +476,7 @@ fun WordGlossSheet(
                             .background(colors.jadeSoft)
                             .padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
-                        Text(word.bridgeShift, color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text(word.bridgeShift, color = colors.jade, fontSize = display.translationFontSp.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -469,37 +528,60 @@ private fun <T> SegmentedSettingRow(
     onSelect: (T) -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val fontScale = LocalDensity.current.fontScale
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.bg)
-                .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            options.forEach { opt ->
-                val active = opt == selected
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (active) colors.surface2 else Color.Transparent)
-                        .clickable { onSelect(opt) }
-                        .heightIn(min = 44.dp)
-                        .padding(horizontal = 4.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        label(opt),
-                        color = if (active) colors.text else colors.muted,
-                        fontSize = 12.sp,
-                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                    )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            // 4-option rows fit one line on wide phones; at 360dp (or large system fonts) wrap to a 2×2 grid
+            // so labels like "Fade mastered" / "Colorblind safe" never truncate and every target stays >= 48dp.
+            val perRow = when {
+                options.size <= 2 -> options.size.coerceAtLeast(1)
+                options.size == 3 -> if (maxWidth >= 300.dp && fontScale < 1.25f) 3 else 2
+                else -> if (maxWidth >= 368.dp && fontScale < 1.25f) options.size else 2
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.bg)
+                    .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                    .padding(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                options.chunked(perRow).forEach { rowOptions ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        rowOptions.forEach { opt ->
+                            val active = opt == selected
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (active) colors.surface2 else Color.Transparent)
+                                    .selectable(
+                                        selected = active,
+                                        role = Role.RadioButton,
+                                        onClick = { onSelect(opt) }
+                                    )
+                                    .heightIn(min = 48.dp)
+                                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    label(opt),
+                                    color = if (active) colors.text else colors.muted,
+                                    fontSize = 12.sp,
+                                    lineHeight = 15.sp,
+                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

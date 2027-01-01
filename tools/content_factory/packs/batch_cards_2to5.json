@@ -3,6 +3,7 @@
   "line_id": "lines_2to5_cards",
   "theme_id": "lines_2to5_cards",
   "primary_track": "mixed",
+  "_sync_note": "Sync note 2027-01-01 (A1.2): active entries reconciled to tools/build_audio/audio_manifest.json and polish_rc5.json precedence. Superseded duplicate clip entries from this pack were archived to tools/content_factory/packs/_archive/superseded_duplicates_polish_rc5.json (sc_tw_mrt_tw, sc_tw_yw_tw, sc_tw_vid_tw, sc_tw_card_tw, sc_tw_box_tw). Historical generation filenames (file) are ignored by check_pack_drift.py; display_text is compared Hanzi-normalized, ignoring punctuation and TTS expansions (666->六六六, 886->八八六, 88->八八, 1%->百分之一).",
   "clips": [
     {
       "clip_id": "sc_gz_zau_yue",
@@ -98,7 +99,7 @@
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
-      "qa_note": "line_gz share card"
+      "qa_note": "line_gz share card; canonical clip ID sharing cmn_rev_mgoi_cmn.ogg with alias rev_mgoi_cmn (polish_rc5.json annotated alias_of sc_gz_thanks_cmn)"
     },
     {
       "clip_id": "sc_gz_sin_yue",
@@ -305,36 +306,12 @@
       "qa_note": "line_tw share card"
     },
     {
-      "clip_id": "sc_tw_mrt_tw",
-      "file": "tw_sc_tw_mrt_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "地铁",
-      "synth_text": "地铁",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw share card"
-    },
-    {
       "clip_id": "sc_tw_yw_yue",
       "file": "yue_sc_tw_yw_yue.ogg",
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "display_text": "唔使客氣",
       "synth_text": "唔使客氣",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw share card"
-    },
-    {
-      "clip_id": "sc_tw_yw_tw",
-      "file": "tw_sc_tw_yw_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "不客气",
-      "synth_text": "不客气",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,
@@ -353,18 +330,6 @@
       "qa_note": "line_tw share card"
     },
     {
-      "clip_id": "sc_tw_vid_tw",
-      "file": "tw_sc_tw_vid_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "视频",
-      "synth_text": "视频",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw share card"
-    },
-    {
       "clip_id": "sc_tw_card_yue",
       "file": "yue_sc_tw_card_yue.ogg",
       "lang": "zh-HK",
@@ -377,36 +342,12 @@
       "qa_note": "line_tw share card"
     },
     {
-      "clip_id": "sc_tw_card_tw",
-      "file": "tw_sc_tw_card_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "交通卡",
-      "synth_text": "交通卡",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw share card"
-    },
-    {
       "clip_id": "sc_tw_box_yue",
       "file": "yue_sc_tw_box_yue.ogg",
       "lang": "zh-HK",
       "speaker_id": "A1_male_clear",
       "display_text": "飯盒",
       "synth_text": "飯盒",
-      "normalize": true,
-      "cfg_value": 1.6,
-      "carrier_target": null,
-      "qa_note": "line_tw share card"
-    },
-    {
-      "clip_id": "sc_tw_box_tw",
-      "file": "tw_sc_tw_box_tw.ogg",
-      "lang": "zh-TW",
-      "speaker_id": "T1_xiao_lin",
-      "display_text": "盒饭",
-      "synth_text": "盒饭",
       "normalize": true,
       "cfg_value": 1.6,
       "carrier_target": null,

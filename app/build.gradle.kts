@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.GradleException
 
 plugins {
     alias(libs.plugins.android.application)
@@ -33,6 +34,11 @@ val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
     !releaseKeyPassword.isNullOrBlank() &&
     file(releaseStoreFile).exists()
 
+// Hard release-signing gate (rc8): without release signing, release tasks fail unless a local smoke
+// build explicitly opts in with -PallowDebugRelease=true. Debug and unit-test tasks are unaffected.
+val allowDebugRelease: Boolean =
+    project.findProperty("allowDebugRelease")?.toString()?.equals("true", ignoreCase = true) == true
+
 android {
     namespace = "app.jadepass"
     compileSdk = 36
@@ -42,8 +48,8 @@ android {
         applicationId = "app.jadepass"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.0.0-rc7"
+        versionCode = 8
+        versionName = "1.0.0-rc8"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -72,11 +78,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Uses production upload keystore when configured; falls back to debug ONLY for local RC smoke builds.
-            signingConfig = if (hasReleaseSigning) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            // Uses production upload keystore when configured. Without it there is NO silent debug
+            // fallback: -PallowDebugRelease=true is required for a local smoke build, otherwise the
+            // task-graph guard below fails release tasks before anything is built or signed.
+            signingConfig = when {
+                hasReleaseSigning -> signingConfigs.getByName("release")
+                allowDebugRelease -> signingConfigs.getByName("debug")
+                else -> null
             }
         }
     }
@@ -92,12 +100,35 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+}
+
+// Release tasks that package/sign/publish the release variant (assembleRelease, bundleRelease,
+// packageRelease*, signReleaseBundle, installRelease, publishReleaseBundle, ...). Debug and test
+// tasks such as testDebugUnitTest / testReleaseUnitTest do not match and keep working.
+val releasePackagingTask = Regex("^(assemble|bundle|package|sign|install|publish)[A-Za-z]*Release[A-Za-z]*$")
+
+gradle.taskGraph.whenReady {
+    if (hasReleaseSigning || allowDebugRelease) {
+        return@whenReady
+    }
+    val blocked = allTasks.filter { releasePackagingTask.matches(it.name) }.map { it.path }.sorted()
+    if (blocked.isNotEmpty()) {
+        throw GradleException(
+            "Release signing is not configured (need keystore.properties or JADEPASS_KEYSTORE_PATH / " +
+                "JADEPASS_STORE_PASSWORD / JADEPASS_KEY_ALIAS / JADEPASS_KEY_PASSWORD; run " +
+                "tools/preflight_check.sh --release to validate). Refusing to run release task(s): " +
+                blocked.joinToString(", ") +
+                ". Configure release signing (see tools/SIGNING_SETUP.md), or pass " +
+                "-PallowDebugRelease=true for a local smoke build signed with the debug key."
+        )
     }
 }
 

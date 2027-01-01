@@ -10,7 +10,7 @@ package app.jadepass.data
  * `verify_kotlin_sync.py` + `check_audio_pack.py --strict`.
  */
 object ContentRegistry {
-    /** All 5 city lines active: 310/310 clipIds (284 unique Opus .ogg files) bundled offline across 25 episodes, 11 stories, 39 review cards (78/78 sides), and 26/28 share cards fully offline (2 Line-1 Cantonese sides still use TTS). */
+    /** All 5 city lines active: 312/312 clip IDs (286 unique Opus .ogg files) bundled offline across 25 episodes, 11 stories, 39 review cards (78/78 sides), and 28/28 share cards fully offline. */
     val activeLineIds: Set<String> = setOf("line_hk", "line_gz", "line_bj", "line_tw", "line_slang")
 
     val line1DidYouKnowEp01 = DidYouKnowPill(
