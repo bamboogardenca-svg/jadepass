@@ -17,7 +17,7 @@ object Line5Content {
             episodeId = "ep_21", num = "21", title = "Border Run in 14 Minutes", zhLabel = "過關北上",
             sceneHeader = "Wing · West Kowloon HSR · 10:05 am", senderName = "Wing", stampLabel = "Border",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "關",
-            didYouKnow = DidYouKnowPill("dyk_ep21", "Two worlds, 14 minutes apart", "High-speed rail from West Kowloon (HK) to Futian (Shenzhen) takes just 14 minutes — people seamlessly code-switch (撈埋講!) between Cantonese and Mandarin on both sides.", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep21", "Two worlds, 14 minutes apart", "High-speed rail from West Kowloon (HK) to Futian (Shenzhen) takes just 14 minutes — people seamlessly code-switch (撈埋講 lou1 maai4 gong2, 'mix them together') between Cantonese and Mandarin on both sides.", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("搭高鐵去深圳，十四分鐘就到！帶齊證件未？", "搭高铁去深圳，十四分钟就到！带齐证件未？", "daap3 gou1 tit3 heoi3 sam1 zan3, sap6 sei3 fan1 zung1 zau6 dou3! daai3 cai4 zing3 gin6 mei6?"),
@@ -69,7 +69,7 @@ object Line5Content {
             episodeId = "ep_22", num = "22", title = "Group Chat Codes", zhLabel = "群組暗號",
             sceneHeader = "4-City Group Chat · 3:20 pm", senderName = "A-Mei · Wing · Bo · Lin", stampLabel = "Slang",
             lineId = "line_slang", speakerId = "A2_female_news", stampGlyph = "潮",
-            didYouKnow = DidYouKnowPill("dyk_ep22", "Number slang is pure Mandarin sound play", "88 (bābā) = bye-bye (Taiwan adds 886 = bye-bye-lo!). 666 sounds like 溜 (slick/smooth), and 520 ≈ 我爱你! Note yyds peaked around 2020–22 (still a classic GOAT meme alongside 封神).", "Slang"),
+            didYouKnow = DidYouKnowPill("dyk_ep22", "Number slang is pure Mandarin sound play", "88 (bābā) = bye-bye (Taiwan adds 886, bā bā liù, = bye-bye-lo!). 666 (liù liù liù) sounds like 溜 (liū, slick/smooth), and 520 (wǔ èr líng) ≈ 我爱你 (wǒ ài nǐ, 'I love you')! Note yyds peaked around 2020–22 (still a classic GOAT meme alongside 封神, fēngshén, 'deified').", "Slang"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("呢間奶茶世一！大家快啲加一俾個 Like！", "呢间奶茶世一！大家快啲加一俾个 Like！", "ni1 gaan1 naai5 caa4 sai3 jat1! daai6 gaa1 faai3 di1 gaa1 jat1 bei2 go3 Like!"),
@@ -121,7 +121,7 @@ object Line5Content {
             episodeId = "ep_23", num = "23", title = "Particle Superpowers", zhLabel = "尾音魔法",
             sceneHeader = "Wing · Coffee Break · 4:10 pm", senderName = "Wing", stampLabel = "Particle",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "咩",
-            didYouKnow = DidYouKnowPill("dyk_ep23", "30+ Cantonese particles = spoken emojis", "係呀 😊 (friendly) · 係啦 👌 (wrap up) · 係囉 😌 (relatable) · 係咩？ 🤨 (wait really?!) · 係㗎 💡 (you know!). Same verb, 5 totally different moods!", "Linguistics"),
+            didYouKnow = DidYouKnowPill("dyk_ep23", "30+ Cantonese particles = spoken emojis", "Friendly agreement 係呀 hai6 aa3 😊 · wrap up 係啦 hai6 laa1 👌 · relatable 係囉 hai6 lo1 😌 · wait really?! 係咩 hai6 me1? 🤨 · you know! 係㗎 hai6 gaa3 💡. Same verb, 5 totally different moods!", "Linguistics"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("你知唔知，一個係字換個尾音，語氣差好遠？", "你知唔知，一个系字换个尾音，语气差好远？", "nei5 zi1 m4 zi1, jat1 go3 hai6 zi6 wun6 go3 mei5 jam1, jyu5 hei3 caa1 hou2 jyun5?"),
@@ -173,7 +173,7 @@ object Line5Content {
             episodeId = "ep_24", num = "24", title = "Polite Turn-Downs", zhLabel = "婉拒藝術",
             sceneHeader = "Promoter · Street Market · 6:00 pm", senderName = "Promoter", stampLabel = "Tact",
             lineId = "line_slang", speakerId = "M2_male_clear", stampGlyph = "禮",
-            didYouKnow = DidYouKnowPill("dyk_ep24", "Golden phrase: 辛苦了 / 辛苦喇", "Saying 辛苦了 (xīnkǔ le) or 辛苦喇 (san1 fu2 laa3, \"you worked hard\") to a clerk, driver, or friend radiates warmth and instant cultural fluency!", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep24", "Golden phrase: 辛苦了 (xīnkǔ le) / 辛苦喇 (san1 fu2 laa3)", "Saying \"you worked hard\" — 辛苦了 (xīnkǔ le) in Mandarin or 辛苦喇 (san1 fu2 laa3) in Cantonese — to a clerk, driver, or friend radiates warmth and instant cultural fluency!", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("朋友，要唔要開張健身卡？今日有折！", "朋友，要唔要开张健身卡？今日有折！", "pang4 jau5, jiu3 m4 jiu3 hoi1 zoeng1 gin6 san1 kaa1? gam1 jat6 jau5 zit3!"),
@@ -225,7 +225,7 @@ object Line5Content {
             episodeId = "ep_25", num = "25", title = "Karaoke Finale", zhLabel = "KTV 大合唱",
             sceneHeader = "All-City Reunion · 9:30 pm", senderName = "All-Star Cast", stampLabel = "5-City Master",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "通",
-            didYouKnow = DidYouKnowPill("dyk_ep25", "Why Cantopop secretly locks in tones (協音)", "Cantopop lyrics are crafted with 協音 (hip6 jam1) — matching every word's speech tone contour directly to the melody! Singing along trains all 6 Cantonese tones naturally.", "Linguistics"),
+            didYouKnow = DidYouKnowPill("dyk_ep25", "Why Cantopop secretly locks in tones (協音 hip6 jam1)", "Cantopop lyrics are crafted with 協音 (hip6 jam1, 'tone-matching') — matching every word's speech tone contour directly to the melody! Singing along trains all 6 Cantonese tones naturally.", "Linguistics"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("最後一首啦！你唱廣東歌定普通話歌？", "最后一首啦！你唱广东歌定普通话歌？", "zeoi3 hau6 jat1 sau2 laa1! nei5 coeng3 gwong2 dung1 go1 ding6 pou2 tung1 waa2 go1?"),
@@ -310,10 +310,10 @@ object Line5Content {
     )
 
     val xrayItems: List<XRayLabItem> = listOf(
-        XRayLabItem("x_zung", "中", "中", "zung1 / zung3", "zhōng / zhòng", "center / hit-win", "Phono-semantic family (形聲字)", true, "中", "Sound core", "禾/金/心/月", "Meaning radical", listOf("種 seed (zhǒng/zung2)", "鐘 clock/bell (zhōng/zung1)", "忠 loyal (zhōng/zung1)", "腫 swollen (zhǒng/zung2)"), "4 strokes", "Shared across HK/TW/SC", "Center (zhōng) vs win lottery (zhòng)!", "Real etymology: 中 anchors the phonetic series for 種, 鐘, 忠, and 腫."),
-        XRayLabItem("x_zyu", "主", "主", "zyu2", "zhǔ", "master / host", "Phono-semantic family (形聲字)", true, "主", "Sound core", "亻/氵/木/言", "Meaning radical", listOf("住 live (zhù/zyu6)", "注 pour/note (zhù/zyu3)", "柱 pillar (zhù/cyu5)", "註 annotate (zhù/zyu3)"), "5 strokes", "Shared across HK/TW/SC", "Person lives, water pours, wood holds, words annotate.", "Real etymology: 主 drives the shared -u / -yu phonetic core!"),
-        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family (形聲字)", true, "巴", "Sound core", "扌/口/父/疒", "Meaning radical", listOf("把 hold (bǎ/baa2)", "吧 bar (ba/baa1; particle=baa6)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 lends its clean bā/baa sound across everyday words."),
-        XRayLabItem("x_nin", "您", "您", "nei5", "nín", "you (polite)", "Compound ideograph (會意字)", false, "你", "You", "心", "Heart (below)", listOf("你 you (nǐ/nei5)", "心 heart (xīn/sam1)"), "11 strokes", "Shared across HK/TW/SC", "Memory Hook: put 你 (you) right ON TOP of your 心 (heart)!", "Memory Hook: literal visual cue for Beijing's respectful 您 — keep people in your heart!")
+        XRayLabItem("x_zung", "中", "中", "zung1 / zung3", "zhōng / zhòng", "center / hit-win", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "中", "Sound core (zung1 / zung3)", "禾/金/心/月", "Meaning radical: 禾 grain, 金 metal/gold, 心 heart, 月 flesh/moon", listOf("種 seed (zhǒng/zung2)", "鐘 clock/bell (zhōng/zung1)", "忠 loyal (zhōng/zung1)", "腫 swollen (zhǒng/zung2)"), "4 strokes", "Shared across HK/TW/SC", "Center (zhōng) vs win lottery (zhòng)!", "Real etymology: 中 (zung1 / zung3) anchors the phonetic series for 種 (zung2, 'seed'), 鐘 (zung1, 'bell'), 忠 (zung1, 'loyal'), and 腫 (zung2, 'swollen')."),
+        XRayLabItem("x_zyu", "主", "主", "zyu2", "zhǔ", "master / host", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "主", "Sound core (zyu2 / zhǔ)", "亻/氵/木/言", "Meaning radical: 亻 person, 氵 water, 木 wood, 言 speech", listOf("住 live (zhù/zyu6)", "注 pour/note (zhù/zyu3)", "柱 pillar (zhù/cyu5)", "註 annotate (zhù/zyu3)"), "5 strokes", "Shared across HK/TW/SC", "Person lives, water pours, wood holds, words annotate.", "Real etymology: 主 (zyu2 / zhǔ) drives the shared -u / -yu phonetic core!"),
+        XRayLabItem("x_baa", "巴", "巴", "baa1", "bā", "cling / hope", "Phono-semantic family · 形聲字 (jing4 sing1 zi6)", true, "巴", "Sound core (baa1 / bā)", "扌/口/父/疒", "Meaning radical: 扌 hand, 口 mouth, 父 father, 疒 sickness", listOf("把 hold (bǎ/baa2)", "吧 bar (ba/baa1; particle=baa6)", "爸 dad (bà/baa4)", "疤 scar (bā/baa1)"), "4 strokes", "Shared across HK/TW/SC", "Hand holds, mouth softens, dad laughs, skin heals.", "Real etymology: 巴 (baa1 / bā) lends its clean bā/baa sound across everyday words."),
+        XRayLabItem("x_nin", "您", "您", "nei5", "nín", "you (polite)", "Compound ideograph · 會意字 (wui6 ji3 zi6)", false, "你", "You (nei5 / nǐ)", "心", "Heart (sam1 / xīn), below", listOf("你 you (nǐ/nei5)", "心 heart (xīn/sam1)"), "11 strokes", "Shared across HK/TW/SC", "Memory Hook: put 你 (nei5, you) right ON TOP of your 心 (sam1, heart)!", "Memory Hook: literal visual cue for Beijing's respectful 您 (nei5 / nín, polite 'you') — keep people in your heart!")
     )
 
     val reviewCards: List<ReviewCardItem> = listOf(

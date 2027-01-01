@@ -17,7 +17,7 @@ object Line4Content {
             episodeId = "ep_16", num = "16", title = "Bubble Tea Custom Order", zhLabel = "微糖去冰",
             sceneHeader = "Xiao Lin · Ximending · 2:10 pm", senderName = "Xiao Lin", stampLabel = "Boba",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "茶",
-            didYouKnow = DidYouKnowPill("dyk_ep16", "Taiwan's boba sugar ladder + eco cup", "全糖 100% · 少糖 70% · 半糖 50% · 微糖 30% · 一分糖 10% · 無糖 0%. Bringing your own 環保杯 (reusable cup) saves 5 TWD at almost every shop!", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep16", "Taiwan's boba sugar ladder + eco cup", "Full sugar 全糖 (quántáng) 100% · less sugar 少糖 (shǎotáng) 70% · half sugar 半糖 (bàntáng) 50% · light sugar 微糖 (wéitáng) 30% · one-tenth sugar 一分糖 (yìfēntáng) 10% · no sugar 無糖 (wútáng) 0%. Bringing your own reusable cup 環保杯 (huánbǎobēi) saves 5 TWD at almost every shop!", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("歡迎光臨！請問要幾甜幾凍呀？", "欢迎光临！请问要几甜几冻呀？", "fun1 jing4 gwong1 lam4! cing2 man6 jiu3 gei2 tim4 gei2 dung3 aa3?"),
@@ -69,7 +69,7 @@ object Line4Content {
             episodeId = "ep_17", num = "17", title = "7-ELEVEN Everything Counter", zhLabel = "便利商店",
             sceneHeader = "Clerk · Taipei Main · 4:35 pm", senderName = "Xiao Lin", stampLabel = "Konbini",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "票",
-            didYouKnow = DidYouKnowPill("dyk_ep17", "Taiwan's free receipt lottery (統一發票)", "Every receipt is a real lottery ticket drawn every 2 months (top prize: 10 million TWD!). At checkout, expect three rapid-fire questions: 發票要存載具嗎？ (e-receipt), 要統編嗎？ (tax ID), and 有會員嗎？ (loyalty).", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep17", "Taiwan's free receipt lottery (統一發票 tǒngyī fāpiào)", "Every receipt is a real lottery ticket drawn every 2 months (top prize: 10 million TWD!). At checkout, expect three rapid-fire questions: 發票要存載具嗎？ (fāpiào yào cún zàijù ma? — 'save the receipt to an e-receipt?'), 要統編嗎？ (yào tǒngbiān ma? — 'tax ID?'), and 有會員嗎？ (yǒu huìyuán ma? — 'loyalty member?').", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("唔好意思，要唔要留電子收據？", "唔好意思，要唔要留电子收据？", "m4 hou2 ji3 si1, jiu3 m4 jiu3 lau4 din6 zi2 sau1 geoi3?"),
@@ -121,7 +121,7 @@ object Line4Content {
             episodeId = "ep_18", num = "18", title = "MRT vs Subway", zhLabel = "捷運怎麼走",
             sceneHeader = "Traveler · Zhongshan · 6:05 pm", senderName = "Traveler", stampLabel = "MRT",
             lineId = "line_tw", speakerId = "M2_male_clear", stampGlyph = "捷",
-            didYouKnow = DidYouKnowPill("dyk_ep18", "Taiwan's superpower reply: 不會! (búhuì)", "Mainland China says 不客气 for \"you're welcome\" — Taiwan says 不會! (literally \"won't / no trouble!\") ten times more often. Try it and watch locals smile!", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep18", "Taiwan's superpower reply: 不會! (búhuì, 'no trouble!')", "Mainland China says 不客气 (bú kèqi) for \"you're welcome\" — Taiwan says 不會! (búhuì, literally \"won't / no trouble!\") ten times more often. Try it and watch locals smile!", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("請問地鐵站點行呀？", "请问地铁站点行呀？", "cing2 man6 dei6 tit3 zaam6 dim2 haang4 aa3?"),
@@ -173,7 +173,7 @@ object Line4Content {
             episodeId = "ep_19", num = "19", title = "Night Market Mix-Up", zhLabel = "土豆是花生？",
             sceneHeader = "Xiao Lin · Raohe Night Market · 7:50 pm", senderName = "Xiao Lin", stampLabel = "Night Mkt",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "豆",
-            didYouKnow = DidYouKnowPill("dyk_ep19", "The legendary 土豆 triple false friend", "Taiwan uses BOTH 土豆 and 花生 for PEANUTS (potato = 馬鈴薯). Mainland China uses 土豆 for POTATO (peanut = 花生). Hong Kong & Guangzhou say 薯仔 (syu4 zai2) for potato!", "Linguistics"),
+            didYouKnow = DidYouKnowPill("dyk_ep19", "The legendary 土豆 (tǔdòu, 'potato/peanut') triple false friend", "Taiwan uses BOTH 土豆 (tǔdòu, peanut) and 花生 (huāshēng, peanut) for PEANUTS (potato = 馬鈴薯 mǎlíngshǔ). Mainland China uses 土豆 (tǔdòu, potato) for POTATO (peanut = 花生 huāshēng). Hong Kong & Guangzhou say 薯仔 (syu4 zai2, potato) for potato!", "Linguistics"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("食唔食呢間滷花生，再買個胡椒餅？", "食唔食呢间卤花生，再买个胡椒饼？", "sik6 m4 sik6 ni1 gaan1 lou5 faa1 sang1, zoi3 maai5 go3 wu4 ziu1 beng2?"),
@@ -225,7 +225,7 @@ object Line4Content {
             episodeId = "ep_20", num = "20", title = "Passport Complete & Teaser", zhLabel = "下次見！",
             sceneHeader = "A-Mei & Xiao Lin · Elephant Mt. · 9:10 pm", senderName = "Xiao Lin", stampLabel = "TW Pass",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "台",
-            didYouKnow = DidYouKnowPill("dyk_ep20", "4 cities bridged — one connected language map", "One idea shifts naturally across cities: 影片 (TW) / 视频 (CN) / 條片 (HK), 捷運 / 地鐵, 雪櫃 / 冰箱! Next stop: Line 5 Cross-Border & Slang.", "Culture"),
+            didYouKnow = DidYouKnowPill("dyk_ep20", "4 cities bridged — one connected language map", "One idea shifts naturally across cities: video clip — 影片 (yǐngpiàn, TW) / 视频 (shìpín, CN) / 條片 (tiu4 pin2, HK); metro — 捷運 (jiéyùn, TW) / 地鐵 (dìtiě / dei6 tit3); fridge — 雪櫃 (syut3 gwai6, HK) / 冰箱 (bīngxiāng, CN)! Next stop: Line 5 Cross-Border & Slang.", "Culture"),
             canto = ChatLessonData(
                 langTag = "zh-HK",
                 turn1Groups = simpleLine("呢個夜景超正，拍唔拍條片？", "呢个夜景超正，拍唔拍条片？", "ni1 go3 je6 ging2 ciu1 zeng3, paak3 m4 paak3 tiu4 pin2?"),

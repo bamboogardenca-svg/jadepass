@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -48,6 +49,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.ContentRegistry
@@ -55,11 +57,17 @@ import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
 
+/** Short English gloss for a picker chip: drops bilingual parentheses and secondary senses. */
+private fun pickerGloss(meaning: String): String {
+    val primary = meaning.substringBefore(" · ").substringBefore(" (")
+    return primary.trim().ifEmpty { meaning }
+}
+
 /**
  * Interactive X-Ray Character Lab:
- * - Phono-semantic (形聲字) breakdown FIRST + sound family transfer strip
+ * - Phono-semantic (形聲字 · jing4 sing1 zi6) breakdown FIRST + sound family transfer strip
  * - Explicit REAL ETYMOLOGY vs MEMORY HOOK badges (linguistics audit guardrail)
- * - Offline Mi-Zi-Ge (米字格) finger-trace practice pad with HK EDB vs GB stroke notes
+ * - Offline Mi-Zi-Ge (米字格 · mai5 zi6 gaak3) finger-trace practice pad with HK EDB vs GB stroke notes
  */
 @Composable
 fun XRayLabScreen(
@@ -115,7 +123,7 @@ fun XRayLabScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Character selector strip
+            // Character selector strip: glyph + reading + short English gloss per chip
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -124,21 +132,51 @@ fun XRayLabScreen(
             ) {
                 items.forEachIndexed { idx, entry ->
                     val active = idx == selectedIdx
+                    val entryGlyph = entry.resolveGlyph(state.display.script)
+                    val gloss = pickerGloss(entry.meaning)
                     Box(
                         modifier = Modifier
-                            .size(52.dp)
+                            .width(156.dp)
+                            .height(58.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (active) colors.jade else colors.surface)
                             .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(14.dp))
-                            .clickable { selectedIdx = idx },
-                        contentAlignment = Alignment.Center
+                            .clickable { selectedIdx = idx }
+                            .semantics { contentDescription = "$entryGlyph ${entry.jyutping}, $gloss" },
+                        contentAlignment = Alignment.CenterStart
                     ) {
-                        Text(
-                            entry.resolveGlyph(state.display.script),
-                            color = if (active) colors.inkOnAccent else colors.text,
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Column(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Text(
+                                    entryGlyph,
+                                    color = if (active) colors.inkOnAccent else colors.text,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    entry.jyutping,
+                                    color = if (active) colors.inkOnAccent else colors.muted,
+                                    fontSize = 10.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                            }
+                            Text(
+                                gloss,
+                                color = if (active) colors.inkOnAccent else colors.muted,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
