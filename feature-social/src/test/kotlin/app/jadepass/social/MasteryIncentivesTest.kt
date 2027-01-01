@@ -12,9 +12,9 @@ class MasteryIncentivesTest {
             completedEpisodes = 2, completedStories = 1, soundLabDone = true,
             toneDuelPasses = 0, quietModeSessions = 0, stableCards = 5,
             bridgeCards = 0, savedWords = 2, weeklyActiveDays = 3,
-            totalGoodReviewsToday = 30, newCardsToday = 2
+            totalGoodReviewsSession = 30, newCardsToday = 2
         )
-        val hundred = thirty.copy(totalGoodReviewsToday = 100)
+        val hundred = thirty.copy(totalGoodReviewsSession = 100)
         assertEquals(
             MasteryIncentives.computeMasteryScore(thirty),
             MasteryIncentives.computeMasteryScore(hundred)
@@ -43,6 +43,32 @@ class MasteryIncentivesTest {
     fun quietCommuterBadgeNeverPenalizesQuietUsers() {
         val quietUser = MasterySnapshot(1, 0, false, 0, quietModeSessions = 2, 0, 0, 0, 1, 0, 0)
         assertTrue("b_quiet" in MasteryIncentives.earnedBadgeIds(quietUser))
+    }
+
+    @Test
+    fun weeklyRhythmBonusRequiresFiveActiveDays() {
+        val fourDays = MasterySnapshot(
+            completedEpisodes = 0, completedStories = 0, soundLabDone = false,
+            toneDuelPasses = 0, quietModeSessions = 0, stableCards = 0,
+            bridgeCards = 0, savedWords = 0, weeklyActiveDays = 4,
+            totalGoodReviewsSession = 0, newCardsToday = 0
+        )
+        val fiveDays = fourDays.copy(weeklyActiveDays = 5)
+        assertEquals(0, MasteryIncentives.computeMasteryScore(fourDays))
+        assertEquals(50, MasteryIncentives.computeMasteryScore(fiveDays))
+    }
+
+    @Test
+    fun sessionReviewCapIsNamedForOneSessionAndStillThirty() {
+        assertEquals(30, MasteryIncentives.MAX_CREDITED_REVIEWS_PER_SESSION)
+        val base = MasterySnapshot(
+            completedEpisodes = 0, completedStories = 0, soundLabDone = false,
+            toneDuelPasses = 0, quietModeSessions = 0, stableCards = 0,
+            bridgeCards = 0, savedWords = 0, weeklyActiveDays = 0,
+            totalGoodReviewsSession = 30, newCardsToday = 0
+        )
+        assertEquals(90, MasteryIncentives.computeMasteryScore(base))
+        assertEquals(90, MasteryIncentives.computeMasteryScore(base.copy(totalGoodReviewsSession = 60)))
     }
 
     @Test

@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.StudyTrack
+import app.jadepass.data.countWeeklyActiveDays
 import app.jadepass.social.CompanionType
 import app.jadepass.social.CosmeticSlot
 import app.jadepass.social.LocalOnlySocialBoardRepository
@@ -88,12 +89,12 @@ fun CompanionPassScreen(
         completedStories = storiesDone,
         soundLabDone = state.soundLabCompleted,
         toneDuelPasses = state.toneDuelPasses,
-        quietModeSessions = if (state.display.quietMode) 1 else 0,
+        quietModeSessions = state.quietModeSessions,
         stableCards = state.stableCardsCount,
-        bridgeCards = if (state.primaryTrack == StudyTrack.BRIDGE) state.stableCardsCount else 0,
+        bridgeCards = state.crossBridgeCardsCount,
         savedWords = state.savedWordUids.size,
-        weeklyActiveDays = if (newCardsTodayReal > 0 || goodReviewsSession > 0) 1 else 0,
-        totalGoodReviewsToday = goodReviewsSession,
+        weeklyActiveDays = countWeeklyActiveDays(state.activeStudyDates, today),
+        totalGoodReviewsSession = goodReviewsSession,
         newCardsToday = newCardsTodayReal
     )
 
@@ -385,7 +386,7 @@ fun CompanionPassScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Personal Pace Benchmarks (Offline)", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Mastery Score: $masteryScore pts · max 30 reviews/session credited", color = colors.muted, fontSize = 11.sp)
+                        Text("Mastery Score: $masteryScore pts · max ${MasteryIncentives.MAX_CREDITED_REVIEWS_PER_SESSION} reviews/session credited", color = colors.muted, fontSize = 11.sp)
                     }
                     Box(
                         modifier = Modifier

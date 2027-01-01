@@ -26,6 +26,8 @@ import app.jadepass.data.SeedContent
 import app.jadepass.data.ShareCardExporter
 import app.jadepass.data.StudyTrack
 import app.jadepass.data.UserDatabase
+import app.jadepass.data.countCrossBridgeStableCards
+import app.jadepass.data.recordActiveStudyDay
 import app.jadepass.data.WordEntry
 import kotlinx.coroutines.flow.SharedFlow
 import java.time.LocalDate
@@ -85,6 +87,8 @@ data class JadePassUiState(
     // Wave 4 & Wave 5a (Tone Duel + persisted Jade Companion local-first incentives)
     val toneDuelPasses: Int = 0,
     val stableCardsCount: Int = 0,
+    /** Review cards whose Cantonese `_yue` AND Mandarin `_cmn` FSRS sides are both stable. */
+    val crossBridgeCardsCount: Int = 0,
     val selectedCompanion: CompanionType = CompanionType.TRAM_CAT,
     val equippedAccessoryId: String = "acc_tea",
     val equippedSkinId: String = "skin_jade",
@@ -96,6 +100,10 @@ data class JadePassUiState(
     val newCardQuotaDate: String = "",
     val newCardsStudiedToday: Int = 0,
     val extraNewCardsGranted: Int = 0,
+    /** Persisted ISO local dates (last 7 days) with study activity; drives the weekly rhythm bonus. */
+    val activeStudyDates: Set<String> = emptySet(),
+    /** Persisted count of Quiet / Ear-Only Mode sessions started (off → on transitions). */
+    val quietModeSessions: Int = 0,
     val newCardsWaitingToday: Int = 0,
     val reviewLineFilter: String? = null,
     // FSRS-6 due-aware review session
@@ -183,7 +191,9 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                         hasUsedSlowLongPress = stored.hasUsedSlowLongPress,
                         newCardQuotaDate = stored.newCardQuotaDate,
                         newCardsStudiedToday = stored.newCardsStudiedToday,
-                        extraNewCardsGranted = stored.extraNewCardsGranted
+                        extraNewCardsGranted = stored.extraNewCardsGranted,
+                        activeStudyDates = stored.activeStudyDates,
+                        quietModeSessions = stored.quietModeSessions
                     )
                 }
                 if (cardsLoaded && (!initialSessionBuilt || trackChanged)) {
@@ -216,8 +226,16 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             dao.observeAllCards().collect { list ->
                 cachedCardEntities = list.associateBy { it.cardKey }
-                val stableCount = list.count { it.reps >= 1 && it.phase == CardPhase.REVIEW.name }
-                _uiState.update { it.copy(stableCardsCount = stableCount) }
+                val stableKeys = list
+                    .filter { it.reps >= 1 && it.phase == CardPhase.REVIEW.name }
+                    .map { it.cardKey }
+                    .toSet()
+                _uiState.update {
+                    it.copy(
+                        stableCardsCount = stableKeys.size,
+                        crossBridgeCardsCount = countCrossBridgeStableCards(stableKeys)
+                    )
+                }
                 val firstLoad = !cardsLoaded
                 cardsLoaded = true
                 val shouldReset = firstLoad && _uiState.value.prefsLoaded && !initialSessionBuilt
@@ -244,6 +262,17 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     private fun trackId(track: StudyTrack): String = if (track == StudyTrack.MANDO) "cmn" else "yue"
 
     private fun todayIso(): String = LocalDate.now().toString()
+
+    /** Records today as an active study day (persisted in PrefsStore, pruned to the last 7 days). */
+    private suspend fun markActiveStudyToday() {
+        val today = todayIso()
+        val current = _uiState.value.activeStudyDates
+        val next = recordActiveStudyDay(current, today)
+        if (next != current) {
+            prefsStore.setActiveStudyDates(next)
+            _uiState.update { it.copy(activeStudyDates = next) }
+        }
+    }
 
     private fun remainingNewBudget(state: JadePassUiState): Int {
         val today = todayIso()
@@ -525,6 +554,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
             }
             viewModelScope.launch {
                 dao.markEpisodeDone(LessonProgressEntity(doneId, System.currentTimeMillis()))
+                markActiveStudyToday()
             }
         }
     }
@@ -533,6 +563,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         if ("l0_sound_lab" in _uiState.value.completedEpisodeIds) return
         viewModelScope.launch {
             dao.markEpisodeDone(LessonProgressEntity("l0_sound_lab", System.currentTimeMillis()))
+            markActiveStudyToday()
         }
         _uiState.update {
             it.copy(completedEpisodeIds = it.completedEpisodeIds + "l0_sound_lab")
@@ -545,6 +576,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         if (key in _uiState.value.completedEpisodeIds) return
         viewModelScope.launch {
             dao.markEpisodeDone(LessonProgressEntity(key, System.currentTimeMillis()))
+            markActiveStudyToday()
         }
         _uiState.update {
             val nextIds = it.completedEpisodeIds + key
@@ -788,6 +820,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                         schedulerVersion = FsrsScheduler.SCHEDULER_VERSION
                     )
                 )
+                markActiveStudyToday()
 
                 _uiState.update { current ->
                     val nextCounts = current.reviewCounts.toMutableMap().apply {
@@ -921,6 +954,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
     fun markStoryDone(storyId: String) {
         viewModelScope.launch {
             dao.markEpisodeDone(LessonProgressEntity(storyId, System.currentTimeMillis()))
+            markActiveStudyToday()
         }
         _uiState.update {
             it.copy(completedEpisodeIds = it.completedEpisodeIds + storyId)

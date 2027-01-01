@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -24,7 +25,11 @@ data class StoredPrefs(
     val hasUsedSlowLongPress: Boolean = false,
     val newCardQuotaDate: String = "",
     val newCardsStudiedToday: Int = 0,
-    val extraNewCardsGranted: Int = 0
+    val extraNewCardsGranted: Int = 0,
+    /** Distinct ISO local dates (yyyy-MM-dd) with study activity; pruned to the last 7 days. */
+    val activeStudyDates: Set<String> = emptySet(),
+    /** Number of Quiet / Ear-Only Mode sessions started (off → on transitions). */
+    val quietModeSessions: Int = 0
 )
 
 class PrefsStore(private val context: Context) {
@@ -48,6 +53,8 @@ class PrefsStore(private val context: Context) {
         val NEW_CARD_QUOTA_DATE = stringPreferencesKey("new_card_quota_date")
         val NEW_CARDS_STUDIED_TODAY = intPreferencesKey("new_cards_studied_today")
         val EXTRA_NEW_CARDS_GRANTED = intPreferencesKey("extra_new_cards_granted")
+        val ACTIVE_STUDY_DATES = stringSetPreferencesKey("active_study_dates")
+        val QUIET_MODE_SESSIONS = intPreferencesKey("quiet_mode_sessions")
     }
 
     val prefsFlow: Flow<StoredPrefs> = context.jadePassPrefs.data.map { p ->
@@ -72,7 +79,9 @@ class PrefsStore(private val context: Context) {
             hasUsedSlowLongPress = p[Keys.USED_SLOW_LONG_PRESS] ?: false,
             newCardQuotaDate = p[Keys.NEW_CARD_QUOTA_DATE] ?: "",
             newCardsStudiedToday = p[Keys.NEW_CARDS_STUDIED_TODAY] ?: 0,
-            extraNewCardsGranted = p[Keys.EXTRA_NEW_CARDS_GRANTED] ?: 0
+            extraNewCardsGranted = p[Keys.EXTRA_NEW_CARDS_GRANTED] ?: 0,
+            activeStudyDates = p[Keys.ACTIVE_STUDY_DATES] ?: emptySet(),
+            quietModeSessions = p[Keys.QUIET_MODE_SESSIONS] ?: 0
         )
     }
 
@@ -123,6 +132,14 @@ class PrefsStore(private val context: Context) {
         }
     }
 
+    suspend fun setActiveStudyDates(dates: Set<String>) {
+        context.jadePassPrefs.edit { it[Keys.ACTIVE_STUDY_DATES] = dates }
+    }
+
+    suspend fun setQuietModeSessions(count: Int) {
+        context.jadePassPrefs.edit { it[Keys.QUIET_MODE_SESSIONS] = count.coerceAtLeast(0) }
+    }
+
     suspend fun updateDisplay(transform: (DisplaySettings) -> DisplaySettings) {
         context.jadePassPrefs.edit { p ->
             val current = DisplaySettings(
@@ -142,6 +159,9 @@ class PrefsStore(private val context: Context) {
             p[Keys.SLOW_AUDIO] = next.slowAudio
             p[Keys.QUIET_MODE] = next.quietMode
             p[Keys.AUTO_PLAY_AUDIO] = next.autoPlayAudio
+            if (quietModeSessionDelta(before = current.quietMode, after = next.quietMode) == 1) {
+                p[Keys.QUIET_MODE_SESSIONS] = (p[Keys.QUIET_MODE_SESSIONS] ?: 0) + 1
+            }
         }
     }
 }

@@ -5,7 +5,7 @@ package app.jadepass.social
  * - HK/TW vinyl-toy animal companions (Stages 1–5 on REAL mastery, zero empty XP)
  * - Transit Tokens spent on accessories & Smartcard skins (no pay-to-win)
  * - Skill-based badges (including Quiet Commuter!)
- * - Anti-grind Mastery Score calculator (daily cap on raw repeats)
+ * - Anti-grind Mastery Score calculator (per-session cap on raw repeats)
  * - Optional SocialBoardRepository interface (Wave 5a local-only; Wave 5b opt-in pods/cohorts)
  */
 
@@ -20,7 +20,7 @@ enum class EvolutionStage(val stageNum: Int, val titleEn: String, val titleZh: S
     TOURIST(1, "Tourist", "遊客", "Day 1 onboarding"),
     COMMUTER(2, "Commuter", "常客", "Complete 3+ episodes"),
     LOCAL(3, "Local", "街坊", "25 stable cards or 2 stories + Sound Lab"),
-    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "600+ stable cards (Bridge track: 50+)"),
+    BRIDGE_WALKER(4, "Bridge Walker", "雙語通", "600+ stable cards & 50+ cross-bridge cards (both sides)"),
     MASTER(5, "JadePass Master", "玉通", "1,200+ stable cards & 10+ stories read")
 }
 
@@ -51,7 +51,7 @@ data class MasterySnapshot(
     val bridgeCards: Int,
     val savedWords: Int,
     val weeklyActiveDays: Int,
-    val totalGoodReviewsToday: Int,
+    val totalGoodReviewsSession: Int,
     val newCardsToday: Int
 )
 
@@ -92,7 +92,8 @@ class LocalOnlySocialBoardRepository : SocialBoardRepository {
 }
 
 object MasteryIncentives {
-    const val MAX_CREDITED_REVIEWS_PER_DAY = 30
+    /** Anti-cramming cap for one review session (Good/Easy grades beyond 30 in a session do not score). */
+    const val MAX_CREDITED_REVIEWS_PER_SESSION = 30
 
     val cosmetics: List<CosmeticItem> = listOf(
         CosmeticItem("acc_tea", CosmeticSlot.ACCESSORY, "Iced Lemon Tea", "檸", 0),
@@ -129,13 +130,13 @@ object MasteryIncentives {
     /**
      * Anti-grind Mastery Score formula:
      * - New cards learned: +10 each
-     * - Good/Easy reviews: +3 each, strictly capped at 30/day (cramming cannot beat steady learners!)
+     * - Good/Easy reviews: +3 each, strictly capped at 30 per review session (cramming cannot beat steady learners!)
      * - Episodes / Stories completed: +25 each
      * - Tone lab / duel milestones: +15 each
-     * - Weekly rhythm bonus (5/7 days): +50
+     * - Weekly rhythm bonus (5 of the last 7 days active): +50
      */
     fun computeMasteryScore(snapshot: MasterySnapshot): Int {
-        val creditedReviews = snapshot.totalGoodReviewsToday.coerceIn(0, MAX_CREDITED_REVIEWS_PER_DAY)
+        val creditedReviews = snapshot.totalGoodReviewsSession.coerceIn(0, MAX_CREDITED_REVIEWS_PER_SESSION)
         val rhythmBonus = if (snapshot.weeklyActiveDays >= 5) 50 else 0
         val soundScore = (if (snapshot.soundLabDone) 15 else 0) + (snapshot.toneDuelPasses.coerceAtMost(10) * 15)
         return (snapshot.newCardsToday.coerceAtLeast(0) * 10) +

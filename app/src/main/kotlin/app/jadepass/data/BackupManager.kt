@@ -46,6 +46,10 @@ object BackupManager {
                 put("newCardQuotaDate", prefs.newCardQuotaDate)
                 put("newCardsStudiedToday", prefs.newCardsStudiedToday)
                 put("extraNewCardsGranted", prefs.extraNewCardsGranted)
+                put("activeStudyDates", JSONArray().apply {
+                    prefs.activeStudyDates.sorted().forEach { put(it) }
+                })
+                put("quietModeSessions", prefs.quietModeSessions)
                 put("display", JSONObject().apply {
                     put("themeMode", prefs.display.themeMode.name)
                     put("rubyMode", prefs.display.rubyMode.name)
@@ -239,6 +243,21 @@ object BackupManager {
                         autoPlayAudio = displayObj.optBoolean("autoPlayAudio", current.autoPlayAudio)
                     )
                 }
+            }
+            // Restore study-rhythm metrics AFTER updateDisplay (so a quietMode false→true restore
+            // does not add an extra synthetic session on top of the backed-up count).
+            val studyDatesArr = root.optJSONArray("activeStudyDates")
+            if (studyDatesArr != null) {
+                val dates = buildSet {
+                    for (i in 0 until studyDatesArr.length()) {
+                        val raw = studyDatesArr.optString(i, "")
+                        if (parseStudyDate(raw) != null) add(raw.trim())
+                    }
+                }
+                prefsStore.setActiveStudyDates(dates)
+            }
+            if (root.has("quietModeSessions")) {
+                prefsStore.setQuietModeSessions(root.optInt("quietModeSessions", 0))
             }
 
             parsedCards.size + parsedSaved.size + parsedProgress.size
