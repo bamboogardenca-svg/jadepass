@@ -57,4 +57,4 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 - [x] Export refreshed 5-city Play Store visual assets into `docs/play_store/` (`icon_512x512.png`, `feature_graphic_1024x500.png`, 8 screenshots)
 - [x] Public repository / `dictionary.db` build-script URL (`https://github.com/bamboogardenca-svg/jadepass`) in `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance
 - [x] Play Console AI asset declaration logged in `docs/COMPLIANCE_AND_QA.md` (`Don't label assets`)
-- [ ] Complete phone native-ear QA on the 145 zh-CN/zh-TW VoxCPM2 files (zh-HK 141 files native-reviewed 2026-12-31; review sheets generated in Downloads) before Public Production
+- [ ] Resolve native-ear follow-ups before Public Production: 11 flagged zh-CN/zh-TW files (3 Bad · 7 Unsure · 1 flagged no-verdict; all 145 files listened 2026-12-31: 134 Good) queued for a VoxCPM2 retake, plus 1 un-verdicted zh-HK clip (`rev_wan_yue`, Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`

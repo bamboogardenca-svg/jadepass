@@ -70,8 +70,11 @@
       "sha256": "dce6fb57ed49ed4ac2f5d9b3fcc2f5c4ae563da3629b68ee734b3a9a0b252e0e",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep01_waiter.ogg": {
       "clip_id": "ep01_waiter_yue",
@@ -100,8 +103,11 @@
       "bytes": 11431,
       "duration_s": 1.948,
       "sha256": "b39181e1d4f58c99ec5fa6e19fbcdcb4f9679c2d08762f7f00e1d404df56dbcc",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_ep06_t1_cmn.ogg": {
       "clip_id": "ep06_t1_cmn",
@@ -112,8 +118,11 @@
       "bytes": 10844,
       "duration_s": 1.894,
       "sha256": "f4e3b923f8c76b731b9181e9c19431ca9224a749f14a9a7537b1ca2ca09bebd5",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep06_t1_yue.ogg": {
       "clip_id": "ep06_t1_yue",
@@ -141,11 +150,15 @@
       "sha256": "d37419da7d3b464415850508905578eb4d9d37e2a7b20311b1486e857a8018a9",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 16787,
       "duration_s": 2.796,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_unsure",
+      "qa_note": "shuang kuai",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep06_t2_yue.ogg": {
       "clip_id": "ep06_t2_yue",
@@ -174,8 +187,11 @@
       "bytes": 11002,
       "duration_s": 1.904,
       "sha256": "61f14f74cbf75056083fa98fd35dedc1f4c66c12e42a6ef675fe7e964bc189a9",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep07_t1_yue.ogg": {
       "clip_id": "ep07_t1_yue",
@@ -205,8 +221,11 @@
       "bytes": 15572,
       "duration_s": 2.326,
       "sha256": "6be9e4be0f869401d0aaed7b099b3565a5ecb8e1d1620a777c214c62a867f609",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep07_t2_yue.ogg": {
       "clip_id": "ep07_t2_yue",
@@ -234,8 +253,11 @@
       "sha256": "63d2523a1a3c12388bb9f42b8aa89fa1a69df96b4220379144c4a5529d251a29",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep08_t1_yue.ogg": {
       "clip_id": "ep08_t1_yue",
@@ -263,8 +285,11 @@
       "sha256": "63f4b3c621875d95b29daba30e526cf101adc11337f48f2e492dd8fbafadc35e",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep08_t2_yue.ogg": {
       "clip_id": "ep08_t2_yue",
@@ -292,11 +317,15 @@
       "sha256": "fa1f28bc5af88aa5b4a2e6a2437b706cea519b616a434effe4b61f1d0991d452",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 14435,
       "duration_s": 2.381,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_unsure",
+      "qa_note": "first half sentence wrong",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep09_t1_yue.ogg": {
       "clip_id": "ep09_t1_yue",
@@ -325,8 +354,11 @@
       "bytes": 12092,
       "duration_s": 2.05,
       "sha256": "4407281dd2e1a388b2476d5803aa617af83f302cdc0ecd97da36429f5ec787ae",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep09_t2_yue.ogg": {
       "clip_id": "ep09_t2_yue",
@@ -354,8 +386,11 @@
       "sha256": "42570bb6eab33f36c0c4a5c28b2bd5228d049e962825804ce988bc8dace68d24",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep10_t1_yue.ogg": {
       "clip_id": "ep10_t1_yue",
@@ -365,11 +400,15 @@
       "sha256": "25c7979d6c16e32d24baab2bdc87887053e51622decdf1410c60bed1320547d1",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 28432,
       "duration_s": 4.638,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_ep10_t2_cmn.ogg": {
       "clip_id": "ep10_t2_cmn",
@@ -379,11 +418,14 @@
       "sha256": "b2132c2a74f13a48e26a05f91aef601ede3e43b93b0a405478ca35173e470bc2",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 15376,
       "duration_s": 2.616,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep10_t2_yue.ogg": {
       "clip_id": "ep10_t2_yue",
@@ -412,8 +454,11 @@
       "sha256": "cae5930b442c3cd764b52556a1290f683401baa9b8b22cf428c0c3041c3ba7d9",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep11_t1_yue.ogg": {
       "clip_id": "ep11_t1_yue",
@@ -442,8 +487,12 @@
       "bytes": 10643,
       "duration_s": 1.751,
       "sha256": "116ca39f0355226a78c593ddaff27788b3b4b2401a18b2eecdedd292659bb4fd",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_unsure",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "sound quality not good",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep11_t2_yue.ogg": {
       "clip_id": "ep11_t2_yue",
@@ -471,8 +520,11 @@
       "sha256": "1d3c5d9fdd8c9932d8ea0ac1363414e1abfa6028364ab3a124c50a055767c039",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep12_t1_yue.ogg": {
       "clip_id": "ep12_t1_yue",
@@ -501,8 +553,11 @@
       "bytes": 14906,
       "duration_s": 2.527,
       "sha256": "b9f1f2a30fc57754b2128e657a6cd17f8d86cad9821351df3a79e26fb76eee5b",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep12_t2_yue.ogg": {
       "clip_id": "ep12_t2_yue",
@@ -530,8 +585,11 @@
       "sha256": "a5a76ae746a4308104c0cdd65bb574fe5efd800a70b163027a76e771cd18854f",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep13_t1_yue.ogg": {
       "clip_id": "ep13_t1_yue",
@@ -559,8 +617,11 @@
       "sha256": "0efc17050cecf84a85ff2cd2369abaa5abd56873cb127918a79928134efc5dd1",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep13_t2_yue.ogg": {
       "clip_id": "ep13_t2_yue",
@@ -588,8 +649,11 @@
       "sha256": "1d8598b105b84a7c31894fa0b906034b28c028874841be6878e0e7e537859e7c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep14_t1_yue.ogg": {
       "clip_id": "ep14_t1_yue",
@@ -617,8 +681,11 @@
       "sha256": "92636e91fe58834999b1185a35860830c47e2c6c8b826ec6a3b1d8e5d1546d46",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep14_t2_yue.ogg": {
       "clip_id": "ep14_t2_yue",
@@ -646,8 +713,11 @@
       "sha256": "3c755804fad29325d1ea25501b8c633c3287ef982cef49a8bfecdd38b99d80fe",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep15_t1_yue.ogg": {
       "clip_id": "ep15_t1_yue",
@@ -675,8 +745,11 @@
       "sha256": "817adbfa0e029a7f62b7e53b15460c19b5e2ecf4293e56b2b9bc0ca0e6c56e5c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep15_t2_yue.ogg": {
       "clip_id": "ep15_t2_yue",
@@ -704,11 +777,14 @@
       "sha256": "edf72eb7c41de4cf69d8fe70965e484af56f7f64b6e9d2c08b015fb0946a5e36",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 21636,
       "duration_s": 3.546,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep16_t1_yue.ogg": {
       "clip_id": "ep16_t1_yue",
@@ -736,8 +812,11 @@
       "sha256": "65b55e8968bc4306ec8a1c32dd0731ddd37c970e0fe4e868cc3f779c5eeaa491",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep16_t2_yue.ogg": {
       "clip_id": "ep16_t2_yue",
@@ -765,8 +844,11 @@
       "sha256": "723aa3598b47ae01f63853d7a9a26bd45477af344493cdb2be01c0551ec727cb",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep17_t1_yue.ogg": {
       "clip_id": "ep17_t1_yue",
@@ -795,8 +877,11 @@
       "bytes": 19066,
       "duration_s": 3.077,
       "sha256": "5b2e85b1e261a812f1489c00efbd858921c3448a552f9df4037921df8082ee45",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep17_t2_yue.ogg": {
       "clip_id": "ep17_t2_yue",
@@ -825,8 +910,11 @@
       "bytes": 15343,
       "duration_s": 2.513,
       "sha256": "d6ca15b9fd9359268795f1241acb2a01310e33e2783c552e1fbc9b382d434ec0",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep18_t1_yue.ogg": {
       "clip_id": "ep18_t1_yue",
@@ -855,8 +943,11 @@
       "bytes": 16431,
       "duration_s": 2.78,
       "sha256": "e748b5b2bf49214a05abe87f71259170095d83453cd256d3ec63daaf2a15f7fc",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep18_t2_yue.ogg": {
       "clip_id": "ep18_t2_yue",
@@ -884,11 +975,14 @@
       "sha256": "134f230f81592b48ef4a9a80d01c9abec382a8b0f09494c1bbd3603725d2d9b4",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 18102,
       "duration_s": 2.97,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep19_t1_yue.ogg": {
       "clip_id": "ep19_t1_yue",
@@ -917,8 +1011,11 @@
       "sha256": "f855d9c16f9f34437352ab8d6a3d1283e8f14215c05658e6e368d863bc234444",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep19_t2_yue.ogg": {
       "clip_id": "ep19_t2_yue",
@@ -946,8 +1043,11 @@
       "sha256": "54b4079fd650c82bae6a4ee3f87761e10ee96013c5655ece8b48c602b18d0f8d",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep20_t1_yue.ogg": {
       "clip_id": "ep20_t1_yue",
@@ -976,8 +1076,11 @@
       "bytes": 17985,
       "duration_s": 2.944,
       "sha256": "77f0e7f2e7e6ab64283b8f5332577c78df7bbdbd85e6ae2772a8db761988efe4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep20_t2_yue.ogg": {
       "clip_id": "ep20_t2_yue",
@@ -1005,8 +1108,11 @@
       "sha256": "fb84e399d49b18b957544374d52177fa1f4e357c1637b7de49ce5bc5b8d65084",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep21_t1_yue.ogg": {
       "clip_id": "ep21_t1_yue",
@@ -1035,8 +1141,11 @@
       "bytes": 17277,
       "duration_s": 2.938,
       "sha256": "3def4c5e97109ba983b0eda4dd6524dc9cd788e3e3b7278eb0ffa0995862cc8f",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep21_t2_yue.ogg": {
       "clip_id": "ep21_t2_yue",
@@ -1065,8 +1174,11 @@
       "bytes": 17425,
       "duration_s": 2.94,
       "sha256": "b8a5b3d369c3aca88b979e4b7fd5175468f9d618e9e50e49f6b245bf5b9fc770",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep22_t1_yue.ogg": {
       "clip_id": "ep22_t1_yue",
@@ -1095,8 +1207,12 @@
       "bytes": 15936,
       "duration_s": 2.93,
       "sha256": "a2c9c35ada225a153278a37725460013b47d78aa3fa14e92275b4caa3eed21ab",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "bye bye",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep22_t2_yue.ogg": {
       "clip_id": "ep22_t2_yue",
@@ -1125,8 +1241,11 @@
       "bytes": 21300,
       "duration_s": 3.654,
       "sha256": "182b380afc096c4f08ebd7709d69fecfbd8dacd47c931e2cac2e719bc63c1e66",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep23_t1_yue.ogg": {
       "clip_id": "ep23_t1_yue",
@@ -1155,8 +1274,11 @@
       "bytes": 20834,
       "duration_s": 3.12,
       "sha256": "aacb916fd5eea7bd3240e2e1ed42be84bb62ae011ca4d972db750f890fbed5c7",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep23_t2_yue.ogg": {
       "clip_id": "ep23_t2_yue",
@@ -1166,8 +1288,12 @@
       "sha256": "e9d3bebaa4c050b7b46b71ca519527dbd0b9ecd637a60628b5252041b658bb9c",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_ep24_t1_cmn.ogg": {
       "clip_id": "ep24_t1_cmn",
@@ -1177,11 +1303,15 @@
       "sha256": "c9ca64cf8706dd07108863b0ae30844e270d24a451d672b54bc4e973e48f68bd",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 18961,
       "duration_s": 3.243,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_unsure",
+      "qa_note": "peng you is wrong",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep24_t1_yue.ogg": {
       "clip_id": "ep24_t1_yue",
@@ -1209,11 +1339,14 @@
       "sha256": "2230f85eec1aa15d54f54c19190974d562ace177bf8eaf3e26233811f45200fd",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_listener": "User (native)",
       "note": "factory_out_v3 Mode 2 Ultimate Cloning",
       "bytes": 16250,
       "duration_s": 2.64,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep24_t2_yue.ogg": {
       "clip_id": "ep24_t2_yue",
@@ -1241,8 +1374,11 @@
       "sha256": "895ad4bb73265a49d646b03c7b26216b8471084c519f71c3ce928208b15e408e",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "Silence-trimmed locally from factory_out_v3"
+      "qa_listener": "User (native)",
+      "note": "Silence-trimmed locally from factory_out_v3",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_bad",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep25_t1_yue.ogg": {
       "clip_id": "ep25_t1_yue",
@@ -1252,8 +1388,12 @@
       "sha256": "e2bf1a679bd7bedbed97eb8fea48d40567fbee274bc7b3f2a60ebc0bd8f4bae4",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_ep25_t2_cmn.ogg": {
       "clip_id": "ep25_t2_cmn",
@@ -1263,8 +1403,11 @@
       "sha256": "a571d5fa027b54f637e3557a3b458de740ff78dcb4a398b0305032d9f8fc6b31",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep25_t2_yue.ogg": {
       "clip_id": "ep25_t2_yue",
@@ -1292,8 +1435,11 @@
       "sha256": "b673f014ec91d09bc9724244214d7c2312b5943c54153d527c064fe7b5d3bad8",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_tudou.ogg": {
       "clip_id": "sc_cn_tudou_cmn",
@@ -1303,8 +1449,11 @@
       "sha256": "2364a9e5c35568a82734e4f19954c03618fffd04b0943d49e5c5b565f48b770a",
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
-      "qa_listener": "automated_acoustic_audit_ok_pending_native_ear",
-      "note": "factory_out_v3 Mode 2 Ultimate Cloning"
+      "qa_listener": "User (native)",
+      "note": "factory_out_v3 Mode 2 Ultimate Cloning",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_bill.ogg": {
       "clip_id": "sc_hk_bill",
@@ -1333,9 +1482,12 @@
       "bytes": 4108,
       "duration_s": 0.708,
       "sha256": "286e68d41fc5dee640ada7e90172cdff85f30439527465b891647c7832b2b4ee",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_tw_tudou.ogg": {
       "clip_id": "rev_td_yue",
@@ -1364,8 +1516,11 @@
       "bytes": 15229,
       "duration_s": 2.5,
       "sha256": "780d1a51cb1dfe3570efab76534d377896909f6a85f326417538a94650e63871",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_story_fix.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_lf_1.ogg": {
       "clip_id": "story_lf_1_yue",
@@ -1394,8 +1549,11 @@
       "bytes": 8319,
       "duration_s": 1.428,
       "sha256": "b28eac6a6a0a3465efcb7ec2af33f2e933c9a2dfc0976b8d61089ba137bdf34b",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_lf_2.ogg": {
       "clip_id": "story_lf_2_yue",
@@ -1424,8 +1582,11 @@
       "bytes": 11955,
       "duration_s": 1.98,
       "sha256": "c9611fb86e96787cb87f07fa919c5e4709c900d14485d2f567655dfd2820a04a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_story_fix.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_np_1.ogg": {
       "clip_id": "story_np_1_yue",
@@ -1454,8 +1615,11 @@
       "bytes": 11002,
       "duration_s": 1.85,
       "sha256": "a66c04b28ded221e59faa29470937cffa2e71df3dde13fbb2d151a714cadce35",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_story_fix.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_np_2.ogg": {
       "clip_id": "story_np_2_yue",
@@ -1484,8 +1648,11 @@
       "bytes": 10743,
       "duration_s": 1.7,
       "sha256": "641c6988a3064996bb858c55e5da0be10f3a10c187818aa93c89d2d69373fcf8",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_story_fix.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_story_fix.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_np_3.ogg": {
       "clip_id": "story_np_3_yue",
@@ -1535,7 +1702,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 10333,
       "duration_s": 1.8,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep02_t1.ogg": {
       "clip_id": "ep02_t1_yue",
@@ -1583,8 +1753,11 @@
       "bytes": 6967,
       "duration_s": 1.182,
       "sha256": "37af46ad0762fc1aa97912ee27146bcb5ae0a20560beec6a01ec78adc702afa3",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_ep02_t2.ogg": {
       "clip_id": "ep02_t2_cmn",
@@ -1598,7 +1771,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 10557,
       "duration_s": 1.8,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep03_t1.ogg": {
       "clip_id": "ep03_t1_yue",
@@ -1641,7 +1817,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 8293,
       "duration_s": 1.47,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep04_t1.ogg": {
       "clip_id": "ep04_t1_yue",
@@ -1688,8 +1867,11 @@
       "bytes": 7226,
       "duration_s": 1.223,
       "sha256": "71535f96d4b13df9ab909c1d3d9a0fd7438793a5fbc2152ea4738e4698d013f3",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_ep04_t2.ogg": {
       "clip_id": "ep04_t2_cmn",
@@ -1703,7 +1885,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 8053,
       "duration_s": 1.35,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep05_t1.ogg": {
       "clip_id": "ep05_t1_yue",
@@ -1750,8 +1935,11 @@
       "bytes": 7525,
       "duration_s": 1.356,
       "sha256": "6b6e617b4964a7328f5e5830b1788b34bced8e875d5d57b5eaa48ed7d01800ee",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_ep05_t2.ogg": {
       "clip_id": "ep05_t2_cmn",
@@ -1765,7 +1953,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 5723,
       "duration_s": 0.96,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_l0_baat3.ogg": {
       "clip_id": "l0_baat3",
@@ -1837,7 +2028,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 3268,
       "duration_s": 0.55,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_l0_bushi.ogg": {
       "clip_id": "l0_bushi",
@@ -1851,7 +2045,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 3256,
       "duration_s": 0.55,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_l0_yibei.ogg": {
       "clip_id": "l0_yibei",
@@ -1865,7 +2062,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 3036,
       "duration_s": 0.55,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_l0_beijing.ogg": {
       "clip_id": "l0_beijing",
@@ -1876,7 +2076,10 @@
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_story_rt_1.ogg": {
       "clip_id": "story_rt_1_yue",
@@ -1944,7 +2147,10 @@
       "note": "v1.1-voxcpm2 Line 1 baseline",
       "bytes": 10434,
       "duration_s": 1.79,
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_story_rt_2.ogg": {
       "clip_id": "story_rt_2_cmn",
@@ -1955,8 +2161,11 @@
       "bytes": 10545,
       "duration_s": 1.822,
       "sha256": "2b6a6c01511ea5db05c660fbe409e33c5eb7035452e801b17f0a1bd9c0274380",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_story_rt_3.ogg": {
       "clip_id": "story_rt_3_cmn",
@@ -1967,7 +2176,10 @@
       "engine": "openbmb/VoxCPM2",
       "engine_version": "7936080b41163874f38610f46f438e2c0757f9fd",
       "qa_listener": "User (native)",
-      "note": "v1.1-voxcpm2 Line 1 baseline"
+      "note": "v1.1-voxcpm2 Line 1 baseline",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_status": "native_ear_reviewed_ok",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_daaptoi_yue.ogg": {
       "clip_id": "rev_daaptoi_yue",
@@ -1997,8 +2209,11 @@
       "bytes": 3262,
       "duration_s": 0.57,
       "sha256": "f68c2a8fce0e0187d24091af471c72036ec6aee1d3594f477b5931849a6f202a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_kautzi_yue.ogg": {
       "clip_id": "rev_kautzi_yue",
@@ -2027,8 +2242,11 @@
       "bytes": 3773,
       "duration_s": 0.61,
       "sha256": "2b00c21fade84ddbf2f4748ef54775dc0aeaaa81eddcffbd3d1af0ec64e911de",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_syutgwai_yue.ogg": {
       "clip_id": "rev_syutgwai_yue",
@@ -2057,8 +2275,11 @@
       "bytes": 3824,
       "duration_s": 0.64,
       "sha256": "163c864b670d33a7aed7bf00e6847975ad1342a222d3acfb3bfced7dc1c242e9",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_wan_yue.ogg": {
       "clip_id": "rev_wan_yue",
@@ -2076,7 +2297,9 @@
       "peak_capped": false,
       "dsp": "48 kHz resample; -48 dB trim + 25 ms collar; 8 ms cosine fade-in; 140 ms post-pad; speaker-level BS.1770 -17 LUFS; -1 dBTP cap; Opus 48 kbps VBR",
       "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "pica_full_2026-12-31.json"
+      "pack": "pica_full_2026-12-31.json",
+      "qa_note": "Unflagged in Pica full review sheet (140/141 flagged); Pica take adopted by default - pending listen",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_rev_wan_cmn.ogg": {
       "clip_id": "rev_wan_cmn",
@@ -2087,9 +2310,12 @@
       "bytes": 2549,
       "duration_s": 0.458,
       "sha256": "bbfa45a42e38bc0ff35f2e475c12c627ea6149418eb4ae246d9814bd4fdaf11a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_zaulaat_yue.ogg": {
       "clip_id": "rev_zaulaat_yue",
@@ -2118,9 +2344,13 @@
       "bytes": 2797,
       "duration_s": 0.482,
       "sha256": "8457eb2527881b767841a7e3aed0ba16ddc184f6cfd28d7f6096c858625cb6c0",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "la needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_gitzoeng_yue.ogg": {
       "clip_id": "rev_gitzoeng_yue",
@@ -2131,8 +2361,12 @@
       "bytes": 5965,
       "duration_s": 0.94,
       "sha256": "87d4b11eae2796a083079f08f0e081ba1233ca4f40945ee27147d3ae8ebe1e5d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_rev_gitzoeng_cmn.ogg": {
       "clip_id": "rev_gitzoeng_cmn",
@@ -2143,8 +2377,11 @@
       "bytes": 3388,
       "duration_s": 0.57,
       "sha256": "04d8c09dd5ca19b8abbf2cefd1a705f20e1a59c67e1cca8a15c46d8daabab9d5",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_fangaau_yue.ogg": {
       "clip_id": "rev_fangaau_yue",
@@ -2173,8 +2410,12 @@
       "bytes": 2627,
       "duration_s": 0.46,
       "sha256": "0e18dfa33007221aaa3a4512b7e32e98b125eb66da4a80bf68ef7805b744b5fa",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_flagged",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "jiao too short",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_haagaau_yue.ogg": {
       "clip_id": "rev_haagaau_yue",
@@ -2204,8 +2445,11 @@
       "bytes": 4173,
       "duration_s": 0.69,
       "sha256": "5ceafa12e3cef9f193b94a7b3317431edeb8ac7dd24ccbca5377c97262723019",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_nin_yue.ogg": {
       "clip_id": "sc_bj_nin_yue",
@@ -2216,9 +2460,13 @@
       "bytes": 3874,
       "duration_s": 0.64,
       "sha256": "78175423c9399ace2724de0251c348afca33510bc3dc5cb736e776dca195249f",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review flagged bad; owner retake choice kept old VoxCPM2 (no Pica take)",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_rev_nin_cmn.ogg": {
       "clip_id": "sc_bj_nin_cmn",
@@ -2229,8 +2477,11 @@
       "bytes": 2517,
       "duration_s": 0.43,
       "sha256": "1cccb2d84ad73384f5f32f0c9c6eee16d42587da6ba2f471ce230a19c0ce5cd7",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_xing_yue.ogg": {
       "clip_id": "rev_xing_yue",
@@ -2259,8 +2510,11 @@
       "bytes": 2620,
       "duration_s": 0.423,
       "sha256": "1b37ee90cb76a5caf5525bf62bc6266241ed5dfd6a59cbe7b40a6cd5d309d88d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_zanmen_yue.ogg": {
       "clip_id": "rev_zanmen_yue",
@@ -2289,8 +2543,12 @@
       "bytes": 3400,
       "duration_s": 0.58,
       "sha256": "468d30565cda20ff27e744028dbf60719f3ed2255ac709f3b63a467f7708f336",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_unsure",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "meng needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_rang_yue.ogg": {
       "clip_id": "rev_rang_yue",
@@ -2319,9 +2577,12 @@
       "bytes": 6378,
       "duration_s": 0.958,
       "sha256": "5d977ca0cd7650dadfddc8249b5acca21214bf0ca7a49d9dd63740f8d35c6986",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_meishir_yue.ogg": {
       "clip_id": "rev_meishir_yue",
@@ -2350,8 +2611,11 @@
       "bytes": 4125,
       "duration_s": 0.65,
       "sha256": "ecd144269fec794a668cc2034db3969a2f6f79b208d0cd282c22290b9c09f5d7",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_juele_yue.ogg": {
       "clip_id": "rev_juele_yue",
@@ -2380,8 +2644,12 @@
       "bytes": 2761,
       "duration_s": 0.46,
       "sha256": "b5bef6b5be38672c7a0b355225602776a7939ffa51b251489de06725c605e390",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_unsure",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "missing le",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_pb_yue.ogg": {
       "clip_id": "rev_pb_yue",
@@ -2410,8 +2678,11 @@
       "bytes": 7818,
       "duration_s": 1.23,
       "sha256": "8d2aec25adcb53e729120aae2ba06c288cbec13adab32c14e1a5789d56291cbe",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_shifu_yue.ogg": {
       "clip_id": "rev_shifu_yue",
@@ -2440,8 +2711,11 @@
       "bytes": 5038,
       "duration_s": 0.81,
       "sha256": "0d4dbb22588c553612619458d7276d56a647df581f2841292251072ad7f70000",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_wt_yue.ogg": {
       "clip_id": "rev_wt_yue",
@@ -2470,9 +2744,12 @@
       "bytes": 6887,
       "duration_s": 1.102,
       "sha256": "b0e25ca58a874837500068239851500b236761004df041e185b34d3c28427f5a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_fp_yue.ogg": {
       "clip_id": "rev_fp_yue",
@@ -2501,8 +2778,11 @@
       "bytes": 9472,
       "duration_s": 1.57,
       "sha256": "4cd494800425bb9c905916639a684941717fdf39de16e825318bf2b7bf19f634",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_zj_yue.ogg": {
       "clip_id": "rev_zj_yue",
@@ -2531,9 +2811,12 @@
       "bytes": 4887,
       "duration_s": 0.736,
       "sha256": "0774ad3649abb6f40ecfe8f545d773fb89df2873f7cd445b7c57686321c5c32a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_jy_yue.ogg": {
       "clip_id": "rev_jy_yue",
@@ -2562,8 +2845,11 @@
       "bytes": 3791,
       "duration_s": 0.58,
       "sha256": "fcb056da91d9034b21b60355979d89328e06366c3152e2cb986590a538bc992d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_bh_yue.ogg": {
       "clip_id": "rev_bh_yue",
@@ -2592,9 +2878,12 @@
       "bytes": 4697,
       "duration_s": 0.75,
       "sha256": "e33408317dd9d336d222501590a0c4be8dd30d3c87c157478361fe8d92dca182",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_bd_yue.ogg": {
       "clip_id": "rev_bd_yue",
@@ -2623,8 +2912,11 @@
       "bytes": 2490,
       "duration_s": 0.4,
       "sha256": "3bb99fe2835a2fbe1b382ce404e505b1acab987784c1942072d4f1f09ab19ec3",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_yp_yue.ogg": {
       "clip_id": "rev_yp_yue",
@@ -2653,9 +2945,12 @@
       "bytes": 5275,
       "duration_s": 0.843,
       "sha256": "49e9938336be1801648ff5107c8243388751132ac20cf942efaf6b0428c0489c",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_gt_yue.ogg": {
       "clip_id": "rev_gt_yue",
@@ -2684,8 +2979,11 @@
       "bytes": 3800,
       "duration_s": 0.65,
       "sha256": "ac23d01dd63ece765f08bc4227688d133e2aa74a1a2088b17bed9a4b4920022a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_sj_yue.ogg": {
       "clip_id": "rev_sj_yue",
@@ -2714,8 +3012,12 @@
       "bytes": 3556,
       "duration_s": 0.537,
       "sha256": "fba06be25f42162e6b17bcafb02de04733fbb5d3a38d8b6bebbe7edbe2c13957",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "shen needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_ss_yue.ogg": {
       "clip_id": "rev_ss_yue",
@@ -2744,8 +3046,11 @@
       "bytes": 4131,
       "duration_s": 0.68,
       "sha256": "0d8ce3e7bc6bcbfe77369e4b7974129758971f6addc6d41e807b678af068b7f6",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_hm_yue.ogg": {
       "clip_id": "rev_hm_yue",
@@ -2774,8 +3079,11 @@
       "bytes": 3574,
       "duration_s": 0.6,
       "sha256": "82f799376cca8301f0538f2057a5b349a9e5890b7e78b5e0f4ec8005fe3a312c",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_hl_yue.ogg": {
       "clip_id": "rev_hl_yue",
@@ -2804,8 +3112,11 @@
       "bytes": 2940,
       "duration_s": 0.49,
       "sha256": "858bc43c56160277f307c9976284264fece69bcf33eb3d16981f9237011d0207",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_reviews_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_reviews_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_hg_yue.ogg": {
       "clip_id": "rev_hg_yue",
@@ -2834,8 +3145,11 @@
       "bytes": 6512,
       "duration_s": 1.21,
       "sha256": "dca179928b0b6fd610049ea69db302aa87e39534e3f77d8957149d58e6a41497",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_sf_yue.ogg": {
       "clip_id": "rev_sf_yue",
@@ -2864,9 +3178,12 @@
       "bytes": 5245,
       "duration_s": 0.863,
       "sha256": "0a665de6e0b7405c9cbc29e5ec7f3c1687fa05e3f706bf01c5419b72d65c3799",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_gb_yue.ogg": {
       "clip_id": "rev_gb_yue",
@@ -2895,9 +3212,12 @@
       "bytes": 3595,
       "duration_s": 0.683,
       "sha256": "709b3355b0833dad3754da53538b629098e9d23a099ba0242a1989877a0f4d0d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_reviews_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_tt_1_yue.ogg": {
       "clip_id": "tt_1_yue",
@@ -2926,8 +3246,11 @@
       "bytes": 12948,
       "duration_s": 2.21,
       "sha256": "566396fd4f294c870e47a30c0991e0fb089bbb861a73d5f5eabcdd4df309a548",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_tt_2_yue.ogg": {
       "clip_id": "tt_2_yue",
@@ -2956,8 +3279,11 @@
       "bytes": 13877,
       "duration_s": 2.41,
       "sha256": "8d7d403022659b7505d4b97bbc769f4d986e013aed950184392392ca43a7d909",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_tt_3_yue.ogg": {
       "clip_id": "tt_3_yue",
@@ -2968,9 +3294,13 @@
       "bytes": 15745,
       "duration_s": 2.2,
       "sha256": "80bf69c23052372e1c36fd280f6505366affc2a765fee47ba0162ee648711f2d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_tt_3_cmn.ogg": {
       "clip_id": "tt_3_cmn",
@@ -2981,8 +3311,11 @@
       "bytes": 15717,
       "duration_s": 2.61,
       "sha256": "9e38105c71cf8d63bda3078a0ac861db1be4bcf8cd28b11288badd992acdafac",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rf_1_yue.ogg": {
       "clip_id": "rf_1_yue",
@@ -3011,8 +3344,11 @@
       "bytes": 15998,
       "duration_s": 2.66,
       "sha256": "5e61cda71856701334f6d59e863f82e15d23c6e87c6ff3ee1be998682d43ae1a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rf_2_yue.ogg": {
       "clip_id": "rf_2_yue",
@@ -3041,8 +3377,11 @@
       "bytes": 13015,
       "duration_s": 2.197,
       "sha256": "fd380433615bce8ab0ac2573eb3e0f7ee3bcf3ce1a7b99a752abe61ec9ff239d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rf_3_yue.ogg": {
       "clip_id": "rf_3_yue",
@@ -3071,8 +3410,11 @@
       "bytes": 15065,
       "duration_s": 2.55,
       "sha256": "642a1ac6521cab4badd7f080817c396ffc086e84587f0e1be0462a4a8a3539ed",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_wg_1_yue.ogg": {
       "clip_id": "wg_1_yue",
@@ -3101,8 +3443,11 @@
       "bytes": 19970,
       "duration_s": 3.24,
       "sha256": "a6108494ced1bf453dcf03ed3bf8a069aa1be0ce5222cc65fd6d9d76a1109d78",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_wg_2_yue.ogg": {
       "clip_id": "wg_2_yue",
@@ -3131,8 +3476,11 @@
       "bytes": 32459,
       "duration_s": 5.32,
       "sha256": "d8eefde84f8fc5713906c2e5941bf1912da896d89381cf7c67907e953d52ca42",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_wg_3_yue.ogg": {
       "clip_id": "wg_3_yue",
@@ -3161,8 +3509,11 @@
       "bytes": 16525,
       "duration_s": 2.66,
       "sha256": "849ed8d7367dcb5f6988ae59407d16f9b428a999bc1433b413f59ef16acdcb0a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_pb_1_yue.ogg": {
       "clip_id": "pb_1_yue",
@@ -3173,8 +3524,12 @@
       "bytes": 21499,
       "duration_s": 3.53,
       "sha256": "4a9570eda390ee3166880cd4e7f56de53508646aea583ab1b375592c8fd0220c",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_pb_1_cmn.ogg": {
       "clip_id": "pb_1_cmn",
@@ -3185,8 +3540,11 @@
       "bytes": 16745,
       "duration_s": 2.859,
       "sha256": "63b6e1be122d5ad4ab41d0ee13a0115170709e42b0c5959c5ad326ccbb2ca8f7",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_pb_2_yue.ogg": {
       "clip_id": "pb_2_yue",
@@ -3215,8 +3573,11 @@
       "bytes": 21844,
       "duration_s": 3.6,
       "sha256": "ffe67a6932551b314cc0ad6d20637cd4b48e0d997577b82e49a08c6ddce629e3",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_pb_3_yue.ogg": {
       "clip_id": "pb_3_yue",
@@ -3227,9 +3588,13 @@
       "bytes": 16994,
       "duration_s": 2.841,
       "sha256": "f00f0e343f517be61c3f5e9e726564622907bd9116d7b59ccd5924cb6296d0c2",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_pb_3_cmn.ogg": {
       "clip_id": "pb_3_cmn",
@@ -3240,9 +3605,12 @@
       "bytes": 19749,
       "duration_s": 3.193,
       "sha256": "914410d6a7e14c50763953ed587c49b9f8cec4adc55daa4effe4dd803ff611cb",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_nm_1_yue.ogg": {
       "clip_id": "nm_1_yue",
@@ -3271,9 +3639,12 @@
       "bytes": 21678,
       "duration_s": 3.536,
       "sha256": "fd77bf2a960dc77f05f8087f69e24ad963be2fb89274768a7345a2f78f12465f",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_bad",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_nm_2_yue.ogg": {
       "clip_id": "nm_2_yue",
@@ -3302,9 +3673,12 @@
       "bytes": 26787,
       "duration_s": 4.415,
       "sha256": "dbf3d82a39faa5ae37c8d918159dfe873674d85848c59e3b14febc0ab65c4ea4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_nm_3_yue.ogg": {
       "clip_id": "nm_3_yue",
@@ -3333,9 +3707,12 @@
       "bytes": 25165,
       "duration_s": 4.15,
       "sha256": "2dd99b126814bc648f3ba4e8f20f5b2538806aacd24fc54c6742e919786f2642",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_m7_1_yue.ogg": {
       "clip_id": "m7_1_yue",
@@ -3364,9 +3741,13 @@
       "bytes": 23644,
       "duration_s": 3.865,
       "sha256": "602f16d973519c7924c861beabffc0d49a2426d1a69456ca65ef19f7d4d4a1d4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "ban",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_m7_2_yue.ogg": {
       "clip_id": "m7_2_yue",
@@ -3395,8 +3776,11 @@
       "bytes": 25383,
       "duration_s": 4.14,
       "sha256": "8082c7dd489a39fd294aaab2c9158636cc2c97f0d0a5a6f83f9962b66b93e7d5",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_m7_3_yue.ogg": {
       "clip_id": "m7_3_yue",
@@ -3425,8 +3809,11 @@
       "bytes": 12746,
       "duration_s": 2.07,
       "sha256": "c3828e0ddc563cc870781a3c4d5657682c0fa68abdbb53b1446e3bba4a4738fc",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_b14_1_yue.ogg": {
       "clip_id": "b14_1_yue",
@@ -3455,8 +3842,11 @@
       "bytes": 22217,
       "duration_s": 3.67,
       "sha256": "a0a33a5c0dc6fae25a23dd4e34bdaddfe9afe66063d49c97d357e40b7beb4e90",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_b14_2_yue.ogg": {
       "clip_id": "b14_2_yue",
@@ -3485,8 +3875,11 @@
       "bytes": 19432,
       "duration_s": 3.23,
       "sha256": "484b995bfb5a7ee25a43700c8dffe575236cdc3b42e1d0ac3f5be7ed52abbefe",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_b14_3_yue.ogg": {
       "clip_id": "b14_3_yue",
@@ -3515,8 +3908,11 @@
       "bytes": 18987,
       "duration_s": 3.17,
       "sha256": "2cf39f45e2118d13823e2c5c5f71a4ba42da70483b4d9cd8b38e414e6d363347",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_kf_1_yue.ogg": {
       "clip_id": "kf_1_yue",
@@ -3545,8 +3941,11 @@
       "bytes": 17092,
       "duration_s": 2.81,
       "sha256": "ab512388e18d022b9cba44c712fa345f91627874fe398146c256bb4dfdd9189c",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_kf_2_yue.ogg": {
       "clip_id": "kf_2_yue",
@@ -3575,9 +3974,12 @@
       "bytes": 21795,
       "duration_s": 3.767,
       "sha256": "9bce72ef8fdd7f63b457b2bf58507fa02b12dc92d276e517153151b740803c40",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_stories_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_kf_3_yue.ogg": {
       "clip_id": "kf_3_yue",
@@ -3606,8 +4008,11 @@
       "bytes": 13879,
       "duration_s": 2.32,
       "sha256": "15b20b5a59371b3ca04fdf9b9ff8701d3975d6057e0a0c9f534631f2f254258e",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_stories_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_stories_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_gz_zau_yue.ogg": {
       "clip_id": "sc_gz_zau_yue",
@@ -3636,8 +4041,11 @@
       "bytes": 10558,
       "duration_s": 1.74,
       "sha256": "37c758f9f9f93f78e5a8fb4cec17fbca17060df790cb669e828dec9cb4b7e128",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_unsure",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_gz_wan_yue.ogg": {
       "clip_id": "sc_gz_wan_yue",
@@ -3666,9 +4074,12 @@
       "bytes": 6193,
       "duration_s": 0.835,
       "sha256": "274abf03107151ff688fb34efec9adcfdc3d89c400e17348200b8cdb560a351e",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_bad",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_gz_thanks_yue.ogg": {
       "clip_id": "sc_gz_thanks_yue",
@@ -3715,8 +4126,11 @@
       "bytes": 6245,
       "duration_s": 1.04,
       "sha256": "a211fb8d093bcc8eb66bb00191a4f9c7cec83ef9110f3f87f913242454d088f2",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_bj_ok_yue.ogg": {
       "clip_id": "sc_bj_ok_yue",
@@ -3745,8 +4159,11 @@
       "bytes": 3195,
       "duration_s": 0.53,
       "sha256": "e355724529d0fc36236d4e41fc278f0f87bf9a0637b169c7b73048af8b57a786",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_bj_jue_yue.ogg": {
       "clip_id": "sc_bj_jue_yue",
@@ -3775,8 +4192,11 @@
       "bytes": 5522,
       "duration_s": 0.92,
       "sha256": "cafaff55f162c6b412c9c417ca7f1f003a7b268a2dfd9817a60dca5da41c50b0",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_tw_yw_yue.ogg": {
       "clip_id": "sc_tw_yw_yue",
@@ -3823,8 +4243,11 @@
       "bytes": 6982,
       "duration_s": 1.304,
       "sha256": "af9d228e3182237332599c280f6e0abdf3a61d8ce9baba049e2cae779d207974",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_sl_part_yue.ogg": {
       "clip_id": "sc_sl_part_yue",
@@ -3853,8 +4276,11 @@
       "bytes": 8156,
       "duration_s": 1.39,
       "sha256": "c7e0bbf4dc8c2429e6a6d9c8098c924975a868c3869adca24ad6ee4815ad138d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_sl_num_yue.ogg": {
       "clip_id": "sc_sl_num_yue",
@@ -3883,9 +4309,12 @@
       "bytes": 6453,
       "duration_s": 0.998,
       "sha256": "26359c08f64ce9329f726f7f55b90887d69af3983e810712670cdb1e5b1973d4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_sl_no_yue.ogg": {
       "clip_id": "sc_sl_no_yue",
@@ -3914,8 +4343,11 @@
       "bytes": 5724,
       "duration_s": 0.97,
       "sha256": "a1de423aca8e32ab05f6aea08df1d2b079ab7e501cc92d3b0a1d9077ee34fecd",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_sl_hsr_yue.ogg": {
       "clip_id": "sc_sl_hsr_yue",
@@ -3926,9 +4358,13 @@
       "bytes": 8642,
       "duration_s": 1.44,
       "sha256": "1135ac25e53a8fc04e9ef978f37b3053d6ad522665d0538bc00fc5905ef44350",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
+      "qa_status": "native_ear_reviewed_ok",
       "pack": "batch_cards_2to5.json",
-      "local_polish": "trim+gap+level_rc5"
+      "local_polish": "trim+gap+level_rc5",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "Pica full review: owner preferred retained VoxCPM2",
+      "qa_review_source": "tools/build_audio/pica_full/feedback"
     },
     "cmn_sc_sl_hsr_cmn.ogg": {
       "clip_id": "sc_sl_hsr_cmn",
@@ -3939,8 +4375,11 @@
       "bytes": 9197,
       "duration_s": 1.53,
       "sha256": "2ebd19c8d92ff5647ce79b4a7ab69c8c600ee84782d6529fe529574381eed7d7",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "batch_cards_2to5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "batch_cards_2to5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_mrt_cmn.ogg": {
       "clip_id": "sc_cn_mrt_cmn",
@@ -3951,8 +4390,12 @@
       "bytes": 2153,
       "duration_s": 0.315,
       "sha256": "62b6052064df7a42c5d0b4bc2c1d0581a177754456e640d06ee2de955c6c231a",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "tie needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_yw_cmn.ogg": {
       "clip_id": "sc_cn_yw_cmn",
@@ -3963,8 +4406,11 @@
       "bytes": 4105,
       "duration_s": 0.691,
       "sha256": "d382d8730b5a13efe9e4f2355273e6c6dc412bc747c579f25dd12e8d76faaff8",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_vid_cmn.ogg": {
       "clip_id": "sc_cn_vid_cmn",
@@ -3975,8 +4421,12 @@
       "bytes": 2690,
       "duration_s": 0.454,
       "sha256": "1116acaadb39932d4b8cdfe0a7eac559427388ba34fb148235011297348b0b05",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "pin needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_card_cmn.ogg": {
       "clip_id": "sc_cn_card_cmn",
@@ -3987,8 +4437,11 @@
       "bytes": 4531,
       "duration_s": 0.766,
       "sha256": "10b034dc5b5f2005caf1fc0dc069e4f75e9a653baa9998a1009f6cce09dddaec",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_cn_box_cmn.ogg": {
       "clip_id": "sc_cn_box_cmn",
@@ -3999,8 +4452,11 @@
       "bytes": 4157,
       "duration_s": 0.712,
       "sha256": "2b5a084150d03bb2bb047afab862c89d62e02d26b6d9f68e27c413936b3fdd7d",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_mgoi_yue.ogg": {
       "clip_id": "rev_mgoi_yue",
@@ -4029,8 +4485,11 @@
       "bytes": 3396,
       "duration_s": 0.581,
       "sha256": "c6287b59b4e10a6c90d8b6f7c8a2a6d1d1403c42f9eac1f62ee0fe48ed25045e",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_pengdi_yue.ogg": {
       "clip_id": "rev_pengdi_yue",
@@ -4059,8 +4518,11 @@
       "bytes": 5397,
       "duration_s": 0.975,
       "sha256": "62b3a1ea4e789641d979cee9329841a6ab8f625cae76ad150294986c1ed519e0",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_beibunsyu_yue.ogg": {
       "clip_id": "rev_beibunsyu_yue",
@@ -4089,8 +4551,11 @@
       "bytes": 5363,
       "duration_s": 0.916,
       "sha256": "94fcf0164f39d18716c4c5faef0e6d4e407320bb4ab89e5c2f140032a3405ee5",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_zaubing_yue.ogg": {
       "clip_id": "rev_zaubing_yue",
@@ -4119,8 +4584,12 @@
       "bytes": 2868,
       "duration_s": 0.507,
       "sha256": "858b1a3f47d60cc5a98295e80e797298d9394f794054876beedd2970fca261f9",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "bing needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_siumaai_yue.ogg": {
       "clip_id": "rev_siumaai_yue",
@@ -4149,8 +4618,11 @@
       "bytes": 4143,
       "duration_s": 0.662,
       "sha256": "c1df5d7ac0d94c792d9bee9656731282c6e7b8a570a88f641949ef9528e2fed6",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_saifan_yue.ogg": {
       "clip_id": "rev_saifan_yue",
@@ -4179,8 +4651,11 @@
       "bytes": 3460,
       "duration_s": 0.561,
       "sha256": "92421af8f9a3d748bb824d2a63a54e2e1f93a7f7b1f78de4800bc9f4809c17a1",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_rev_doze_yue.ogg": {
       "clip_id": "rev_doze_yue",
@@ -4209,8 +4684,11 @@
       "bytes": 4213,
       "duration_s": 0.717,
       "sha256": "212af50e4ddf73d0f5b0404b84d3cfaf235522d0d4e7a7317a14958d366ed210",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "polish_rc5.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "polish_rc5.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_rev_mgoi_mafanni_cmn.ogg": {
       "clip_id": "rev_mgoi_mafanni_cmn",
@@ -4221,8 +4699,12 @@
       "bytes": 4122,
       "duration_s": 1.12,
       "sha256": "89104da47209be0aa653e1118c8c43fa5458928441a9d33ed7af0fd93ee51aa4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_closure.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_closure.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_note": "ni needs longer",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_hk_eat_cmn.ogg": {
       "clip_id": "sc_hk_eat_cmn",
@@ -4233,8 +4715,11 @@
       "bytes": 5905,
       "duration_s": 1.44,
       "sha256": "ba0a9f05b541f119b76452fa1fcbc26378a8b84d680da43b4bb099a0a4f55e4b",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_closure.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_closure.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "cmn_sc_hk_tea_cmn.ogg": {
       "clip_id": "sc_hk_tea_cmn",
@@ -4245,8 +4730,11 @@
       "bytes": 8605,
       "duration_s": 1.76,
       "sha256": "9eddac78973ffcf3422c0b35bee9e053d39efe2d43ff090b451e24c00875b7f4",
-      "qa_status": "automated_acoustic_audit_ok_pending_native_ear",
-      "pack": "line_01_closure.json"
+      "qa_status": "native_ear_reviewed_ok",
+      "pack": "line_01_closure.json",
+      "qa_listener": "User (native)",
+      "qa_reviewed_on": "2026-12-31",
+      "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_sc_hk_beibun_yue.ogg": {
       "clip_id": "sc_hk_beibun_yue",
@@ -4303,7 +4791,7 @@
       "pack": "pica_full_2026-12-31.json"
     }
   },
-  "updated_utc": "2026-12-31T22:35:09Z",
+  "updated_utc": "2027-01-01T04:53:07Z",
   "total_clip_ids": 312,
   "total_files": 286,
   "engine_mix": "zh-HK: koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache-2.0) 129 files + openbmb/VoxCPM2 (Apache-2.0) retained 12 files; zh-CN/zh-TW: openbmb/VoxCPM2 (Apache-2.0)",

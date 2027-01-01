@@ -46,8 +46,8 @@
 
 ## 3. Remaining Before Public Production
 
-1. **Upload `1.0.0-rc3` (`versionCode = 3`)** `.aab` to Google Play Internal Testing & Closed Testing (`12+` testers / 14 days for personal accounts).
-2. **Native-ear QA** on the `98` newly generated VoxCPM2 clips on a physical phone, plus optional Colab batch (`line_01_story_fix.json` + 46 review-card clips).
+1. **Upload `1.0.0-rc7` (`versionCode = 7`)** `.aab` (signed, 53,584,238 B, verified 2026-12-31) to Google Play Internal Testing & Closed Testing (`12+` testers / 14 days for personal accounts).
+2. **Native-ear follow-ups:** 11 zh-CN/zh-TW VoxCPM2 files flagged in the owner's 2026-12-31 review (3 Bad · 7 Unsure · 1 no verdict; 134/145 Good) → VoxCPM2 retake; plus 1 zh-HK clip pending a listen (`rev_wan_yue`, Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 3. **Physical device QA** (`zh-HK`, `zh-TW`, `zh-CN` in airplane mode, TalkBack pass, compact phone `360dp` + `fontScale = 1.5x`, API 26–36 edge-to-edge).
 4. **Rotate keystore password** to a strong password manager entry before long-term maintenance (Play App Signing enabled).
 

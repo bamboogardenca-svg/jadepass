@@ -1,0 +1,2251 @@
+{
+  "schema_version": 1,
+  "review": "zh-CN/zh-TW VoxCPM2 native-ear review",
+  "reviewer": "User (native)",
+  "review_date_local": "2026-12-31",
+  "source_sheets": "Downloads/zh_review_index.html -> zh_review_{M1_approved,M2_male_clear,B1_auntie_zhang,T1_xiao_lin,other}.html",
+  "exports": [
+    {
+      "group": "M1_approved",
+      "file": "zh_review_flags_M1_approved.json",
+      "exported_at": "2027-01-01T04:40:29.576Z",
+      "rows": 79
+    },
+    {
+      "group": "M2_male_clear",
+      "file": "zh_review_flags_M2_male_clear.json",
+      "exported_at": "2027-01-01T04:42:41.879Z",
+      "rows": 13
+    },
+    {
+      "group": "B1_auntie_zhang",
+      "file": "zh_review_flags_B1_auntie_zhang.json",
+      "exported_at": "2027-01-01T04:44:51.094Z",
+      "rows": 17
+    },
+    {
+      "group": "T1_xiao_lin",
+      "file": "zh_review_flags_T1_xiao_lin.json",
+      "exported_at": "2027-01-01T04:47:00.009Z",
+      "rows": 25
+    },
+    {
+      "group": "other",
+      "file": "zh_review_flags_other.json",
+      "exported_at": "2027-01-01T04:47:44.108Z",
+      "rows": 11
+    }
+  ],
+  "totals": {
+    "files": 145,
+    "clips": 159,
+    "good": 134,
+    "bad": 3,
+    "unsure": 7,
+    "no_verdict": 1,
+    "follow_up_files": 11,
+    "good_with_notes": 8
+  },
+  "by_group": {
+    "M1_approved": {
+      "files": 79,
+      "clips": 84,
+      "good": 76,
+      "bad": 1,
+      "unsure": 1,
+      "no_verdict": 1,
+      "with_notes": 8
+    },
+    "M2_male_clear": {
+      "files": 13,
+      "clips": 13,
+      "good": 9,
+      "bad": 1,
+      "unsure": 3,
+      "no_verdict": 0,
+      "with_notes": 3
+    },
+    "B1_auntie_zhang": {
+      "files": 17,
+      "clips": 21,
+      "good": 14,
+      "bad": 0,
+      "unsure": 3,
+      "no_verdict": 0,
+      "with_notes": 3
+    },
+    "T1_xiao_lin": {
+      "files": 25,
+      "clips": 30,
+      "good": 24,
+      "bad": 1,
+      "unsure": 0,
+      "no_verdict": 0,
+      "with_notes": 1
+    },
+    "other": {
+      "files": 11,
+      "clips": 11,
+      "good": 11,
+      "bad": 0,
+      "unsure": 0,
+      "no_verdict": 0,
+      "with_notes": 0
+    }
+  },
+  "follow_up_files": [
+    {
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "clip_ids": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": null,
+      "note": "jiao too short",
+      "text": "睡觉",
+      "qa_status": "native_ear_reviewed_flagged"
+    },
+    {
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Bad",
+      "note": "",
+      "text": "找朋友",
+      "qa_status": "native_ear_reviewed_bad"
+    },
+    {
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_zau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Unsure",
+      "note": "",
+      "text": "不要辣，不加糖",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "clip_ids": [
+        "ep06_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "shuang kuai",
+      "text": "爽快！先点一笼虾饺还是烧卖？",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "clip_ids": [
+        "ep09_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "first half sentence wrong",
+      "text": "这盘萝卜糕刚煎好，二十块一份！",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "clip_ids": [
+        "ep24_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "peng you is wrong",
+      "text": "朋友，要不要办张健身卡？今天打折！",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "clip_ids": [
+        "ep25_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Bad",
+      "note": "",
+      "text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "qa_status": "native_ear_reviewed_bad"
+    },
+    {
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "clip_ids": [
+        "ep11_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "sound quality not good",
+      "text": "得嘞！要试试豆汁儿吗？",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_rev_juele_cmn.ogg",
+      "clip_ids": [
+        "rev_juele_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "missing le",
+      "text": "绝了",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "clip_ids": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "meng needs longer",
+      "text": "咱们",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_nm_1_cmn.ogg",
+      "clip_ids": [
+        "nm_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Bad",
+      "note": "",
+      "text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "qa_status": "native_ear_reviewed_bad"
+    }
+  ],
+  "good_with_notes": [
+    {
+      "file": "cmn_ep22_t2_cmn.ogg",
+      "clip_ids": [
+        "ep22_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "bye bye",
+      "text": "今晚约吗？行就扣一，八八！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_mgoi_mafanni_cmn.ogg",
+      "clip_ids": [
+        "rev_mgoi_mafanni_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "ni needs longer",
+      "text": "麻烦你",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_sj_cmn.ogg",
+      "clip_ids": [
+        "rev_sj_cmn",
+        "sc_sl_sai_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "shen needs longer",
+      "text": "yyds",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_zaubing_cmn.ogg",
+      "clip_ids": [
+        "rev_zaubing_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "bing needs longer",
+      "text": "去冰",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_zaulaat_cmn.ogg",
+      "clip_ids": [
+        "rev_zaulaat_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "la needs longer",
+      "text": "不要辣",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_mrt_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_mrt_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "tie needs longer",
+      "text": "地铁",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_vid_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_vid_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "pin needs longer",
+      "text": "视频",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_m7_1_cmn.ogg",
+      "clip_ids": [
+        "m7_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "ban",
+      "text": "半夜十二點，台北的便利商店還亮著燈。",
+      "qa_status": "native_ear_reviewed_ok"
+    }
+  ],
+  "files": [
+    {
+      "file": "cmn_b14_1_cmn.ogg",
+      "clip_ids": [
+        "b14_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "在香港西九龙上车，刷两条短视频就到深圳。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_b14_2_cmn.ogg",
+      "clip_ids": [
+        "b14_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "刚刚还说着搭地铁，一转眼就听到坐地铁。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_b14_3_cmn.ogg",
+      "clip_ids": [
+        "b14_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "原来桥一直都在，只是我们现在走过去了。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep02_t1.ogg",
+      "clip_ids": [
+        "ep02_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "你今晚有空吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep03_t2_bridge.ogg",
+      "clip_ids": [
+        "ep03_t2_cmn_bridge"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "不好意思！加一笼烧卖吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep04_t1.ogg",
+      "clip_ids": [
+        "ep04_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "这家好便宜啊！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep05_t1.ogg",
+      "clip_ids": [
+        "ep05_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "买单，我请你！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep06_t1_cmn.ogg",
+      "clip_ids": [
+        "ep06_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "这里坐满了，拼桌行吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep07_t1_cmn.ogg",
+      "clip_ids": [
+        "ep07_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "先喝杯普洱吧，小心烫！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep07_t2_cmn.ogg",
+      "clip_ids": [
+        "ep07_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "哇，你懂叩指礼啊？真地道！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep08_t1_cmn.ogg",
+      "clip_ids": [
+        "ep08_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "广州的骑楼好漂亮，我们找间小卖部买水？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep08_t2_cmn.ogg",
+      "clip_ids": [
+        "ep08_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "对啊！就像雪柜和冰箱，意思一样说法不同！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep13_t1_cmn.ogg",
+      "clip_ids": [
+        "ep13_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "麻烦让一下儿，我要下车！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep13_t2_cmn.ogg",
+      "clip_ids": [
+        "ep13_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "谢谢啊，今天地铁真挤！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep14_t1_cmn.ogg",
+      "clip_ids": [
+        "ep14_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "这家饺子绝了！咱们加个微信吧？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep14_t2_cmn.ogg",
+      "clip_ids": [
+        "ep14_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "行！发个表情包打个招呼！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep15_t1_cmn.ogg",
+      "clip_ids": [
+        "ep15_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "惨了，手机快没电了！附近有充电宝吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep15_t2_cmn.ogg",
+      "clip_ids": [
+        "ep15_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "救大命了！下一站飞台北喝珍珠奶茶！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep21_t2_cmn.ogg",
+      "clip_ids": [
+        "ep21_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "过了关还可以粤语、普通话随时切换！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep22_t1_cmn.ogg",
+      "clip_ids": [
+        "ep22_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "这家奶茶yyds！大家快刷666！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep22_t2_cmn.ogg",
+      "clip_ids": [
+        "ep22_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "bye bye",
+      "text": "今晚约吗？行就扣一，八八！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep23_t1_cmn.ogg",
+      "clip_ids": [
+        "ep23_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "你知道吗，一个“是”字换个语气词，感觉差好远！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep23_t2_cmn.ogg",
+      "clip_ids": [
+        "ep23_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "你学得好快啊！再来句“是啦”收尾就满分！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep25_t2_cmn.ogg",
+      "clip_ids": [
+        "ep25_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "全场大合唱！谢谢你陪我们走完五站！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_kf_1_cmn.ogg",
+      "clip_ids": [
+        "kf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "屏幕上弹出波叔、张姨、小林的视频连线。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_kf_2_cmn.ogg",
+      "clip_ids": [
+        "kf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "干杯！从冰柠檬茶到珍珠奶茶，你全都学会啦！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_kf_3_cmn.ogg",
+      "clip_ids": [
+        "kf_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "下次见面，不用靠翻译软件啦！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_pb_1_cmn.ogg",
+      "clip_ids": [
+        "pb_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "手机只剩百分之一，地图突然黑屏了。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_beibunsyu_cmn.ogg",
+      "clip_ids": [
+        "rev_beibunsyu_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "给你一本书",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_daaptoi_cmn.ogg",
+      "clip_ids": [
+        "rev_daaptoi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "拼桌",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_doze_cmn.ogg",
+      "clip_ids": [
+        "rev_doze_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "谢谢你",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "clip_ids": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": null,
+      "note": "jiao too short",
+      "text": "睡觉",
+      "qa_status": "native_ear_reviewed_flagged"
+    },
+    {
+      "file": "cmn_rev_gb_cmn.ogg",
+      "clip_ids": [
+        "rev_gb_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "干杯！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_gitzoeng_cmn.ogg",
+      "clip_ids": [
+        "rev_gitzoeng_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "结账",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_gt_cmn.ogg",
+      "clip_ids": [
+        "rev_gt_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "高铁",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_haagaau_cmn.ogg",
+      "clip_ids": [
+        "rev_haagaau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "虾饺",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_hg_cmn.ogg",
+      "clip_ids": [
+        "rev_hg_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "是啊，对呀",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_hl_cmn.ogg",
+      "clip_ids": [
+        "rev_hl_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "是啊！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_hm_cmn.ogg",
+      "clip_ids": [
+        "rev_hm_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "是吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_kautzi_cmn.ogg",
+      "clip_ids": [
+        "rev_kautzi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "叩指礼",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_mgoi_cmn.ogg",
+      "clip_ids": [
+        "rev_mgoi_cmn",
+        "sc_gz_thanks_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "谢谢",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_mgoi_mafanni_cmn.ogg",
+      "clip_ids": [
+        "rev_mgoi_mafanni_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "ni needs longer",
+      "text": "麻烦你",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_pengdi_cmn.ogg",
+      "clip_ids": [
+        "rev_pengdi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "便宜一点",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_saifan_cmn.ogg",
+      "clip_ids": [
+        "rev_saifan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "小份",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_sf_cmn.ogg",
+      "clip_ids": [
+        "rev_sf_cmn",
+        "sc_sl_sf_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "辛苦了",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_siumaai_cmn.ogg",
+      "clip_ids": [
+        "rev_siumaai_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "烧卖",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_sj_cmn.ogg",
+      "clip_ids": [
+        "rev_sj_cmn",
+        "sc_sl_sai_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "shen needs longer",
+      "text": "yyds",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_ss_cmn.ogg",
+      "clip_ids": [
+        "rev_ss_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "笑死",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_syutgwai_cmn.ogg",
+      "clip_ids": [
+        "rev_syutgwai_cmn",
+        "sc_gz_fridge_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "冰箱",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_wan_cmn.ogg",
+      "clip_ids": [
+        "rev_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "找",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_zaubing_cmn.ogg",
+      "clip_ids": [
+        "rev_zaubing_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "bing needs longer",
+      "text": "去冰",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_zaulaat_cmn.ogg",
+      "clip_ids": [
+        "rev_zaulaat_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "la needs longer",
+      "text": "不要辣",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rf_1_cmn.ogg",
+      "clip_ids": [
+        "rf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "阿美的朋友从台北寄了张照片来。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rf_2_cmn.ogg",
+      "clip_ids": [
+        "rf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "买杯奶茶的发票可以对奖喔！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rf_3_cmn.ogg",
+      "clip_ids": [
+        "rf_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "不会吧！那下次一定去台北试试！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_bill.ogg",
+      "clip_ids": [
+        "sc_cn_bill"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "买单，谢谢！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_box_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_box_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "盒饭",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_card_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_card_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "交通卡",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_mrt_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_mrt_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "tie needs longer",
+      "text": "地铁",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_tudou.ogg",
+      "clip_ids": [
+        "sc_cn_tudou_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "土豆",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_vid_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_vid_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "pin needs longer",
+      "text": "视频",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_cn_yw_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_yw_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "不客气",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_gz_sin_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_sin_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "先点虾饺",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Bad",
+      "note": "",
+      "text": "找朋友",
+      "qa_status": "native_ear_reviewed_bad"
+    },
+    {
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_zau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Unsure",
+      "note": "",
+      "text": "不要辣，不加糖",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_sc_hk_eat_cmn.ogg",
+      "clip_ids": [
+        "sc_hk_eat_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "他在吃东西",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_hk_tea_cmn.ogg",
+      "clip_ids": [
+        "sc_hk_tea_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "冰柠檬茶，去冰！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_sl_hsr_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_hsr_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "坐高铁 14 分钟",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_sl_no_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_no_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "我考虑考虑",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_sl_num_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_num_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "八八，六六六",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_sl_part_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_part_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "是吗，是啊",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_lf_1.ogg",
+      "clip_ids": [
+        "story_lf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "这班船过海时，收到两条消息。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_lf_2.ogg",
+      "clip_ids": [
+        "story_lf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "记得谢谢明天的你。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_np_1.ogg",
+      "clip_ids": [
+        "story_np_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "他在庙街找到一张旧照片。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_np_3.ogg",
+      "clip_ids": [
+        "story_np_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "背面写着：今晚见。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_rt_2.ogg",
+      "clip_ids": [
+        "story_rt_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "你没带伞吗？一起打吧？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_tt_1_cmn.ogg",
+      "clip_ids": [
+        "tt_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "周日早上，茶楼很热闹。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_tt_2_cmn.ogg",
+      "clip_ids": [
+        "tt_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "阿美，先喝杯茶，别客气！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_tt_3_cmn.ogg",
+      "clip_ids": [
+        "tt_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "group": "M1_approved",
+      "verdict": "Good",
+      "note": "",
+      "text": "谢谢！原来轻敲两下桌子就行！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep01_waiter.ogg",
+      "clip_ids": [
+        "ep01_waiter_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "好，马上来！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "clip_ids": [
+        "ep06_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "shuang kuai",
+      "text": "爽快！先点一笼虾饺还是烧卖？",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "clip_ids": [
+        "ep09_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "first half sentence wrong",
+      "text": "这盘萝卜糕刚煎好，二十块一份！",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep09_t2_cmn.ogg",
+      "clip_ids": [
+        "ep09_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "行，算你十八块吧，拿好啊！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep10_t1_cmn.ogg",
+      "clip_ids": [
+        "ep10_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "吃饱了吗？在广州和香港说买单或结账都行！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep10_t2_cmn.ogg",
+      "clip_ids": [
+        "ep10_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "下一站去北京？记得带厚衣服啊！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep12_t1_cmn.ogg",
+      "clip_ids": [
+        "ep12_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "您好，请问手机尾号多少？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep12_t2_cmn.ogg",
+      "clip_ids": [
+        "ep12_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "好嘞，您系好安全带，咱们走啦！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep21_t1_cmn.ogg",
+      "clip_ids": [
+        "ep21_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "坐高铁去深圳，十四分钟就到！证件带齐了吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "clip_ids": [
+        "ep24_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Unsure",
+      "note": "peng you is wrong",
+      "text": "朋友，要不要办张健身卡？今天打折！",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_ep24_t2_cmn.ogg",
+      "clip_ids": [
+        "ep24_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "没关系！随时欢迎来参观，有空常来！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "clip_ids": [
+        "ep25_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Bad",
+      "note": "",
+      "text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "qa_status": "native_ear_reviewed_bad"
+    },
+    {
+      "file": "cmn_story_np_2.ogg",
+      "clip_ids": [
+        "story_np_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "group": "M2_male_clear",
+      "verdict": "Good",
+      "note": "",
+      "text": "这张很便宜，看后面！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep11_t1_cmn.ogg",
+      "clip_ids": [
+        "ep11_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "您好，今天吃点儿啥？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "clip_ids": [
+        "ep11_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "sound quality not good",
+      "text": "得嘞！要试试豆汁儿吗？",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_pb_2_cmn.ogg",
+      "clip_ids": [
+        "pb_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "扫这儿借充电宝，一小时三块钱。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_pb_3_cmn.ogg",
+      "clip_ids": [
+        "pb_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "哇，差点儿回不了酒店，太感谢了！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_juele_cmn.ogg",
+      "clip_ids": [
+        "rev_juele_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "missing le",
+      "text": "绝了",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_rev_meishir_cmn.ogg",
+      "clip_ids": [
+        "rev_meishir_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "没事儿",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_nin_cmn.ogg",
+      "clip_ids": [
+        "rev_nin_cmn",
+        "sc_bj_nin_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "您",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_pb_cmn.ogg",
+      "clip_ids": [
+        "rev_pb_cmn",
+        "sc_bj_pb_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "充电宝",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_rang_cmn.ogg",
+      "clip_ids": [
+        "rev_rang_cmn",
+        "sc_bj_sub_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "让一下儿",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_shifu_cmn.ogg",
+      "clip_ids": [
+        "rev_shifu_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "师傅",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_xing_cmn.ogg",
+      "clip_ids": [
+        "rev_xing_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "行",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "clip_ids": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Unsure",
+      "note": "meng needs longer",
+      "text": "咱们",
+      "qa_status": "native_ear_reviewed_unsure"
+    },
+    {
+      "file": "cmn_sc_bj_jue_cmn.ogg",
+      "clip_ids": [
+        "sc_bj_jue_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "绝了！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_sc_bj_ok_cmn.ogg",
+      "clip_ids": [
+        "sc_bj_ok_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "行！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_wg_1_cmn.ogg",
+      "clip_ids": [
+        "wg_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "晚上八点，阿美在胡同里迷路了。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_wg_2_cmn.ogg",
+      "clip_ids": [
+        "wg_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_wg_3_cmn.ogg",
+      "clip_ids": [
+        "wg_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "group": "B1_auntie_zhang",
+      "verdict": "Good",
+      "note": "",
+      "text": "这才是北京最好吃的惊喜！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep16_t1_tw.ogg",
+      "clip_ids": [
+        "ep16_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "歡迎光臨！請問甜度冰塊怎麼調整？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep16_t2_tw.ogg",
+      "clip_ids": [
+        "ep16_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "好喔！請問需要袋子嗎？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep17_t1_tw.ogg",
+      "clip_ids": [
+        "ep17_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "不好意思，發票要存載具嗎？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep17_t2_tw.ogg",
+      "clip_ids": [
+        "ep17_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "沒問題！祝你對獎中大獎喔！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep18_t1_tw.ogg",
+      "clip_ids": [
+        "ep18_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "請問一下，捷運站怎麼走？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep18_t2_tw.ogg",
+      "clip_ids": [
+        "ep18_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "真的嗎？謝謝提醒，差點被罰錢！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep19_t1_tw.ogg",
+      "clip_ids": [
+        "ep19_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "要不要吃這家滷土豆，再買個胡椒餅？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep19_t2_tw.ogg",
+      "clip_ids": [
+        "ep19_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "對啊！在大陸馬鈴薯才叫土豆喔！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep20_t1_tw.ogg",
+      "clip_ids": [
+        "ep20_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "這個夜景超讚，要不要拍個影片？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_ep20_t2_tw.ogg",
+      "clip_ids": [
+        "ep20_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "不會！下次一起去深圳跟香港玩！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_m7_1_cmn.ogg",
+      "clip_ids": [
+        "m7_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "ban",
+      "text": "半夜十二點，台北的便利商店還亮著燈。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_m7_2_cmn.ogg",
+      "clip_ids": [
+        "m7_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "可以寄包裹、印文件、繳電費，還能買宵夜！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_m7_3_cmn.ogg",
+      "clip_ids": [
+        "m7_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "簡直是萬能基地啊！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_nm_1_cmn.ogg",
+      "clip_ids": [
+        "nm_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Bad",
+      "note": "",
+      "text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "qa_status": "native_ear_reviewed_bad"
+    },
+    {
+      "file": "cmn_nm_2_cmn.ogg",
+      "clip_ids": [
+        "nm_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "不好意思，借我躲一下雨，這攤便當超好吃！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_nm_3_cmn.ogg",
+      "clip_ids": [
+        "nm_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "雨停前先吃一口，旅行就是要這樣！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_bd_tw.ogg",
+      "clip_ids": [
+        "rev_bd_tw",
+        "sc_tw_box_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "便當",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_bh_tw.ogg",
+      "clip_ids": [
+        "rev_bh_tw",
+        "sc_tw_yw_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "不會！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_fp_tw.ogg",
+      "clip_ids": [
+        "rev_fp_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "統一發票",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_jy_tw.ogg",
+      "clip_ids": [
+        "rev_jy_tw",
+        "sc_tw_mrt_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "捷運",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_sc_tw_tudou.ogg",
+      "clip_ids": [
+        "rev_td_tw",
+        "sc_tw_tudou_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "土豆",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_wt_tw.ogg",
+      "clip_ids": [
+        "rev_wt_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "微糖去冰",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_yp_tw.ogg",
+      "clip_ids": [
+        "rev_yp_tw",
+        "sc_tw_vid_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "影片",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_rev_zj_tw.ogg",
+      "clip_ids": [
+        "rev_zj_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "載具",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "tw_sc_tw_card_tw.ogg",
+      "clip_ids": [
+        "sc_tw_card_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "group": "T1_xiao_lin",
+      "verdict": "Good",
+      "note": "",
+      "text": "悠遊卡",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep01_tea.ogg",
+      "clip_ids": [
+        "ep01_tea_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "一杯冰柠檬茶，谢谢",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep02_t2.ogg",
+      "clip_ids": [
+        "ep02_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "太好了！九点庙街见？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep03_t1.ogg",
+      "clip_ids": [
+        "ep03_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "热柠檬茶，对吗？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep04_t2.ogg",
+      "clip_ids": [
+        "ep04_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "点小份还是大份？",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_ep05_t2.ogg",
+      "clip_ids": [
+        "ep05_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "下次你请！",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_l0_beijing.ogg",
+      "clip_ids": [
+        "l0_beijing"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "北京",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_l0_bushi.ogg",
+      "clip_ids": [
+        "l0_bushi"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "不是",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_l0_nihao.ogg",
+      "clip_ids": [
+        "l0_nihao"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "你好",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_l0_yibei.ogg",
+      "clip_ids": [
+        "l0_yibei"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "一杯",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_rt_1.ogg",
+      "clip_ids": [
+        "story_rt_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "今晚下雨，电车很慢。",
+      "qa_status": "native_ear_reviewed_ok"
+    },
+    {
+      "file": "cmn_story_rt_3.ogg",
+      "clip_ids": [
+        "story_rt_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "legacy_v1_1",
+      "group": "other",
+      "verdict": "Good",
+      "note": "",
+      "text": "谢谢，我回家很近！",
+      "qa_status": "native_ear_reviewed_ok"
+    }
+  ]
+}

@@ -50,4 +50,4 @@ Upload `app/build/outputs/bundle/release/app-release.aab` to **Google Play Conso
 ## 6. Store & Licensing Checklist
 - Public repository & CC BY-SA 4.0 build script live at `https://github.com/bamboogardenca-svg/jadepass` (linked in `SettingsAttributionSheet.kt`).
 - Public privacy policy live at `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`.
-- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode + native-ear QA on the bundled zh-CN/zh-TW VoxCPM2 clips — all 141 zh-HK files were native-ear reviewed by the owner on 2026-12-31) before promoting from Internal Testing to Public Production.
+- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode) before promoting from Internal Testing to Public Production. Native-ear: all **145 zh-CN/zh-TW** files listened by the owner 2026-12-31 (**134 Good**, 11 follow-up files queued for VoxCPM2 retake — `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`); zh-HK **140/141** verdict-recorded (1 pending listen: `rev_wan_yue`).

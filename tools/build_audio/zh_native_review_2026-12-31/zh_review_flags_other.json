@@ -1,0 +1,126 @@
+{
+  "exported_at": "2027-01-01T04:47:44.108Z",
+  "flags": [
+    {
+      "file": "cmn_ep01_tea.ogg",
+      "clip_ids": [
+        "ep01_tea_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "一杯冰柠檬茶，谢谢",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep02_t2.ogg",
+      "clip_ids": [
+        "ep02_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "太好了！九点庙街见？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep03_t1.ogg",
+      "clip_ids": [
+        "ep03_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "热柠檬茶，对吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep04_t2.ogg",
+      "clip_ids": [
+        "ep04_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "点小份还是大份？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep05_t2.ogg",
+      "clip_ids": [
+        "ep05_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "下次你请！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_l0_beijing.ogg",
+      "clip_ids": [
+        "l0_beijing"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "北京",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_l0_bushi.ogg",
+      "clip_ids": [
+        "l0_bushi"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "不是",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_l0_nihao.ogg",
+      "clip_ids": [
+        "l0_nihao"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "你好",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_l0_yibei.ogg",
+      "clip_ids": [
+        "l0_yibei"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "一杯",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_rt_1.ogg",
+      "clip_ids": [
+        "story_rt_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "今晚下雨，电车很慢。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_rt_3.ogg",
+      "clip_ids": [
+        "story_rt_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": null,
+      "text": "谢谢，我回家很近！",
+      "verdict": "Good",
+      "note": ""
+    }
+  ]
+}

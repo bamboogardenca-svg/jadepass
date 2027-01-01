@@ -1,0 +1,148 @@
+{
+  "exported_at": "2027-01-01T04:42:41.879Z",
+  "flags": [
+    {
+      "file": "cmn_ep01_waiter.ogg",
+      "clip_ids": [
+        "ep01_waiter_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "好，马上来！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "clip_ids": [
+        "ep06_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "爽快！先点一笼虾饺还是烧卖？",
+      "verdict": "Unsure",
+      "note": "shuang kuai"
+    },
+    {
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "clip_ids": [
+        "ep09_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "这盘萝卜糕刚煎好，二十块一份！",
+      "verdict": "Unsure",
+      "note": "first half sentence wrong"
+    },
+    {
+      "file": "cmn_ep09_t2_cmn.ogg",
+      "clip_ids": [
+        "ep09_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "行，算你十八块吧，拿好啊！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep10_t1_cmn.ogg",
+      "clip_ids": [
+        "ep10_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "吃饱了吗？在广州和香港说买单或结账都行！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep10_t2_cmn.ogg",
+      "clip_ids": [
+        "ep10_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "下一站去北京？记得带厚衣服啊！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep12_t1_cmn.ogg",
+      "clip_ids": [
+        "ep12_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "您好，请问手机尾号多少？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep12_t2_cmn.ogg",
+      "clip_ids": [
+        "ep12_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "好嘞，您系好安全带，咱们走啦！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep21_t1_cmn.ogg",
+      "clip_ids": [
+        "ep21_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "坐高铁去深圳，十四分钟就到！证件带齐了吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "clip_ids": [
+        "ep24_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "朋友，要不要办张健身卡？今天打折！",
+      "verdict": "Unsure",
+      "note": "peng you is wrong"
+    },
+    {
+      "file": "cmn_ep24_t2_cmn.ogg",
+      "clip_ids": [
+        "ep24_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "没关系！随时欢迎来参观，有空常来！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "clip_ids": [
+        "ep25_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "verdict": "Bad",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_np_2.ogg",
+      "clip_ids": [
+        "story_np_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "text": "这张很便宜，看后面！",
+      "verdict": "Good",
+      "note": ""
+    }
+  ]
+}

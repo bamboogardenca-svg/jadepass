@@ -1,0 +1,879 @@
+{
+  "exported_at": "2027-01-01T04:40:29.576Z",
+  "flags": [
+    {
+      "file": "cmn_b14_1_cmn.ogg",
+      "clip_ids": [
+        "b14_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "在香港西九龙上车，刷两条短视频就到深圳。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_b14_2_cmn.ogg",
+      "clip_ids": [
+        "b14_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "刚刚还说着搭地铁，一转眼就听到坐地铁。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_b14_3_cmn.ogg",
+      "clip_ids": [
+        "b14_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "原来桥一直都在，只是我们现在走过去了。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep02_t1.ogg",
+      "clip_ids": [
+        "ep02_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "你今晚有空吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep03_t2_bridge.ogg",
+      "clip_ids": [
+        "ep03_t2_cmn_bridge"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "不好意思！加一笼烧卖吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep04_t1.ogg",
+      "clip_ids": [
+        "ep04_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "这家好便宜啊！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep05_t1.ogg",
+      "clip_ids": [
+        "ep05_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "买单，我请你！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep06_t1_cmn.ogg",
+      "clip_ids": [
+        "ep06_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "这里坐满了，拼桌行吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep07_t1_cmn.ogg",
+      "clip_ids": [
+        "ep07_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "先喝杯普洱吧，小心烫！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep07_t2_cmn.ogg",
+      "clip_ids": [
+        "ep07_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "哇，你懂叩指礼啊？真地道！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep08_t1_cmn.ogg",
+      "clip_ids": [
+        "ep08_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "广州的骑楼好漂亮，我们找间小卖部买水？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep08_t2_cmn.ogg",
+      "clip_ids": [
+        "ep08_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "对啊！就像雪柜和冰箱，意思一样说法不同！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep13_t1_cmn.ogg",
+      "clip_ids": [
+        "ep13_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "麻烦让一下儿，我要下车！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep13_t2_cmn.ogg",
+      "clip_ids": [
+        "ep13_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "谢谢啊，今天地铁真挤！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep14_t1_cmn.ogg",
+      "clip_ids": [
+        "ep14_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "这家饺子绝了！咱们加个微信吧？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep14_t2_cmn.ogg",
+      "clip_ids": [
+        "ep14_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "行！发个表情包打个招呼！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep15_t1_cmn.ogg",
+      "clip_ids": [
+        "ep15_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "惨了，手机快没电了！附近有充电宝吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep15_t2_cmn.ogg",
+      "clip_ids": [
+        "ep15_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "救大命了！下一站飞台北喝珍珠奶茶！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep21_t2_cmn.ogg",
+      "clip_ids": [
+        "ep21_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "过了关还可以粤语、普通话随时切换！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep22_t1_cmn.ogg",
+      "clip_ids": [
+        "ep22_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "这家奶茶yyds！大家快刷666！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep22_t2_cmn.ogg",
+      "clip_ids": [
+        "ep22_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "今晚约吗？行就扣一，八八！",
+      "verdict": "Good",
+      "note": "bye bye"
+    },
+    {
+      "file": "cmn_ep23_t1_cmn.ogg",
+      "clip_ids": [
+        "ep23_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "你知道吗，一个“是”字换个语气词，感觉差好远！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep23_t2_cmn.ogg",
+      "clip_ids": [
+        "ep23_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "你学得好快啊！再来句“是啦”收尾就满分！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep25_t2_cmn.ogg",
+      "clip_ids": [
+        "ep25_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "全场大合唱！谢谢你陪我们走完五站！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_kf_1_cmn.ogg",
+      "clip_ids": [
+        "kf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "屏幕上弹出波叔、张姨、小林的视频连线。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_kf_2_cmn.ogg",
+      "clip_ids": [
+        "kf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "干杯！从冰柠檬茶到珍珠奶茶，你全都学会啦！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_kf_3_cmn.ogg",
+      "clip_ids": [
+        "kf_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "下次见面，不用靠翻译软件啦！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_pb_1_cmn.ogg",
+      "clip_ids": [
+        "pb_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "手机只剩百分之一，地图突然黑屏了。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_beibunsyu_cmn.ogg",
+      "clip_ids": [
+        "rev_beibunsyu_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "给你一本书",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_daaptoi_cmn.ogg",
+      "clip_ids": [
+        "rev_daaptoi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "拼桌",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_doze_cmn.ogg",
+      "clip_ids": [
+        "rev_doze_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "谢谢你",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "clip_ids": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "睡觉",
+      "verdict": null,
+      "note": "jiao too short"
+    },
+    {
+      "file": "cmn_rev_gb_cmn.ogg",
+      "clip_ids": [
+        "rev_gb_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "干杯！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_gitzoeng_cmn.ogg",
+      "clip_ids": [
+        "rev_gitzoeng_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "结账",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_gt_cmn.ogg",
+      "clip_ids": [
+        "rev_gt_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "高铁",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_haagaau_cmn.ogg",
+      "clip_ids": [
+        "rev_haagaau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "虾饺",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_hg_cmn.ogg",
+      "clip_ids": [
+        "rev_hg_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "是啊，对呀",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_hl_cmn.ogg",
+      "clip_ids": [
+        "rev_hl_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "是啊！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_hm_cmn.ogg",
+      "clip_ids": [
+        "rev_hm_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "是吗？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_kautzi_cmn.ogg",
+      "clip_ids": [
+        "rev_kautzi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "叩指礼",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_mgoi_cmn.ogg",
+      "clip_ids": [
+        "rev_mgoi_cmn",
+        "sc_gz_thanks_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "谢谢",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_mgoi_mafanni_cmn.ogg",
+      "clip_ids": [
+        "rev_mgoi_mafanni_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "麻烦你",
+      "verdict": "Good",
+      "note": "ni needs longer"
+    },
+    {
+      "file": "cmn_rev_pengdi_cmn.ogg",
+      "clip_ids": [
+        "rev_pengdi_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "便宜一点",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_saifan_cmn.ogg",
+      "clip_ids": [
+        "rev_saifan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "小份",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_sf_cmn.ogg",
+      "clip_ids": [
+        "rev_sf_cmn",
+        "sc_sl_sf_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "辛苦了",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_siumaai_cmn.ogg",
+      "clip_ids": [
+        "rev_siumaai_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "烧卖",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_sj_cmn.ogg",
+      "clip_ids": [
+        "rev_sj_cmn",
+        "sc_sl_sai_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "yyds",
+      "verdict": "Good",
+      "note": "shen needs longer"
+    },
+    {
+      "file": "cmn_rev_ss_cmn.ogg",
+      "clip_ids": [
+        "rev_ss_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "笑死",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_syutgwai_cmn.ogg",
+      "clip_ids": [
+        "rev_syutgwai_cmn",
+        "sc_gz_fridge_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "冰箱",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_wan_cmn.ogg",
+      "clip_ids": [
+        "rev_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "找",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_zaubing_cmn.ogg",
+      "clip_ids": [
+        "rev_zaubing_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "去冰",
+      "verdict": "Good",
+      "note": "bing needs longer"
+    },
+    {
+      "file": "cmn_rev_zaulaat_cmn.ogg",
+      "clip_ids": [
+        "rev_zaulaat_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "不要辣",
+      "verdict": "Good",
+      "note": "la needs longer"
+    },
+    {
+      "file": "cmn_rf_1_cmn.ogg",
+      "clip_ids": [
+        "rf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "阿美的朋友从台北寄了张照片来。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rf_2_cmn.ogg",
+      "clip_ids": [
+        "rf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "买杯奶茶的发票可以对奖喔！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rf_3_cmn.ogg",
+      "clip_ids": [
+        "rf_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "不会吧！那下次一定去台北试试！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_bill.ogg",
+      "clip_ids": [
+        "sc_cn_bill"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "买单，谢谢！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_cn_box_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_box_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "盒饭",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_cn_card_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_card_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "交通卡",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_cn_mrt_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_mrt_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "地铁",
+      "verdict": "Good",
+      "note": "tie needs longer"
+    },
+    {
+      "file": "cmn_sc_cn_tudou.ogg",
+      "clip_ids": [
+        "sc_cn_tudou_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "土豆",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_cn_vid_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_vid_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "视频",
+      "verdict": "Good",
+      "note": "pin needs longer"
+    },
+    {
+      "file": "cmn_sc_cn_yw_cmn.ogg",
+      "clip_ids": [
+        "sc_cn_yw_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "不客气",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_gz_sin_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_sin_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "先点虾饺",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "找朋友",
+      "verdict": "Bad",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "clip_ids": [
+        "sc_gz_zau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "不要辣，不加糖",
+      "verdict": "Unsure",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_hk_eat_cmn.ogg",
+      "clip_ids": [
+        "sc_hk_eat_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "他在吃东西",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_hk_tea_cmn.ogg",
+      "clip_ids": [
+        "sc_hk_tea_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "冰柠檬茶，去冰！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_sl_hsr_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_hsr_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "坐高铁 14 分钟",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_sl_no_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_no_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "我考虑考虑",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_sl_num_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_num_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "八八，六六六",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_sl_part_cmn.ogg",
+      "clip_ids": [
+        "sc_sl_part_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "是吗，是啊",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_lf_1.ogg",
+      "clip_ids": [
+        "story_lf_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "这班船过海时，收到两条消息。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_lf_2.ogg",
+      "clip_ids": [
+        "story_lf_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "记得谢谢明天的你。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_np_1.ogg",
+      "clip_ids": [
+        "story_np_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "他在庙街找到一张旧照片。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_np_3.ogg",
+      "clip_ids": [
+        "story_np_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "背面写着：今晚见。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_story_rt_2.ogg",
+      "clip_ids": [
+        "story_rt_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "你没带伞吗？一起打吧？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_tt_1_cmn.ogg",
+      "clip_ids": [
+        "tt_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "周日早上，茶楼很热闹。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_tt_2_cmn.ogg",
+      "clip_ids": [
+        "tt_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "阿美，先喝杯茶，别客气！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_tt_3_cmn.ogg",
+      "clip_ids": [
+        "tt_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "text": "谢谢！原来轻敲两下桌子就行！",
+      "verdict": "Good",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "exported_at": "2027-01-01T04:47:00.009Z",
+  "flags": [
+    {
+      "file": "tw_ep16_t1_tw.ogg",
+      "clip_ids": [
+        "ep16_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "歡迎光臨！請問甜度冰塊怎麼調整？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep16_t2_tw.ogg",
+      "clip_ids": [
+        "ep16_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "好喔！請問需要袋子嗎？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep17_t1_tw.ogg",
+      "clip_ids": [
+        "ep17_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "不好意思，發票要存載具嗎？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep17_t2_tw.ogg",
+      "clip_ids": [
+        "ep17_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "沒問題！祝你對獎中大獎喔！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep18_t1_tw.ogg",
+      "clip_ids": [
+        "ep18_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "請問一下，捷運站怎麼走？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep18_t2_tw.ogg",
+      "clip_ids": [
+        "ep18_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "真的嗎？謝謝提醒，差點被罰錢！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep19_t1_tw.ogg",
+      "clip_ids": [
+        "ep19_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "要不要吃這家滷土豆，再買個胡椒餅？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep19_t2_tw.ogg",
+      "clip_ids": [
+        "ep19_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "對啊！在大陸馬鈴薯才叫土豆喔！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep20_t1_tw.ogg",
+      "clip_ids": [
+        "ep20_t1_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "這個夜景超讚，要不要拍個影片？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_ep20_t2_tw.ogg",
+      "clip_ids": [
+        "ep20_t2_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "不會！下次一起去深圳跟香港玩！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_m7_1_cmn.ogg",
+      "clip_ids": [
+        "m7_1_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "半夜十二點，台北的便利商店還亮著燈。",
+      "verdict": "Good",
+      "note": "ban"
+    },
+    {
+      "file": "cmn_m7_2_cmn.ogg",
+      "clip_ids": [
+        "m7_2_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "可以寄包裹、印文件、繳電費，還能買宵夜！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_m7_3_cmn.ogg",
+      "clip_ids": [
+        "m7_3_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "簡直是萬能基地啊！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_nm_1_cmn.ogg",
+      "clip_ids": [
+        "nm_1_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "verdict": "Bad",
+      "note": ""
+    },
+    {
+      "file": "cmn_nm_2_cmn.ogg",
+      "clip_ids": [
+        "nm_2_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "不好意思，借我躲一下雨，這攤便當超好吃！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_nm_3_cmn.ogg",
+      "clip_ids": [
+        "nm_3_cmn"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "雨停前先吃一口，旅行就是要這樣！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_bd_tw.ogg",
+      "clip_ids": [
+        "rev_bd_tw",
+        "sc_tw_box_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "便當",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_bh_tw.ogg",
+      "clip_ids": [
+        "rev_bh_tw",
+        "sc_tw_yw_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "不會！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_fp_tw.ogg",
+      "clip_ids": [
+        "rev_fp_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "統一發票",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_jy_tw.ogg",
+      "clip_ids": [
+        "rev_jy_tw",
+        "sc_tw_mrt_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "捷運",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_sc_tw_tudou.ogg",
+      "clip_ids": [
+        "rev_td_tw",
+        "sc_tw_tudou_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "土豆",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_wt_tw.ogg",
+      "clip_ids": [
+        "rev_wt_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "微糖去冰",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_yp_tw.ogg",
+      "clip_ids": [
+        "rev_yp_tw",
+        "sc_tw_vid_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "影片",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_rev_zj_tw.ogg",
+      "clip_ids": [
+        "rev_zj_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "載具",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "tw_sc_tw_card_tw.ogg",
+      "clip_ids": [
+        "sc_tw_card_tw"
+      ],
+      "lang": "zh-TW",
+      "speaker_id": "T1_xiao_lin",
+      "text": "悠遊卡",
+      "verdict": "Good",
+      "note": ""
+    }
+  ]
+}

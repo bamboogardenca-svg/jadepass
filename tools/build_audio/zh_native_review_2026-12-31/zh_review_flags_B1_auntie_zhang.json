@@ -1,0 +1,196 @@
+{
+  "exported_at": "2027-01-01T04:44:51.094Z",
+  "flags": [
+    {
+      "file": "cmn_ep11_t1_cmn.ogg",
+      "clip_ids": [
+        "ep11_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "您好，今天吃点儿啥？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "clip_ids": [
+        "ep11_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "得嘞！要试试豆汁儿吗？",
+      "verdict": "Unsure",
+      "note": "sound quality not good"
+    },
+    {
+      "file": "cmn_pb_2_cmn.ogg",
+      "clip_ids": [
+        "pb_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "扫这儿借充电宝，一小时三块钱。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_pb_3_cmn.ogg",
+      "clip_ids": [
+        "pb_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "哇，差点儿回不了酒店，太感谢了！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_juele_cmn.ogg",
+      "clip_ids": [
+        "rev_juele_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "绝了",
+      "verdict": "Unsure",
+      "note": "missing le"
+    },
+    {
+      "file": "cmn_rev_meishir_cmn.ogg",
+      "clip_ids": [
+        "rev_meishir_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "没事儿",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_nin_cmn.ogg",
+      "clip_ids": [
+        "rev_nin_cmn",
+        "sc_bj_nin_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "您",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_pb_cmn.ogg",
+      "clip_ids": [
+        "rev_pb_cmn",
+        "sc_bj_pb_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "充电宝",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_rang_cmn.ogg",
+      "clip_ids": [
+        "rev_rang_cmn",
+        "sc_bj_sub_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "让一下儿",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_shifu_cmn.ogg",
+      "clip_ids": [
+        "rev_shifu_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "师傅",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_xing_cmn.ogg",
+      "clip_ids": [
+        "rev_xing_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "行",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "clip_ids": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "咱们",
+      "verdict": "Unsure",
+      "note": "meng needs longer"
+    },
+    {
+      "file": "cmn_sc_bj_jue_cmn.ogg",
+      "clip_ids": [
+        "sc_bj_jue_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "绝了！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_sc_bj_ok_cmn.ogg",
+      "clip_ids": [
+        "sc_bj_ok_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "行！",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_wg_1_cmn.ogg",
+      "clip_ids": [
+        "wg_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "晚上八点，阿美在胡同里迷路了。",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_wg_2_cmn.ogg",
+      "clip_ids": [
+        "wg_2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "姑娘，别慌！前面右拐就是地铁站，先来盘饺子垫垫肚子？",
+      "verdict": "Good",
+      "note": ""
+    },
+    {
+      "file": "cmn_wg_3_cmn.ogg",
+      "clip_ids": [
+        "wg_3_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "text": "这才是北京最好吃的惊喜！",
+      "verdict": "Good",
+      "note": ""
+    }
+  ]
+}

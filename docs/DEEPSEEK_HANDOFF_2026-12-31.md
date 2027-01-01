@@ -266,6 +266,8 @@ All 7 anchors use **Mode 2 Ultimate Cloning (`ultimate_cloning_prompt_wav_and_te
 
 > **Update 2026-12-31 (after Pica re-voice):** all zh-HK clips re-voiced — 129 Pica (Apache-2.0) files + 12 retained VoxCPM2 zh-HK files → **`312/312` clip IDs / `286` `.ogg` files / `78/78` review sides / `28/28` share cards fully offline**. `sc_hk_eat_yue` + `sc_hk_tea_yue` merged (Pica). Docs: `docs/PICA_PILOT_RESULTS_2026-12-31.md`, `docs/PICA_FULL_AUDIT_2026-12-31.md`.
 
+> **Update 2026-12-31 (zh-CN/zh-TW native-ear review):** all **145** zh-CN/zh-TW VoxCPM2 files listened by owner — **134 Good · 3 Bad · 7 Unsure · 1 flagged**; **11 follow-up files** queued for VoxCPM2 retake; flags archived `tools/build_audio/zh_native_review_2026-12-31/`; see `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`. 1 zh-HK clip (`rev_wan_yue`) remains un-verdicted from the Pica sheet.
+
 If you want true 100% offline zero-TTS coverage across Line 1 review & share cards, only **these 4 cards / 7 short clips** remain in `app/src/main/kotlin/app/jadepass/data/SeedContent.kt`:
 
 1. **Review card `rev_mgoi` (line 661) — Mandarin side ONLY (`1/78` review sides):**
@@ -299,7 +301,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 ## 8. Prioritized Open Work Backlog (Exact Locations)
 
 ### P0 — Largest Remaining Product Risk
-- **Native-ear QA on pending VoxCPM2 audio:** All **141 zh-HK files** were native-ear reviewed by the owner on 2026-12-31 (29-clip pilot + full 141-clip review sheet + retake picker: 129 Pica adopted, 12 old VoxCPM2 retained). Remaining acoustic-only: the **zh-CN / zh-TW VoxCPM2 files** (145 files; `pending_native_ear`) — run listening review (especially `T1_xiao_lin` Taiwanese prosody and `B1_auntie_zhang` *erhua*) and record reviewer + result in `docs/COMPLIANCE_AND_QA.md` §4.
+- **Native-ear QA — review done 2026-12-31, 12 follow-up items open:** **zh-CN / zh-TW** — all **145 files / 159 clip IDs** listened by the owner (M1 79 · M2 13 · B1 17 · T1 25 · legacy 11): **134 Good · 3 Bad · 7 Unsure · 1 flagged (no verdict)** → **11 follow-up files / 13 clip IDs** queued for a VoxCPM2 retake (`docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`; raw flags `tools/build_audio/zh_native_review_2026-12-31/`; provenance `qa_status` synced). **zh-HK** — 140/141 clips verdict-recorded in the Pica full review (129 Pica + 12 retained VoxCPM2 = 141); **1 pending listen:** `yue_rev_wan_yue.ogg` (`rev_wan_yue` 搵, G1 Pica) was unflagged in the Pica sheet and adopted by default. Do not claim "all native-reviewed" until those 11 zh-CN/zh-TW retakes are accepted and `rev_wan_yue` is heard.
 
 ### P1 — Accuracy, Metrics, Tests & Gates
 1. **Fix `CompanionPassScreen.kt` metrics & naming:**

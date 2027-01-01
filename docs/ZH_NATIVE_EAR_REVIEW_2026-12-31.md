@@ -1,0 +1,86 @@
+# JadePass — zh-CN / zh-TW VoxCPM2 Native-Ear Review (`2026-12-31`)
+
+> **Scope:** all **145** bundled zh-CN / zh-TW `openbmb/VoxCPM2` files (**159** clip IDs) — 126 zh-CN + 19 zh-TW.
+> **Reviewer:** project owner (native listener) · local date **2026-12-31**.
+> **Sheets:** `zh_review_index.html` → `zh_review_{M1_approved,M2_male_clear,B1_auntie_zhang,T1_xiao_lin,other}.html` (built from `tools/build_audio/audio_manifest.json` + `docs/provenance/audio_build_manifest.json`).
+> **Raw feedback (archived):** `tools/build_audio/zh_native_review_2026-12-31/` (`zh_review_flags_<group>.json` × 5 + derived `zh_review_summary.json`).
+> **Provenance:** every reviewed file now carries `qa_listener = "User (native)"`, `qa_reviewed_on = "2026-12-31"`, and `qa_status` in `docs/provenance/audio_build_manifest.json`.
+
+---
+
+## 1. Result Summary
+
+| Sheet / speaker | Files | Clips | Good | Bad | Unsure | No verdict | With notes |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `M1_approved` (zh-CN) | 79 | 84 | 76 | 1 | 1 | 1 | 8 |
+| `M2_male_clear` (zh-CN) | 13 | 13 | 9 | 1 | 3 | 0 | 3 |
+| `B1_auntie_zhang` (zh-CN) | 17 | 21 | 14 | 0 | 3 | 0 | 3 |
+| `T1_xiao_lin` (zh-TW 19 · zh-CN 6) | 25 | 30 | 24 | 1 | 0 | 0 | 1 |
+| `other` (`legacy_v1_1`, earlier line-HK baseline) | 11 | 11 | 11 | 0 | 0 | 0 | 0 |
+| **Total** | **145** | **159** | **134** | **3** | **7** | **1** | **15** |
+
+- **134 / 145 files Good** (146 / 159 clip IDs) — marked `native_ear_reviewed_ok` (8 of these carry a minor pronunciation note, logged below; owner still passed them).
+- **11 files / 13 clip IDs need follow-up** — `Bad` 3, `Unsure` 7, flagged with no verdict 1 → **proposed zh-CN / zh-TW retake pack** (§3).
+- `T1_xiao_lin` Taiwanese prosody passed broadly (24/25 Good; only `cmn_nm_1_cmn.ogg` flagged Bad).
+- `B1_auntie_zhang` erhua passed (14/17 Good; 3 Unsure, no Bad).
+
+### Manifest status mapping (`docs/provenance/audio_build_manifest.json`)
+
+| Verdict | `qa_status` | Files |
+| :--- | :--- | ---: |
+| Good | `native_ear_reviewed_ok` | 134 |
+| Bad | `native_ear_reviewed_bad` | 3 |
+| Unsure | `native_ear_reviewed_unsure` | 7 |
+| Flagged, no verdict | `native_ear_reviewed_flagged` | 1 |
+
+`qa_note` carries the owner's note verbatim (e.g. `shuang kuai`, `missing le`, `jiao too short`).
+
+---
+
+## 2. Follow-Up Queue (11 files / 13 clip IDs)
+
+| # | Speaker | File | Clip IDs | Text | Verdict | Owner note |
+| ---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `M1_approved` | `cmn_rev_fangaau_cmn.ogg` | `rev_fangaau_cmn`, `sc_gz_fan_cmn` | 睡觉 | — (flagged) | `jiao too short` |
+| 2 | `M1_approved` | `cmn_sc_gz_wan_cmn.ogg` | `sc_gz_wan_cmn` | 找朋友 | **Bad** | |
+| 3 | `M1_approved` | `cmn_sc_gz_zau_cmn.ogg` | `sc_gz_zau_cmn` | 不要辣，不加糖 | Unsure | |
+| 4 | `M2_male_clear` | `cmn_ep06_t2_cmn.ogg` | `ep06_t2_cmn` | 爽快！先点一笼虾饺还是烧卖？ | Unsure | `shuang kuai` |
+| 5 | `M2_male_clear` | `cmn_ep09_t1_cmn.ogg` | `ep09_t1_cmn` | 这盘萝卜糕刚煎好，二十块一份！ | Unsure | `first half sentence wrong` |
+| 6 | `M2_male_clear` | `cmn_ep24_t1_cmn.ogg` | `ep24_t1_cmn` | 朋友，要不要办张健身卡？今天打折！ | Unsure | `peng you is wrong` |
+| 7 | `M2_male_clear` | `cmn_ep25_t1_cmn.ogg` | `ep25_t1_cmn` | 最后一首啦！你唱粤语歌还是国语歌？ | **Bad** | |
+| 8 | `B1_auntie_zhang` | `cmn_ep11_t2_cmn.ogg` | `ep11_t2_cmn` | 得嘞！要试试豆汁儿吗？ | Unsure | `sound quality not good` |
+| 9 | `B1_auntie_zhang` | `cmn_rev_juele_cmn.ogg` | `rev_juele_cmn` | 绝了 | Unsure | `missing le` |
+| 10 | `B1_auntie_zhang` | `cmn_rev_zanmen_cmn.ogg` | `rev_zanmen_cmn`, `sc_bj_zan_cmn` | 咱们 | Unsure | `meng needs longer` |
+| 11 | `T1_xiao_lin` | `cmn_nm_1_cmn.ogg` | `nm_1_cmn` | 突然飄小雨，夜市裡大家都撐起傘。 | **Bad** | |
+
+> **Proposed fix:** one VoxCPM2 retake batch (`openbmb/VoxCPM2 @ 7936080b…`, Mode 2 Ultimate Cloning, `cfg_value=1.6`, `inference_timesteps=20`, same anchors `M1_approved` / `M2_male_clear` / `B1_auntie_zhang` / `T1_xiao_lin`) targeting these 11 files; then canonical DSP, acoustic audit, owner A/B review, and pack merge. Multi-clip files (`cmn_rev_fangaau_cmn.ogg`, `cmn_rev_zanmen_cmn.ogg`) update 2 clip IDs each from one re-generated file.
+
+### Good with minor notes (8 files — no retake required)
+
+| Speaker | File | Clip IDs | Text | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| `M1_approved` | `cmn_ep22_t2_cmn.ogg` | `ep22_t2_cmn` | 今晚约吗？行就扣一，八八！ | `bye bye` |
+| `M1_approved` | `cmn_rev_mgoi_mafanni_cmn.ogg` | `rev_mgoi_mafanni_cmn` | 麻烦你 | `ni needs longer` |
+| `M1_approved` | `cmn_rev_sj_cmn.ogg` | `rev_sj_cmn`, `sc_sl_sai_cmn` | yyds | `shen needs longer` |
+| `M1_approved` | `cmn_rev_zaubing_cmn.ogg` | `rev_zaubing_cmn` | 去冰 | `bing needs longer` |
+| `M1_approved` | `cmn_rev_zaulaat_cmn.ogg` | `rev_zaulaat_cmn` | 不要辣 | `la needs longer` |
+| `M1_approved` | `cmn_sc_cn_mrt_cmn.ogg` | `sc_cn_mrt_cmn` | 地铁 | `tie needs longer` |
+| `M1_approved` | `cmn_sc_cn_vid_cmn.ogg` | `sc_cn_vid_cmn` | 视频 | `pin needs longer` |
+| `T1_xiao_lin` | `cmn_m7_1_cmn.ogg` | `m7_1_cmn` | 半夜十二點，台北的便利商店還亮著燈。 | `ban` |
+
+---
+
+## 3. zh-HK Residual (from the Pica full review)
+
+- 129 Pica files + 12 retained old VoxCPM2 zh-HK files were reviewed 2026-12-31 in the Pica full sheet (`tools/build_audio/pica_full/feedback/`). **140/141 clips were flagged.**
+- **1 zh-HK clip remains un-verdicted:** `yue_rev_wan_yue.ogg` (`rev_wan_yue`, 搵, `G1_uncle_bo`, Pica full-run take) — unflagged in the Pica sheet and adopted to Pica by default. It stays `automated_acoustic_audit_ok_pending_native_ear` in provenance → **one short listen still needed**.
+- The 9 retained VoxCPM2 zh-HK files adjudicated in that review (`ep10_t1_yue`, `rev_gitzoeng_yue`, `tt_3_yue`, `ep23_t2_yue`, `ep25_t1_yue`, `pb_1_yue`, `pb_3_yue`, `sc_sl_hsr_yue` — owner preferred Vox; `rev_nin_yue` — owner kept old Vox after Pica bad/retake) are now marked `native_ear_reviewed_ok` in provenance (previously still pending by omission). The 3 legacy v1.1 files (`yue_ep03_t1.ogg`, `yue_l0_nei5.ogg`, `yue_l0_sik6.ogg`) already carried `User (native)`.
+
+---
+
+## 4. Outcome After Sync
+
+- **zh-CN / zh-TW:** 145 / 145 files listened; **134 / 145 Good**; 11 follow-up files (13 clip IDs) pending retake.
+- **zh-HK:** 140 / 141 files verdict-recorded; 1 pending listen (`rev_wan_yue`).
+- **Overall native-ear:** **274 / 286 unique `.ogg` files** reviewed OK-or-flagged; **1** zh-HK file pending a listen; **11** zh-CN/zh-TW files queued for retake (3 Bad · 7 Unsure · 1 no-verdict).
+- **Gates:** no audio bytes changed; `check_audio_pack.py --strict` and `verify_kotlin_sync.py --strict-assets` re-run green after the provenance/doc sync.
