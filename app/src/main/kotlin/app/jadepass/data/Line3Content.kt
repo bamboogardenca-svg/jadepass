@@ -15,6 +15,7 @@ object Line3Content {
     val episodes: List<ChatEpisode> = listOf(
         ChatEpisode(
             episodeId = "ep_11", num = "11", title = "Hutong Breakfast Cart", zhLabel = "胡同早点",
+            zhLabelReading = "hútòng zǎodiǎn",
             sceneHeader = "Auntie Zhang · Nanluoguxiang · 7:40 am", senderName = "Auntie Zhang", stampLabel = "Hutong",
             lineId = "line_bj", speakerId = "B1_auntie_zhang", stampGlyph = "北",
             didYouKnow = DidYouKnowPill("dyk_ep11", "Track Flip: Mandarin First + polite 您 (nín)", "In Beijing, 您 isn't just for elders — locals use it with drivers, cashiers, and strangers to sound warm and respectful. Cantonese Bridge stays one tap away!", "Culture"),
@@ -67,6 +68,7 @@ object Line3Content {
         ),
         ChatEpisode(
             episodeId = "ep_12", num = "12", title = "Didi Pickup Confusion", zhLabel = "找车尾号",
+            zhLabelReading = "zhǎo chē wěihào",
             sceneHeader = "Driver · Sanlitun · 10:15 am", senderName = "Driver", stampLabel = "Ride",
             lineId = "line_bj", speakerId = "M2_male_clear", stampGlyph = "車",
             didYouKnow = DidYouKnowPill("dyk_ep12", "Why phone digits say yāo instead of yī", "In noisy streets, yī (1) sounds too close to qī (7). So Mandarin speakers read digit 1 as yāo (幺) in phone numbers, room numbers, and ride-share codes! Also 咱们 (zánmen) warmly includes YOU.", "Linguistics"),
@@ -119,6 +121,7 @@ object Line3Content {
         ),
         ChatEpisode(
             episodeId = "ep_13", num = "13", title = "Subway Rush Hour", zhLabel = "地铁晚高峰",
+            zhLabelReading = "dìtiě wǎn gāofēng",
             sceneHeader = "Commuter · Line 10 · 5:55 pm", senderName = "Commuter", stampLabel = "Subway",
             lineId = "line_bj", speakerId = "M1_approved", stampGlyph = "站",
             didYouKnow = DidYouKnowPill("dyk_ep13", "Two metaphors for squeezing off the train", "Cantonese says 借借 (ze3 ze3, \"borrow [a bit of space]\") while Beijing says 让一下儿 (ràng yíxiàr, \"yield a moment\"). Same polite move, totally different imagery!", "Linguistics"),
@@ -171,6 +174,7 @@ object Line3Content {
         ),
         ChatEpisode(
             episodeId = "ep_14", num = "14", title = "Dumpling Stall Banter", zhLabel = "加个微信",
+            zhLabelReading = "jiā ge Wēixìn",
             sceneHeader = "A-Mei · Guijie · 8:20 pm", senderName = "A-Mei", stampLabel = "Dumpling",
             lineId = "line_bj", speakerId = "M1_approved", stampGlyph = "餃",
             didYouKnow = DidYouKnowPill("dyk_ep14", "QR codes & sticker icebreakers", "In Chinese chat culture, 扫你 (\"I'll scan you\") replaced swapping phone numbers — and a funny 表情包 (CN) / 貼圖 (HK/TW) sticker breaks the ice faster than any textbook greeting!", "Slang"),
@@ -223,6 +227,7 @@ object Line3Content {
         ),
         ChatEpisode(
             episodeId = "ep_15", num = "15", title = "Power Bank Panic", zhLabel = "借充电宝",
+            zhLabelReading = "jiè chōngdiànbǎo",
             sceneHeader = "A-Mei · Wangfujing · 9:45 pm", senderName = "A-Mei", stampLabel = "BJ Pass",
             lineId = "line_bj", speakerId = "M1_approved", stampGlyph = "北",
             didYouKnow = DidYouKnowPill("dyk_ep15", "Why HK jokes about a \"urine bag\" (尿袋)", "HK Cantonese humorously calls a portable power bank 尿袋 (niu6 doi2) because the dangling cable reminded people of an IV bag! Mainland says 充电宝 and Guangzhou also uses 充電寶.", "Slang"),
@@ -279,6 +284,7 @@ object Line3Content {
         PocketStory(
             storyId = "story_wrong_gate_dumplings", level = StoryLevel.L2, genre = "Slice of Life",
             titleEn = "Wrong Gate, Best Dumplings", titleZh = "走错胡同",
+            titleReading = "zǒu cuò hútòng",
             setting = "Hutong · Beijing", readTimeMin = 2, lineId = "line_bj", cityTag = "BJ",
             hook = "A wrong turn down a quiet hutong leads straight to grandma's sizzling pan of dumplings.",
             paragraphs = listOf(
@@ -290,6 +296,7 @@ object Line3Content {
         PocketStory(
             storyId = "story_powerbank_rescue", level = StoryLevel.L1, genre = "Comedy",
             titleEn = "1% Battery Rescue", titleZh = "百分之一电量",
+            titleReading = "bǎifēn zhī yī diànliàng",
             setting = "Wangfujing · Beijing", readTimeMin = 2, lineId = "line_bj", cityTag = "BJ",
             hook = "One percent left — then the map goes dark right outside the exit.",
             paragraphs = listOf(

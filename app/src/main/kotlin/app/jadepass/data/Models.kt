@@ -258,7 +258,8 @@ data class RailStation(
     val meta: String,
     val isDone: Boolean = false,
     val isActive: Boolean = false,
-    val isLocked: Boolean = false
+    val isLocked: Boolean = false,
+    val zhLabelReading: String? = null
 )
 
 @Immutable
@@ -275,7 +276,8 @@ data class ChatEpisode(
     val lineId: String = "line_hk",
     val speakerId: String? = null,
     val stampGlyph: String = "玉",
-    val didYouKnow: DidYouKnowPill? = null
+    val didYouKnow: DidYouKnowPill? = null,
+    val zhLabelReading: String? = null
 )
 
 @Immutable
@@ -348,7 +350,8 @@ data class PocketStory(
     val paragraphs: List<StoryParagraph>,
     val lineId: String = "line_hk",
     val cityTag: String = "HK",
-    val didYouKnow: DidYouKnowPill? = null
+    val didYouKnow: DidYouKnowPill? = null,
+    val titleReading: String? = null
 )
 
 @Immutable

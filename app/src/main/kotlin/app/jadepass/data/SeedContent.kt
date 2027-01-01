@@ -187,6 +187,7 @@ object SeedContent {
     // ---------- Episode 02: Texting a Friend ----------
     private val ep02 = ChatEpisode(
         episodeId = "ep_02", num = "02", title = "Texting a Friend", zhLabel = "約朋友出街",
+        zhLabelReading = "joek3 pang4 jau5 ceot1 gaai1",
         sceneHeader = "Wing · Mong Kok · 9:41 pm", senderName = "Wing", stampLabel = "Invite Stamp",
         lineId = "line_hk", stampGlyph = "約", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(
@@ -290,6 +291,7 @@ object SeedContent {
     // ---------- Episode 03: Wrong Drink Order (Changed Tone 變調 Teaser) ----------
     private val ep03 = ChatEpisode(
         episodeId = "ep_03", num = "03", title = "Wrong Drink Order", zhLabel = "落錯單",
+        zhLabelReading = "lok6 co3 daan1",
         sceneHeader = "Waiter · Tea House · 9:55 pm", senderName = "Waiter", stampLabel = "Tea House Fix",
         lineId = "line_hk", stampGlyph = "冰", speakerId = "A2_female_news",
         didYouKnow = DidYouKnowPill(
@@ -404,6 +406,7 @@ object SeedContent {
     // ---------- Episode 04: Temple St. Night Walk (False Friends) ----------
     private val ep04 = ChatEpisode(
         episodeId = "ep_04", num = "04", title = "Temple St. Night Walk", zhLabel = "廟街夜市",
+        zhLabelReading = "miu6 gaai1 je6 si5",
         sceneHeader = "Wing · Temple St. · 10:15 pm", senderName = "Wing", stampLabel = "Night Walk",
         lineId = "line_hk", stampGlyph = "街", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(
@@ -507,6 +510,7 @@ object SeedContent {
     // ---------- Episode 05: Splitting the Bill (唔該 vs 多謝 + Line 1 Stamp) ----------
     private val ep05 = ChatEpisode(
         episodeId = "ep_05", num = "05", title = "Splitting the Bill", zhLabel = "埋單 AA 制",
+        zhLabelReading = "maai4 daan1 AA zai3",
         sceneHeader = "Wing · Midnight · 11:02 pm", senderName = "Wing", stampLabel = "Line 1 Master",
         lineId = "line_hk", stampGlyph = "玉", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(

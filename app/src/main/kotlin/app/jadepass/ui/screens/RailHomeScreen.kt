@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -92,7 +93,8 @@ fun RailHomeScreen(
                 if (state.primaryTrack == StudyTrack.MANDO) "HK Café (Mandarin lens)" else "Cha Chaan Teng",
                 if (state.primaryTrack == StudyTrack.MANDO) "冰柠檬茶" else "茶餐廳",
                 if (isDone) "Stop 01 · Done ✓ · Replay 15s order" else "Stop 01 · First 15s order",
-                isDone = isDone, isActive = !isDone
+                isDone = isDone, isActive = !isDone,
+                zhLabelReading = if (state.primaryTrack == StudyTrack.MANDO) "bīng níngméngchá" else "caa4 caan1 teng1"
             )
         } else {
             val ep = ContentRegistry.allEpisodesById[epId]
@@ -105,7 +107,8 @@ fun RailHomeScreen(
             }
             RailStation(
                 ep?.num ?: "0${idx + 1}", epId, title, zh, meta,
-                isDone = isDone, isActive = prevDone && !isDone, isLocked = isLocked
+                isDone = isDone, isActive = prevDone && !isDone, isLocked = isLocked,
+                zhLabelReading = ep?.zhLabelReading
             )
         }
     }
@@ -264,6 +267,9 @@ fun RailHomeScreen(
                     fontWeight = FontWeight.Medium
                 )
                 Text("${nextEpisode.title}  ${nextEpisode.zhLabel}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                nextEpisode.zhLabelReading?.let { reading ->
+                    Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                }
                 Text("${nextEpisode.stampLabel} · 2-turn live chat", color = colors.muted, fontSize = 12.sp)
             }
             Box(
@@ -453,6 +459,14 @@ private fun StationRailRow(
                         color = if (station.isActive) colors.jade else colors.muted,
                         fontSize = 12.sp
                     )
+                    station.zhLabelReading?.let { reading ->
+                        Text(
+                            reading,
+                            color = if (station.isLocked) colors.disabled else colors.muted,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(

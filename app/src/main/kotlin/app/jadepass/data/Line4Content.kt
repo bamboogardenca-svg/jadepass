@@ -15,6 +15,7 @@ object Line4Content {
     val episodes: List<ChatEpisode> = listOf(
         ChatEpisode(
             episodeId = "ep_16", num = "16", title = "Bubble Tea Custom Order", zhLabel = "微糖去冰",
+            zhLabelReading = "wéitáng qùbīng",
             sceneHeader = "Xiao Lin · Ximending · 2:10 pm", senderName = "Xiao Lin", stampLabel = "Boba",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "茶",
             didYouKnow = DidYouKnowPill("dyk_ep16", "Taiwan's boba sugar ladder + eco cup", "Full sugar 全糖 (quántáng) 100% · less sugar 少糖 (shǎotáng) 70% · half sugar 半糖 (bàntáng) 50% · light sugar 微糖 (wéitáng) 30% · one-tenth sugar 一分糖 (yìfēntáng) 10% · no sugar 無糖 (wútáng) 0%. Bringing your own reusable cup 環保杯 (huánbǎobēi) saves 5 TWD at almost every shop!", "Culture"),
@@ -67,6 +68,7 @@ object Line4Content {
         ),
         ChatEpisode(
             episodeId = "ep_17", num = "17", title = "7-ELEVEN Everything Counter", zhLabel = "便利商店",
+            zhLabelReading = "biànlì shāngdiàn",
             sceneHeader = "Clerk · Taipei Main · 4:35 pm", senderName = "Xiao Lin", stampLabel = "Konbini",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "票",
             didYouKnow = DidYouKnowPill("dyk_ep17", "Taiwan's free receipt lottery (統一發票 tǒngyī fāpiào)", "Every receipt is a real lottery ticket drawn every 2 months (top prize: 10 million TWD!). At checkout, expect three rapid-fire questions: 發票要存載具嗎？ (fāpiào yào cún zàijù ma? — 'save the receipt to an e-receipt?'), 要統編嗎？ (yào tǒngbiān ma? — 'tax ID?'), and 有會員嗎？ (yǒu huìyuán ma? — 'loyalty member?').", "Culture"),
@@ -119,6 +121,7 @@ object Line4Content {
         ),
         ChatEpisode(
             episodeId = "ep_18", num = "18", title = "MRT vs Subway", zhLabel = "捷運怎麼走",
+            zhLabelReading = "jiéyùn zěnme zǒu",
             sceneHeader = "Traveler · Zhongshan · 6:05 pm", senderName = "Traveler", stampLabel = "MRT",
             lineId = "line_tw", speakerId = "M2_male_clear", stampGlyph = "捷",
             didYouKnow = DidYouKnowPill("dyk_ep18", "Taiwan's superpower reply: 不會! (búhuì, 'no trouble!')", "Mainland China says 不客气 (bú kèqi) for \"you're welcome\" — Taiwan says 不會! (búhuì, literally \"won't / no trouble!\") ten times more often. Try it and watch locals smile!", "Culture"),
@@ -171,6 +174,7 @@ object Line4Content {
         ),
         ChatEpisode(
             episodeId = "ep_19", num = "19", title = "Night Market Mix-Up", zhLabel = "土豆是花生？",
+            zhLabelReading = "tǔdòu shì huāshēng?",
             sceneHeader = "Xiao Lin · Raohe Night Market · 7:50 pm", senderName = "Xiao Lin", stampLabel = "Night Mkt",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "豆",
             didYouKnow = DidYouKnowPill("dyk_ep19", "The legendary 土豆 (tǔdòu, 'potato/peanut') triple false friend", "Taiwan uses BOTH 土豆 (tǔdòu, peanut) and 花生 (huāshēng, peanut) for PEANUTS (potato = 馬鈴薯 mǎlíngshǔ). Mainland China uses 土豆 (tǔdòu, potato) for POTATO (peanut = 花生 huāshēng). Hong Kong & Guangzhou say 薯仔 (syu4 zai2, potato) for potato!", "Linguistics"),
@@ -223,6 +227,7 @@ object Line4Content {
         ),
         ChatEpisode(
             episodeId = "ep_20", num = "20", title = "Passport Complete & Teaser", zhLabel = "下次見！",
+            zhLabelReading = "xiàcì jiàn!",
             sceneHeader = "A-Mei & Xiao Lin · Elephant Mt. · 9:10 pm", senderName = "Xiao Lin", stampLabel = "TW Pass",
             lineId = "line_tw", speakerId = "T1_xiao_lin", stampGlyph = "台",
             didYouKnow = DidYouKnowPill("dyk_ep20", "4 cities bridged — one connected language map", "One idea shifts naturally across cities: video clip — 影片 (yǐngpiàn, TW) / 视频 (shìpín, CN) / 條片 (tiu4 pin2, HK); metro — 捷運 (jiéyùn, TW) / 地鐵 (dìtiě / dei6 tit3); fridge — 雪櫃 (syut3 gwai6, HK) / 冰箱 (bīngxiāng, CN)! Next stop: Line 5 Cross-Border & Slang.", "Culture"),
@@ -279,6 +284,7 @@ object Line4Content {
         PocketStory(
             storyId = "story_night_market_rain", level = StoryLevel.L1, genre = "Slice of Life",
             titleEn = "Umbrella Under the Red Lantern", titleZh = "夜市小雨",
+            titleReading = "yèshì xiǎoyǔ",
             setting = "Raohe · Taipei", readTimeMin = 2, lineId = "line_tw", cityTag = "TW",
             hook = "A warm summer drizzle brings everyone closer under the glowing night-market awnings.",
             paragraphs = listOf(
@@ -290,6 +296,7 @@ object Line4Content {
         PocketStory(
             storyId = "story_midnight_711", level = StoryLevel.L2, genre = "Everyday",
             titleEn = "Midnight at 7-ELEVEN", titleZh = "半夜便利店",
+            titleReading = "bànyè biànlì shāngdiàn",
             setting = "Taipei · TW", readTimeMin = 2, lineId = "line_tw", cityTag = "TW",
             hook = "At midnight in Taipei, one glowing corner store can basically run your whole life.",
             paragraphs = listOf(

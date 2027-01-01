@@ -15,6 +15,7 @@ object Line5Content {
     val episodes: List<ChatEpisode> = listOf(
         ChatEpisode(
             episodeId = "ep_21", num = "21", title = "Border Run in 14 Minutes", zhLabel = "過關北上",
+            zhLabelReading = "gwo3 gwaan1 bak1 soeng5",
             sceneHeader = "Wing · West Kowloon HSR · 10:05 am", senderName = "Wing", stampLabel = "Border",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "關",
             didYouKnow = DidYouKnowPill("dyk_ep21", "Two worlds, 14 minutes apart", "High-speed rail from West Kowloon (HK) to Futian (Shenzhen) takes just 14 minutes — people seamlessly code-switch (撈埋講 lou1 maai4 gong2, 'mix them together') between Cantonese and Mandarin on both sides.", "Culture"),
@@ -67,6 +68,7 @@ object Line5Content {
         ),
         ChatEpisode(
             episodeId = "ep_22", num = "22", title = "Group Chat Codes", zhLabel = "群組暗號",
+            zhLabelReading = "kwan4 zou2 am3 hou6",
             sceneHeader = "4-City Group Chat · 3:20 pm", senderName = "A-Mei · Wing · Bo · Lin", stampLabel = "Slang",
             lineId = "line_slang", speakerId = "A2_female_news", stampGlyph = "潮",
             didYouKnow = DidYouKnowPill("dyk_ep22", "Number slang is pure Mandarin sound play", "88 (bābā) = bye-bye (Taiwan adds 886, bā bā liù, = bye-bye-lo!). 666 (liù liù liù) sounds like 溜 (liū, slick/smooth), and 520 (wǔ èr líng) ≈ 我爱你 (wǒ ài nǐ, 'I love you')! Note yyds peaked around 2020–22 (still a classic GOAT meme alongside 封神, fēngshén, 'deified').", "Slang"),
@@ -119,6 +121,7 @@ object Line5Content {
         ),
         ChatEpisode(
             episodeId = "ep_23", num = "23", title = "Particle Superpowers", zhLabel = "尾音魔法",
+            zhLabelReading = "mei5 jam1 mo1 faat3",
             sceneHeader = "Wing · Coffee Break · 4:10 pm", senderName = "Wing", stampLabel = "Particle",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "咩",
             didYouKnow = DidYouKnowPill("dyk_ep23", "30+ Cantonese particles = spoken emojis", "Friendly agreement 係呀 hai6 aa3 😊 · wrap up 係啦 hai6 laa1 👌 · relatable 係囉 hai6 lo1 😌 · wait really?! 係咩 hai6 me1? 🤨 · you know! 係㗎 hai6 gaa3 💡. Same verb, 5 totally different moods!", "Linguistics"),
@@ -171,6 +174,7 @@ object Line5Content {
         ),
         ChatEpisode(
             episodeId = "ep_24", num = "24", title = "Polite Turn-Downs", zhLabel = "婉拒藝術",
+            zhLabelReading = "jyun2 keoi5 ngai6 seot6",
             sceneHeader = "Promoter · Street Market · 6:00 pm", senderName = "Promoter", stampLabel = "Tact",
             lineId = "line_slang", speakerId = "M2_male_clear", stampGlyph = "禮",
             didYouKnow = DidYouKnowPill("dyk_ep24", "Golden phrase: 辛苦了 (xīnkǔ le) / 辛苦喇 (san1 fu2 laa3)", "Saying \"you worked hard\" — 辛苦了 (xīnkǔ le) in Mandarin or 辛苦喇 (san1 fu2 laa3) in Cantonese — to a clerk, driver, or friend radiates warmth and instant cultural fluency!", "Culture"),
@@ -223,6 +227,7 @@ object Line5Content {
         ),
         ChatEpisode(
             episodeId = "ep_25", num = "25", title = "Karaoke Finale", zhLabel = "KTV 大合唱",
+            zhLabelReading = "KTV daai6 hap6 coeng3",
             sceneHeader = "All-City Reunion · 9:30 pm", senderName = "All-Star Cast", stampLabel = "5-City Master",
             lineId = "line_slang", speakerId = "A1_male_clear", stampGlyph = "通",
             didYouKnow = DidYouKnowPill("dyk_ep25", "Why Cantopop secretly locks in tones (協音 hip6 jam1)", "Cantopop lyrics are crafted with 協音 (hip6 jam1, 'tone-matching') — matching every word's speech tone contour directly to the melody! Singing along trains all 6 Cantonese tones naturally.", "Linguistics"),
@@ -279,6 +284,7 @@ object Line5Content {
         PocketStory(
             storyId = "story_border_14_mins", level = StoryLevel.L2, genre = "Travel",
             titleEn = "14 Minutes Between Two Worlds", titleZh = "十四分鐘",
+            titleReading = "sap6 sei3 fan1 zung1",
             setting = "HK ↔ Shenzhen", readTimeMin = 2, lineId = "line_slang", cityTag = "SZ/HK",
             hook = "Watch two short videos on the HSR — and suddenly both languages blend together.",
             paragraphs = listOf(
@@ -290,6 +296,7 @@ object Line5Content {
         PocketStory(
             storyId = "story_ktv_finale", level = StoryLevel.L3, genre = "Finale",
             titleEn = "The Five-City Encore", titleZh = "五站大合唱",
+            titleReading = "ng5 zaam6 daai6 hap6 coeng3",
             setting = "All-Star Video Call", readTimeMin = 3, lineId = "line_slang", cityTag = "ALL",
             hook = "Uncle Bo, Auntie Zhang, and Xiao Lin join on screen — no translation app needed.",
             paragraphs = listOf(

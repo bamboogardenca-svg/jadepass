@@ -18,6 +18,7 @@ object Line2Content {
     val episodes: List<ChatEpisode> = listOf(
         ChatEpisode(
             episodeId = "ep_06", num = "06", title = "Yum Cha Table Grab", zhLabel = "搵位飲茶",
+            zhLabelReading = "wan2 wai2 jam2 caa4",
             sceneHeader = "Uncle Bo · Liwan · 9:15 am", senderName = "Uncle Bo", stampLabel = "Yum Cha",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "點",
             didYouKnow = DidYouKnowPill(
@@ -79,6 +80,7 @@ object Line2Content {
         ),
         ChatEpisode(
             episodeId = "ep_07", num = "07", title = "The Tea-Tapping Secret", zhLabel = "叩指禮",
+            zhLabelReading = "kau3 zi2 lai5",
             sceneHeader = "Uncle Bo · Teahouse · 9:28 am", senderName = "Uncle Bo", stampLabel = "Tea Tap",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "禮",
             didYouKnow = DidYouKnowPill(
@@ -136,6 +138,7 @@ object Line2Content {
         ),
         ChatEpisode(
             episodeId = "ep_08", num = "08", title = "HK vs GZ Word Swap", zhLabel = "叫法唔同",
+            zhLabelReading = "giu3 faat3 m4 tung4",
             sceneHeader = "A-Mei · Shangxiajiu · 11:05 am", senderName = "A-Mei", stampLabel = "Arcade",
             lineId = "line_gz", speakerId = "A2_female_news", stampGlyph = "騎",
             didYouKnow = DidYouKnowPill(
@@ -193,6 +196,7 @@ object Line2Content {
         ),
         ChatEpisode(
             episodeId = "ep_09", num = "09", title = "Street Food Bargaining", zhLabel = "平少少啦",
+            zhLabelReading = "peng4 siu2 siu2 laa1",
             sceneHeader = "Stall Owner · Shangxiajiu · 12:20 pm", senderName = "Stall Owner", stampLabel = "Market",
             lineId = "line_gz", speakerId = "A1_male_clear", stampGlyph = "平",
             didYouKnow = DidYouKnowPill(
@@ -250,6 +254,7 @@ object Line2Content {
         ),
         ChatEpisode(
             episodeId = "ep_10", num = "10", title = "Last Pot & See You", zhLabel = "埋單定結賬",
+            zhLabelReading = "maai4 daan1 ding6 git3 zoeng3",
             sceneHeader = "Uncle Bo · Liwan · 1:40 pm", senderName = "Uncle Bo", stampLabel = "GZ Pass",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "茶",
             didYouKnow = DidYouKnowPill(
@@ -311,6 +316,7 @@ object Line2Content {
         PocketStory(
             storyId = "story_tea_tapping", level = StoryLevel.L1, genre = "Culture",
             titleEn = "The Tea-Tapping Secret", titleZh = "叩指禮嘅秘密",
+            titleReading = "kau3 zi2 lai5 ge3 bei3 mat6",
             setting = "Liwan · Guangzhou", readTimeMin = 2, lineId = "line_gz", cityTag = "GZ",
             hook = "A-Mei worries about interrupting Uncle Bo — and discovers the coolest silent thank-you in Asia.",
             paragraphs = listOf(
@@ -322,6 +328,7 @@ object Line2Content {
         PocketStory(
             storyId = "story_receipt_fortune", level = StoryLevel.L2, genre = "Mystery",
             titleEn = "The Two-Dollar Receipt Fortune", titleZh = "發票中獎",
+            titleReading = "faat3 piu3 zung3 zoeng2",
             setting = "Taipei Teaser · TW", readTimeMin = 2, lineId = "line_gz", cityTag = "TW",
             hook = "A-Mei's friend Lin sends a surprising photo from Taipei: every bubble-tea receipt is a lottery ticket!",
             paragraphs = listOf(

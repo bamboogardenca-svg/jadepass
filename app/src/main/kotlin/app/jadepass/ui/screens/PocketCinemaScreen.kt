@@ -318,6 +318,9 @@ private fun StoryShelfCard(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(story.titleEn, color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             Text("${story.titleZh}  ·  ${story.setting}", color = colors.muted, fontSize = 12.sp)
+            story.titleReading?.let { reading ->
+                Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+            }
         }
         Text(story.hook, color = colors.muted, fontSize = 13.sp, lineHeight = 18.sp)
     }
@@ -481,7 +484,12 @@ fun StoryReaderScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(story.titleZh, color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(story.titleZh, color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    story.titleReading?.let { reading ->
+                        Text(reading, color = colors.muted, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                    }
+                }
                 Box(
                     modifier = Modifier
                         .heightIn(min = 48.dp)
