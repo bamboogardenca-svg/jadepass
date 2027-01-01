@@ -1,0 +1,14 @@
+JadePass rc10 speed-control observations (emulator-5556, ubvodx86 API 30, 2027-01-01)
+APK: app-release.apk (1.0.0-rc10 / versionCode 10), SHA-256 4c7937b6781c10b8e5d24f3b7195f125ba6572cc9f10e9cb12036fc5a64e1464
+
+Episode 02 (Lesson chat), 1080x1600 effective display @ 420dpi:
+  initial label: Speed 1.0×
+  tap 1 -> Slow 0.75×
+  tap 2 -> Speed 1.0×
+  (Lesson surface toggles between 1.0× and slow 0.75×.)
+
+Story reader (Rain on the 11pm Tram), 900x1600 @ 400dpi (360dp width), font_scale 1.5, Aa Extra large:
+  initial: Speed 1.0×   | Play All (3 lines · Speed 1.0×)
+  tap 1 -> Fast 1.25×  | Play All (3 lines · Fast 1.25×)   [91a_story_speed_fast_360dp.png/.txt]
+  tap 2 -> Slow 0.75×  | Play All (3 lines · Slow 0.75×)   [91b_story_speed_slow_360dp.png/.txt]
+  tap 3 -> Speed 1.0×  | Play All (3 lines · Speed 1.0×)   [91c_story_speed_normal_360dp.txt]
