@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "pack_id": "zh_retake_2027-01-01",
+  "line_id": "zh_retake_2027_01_01",
+  "purpose": "VoxCPM2 retake candidates for the 11 zh-CN/zh-TW files flagged in the owner's 2026-12-31 native-ear review (3 Bad, 7 Unsure, 1 flagged no verdict).",
+  "review_source": "tools/build_audio/zh_native_review_2026-12-31/zh_review_summary.json",
+  "engine": "openbmb/VoxCPM2",
+  "engine_commit": "7936080b41163874f38610f46f438e2c0757f9fd",
+  "engine_license": "Apache-2.0",
+  "cloning_mode": "ultimate_cloning_prompt_wav_and_text",
+  "recipe": {
+    "cfg_value": 1.6,
+    "inference_timesteps": 20,
+    "normalize": true,
+    "retry_badcase": true,
+    "seeds": [
+      20270101,
+      20270102,
+      20270103
+    ],
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "note": "A/B/C = same canonical recipe, different torch/random/numpy seed; no text/pinyin changes vs the reviewed source pack."
+  },
+  "notes": [
+    "Raw WAVs only; canonical DSP (48 kHz, -48 dB trim + 25 ms collar, 8 ms fade-in, 140 ms pad, speaker-level BS.1770 -17 LUFS, -1 dBTP cap, Opus 48 kbps VBR) is applied locally after owner picks takes.",
+    "Do NOT auto-adopt; A/B picker compares old bundled OGG vs A/B/C candidates per file.",
+    "ep11_t2 uses the polish_rc5 text (得嘞！要试试豆汁儿吗？) and gets 5 candidates A–E (owner also noted the old take sounds like a male voice; B1_auntie_zhang female anchor is used); rev_fangaau updates both rev_fangaau_cmn + sc_gz_fan_cmn; rev_zanmen updates both rev_zanmen_cmn + sc_bj_zan_cmn."
+  ],
+  "total_files": 11,
+  "total_takes": 35,
+  "files": [
+    {
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "clip_id": "rev_fangaau_cmn",
+      "clip_ids": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "睡觉",
+      "synth_text": "睡觉",
+      "old_duration_s": 0.46,
+      "flag_verdict": "no verdict",
+      "flag_note": "jiao too short",
+      "takes": [
+        "rev_fangaau_cmn__a",
+        "rev_fangaau_cmn__b",
+        "rev_fangaau_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "clip_id": "sc_gz_wan_cmn",
+      "clip_ids": [
+        "sc_gz_wan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "找朋友",
+      "synth_text": "找朋友",
+      "old_duration_s": 0.835,
+      "flag_verdict": "Bad",
+      "flag_note": "",
+      "takes": [
+        "sc_gz_wan_cmn__a",
+        "sc_gz_wan_cmn__b",
+        "sc_gz_wan_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "clip_id": "sc_gz_zau_cmn",
+      "clip_ids": [
+        "sc_gz_zau_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "不要辣，不加糖",
+      "synth_text": "不要辣，不加糖",
+      "old_duration_s": 1.74,
+      "flag_verdict": "Unsure",
+      "flag_note": "",
+      "takes": [
+        "sc_gz_zau_cmn__a",
+        "sc_gz_zau_cmn__b",
+        "sc_gz_zau_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "clip_id": "ep06_t2_cmn",
+      "clip_ids": [
+        "ep06_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "爽快！先点一笼虾饺还是烧卖？",
+      "synth_text": "爽快！先点一笼虾饺还是烧卖？",
+      "old_duration_s": 2.796,
+      "flag_verdict": "Unsure",
+      "flag_note": "shuang kuai",
+      "takes": [
+        "ep06_t2_cmn__a",
+        "ep06_t2_cmn__b",
+        "ep06_t2_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "clip_id": "ep09_t1_cmn",
+      "clip_ids": [
+        "ep09_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "synth_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "old_duration_s": 2.381,
+      "flag_verdict": "Unsure",
+      "flag_note": "first half sentence wrong",
+      "takes": [
+        "ep09_t1_cmn__a",
+        "ep09_t1_cmn__b",
+        "ep09_t1_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "clip_id": "ep24_t1_cmn",
+      "clip_ids": [
+        "ep24_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "朋友，要不要办张健身卡？今天打折！",
+      "synth_text": "朋友，要不要办张健身卡？今天打折！",
+      "old_duration_s": 3.243,
+      "flag_verdict": "Unsure",
+      "flag_note": "peng you is wrong",
+      "takes": [
+        "ep24_t1_cmn__a",
+        "ep24_t1_cmn__b",
+        "ep24_t1_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "clip_id": "ep25_t1_cmn",
+      "clip_ids": [
+        "ep25_t1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "synth_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "old_duration_s": null,
+      "flag_verdict": "Bad",
+      "flag_note": "",
+      "takes": [
+        "ep25_t1_cmn__a",
+        "ep25_t1_cmn__b",
+        "ep25_t1_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "clip_id": "ep11_t2_cmn",
+      "clip_ids": [
+        "ep11_t2_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "old_duration_s": 1.751,
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good",
+      "takes": [
+        "ep11_t2_cmn__a",
+        "ep11_t2_cmn__b",
+        "ep11_t2_cmn__c",
+        "ep11_t2_cmn__d",
+        "ep11_t2_cmn__e"
+      ]
+    },
+    {
+      "file": "cmn_rev_juele_cmn.ogg",
+      "clip_id": "rev_juele_cmn",
+      "clip_ids": [
+        "rev_juele_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "绝了",
+      "synth_text": "绝了",
+      "old_duration_s": 0.46,
+      "flag_verdict": "Unsure",
+      "flag_note": "missing le",
+      "takes": [
+        "rev_juele_cmn__a",
+        "rev_juele_cmn__b",
+        "rev_juele_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "clip_id": "rev_zanmen_cmn",
+      "clip_ids": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "咱们",
+      "synth_text": "咱们",
+      "old_duration_s": 0.58,
+      "flag_verdict": "Unsure",
+      "flag_note": "meng needs longer",
+      "takes": [
+        "rev_zanmen_cmn__a",
+        "rev_zanmen_cmn__b",
+        "rev_zanmen_cmn__c"
+      ]
+    },
+    {
+      "file": "cmn_nm_1_cmn.ogg",
+      "clip_id": "nm_1_cmn",
+      "clip_ids": [
+        "nm_1_cmn"
+      ],
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "display_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "synth_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "old_duration_s": 3.536,
+      "flag_verdict": "Bad",
+      "flag_note": "",
+      "takes": [
+        "nm_1_cmn__a",
+        "nm_1_cmn__b",
+        "nm_1_cmn__c"
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "take_id": "rev_fangaau_cmn__a",
+      "clip_id": "rev_fangaau_cmn",
+      "aliases": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "睡觉",
+      "synth_text": "睡觉",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "no verdict",
+      "flag_note": "jiao too short"
+    },
+    {
+      "take_id": "rev_fangaau_cmn__b",
+      "clip_id": "rev_fangaau_cmn",
+      "aliases": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "睡觉",
+      "synth_text": "睡觉",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "no verdict",
+      "flag_note": "jiao too short"
+    },
+    {
+      "take_id": "rev_fangaau_cmn__c",
+      "clip_id": "rev_fangaau_cmn",
+      "aliases": [
+        "rev_fangaau_cmn",
+        "sc_gz_fan_cmn"
+      ],
+      "file": "cmn_rev_fangaau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "睡觉",
+      "synth_text": "睡觉",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "no verdict",
+      "flag_note": "jiao too short"
+    },
+    {
+      "take_id": "sc_gz_wan_cmn__a",
+      "clip_id": "sc_gz_wan_cmn",
+      "aliases": [
+        "sc_gz_wan_cmn"
+      ],
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "找朋友",
+      "synth_text": "找朋友",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "sc_gz_wan_cmn__b",
+      "clip_id": "sc_gz_wan_cmn",
+      "aliases": [
+        "sc_gz_wan_cmn"
+      ],
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "找朋友",
+      "synth_text": "找朋友",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "sc_gz_wan_cmn__c",
+      "clip_id": "sc_gz_wan_cmn",
+      "aliases": [
+        "sc_gz_wan_cmn"
+      ],
+      "file": "cmn_sc_gz_wan_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "找朋友",
+      "synth_text": "找朋友",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "sc_gz_zau_cmn__a",
+      "clip_id": "sc_gz_zau_cmn",
+      "aliases": [
+        "sc_gz_zau_cmn"
+      ],
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "不要辣，不加糖",
+      "synth_text": "不要辣，不加糖",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": ""
+    },
+    {
+      "take_id": "sc_gz_zau_cmn__b",
+      "clip_id": "sc_gz_zau_cmn",
+      "aliases": [
+        "sc_gz_zau_cmn"
+      ],
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "不要辣，不加糖",
+      "synth_text": "不要辣，不加糖",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": ""
+    },
+    {
+      "take_id": "sc_gz_zau_cmn__c",
+      "clip_id": "sc_gz_zau_cmn",
+      "aliases": [
+        "sc_gz_zau_cmn"
+      ],
+      "file": "cmn_sc_gz_zau_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M1_approved",
+      "display_text": "不要辣，不加糖",
+      "synth_text": "不要辣，不加糖",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_cards_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": ""
+    },
+    {
+      "take_id": "ep06_t2_cmn__a",
+      "clip_id": "ep06_t2_cmn",
+      "aliases": [
+        "ep06_t2_cmn"
+      ],
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "爽快！先点一笼虾饺还是烧卖？",
+      "synth_text": "爽快！先点一笼虾饺还是烧卖？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "shuang kuai"
+    },
+    {
+      "take_id": "ep06_t2_cmn__b",
+      "clip_id": "ep06_t2_cmn",
+      "aliases": [
+        "ep06_t2_cmn"
+      ],
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "爽快！先点一笼虾饺还是烧卖？",
+      "synth_text": "爽快！先点一笼虾饺还是烧卖？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "shuang kuai"
+    },
+    {
+      "take_id": "ep06_t2_cmn__c",
+      "clip_id": "ep06_t2_cmn",
+      "aliases": [
+        "ep06_t2_cmn"
+      ],
+      "file": "cmn_ep06_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "爽快！先点一笼虾饺还是烧卖？",
+      "synth_text": "爽快！先点一笼虾饺还是烧卖？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "shuang kuai"
+    },
+    {
+      "take_id": "ep09_t1_cmn__a",
+      "clip_id": "ep09_t1_cmn",
+      "aliases": [
+        "ep09_t1_cmn"
+      ],
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "synth_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "first half sentence wrong"
+    },
+    {
+      "take_id": "ep09_t1_cmn__b",
+      "clip_id": "ep09_t1_cmn",
+      "aliases": [
+        "ep09_t1_cmn"
+      ],
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "synth_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "first half sentence wrong"
+    },
+    {
+      "take_id": "ep09_t1_cmn__c",
+      "clip_id": "ep09_t1_cmn",
+      "aliases": [
+        "ep09_t1_cmn"
+      ],
+      "file": "cmn_ep09_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "synth_text": "这盘萝卜糕刚煎好，二十块一份！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "line_02_gz.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "first half sentence wrong"
+    },
+    {
+      "take_id": "ep24_t1_cmn__a",
+      "clip_id": "ep24_t1_cmn",
+      "aliases": [
+        "ep24_t1_cmn"
+      ],
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "朋友，要不要办张健身卡？今天打折！",
+      "synth_text": "朋友，要不要办张健身卡？今天打折！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "peng you is wrong"
+    },
+    {
+      "take_id": "ep24_t1_cmn__b",
+      "clip_id": "ep24_t1_cmn",
+      "aliases": [
+        "ep24_t1_cmn"
+      ],
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "朋友，要不要办张健身卡？今天打折！",
+      "synth_text": "朋友，要不要办张健身卡？今天打折！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "peng you is wrong"
+    },
+    {
+      "take_id": "ep24_t1_cmn__c",
+      "clip_id": "ep24_t1_cmn",
+      "aliases": [
+        "ep24_t1_cmn"
+      ],
+      "file": "cmn_ep24_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "朋友，要不要办张健身卡？今天打折！",
+      "synth_text": "朋友，要不要办张健身卡？今天打折！",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "peng you is wrong"
+    },
+    {
+      "take_id": "ep25_t1_cmn__a",
+      "clip_id": "ep25_t1_cmn",
+      "aliases": [
+        "ep25_t1_cmn"
+      ],
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "synth_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "ep25_t1_cmn__b",
+      "clip_id": "ep25_t1_cmn",
+      "aliases": [
+        "ep25_t1_cmn"
+      ],
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "synth_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "ep25_t1_cmn__c",
+      "clip_id": "ep25_t1_cmn",
+      "aliases": [
+        "ep25_t1_cmn"
+      ],
+      "file": "cmn_ep25_t1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "M2_male_clear",
+      "display_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "synth_text": "最后一首啦！你唱粤语歌还是国语歌？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "line_05_slang.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "ep11_t2_cmn__a",
+      "clip_id": "ep11_t2_cmn",
+      "aliases": [
+        "ep11_t2_cmn"
+      ],
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "polish_rc5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good"
+    },
+    {
+      "take_id": "ep11_t2_cmn__b",
+      "clip_id": "ep11_t2_cmn",
+      "aliases": [
+        "ep11_t2_cmn"
+      ],
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "polish_rc5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good"
+    },
+    {
+      "take_id": "ep11_t2_cmn__c",
+      "clip_id": "ep11_t2_cmn",
+      "aliases": [
+        "ep11_t2_cmn"
+      ],
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "polish_rc5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good"
+    },
+    {
+      "take_id": "ep11_t2_cmn__d",
+      "clip_id": "ep11_t2_cmn",
+      "aliases": [
+        "ep11_t2_cmn"
+      ],
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270104,
+      "variant": "D",
+      "source_pack": "polish_rc5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good"
+    },
+    {
+      "take_id": "ep11_t2_cmn__e",
+      "clip_id": "ep11_t2_cmn",
+      "aliases": [
+        "ep11_t2_cmn"
+      ],
+      "file": "cmn_ep11_t2_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "得嘞！要试试豆汁儿吗？",
+      "synth_text": "得嘞！要试试豆汁儿吗？",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270105,
+      "variant": "E",
+      "source_pack": "polish_rc5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "sound quality not good"
+    },
+    {
+      "take_id": "rev_juele_cmn__a",
+      "clip_id": "rev_juele_cmn",
+      "aliases": [
+        "rev_juele_cmn"
+      ],
+      "file": "cmn_rev_juele_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "绝了",
+      "synth_text": "绝了",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "missing le"
+    },
+    {
+      "take_id": "rev_juele_cmn__b",
+      "clip_id": "rev_juele_cmn",
+      "aliases": [
+        "rev_juele_cmn"
+      ],
+      "file": "cmn_rev_juele_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "绝了",
+      "synth_text": "绝了",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "missing le"
+    },
+    {
+      "take_id": "rev_juele_cmn__c",
+      "clip_id": "rev_juele_cmn",
+      "aliases": [
+        "rev_juele_cmn"
+      ],
+      "file": "cmn_rev_juele_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "绝了",
+      "synth_text": "绝了",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "missing le"
+    },
+    {
+      "take_id": "rev_zanmen_cmn__a",
+      "clip_id": "rev_zanmen_cmn",
+      "aliases": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "咱们",
+      "synth_text": "咱们",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "meng needs longer"
+    },
+    {
+      "take_id": "rev_zanmen_cmn__b",
+      "clip_id": "rev_zanmen_cmn",
+      "aliases": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "咱们",
+      "synth_text": "咱们",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "meng needs longer"
+    },
+    {
+      "take_id": "rev_zanmen_cmn__c",
+      "clip_id": "rev_zanmen_cmn",
+      "aliases": [
+        "rev_zanmen_cmn",
+        "sc_bj_zan_cmn"
+      ],
+      "file": "cmn_rev_zanmen_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "B1_auntie_zhang",
+      "display_text": "咱们",
+      "synth_text": "咱们",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_reviews_2to5.json",
+      "flag_verdict": "Unsure",
+      "flag_note": "meng needs longer"
+    },
+    {
+      "take_id": "nm_1_cmn__a",
+      "clip_id": "nm_1_cmn",
+      "aliases": [
+        "nm_1_cmn"
+      ],
+      "file": "cmn_nm_1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "display_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "synth_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270101,
+      "variant": "A",
+      "source_pack": "batch_stories_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "nm_1_cmn__b",
+      "clip_id": "nm_1_cmn",
+      "aliases": [
+        "nm_1_cmn"
+      ],
+      "file": "cmn_nm_1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "display_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "synth_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270102,
+      "variant": "B",
+      "source_pack": "batch_stories_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    },
+    {
+      "take_id": "nm_1_cmn__c",
+      "clip_id": "nm_1_cmn",
+      "aliases": [
+        "nm_1_cmn"
+      ],
+      "file": "cmn_nm_1_cmn.ogg",
+      "lang": "zh-CN",
+      "speaker_id": "T1_xiao_lin",
+      "display_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "synth_text": "突然飄小雨，夜市裡大家都撐起傘。",
+      "normalize": true,
+      "cfg_value": 1.6,
+      "seed": 20270103,
+      "variant": "C",
+      "source_pack": "batch_stories_2to5.json",
+      "flag_verdict": "Bad",
+      "flag_note": ""
+    }
+  ]
+}

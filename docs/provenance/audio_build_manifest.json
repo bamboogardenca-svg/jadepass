@@ -491,7 +491,7 @@
       "pack": "polish_rc5.json",
       "qa_listener": "User (native)",
       "qa_reviewed_on": "2026-12-31",
-      "qa_note": "sound quality not good",
+      "qa_note": "sound quality not good; sounds like a male voice",
       "qa_review_source": "tools/build_audio/zh_native_review_2026-12-31"
     },
     "yue_ep11_t2_yue.ogg": {

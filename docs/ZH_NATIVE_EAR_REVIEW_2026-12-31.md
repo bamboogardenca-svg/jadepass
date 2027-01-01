@@ -48,12 +48,14 @@
 | 5 | `M2_male_clear` | `cmn_ep09_t1_cmn.ogg` | `ep09_t1_cmn` | 这盘萝卜糕刚煎好，二十块一份！ | Unsure | `first half sentence wrong` |
 | 6 | `M2_male_clear` | `cmn_ep24_t1_cmn.ogg` | `ep24_t1_cmn` | 朋友，要不要办张健身卡？今天打折！ | Unsure | `peng you is wrong` |
 | 7 | `M2_male_clear` | `cmn_ep25_t1_cmn.ogg` | `ep25_t1_cmn` | 最后一首啦！你唱粤语歌还是国语歌？ | **Bad** | |
-| 8 | `B1_auntie_zhang` | `cmn_ep11_t2_cmn.ogg` | `ep11_t2_cmn` | 得嘞！要试试豆汁儿吗？ | Unsure | `sound quality not good` |
+| 8 | `B1_auntie_zhang` | `cmn_ep11_t2_cmn.ogg` | `ep11_t2_cmn` | 得嘞！要试试豆汁儿吗？ | Unsure | `sound quality not good`; owner follow-up: *sounds like a male voice* |
 | 9 | `B1_auntie_zhang` | `cmn_rev_juele_cmn.ogg` | `rev_juele_cmn` | 绝了 | Unsure | `missing le` |
 | 10 | `B1_auntie_zhang` | `cmn_rev_zanmen_cmn.ogg` | `rev_zanmen_cmn`, `sc_bj_zan_cmn` | 咱们 | Unsure | `meng needs longer` |
 | 11 | `T1_xiao_lin` | `cmn_nm_1_cmn.ogg` | `nm_1_cmn` | 突然飄小雨，夜市裡大家都撐起傘。 | **Bad** | |
 
 > **Proposed fix:** one VoxCPM2 retake batch (`openbmb/VoxCPM2 @ 7936080b…`, Mode 2 Ultimate Cloning, `cfg_value=1.6`, `inference_timesteps=20`, same anchors `M1_approved` / `M2_male_clear` / `B1_auntie_zhang` / `T1_xiao_lin`) targeting these 11 files; then canonical DSP, acoustic audit, owner A/B review, and pack merge. Multi-clip files (`cmn_rev_fangaau_cmn.ogg`, `cmn_rev_zanmen_cmn.ogg`) update 2 clip IDs each from one re-generated file.
+>
+> **Retake pass built (2027-01-01):** `tools/build_audio/zh_retake_2027-01-01/` — **35 takes** = 10 files × 3 candidates (A/B/C, seeds 20270101–03) + **`cmn_ep11_t2_cmn.ogg` × 5 candidates (A–E**, extra two because the old take sounds like a male voice), canonical recipe (`cfg=1.6`, `inference_timesteps=20`, `normalize=True`, `retry_badcase=True`), SHA-verified anchors. Notebook `zh_retake_voxcpm2.ipynb`, bundle `_staging/zh_retake_bundle.zip`; uploaded to Drive `jadepass_factory/zh_retake/` (folder `1LQrOf-GOd_5tsCCCGYRuug1LIICewFsE`, bundle `1iJRzU70Jh-BGy3X1IbCaVKVhpE_1Lj-5`, notebook `1e86v5EOY9KOI9iXzILIe9jScgUoRthWp`). Outputs are raw WAVs; canonical DSP + A/B picker follow after the owner's run.
 
 ### Good with minor notes (8 files — no retake required)
 
