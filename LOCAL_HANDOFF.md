@@ -30,7 +30,7 @@ keytool -genkeypair -v \
    *(Tip: Later, when setting up CI/CD, switch to `JADEPASS_KEYSTORE_PATH`, `JADEPASS_STORE_PASSWORD`, `JADEPASS_KEY_ALIAS`, and `JADEPASS_KEY_PASSWORD` env vars — they automatically take precedence over `keystore.properties`.)*
 
 ## 4. Bundled Opus Audio Pack (`312/312` Clips Bundled Offline)
-- **Already bundled:** **`312/312`** clip IDs (`286` unique mono Ogg/Opus files, `~3.36 MiB` / `3,519,623 B` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all **39** FSRS-6 review cards (`78/78` sides), and **28/28** Bridge Share Cards fully offline (incl. 6 Tri-Bridge cards). Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2; zh-CN/zh-TW = VoxCPM2 (Apache-2.0).
+- **Already bundled:** **`312/312`** clip IDs (`286` unique mono Ogg/Opus files, `~3.36 MiB` / `3,528,372 B` in `app/src/main/assets/audio/`) covering all 25 episodes across 5 city lines, L0 Sound Lab, all 11 Pocket Cinema stories, all **39** FSRS-6 review cards (`78/78` sides), and **28/28** Bridge Share Cards fully offline (incl. 6 Tri-Bridge cards). Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2; zh-CN/zh-TW = VoxCPM2 (Apache-2.0).
 - Verify anytime with:
   ```bash
   python3 tools/build_audio/check_audio_pack.py --strict
@@ -50,4 +50,4 @@ Upload `app/build/outputs/bundle/release/app-release.aab` to **Google Play Conso
 ## 6. Store & Licensing Checklist
 - Public repository & CC BY-SA 4.0 build script live at `https://github.com/bamboogardenca-svg/jadepass` (linked in `SettingsAttributionSheet.kt`).
 - Public privacy policy live at `https://bamboogardenca-svg.github.io/jadepass/privacy-policy.html`.
-- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode) before promoting from Internal Testing to Public Production. Native-ear: all **145 zh-CN/zh-TW** files listened 2026-12-31 (**134 Good**); **10 retakes merged 2027-01-01**, **1 held** (`cmn_ep24_t1_cmn.ogg` — picked candidate C noted "first half is something else"); zh-HK **141/141** verdict-recorded (`rev_wan_yue` keep Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
+- Complete physical-device QA (`zh-HK`, `zh-TW`, `zh-CN` playback in airplane mode) before promoting from Internal Testing to Public Production. Native-ear QA complete (2027-01-01): **286 / 286** files accepted — zh-CN/zh-TW 145/145 (134 Good + 11 retakes adopted 2027-01-01; `ep24_t1` = candidate C trimmed to matching second half), zh-HK 141/141 (`rev_wan_yue` keep Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.

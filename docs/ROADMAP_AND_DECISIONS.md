@@ -46,8 +46,8 @@
 
 ## 3. Remaining Before Public Production
 
-1. **Upload `1.0.0-rc7` (`versionCode = 7`)** `.aab` (signed, 53,584,238 B, verified 2026-12-31) to Google Play Internal Testing & Closed Testing (`12+` testers / 14 days for personal accounts).
-2. **Native-ear follow-up:** 10 of 11 zh-CN/zh-TW retakes merged 2027-01-01; **1 held** (`cmn_ep24_t1_cmn.ogg` — picked candidate C noted *"first half is something else"*). zh-HK 141/141 verdict-recorded (`rev_wan_yue` keep Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
+1. **Upload `1.0.0-rc8` (`versionCode = 8`)** once rebuilt from the 2027-01-01 audio (the signed rc7 AAB, 53,584,238 B / 2026-12-31, predates the 11 retake merges) to Google Play Internal Testing & Closed Testing (`12+` testers / 14 days for personal accounts).
+2. **Rebuild for rc8+ packaging (post-rc7 audio fixes):** 11 zh-CN/zh-TW retake files merged 2027-01-01 (native-ear QA complete: 286/286 files — zh-HK 141/141, zh-CN/TW 145/145); `app-release.aab` at rc7 is stale → bump `versionCode` (rc8), rebuild + sign AAB, re-run gates, and include the About block (item 5). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 3. **Physical device QA** (`zh-HK`, `zh-TW`, `zh-CN` in airplane mode, TalkBack pass, compact phone `360dp` + `fontScale = 1.5x`, API 26–36 edge-to-edge).
 4. **Rotate keystore password** to a strong password manager entry before long-term maintenance (Play App Signing enabled).
 5. **Next packaging (rc8+) — in-app About block:** in `SettingsAttributionSheet.kt` (Pass sheet, currently "Passport, Backup & Credits") show the app version/build (`1.0.0-rcX`, versionCode), add an explicit "About JadePass" label, make the repo + privacy-policy URLs tappable, and include a concise changelog/credits line.

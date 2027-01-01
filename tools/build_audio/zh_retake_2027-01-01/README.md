@@ -27,3 +27,9 @@ Follow-up to the owner's 2026-12-31 native-ear review (`docs/ZH_NATIVE_EAR_REVIE
 4. Agent audits outputs, builds the old-vs-A/B/C picker; owner picks one take per file (or keep old); agent applies canonical DSP (48 kHz, −48 dB trim + 25 ms collar, 8 ms fade-in, 140 ms pad, speaker-level BS.1770 −17 LUFS, −1 dBTP cap, Opus 48 kbps VBR) and merges the winners, updating `audio_manifest.json` + `docs/provenance/audio_build_manifest.json`.
 
 **Notes:** `ep11_t2` uses the `polish_rc5` text (`得嘞！要试试豆汁儿吗？`). `cmn_rev_fangaau_cmn.ogg` updates clip IDs `rev_fangaau_cmn` + `sc_gz_fan_cmn`; `cmn_rev_zanmen_cmn.ogg` updates `rev_zanmen_cmn` + `sc_bj_zan_cmn`. Do not auto-adopt any take.
+
+## Outcome (2027-01-01)
+
+- Owner reviewed all 35 takes (`zh_retake_picker.html`) → `feedback/zh_retake_choice.json`; **11 / 11 adopted**:
+  `rev_fangaau`←A, `sc_gz_wan`←C, `sc_gz_zau`←B, `ep06_t2`←C, `ep09_t1`←A, `ep25_t1`←C, `ep11_t2`←D (female f0 296 Hz vs old male-like 163 Hz), `rev_juele`←C, `rev_zanmen`←C, `nm_1`←C, `ep24_t1`←C **with non-matching first half cut** (active 0.85–6.19 s was "something else"; cut at 6.45 s inside the 6.19–6.79 s silence → 3.08 s final, phrases 0.25 / 1.08 / 0.61 s).
+- Canonical DSP + provenance merge in `_staging/dsp_zh_retake.py` (QC `_staging/zh_retake_merge_out/qc.json`): speaker-batch gains M1 −7.70 / M2 +1.60 (4 clips) / B1 −3.00 / T1 +5.70 dB; −1.5 dBTP pre-cap (3 capped); decoded TP max −1.2 dBTP; 0 clipped; pack total **3,528,372 B** (`3445.7 KB`).

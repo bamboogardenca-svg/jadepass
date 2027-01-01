@@ -49,7 +49,7 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 - **Violence / Sexual / Profanity / Gambling / User-generated social content:** None (no online chat or public feeds in `1.0.0-rc7`)
 
 ## 5. Play Console Pre-Upload Checklist
-- [x] Signed `.aab` built & verified for `rc7` (`versionCode = 7`, `1.0.0-rc7`, `targetSdk = 36`, `312/312` clipIds / `286` unique `.ogg` files + `dictionary.db`; `app-release.aab` 53,584,238 B, jarsigner verified 2026-12-31)
+- [x] Signed `.aab` built & verified for `rc7` (`versionCode = 7`, `1.0.0-rc7`, `targetSdk = 36`, `312/312` clipIds / `286` unique `.ogg` files + `dictionary.db`; `app-release.aab` 53,584,238 B, jarsigner verified 2026-12-31) — **note:** this AAB predates the 11 zh-CN/zh-TW retake files merged 2027-01-01 → rebuild as **rc8** before upload
 - [x] Strict Python gates passing (`0` `words.hk` leaks, `312/312` Opus clips, `0` orphans, `0` SHA-256 mismatches, `verify_kotlin_sync.py --strict-assets` exit `0`, lint `0` errors)
 - [x] Emulator QA verified (`API 37`, `16 KB` page size, Airplane Mode, Share Card PNG Share Sheet, X-Ray 26 chars, 5-city Metro Strip, Review empty-city fix, `土豆` Tri-Bridge; `rc7` English-learner flows: onboarding `Aa`/Reading-only, `Pass 1/25`, Share Cards chips, dictionary `zau bing` → 走冰, Episode 02 translations/Restart, Sound Lab labels)
 - [x] **Play App Signing** enabled in Google Play Console (`app.jadepass` Internal Testing active)
@@ -57,4 +57,4 @@ Because `AndroidManifest.xml` declares **zero network/runtime permissions** and 
 - [x] Export refreshed 5-city Play Store visual assets into `docs/play_store/` (`icon_512x512.png`, `feature_graphic_1024x500.png`, 8 screenshots)
 - [x] Public repository / `dictionary.db` build-script URL (`https://github.com/bamboogardenca-svg/jadepass`) in `SettingsAttributionSheet.kt` for **CC BY-SA 4.0** compliance
 - [x] Play Console AI asset declaration logged in `docs/COMPLIANCE_AND_QA.md` (`Don't label assets`)
-- [ ] Resolve remaining native-ear item before Public Production: 10 of 11 zh-CN/zh-TW retakes merged 2027-01-01; 1 held (`cmn_ep24_t1_cmn.ogg` — owner noted picked candidate C "first half is something else"). zh-HK 141/141 verdict-recorded (`rev_wan_yue` keep Pica). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`
+- [x] Native-ear QA complete: all **286** bundled files accepted — zh-HK 141/141 (Pica review + `rev_wan_yue` keep Pica); zh-CN/zh-TW 145/145 (134 Good + 11 VoxCPM2 retakes adopted 2027-01-01; `ep24_t1` = candidate C trimmed to matching second half). Records: `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`, `docs/COMPLIANCE_AND_QA.md` §4

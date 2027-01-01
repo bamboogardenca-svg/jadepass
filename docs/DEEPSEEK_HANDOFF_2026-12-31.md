@@ -16,7 +16,7 @@
 | **Signed AAB (Google Play)** | `app/build/outputs/bundle/release/app-release.aab` — **`50.74 MiB`** (`53,206,717` bytes), signed `META-INF/JADEPASS.RSA` |
 | **Signed APK (sideload / QA)** | `app/build/outputs/apk/release/app-release.apk` — **`51.98 MiB`** (`54,509,031` bytes), `minSdk = 26`, `targetSdk = 36`, `CN=jamescen, O=bamboogarden, SHA-256 08369d5c...` |
 | **Offline Dictionary** | `app/src/main/assets/databases/dictionary.db` — **`151,023` entries**, `41,547,786` B compressed / `86,982,656` B raw (`dictionary_manifest.json` alongside); **0 `words.hk` leaks** |
-| **Bundled Opus Audio** | **`312/312` manifest clip IDs** across **`286` unique `.ogg` files** (**`3.36 MiB`** / `3,519,623` B, under `4096 KB` hard cap); zh-HK re-voiced with Pica (129 files, 2026-12-31) + 12 retained VoxCPM2; 2 Line-1 Cantonese share-card sides merged 2026-12-31 |
+| **Bundled Opus Audio** | **`312/312` manifest clip IDs** across **`286` unique `.ogg` files** (**`3.36 MiB`** / `3,528,372` B, under `4096 KB` hard cap); zh-HK re-voiced with Pica (129 files, 2026-12-31) + 12 retained VoxCPM2; zh-CN/zh-TW 11 VoxCPM2 retakes merged 2027-01-01 (QA complete 286/286) |
 | **Audio Coverage (HONEST)** | **100% bundled:** all 25 episodes (5 cities), L0 Sound Lab, all 11 Pocket Cinema stories, all 6 Tri-Bridge share cards, all **`28/28`** share cards, all **`78/78`** review-card sides — zero TTS fallback. Engine mix: zh-HK = 129 Pica (Apache-2.0) + 12 retained VoxCPM2 (owner preferred old / fallback); zh-CN/zh-TW = VoxCPM2 (Apache-2.0). See Section 6. |
 | **Latest Build Gate Result** | `:app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --no-daemon` → `BUILD SUCCESSFUL in 8m 18s` (only expected AGP `8.6.1` vs `compileSdk 36` advisory warning) |
 | **Python Gates (all PASS)** | `check_audio_pack.py --strict`, `lint_content_factory.py` (`0` errors, `3` legacy `yyds` warnings), `verify_kotlin_sync.py --strict-assets` |
@@ -266,7 +266,7 @@ All 7 anchors use **Mode 2 Ultimate Cloning (`ultimate_cloning_prompt_wav_and_te
 
 > **Update 2026-12-31 (after Pica re-voice):** all zh-HK clips re-voiced — 129 Pica (Apache-2.0) files + 12 retained VoxCPM2 zh-HK files → **`312/312` clip IDs / `286` `.ogg` files / `78/78` review sides / `28/28` share cards fully offline**. `sc_hk_eat_yue` + `sc_hk_tea_yue` merged (Pica). Docs: `docs/PICA_PILOT_RESULTS_2026-12-31.md`, `docs/PICA_FULL_AUDIT_2026-12-31.md`.
 
-> **Update 2026-12-31 (zh-CN/zh-TW native-ear review):** all **145** zh-CN/zh-TW VoxCPM2 files listened by owner — **134 Good · 3 Bad · 7 Unsure · 1 flagged**; **11 follow-up files** queued for VoxCPM2 retake; flags archived `tools/build_audio/zh_native_review_2026-12-31/`; see `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`. 1 zh-HK clip (`rev_wan_yue`) remains un-verdicted from the Pica sheet.
+> **Update 2027-01-01 (native-ear QA complete):** all **145** zh-CN/zh-TW VoxCPM2 files listened — 134 Good + **11 retakes adopted 2027-01-01** (`zh_retake_2027-01-01`, canonical DSP; `ep11_t2` fixed from male-like old take to female take D; `ep24_t1` candidate C trimmed to matching second half); all **141** zh-HK files verdict-recorded (`rev_wan_yue` keep Pica). **286/286 files accepted**; flags/feedback `tools/build_audio/zh_native_review_2026-12-31/` + `tools/build_audio/zh_retake_2027-01-01/feedback/`; see `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 
 If you want true 100% offline zero-TTS coverage across Line 1 review & share cards, only **these 4 cards / 7 short clips** remain in `app/src/main/kotlin/app/jadepass/data/SeedContent.kt`:
 
@@ -301,7 +301,7 @@ If you want true 100% offline zero-TTS coverage across Line 1 review & share car
 ## 8. Prioritized Open Work Backlog (Exact Locations)
 
 ### P0 — Largest Remaining Product Risk
-- **Native-ear QA — 1 decision open (2027-01-01):** **zh-CN / zh-TW** — all **145 files / 159 clip IDs** listened 2026-12-31 (**134 Good · 3 Bad · 7 Unsure · 1 flagged**); 11 follow-up files (13 clip IDs) retaken via `zh_retake_2027-01-01` (35 takes); **10 picks merged 2027-01-01** (canonical DSP; feedback `tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json`), **1 held:** `cmn_ep24_t1_cmn.ogg` (owner clicked C but noted *"first half is something else"*; C also 9.16 s ×2.8) → decide A / B / old / extra retake. **zh-HK** — **141/141 verdict-recorded** (`yue_rev_wan_yue.ogg` 搵: owner confirmed **keep Pica** 2027-01-01). Do not claim "all native-reviewed" until `cmn_ep24_t1_cmn.ogg` is resolved. Pack now `3,529,265` B (`3446.5 KB`) — re-sync size strings in docs when ep24 lands.
+- **Native-ear QA complete (2027-01-01):** **286/286** bundled files accepted, 0 pending. **zh-CN / zh-TW** — 145 files / 159 clip IDs listened 2026-12-31 (134 Good) + **11/11 VoxCPM2 retakes merged 2027-01-01** (35-take pass; feedback `tools/build_audio/zh_retake_2027-01-01/feedback/zh_retake_choice.json`; canonical DSP; `ep11_t2` old f0 163 Hz male-like → take D 296 Hz; `ep24_t1` = candidate C with non-matching first half cut at 6.45 s); **zh-HK** — 141/141 verdict-recorded (`yue_rev_wan_yue.ogg` 搵: owner confirmed keep Pica). Pack `3,528,372` B (`3445.7 KB`). See `docs/ZH_NATIVE_EAR_REVIEW_2026-12-31.md`.
 
 ### P1 — Accuracy, Metrics, Tests & Gates
 1. **Fix `CompanionPassScreen.kt` metrics & naming:**
@@ -357,7 +357,7 @@ Start by reading:
 3. git status && git log -n 5 --oneline
 
 Follow all rules in Section 2 of docs/DEEPSEEK_HANDOFF_2026-12-31.md strictly:
-- Never overstate audio coverage (current truth: 312/312 clip IDs, 286 .ogg files, 3.36 MiB / 3,519,623 B, 78/78 review sides, 28/28 share cards fully offline — zero TTS fallback; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2).
+- Never overstate audio coverage (current truth: 312/312 clip IDs, 286 .ogg files, 3.36 MiB / 3,528,372 B, 78/78 review sides, 28/28 share cards fully offline — zero TTS fallback; zh-HK = 129 Pica + 12 retained VoxCPM2, zh-CN/zh-TW = VoxCPM2; native-ear QA complete 286/286 on 2027-01-01).
 - Keep Room at version = 1, keep global Aa toggle, keep excluded sources quarantined (no words.hk, no self-hosted fishaudio/s2-pro weights, no espeak-ng/edge-tts).
 - On Windows PowerShell 5.1, use `;` (not `&&`) and C:\Python314\python.exe.
 - Do not mutate Google Drive or commit secrets/keystores/WAVs.
