@@ -72,7 +72,8 @@ private data class ToneTarget(
     val chaoContour: List<Double>,
     val isChecked: Boolean = false,
     val langTag: String,
-    val tip: String
+    val tip: String,
+    val gloss: String
 )
 
 /**
@@ -96,20 +97,20 @@ fun ToneDuelScreen(
     val targets = remember(isMando) {
         if (isMando) {
             listOf(
-                ToneTarget("m1", "T1 High (55)", "媽 / 妈", "妈", "mā", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-CN", "Steady high flat — like humming a clear top note."),
-                ToneTarget("m2", "T2 Rising (35)", "麻", "麻", "má", listOf(3.0, 3.6, 4.3, 5.0), false, "zh-CN", "Crisp upward glide — like asking \"Huh?\"."),
-                ToneTarget("m3", "T3 Half-Low (21)", "馬 / 马", "马", "mǎ", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-CN", "Mid-sentence Tone 3 stays LOW (21) — no bouncy rise!"),
-                ToneTarget("m4", "T4 Falling (51)", "罵 / 骂", "骂", "mà", listOf(5.0, 3.8, 2.2, 1.0), false, "zh-CN", "Decisive drop from top to bottom — quick & firm.")
+                ToneTarget("m1", "T1 High (55)", "媽 / 妈", "妈", "mā", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-CN", "Steady high flat — like humming a clear top note.", "mom"),
+                ToneTarget("m2", "T2 Rising (35)", "麻", "麻", "má", listOf(3.0, 3.6, 4.3, 5.0), false, "zh-CN", "Crisp upward glide — like asking \"Huh?\".", "numb / hemp"),
+                ToneTarget("m3", "T3 Half-Low (21)", "馬 / 马", "马", "mǎ", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-CN", "Mid-sentence Tone 3 stays LOW (21) — no bouncy rise!", "horse"),
+                ToneTarget("m4", "T4 Falling (51)", "罵 / 骂", "骂", "mà", listOf(5.0, 3.8, 2.2, 1.0), false, "zh-CN", "Decisive drop from top to bottom — quick & firm.", "scold")
             )
         } else {
             listOf(
-                ToneTarget("c1", "T1 High (55)", "詩", "詩", "si1", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-HK", "High flat ceiling tone."),
-                ToneTarget("c2", "T2 Rising (25)", "史", "史", "si2", listOf(2.0, 2.9, 4.0, 5.0), false, "zh-HK", "Wide swoop from low to high — also used in 變調 (dip2, maai2)!"),
-                ToneTarget("c3", "T3 Mid (33)", "試", "試", "si3", listOf(3.0, 3.0, 3.0, 3.0), false, "zh-HK", "Calm flat middle tone — steady pitch."),
-                ToneTarget("c4", "T4 Low Fall (21)", "時", "時", "si4", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-HK", "Relaxed drop into your lowest comfortable register."),
-                ToneTarget("c5", "T5 Low Rise (23)", "市", "市", "si5", listOf(2.0, 2.3, 2.7, 3.0), false, "zh-HK", "Gentle shallow rise — stops at mid height (never as high as T2!)."),
-                ToneTarget("c6", "T6 Low (22)", "事", "事", "si6", listOf(2.0, 2.0, 2.0, 2.0), false, "zh-HK", "Steady low flat tone — distinct from open T4 drop."),
-                ToneTarget("c_chk", "Checked (-t)", "八", "八", "baat3", listOf(3.0, 3.0), true, "zh-HK", "Judged on short duration (~80–220 ms) + unreleased stop + height — NEVER slope!")
+                ToneTarget("c1", "T1 High (55)", "詩", "詩", "si1", listOf(5.0, 5.0, 5.0, 5.0), false, "zh-HK", "High flat ceiling tone.", "poem"),
+                ToneTarget("c2", "T2 Rising (25)", "史", "史", "si2", listOf(2.0, 2.9, 4.0, 5.0), false, "zh-HK", "Wide swoop from low to high — also used in 變調 (dip2, maai2)!", "history"),
+                ToneTarget("c3", "T3 Mid (33)", "試", "試", "si3", listOf(3.0, 3.0, 3.0, 3.0), false, "zh-HK", "Calm flat middle tone — steady pitch.", "try / test"),
+                ToneTarget("c4", "T4 Low Fall (21)", "時", "時", "si4", listOf(2.0, 1.6, 1.2, 1.0), false, "zh-HK", "Relaxed drop into your lowest comfortable register.", "time"),
+                ToneTarget("c5", "T5 Low Rise (23)", "市", "市", "si5", listOf(2.0, 2.3, 2.7, 3.0), false, "zh-HK", "Gentle shallow rise — stops at mid height (never as high as T2!).", "city / market"),
+                ToneTarget("c6", "T6 Low (22)", "事", "事", "si6", listOf(2.0, 2.0, 2.0, 2.0), false, "zh-HK", "Steady low flat tone — distinct from open T4 drop.", "matter / affair"),
+                ToneTarget("c_chk", "Checked (-t)", "八", "八", "baat3", listOf(3.0, 3.0), true, "zh-HK", "Judged on short duration (~80–220 ms) + unreleased stop + height — NEVER slope!", "eight")
             )
         }
     }
@@ -192,6 +193,25 @@ fun ToneDuelScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Compact 2-line helper card
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colors.jadeSoft)
+                    .border(1.dp, colors.jade.copy(alpha = 0.4f), RoundedCornerShape(14.dp))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text("How this works", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "1. Tap \"Hear target\" to listen.\n2. Drag along the amber contour (touch mode) to match its height and shape.",
+                    color = colors.text,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp
+                )
+            }
+
             // Vocal Range Reference
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Pitch Height Guide (your vocal range)", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
@@ -272,7 +292,13 @@ fun ToneDuelScreen(
                 ) {
                     Column {
                         Text(target.hanzi, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                        Text(target.reading, color = colors.amber, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.Bottom
+                        ) {
+                            Text(target.reading, color = colors.amber, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
+                            Text("· ${target.gloss}", color = colors.muted, fontSize = 12.sp)
+                        }
                     }
                     Row(
                         modifier = Modifier
@@ -285,23 +311,44 @@ fun ToneDuelScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AudioWaveIcon(isPlaying = state.playingId == "td_${target.id}", color = colors.jade)
-                        Text("Target", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Hear target", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
                 // Chao 1–5 Canvas (exact inverse log-semitone Y->Hz inside padY, real elapsed duration!)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(176.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(colors.bg)
-                        .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                        .semantics {
-                            contentDescription = "Pitch contour pad for ${target.label}. Drag along the amber curve to practice; mic capture ships in an optional pack."
-                        }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Canvas(
+                    Column(
+                        modifier = Modifier
+                            .height(176.dp)
+                            .padding(vertical = 6.dp),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        (5 downTo 1).forEach { lvl ->
+                            Text(
+                                "$lvl",
+                                color = colors.muted,
+                                fontSize = 10.sp,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(176.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(colors.bg)
+                            .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                            .semantics {
+                                contentDescription = "Pitch contour pad for ${target.label}. Drag along the amber curve to practice; mic capture ships in an optional pack."
+                            }
+                    ) {
+                        Canvas(
                         modifier = Modifier
                             .fillMaxSize()
                             .systemGestureExclusion()
@@ -405,6 +452,7 @@ fun ToneDuelScreen(
                                 .padding(bottom = 8.dp)
                         )
                     }
+                    }
                 }
 
                 Text(target.tip, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
@@ -420,6 +468,11 @@ fun ToneDuelScreen(
                         ToneGrade.CLOSE -> colors.amberSoft
                         ToneGrade.RETRY -> colors.coralSoft
                     }
+                    val gradeLabel = when (grade) {
+                        ToneGrade.PASS -> "Pass"
+                        ToneGrade.CLOSE -> "Close"
+                        ToneGrade.RETRY -> "Try again"
+                    }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -431,7 +484,7 @@ fun ToneDuelScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(fg))
-                        Text("${grade.name}: $msg", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Text("$gradeLabel: $msg", color = fg, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     }
                     if (grade == ToneGrade.PASS && targetIdx < targets.lastIndex) {
                         Box(
@@ -470,7 +523,7 @@ fun ToneDuelScreen(
                 )
                 PackRow(
                     title = "Cantonese & Mandarin Voice Pack",
-                    subtitle = "${state.totalClipCount} AI-synthesized clips (Pica + VoxCPM2) · 0.75× slow playback",
+                    subtitle = "${state.totalClipCount} AI voice clips · 0.75× slow playback",
                     sizeLabel = "Bundled",
                     actionLabel = "Active",
                     isInstalled = true,

@@ -191,7 +191,8 @@ data class ChatHistoryItem(
     val reading: String = "",
     val ttsText: String = "",
     val langTag: String = "zh-HK",
-    val note: String = ""
+    val note: String = "",
+    val english: String = ""
 )
 
 @Immutable
@@ -284,7 +285,10 @@ data class SoundDrillOption(
     val reading: String,
     val toneTag: String,
     val gloss: String,
-    val isCorrect: Boolean
+    val isCorrect: Boolean,
+    // Real Hanzi to send to TTS when `hanzi` is only a romanized/label display string.
+    // Null falls back to `hanzi`.
+    val ttsText: String? = null
 )
 
 @Immutable

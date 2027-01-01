@@ -520,7 +520,8 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
             reading = opt.reading,
             ttsText = opt.ttsText,
             langTag = data.langTag,
-            note = opt.feedbackOrHint
+            note = opt.feedbackOrHint,
+            english = opt.english
         )
 
         if (state.chatTurn == 1) {

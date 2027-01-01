@@ -493,13 +493,19 @@ fun StoryReaderScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        if (showEnglish) "Hide EN" else "Show EN",
+                        if (showEnglish) "Hide translations" else "Show translations",
                         color = colors.muted,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
                 }
             }
+
+            Text(
+                "Tap paragraph = play · Hold = slow (0.75×)",
+                color = colors.muted,
+                fontSize = 11.sp
+            )
 
             story.paragraphs.forEachIndexed { idx, para ->
                 val groups = if (isMandoLens) para.mandoGroups else para.cantoGroups
@@ -564,6 +570,14 @@ fun StoryReaderScreen(
                     if (isBridgeLens) {
                         HorizontalDivider(color = colors.border)
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            RubySentenceFlow(
+                                groups = para.mandoGroups,
+                                display = state.display,
+                                selectedEntryUid = state.selectedWordUid,
+                                hanziFontSize = 15.sp,
+                                readingFontSize = 11.sp,
+                                onWordTap = onWordTap
+                            )
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -577,8 +591,8 @@ fun StoryReaderScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(para.mandoTts, color = colors.amber, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                                Text("Mando ▸", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                Text("Play Mandarin", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                AudioWaveIcon(isPlaying = state.playingId == "${para.paragraphId}_b", color = colors.amber)
                             }
                             Text(para.bridgeNote, color = colors.muted, fontSize = 12.sp)
                         }

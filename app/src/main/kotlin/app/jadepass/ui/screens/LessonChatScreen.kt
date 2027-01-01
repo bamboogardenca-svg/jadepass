@@ -26,8 +26,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -108,6 +110,7 @@ fun LessonChatScreen(
     val options = when (state.chatTurn) { 1 -> data.turn1Options; 2 -> data.turn2Options; else -> emptyList() }
     val scrollState = rememberScrollState()
     var showEnglish by rememberSaveable { mutableStateOf(true) }
+    var showRestartConfirm by rememberSaveable { mutableStateOf(false) }
     val showGestureHint = !state.hasUsedDictLongPress || !state.hasUsedSlowLongPress
 
     LaunchedEffect(state.chatHistory.size, state.chatTyping, state.chatTurn) {
@@ -135,6 +138,30 @@ fun LessonChatScreen(
                 t2Speaker
             )
         }
+    }
+
+    if (showRestartConfirm) {
+        AlertDialog(
+            onDismissRequest = { showRestartConfirm = false },
+            containerColor = colors.surface,
+            titleContentColor = colors.text,
+            textContentColor = colors.muted,
+            title = { Text("Restart chat?", fontSize = 16.sp, fontWeight = FontWeight.SemiBold) },
+            text = { Text("This clears your replies and replays from Turn 1.", fontSize = 13.sp) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showRestartConfirm = false
+                    onResetChat()
+                }) {
+                    Text("Restart", color = colors.coral, fontWeight = FontWeight.SemiBold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRestartConfirm = false }) {
+                    Text("Cancel", color = colors.muted)
+                }
+            }
+        )
     }
 
     Column(
@@ -215,7 +242,7 @@ fun LessonChatScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        if (showEnglish) "Hide EN" else "Show EN",
+                        if (showEnglish) "Hide translations" else "Show translations",
                         color = colors.muted,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
@@ -226,12 +253,12 @@ fun LessonChatScreen(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .clickable(onClick = onResetChat)
+                            .clickable { showRestartConfirm = true }
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            "Replay",
+                            "Restart",
                             color = colors.muted,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -302,7 +329,20 @@ fun LessonChatScreen(
                                 Text(item.text, color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                                 AudioWaveIcon(isPlaying = outPlaying, color = colors.jade)
                             }
-                            Text(item.note, color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                            if (item.reading.isNotBlank()) {
+                                Text(
+                                    item.reading,
+                                    color = colors.muted,
+                                    fontSize = 12.sp,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
+                            if (showEnglish && item.english.isNotBlank()) {
+                                Text(item.english, color = colors.muted, fontSize = 12.sp)
+                            }
+                            if (item.note.isNotBlank()) {
+                                Text(item.note, color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                            }
                         }
                     }
                 } else {
@@ -501,7 +541,9 @@ fun LessonChatScreen(
                                     Text(opt.resolveText(state.display.script), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                     Text(opt.reading, color = colors.muted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                                 }
-                                Text(opt.english, color = colors.muted, fontSize = 12.sp)
+                                if (showEnglish) {
+                                    Text(opt.english, color = colors.muted, fontSize = 12.sp)
+                                }
                             }
                             Box(
                                 modifier = Modifier

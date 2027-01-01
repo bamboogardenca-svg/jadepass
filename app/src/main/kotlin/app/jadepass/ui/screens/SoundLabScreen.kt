@@ -105,8 +105,8 @@ fun SoundLabScreen(
                 Text("←", color = colors.muted, fontSize = 18.sp)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text("L0 Sound Lab", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text(if (isMando) "Mandarin Sandhi & Tones" else "HK Checked, 變調 & 懶音", color = colors.muted, fontSize = 12.sp)
+                Text("Sound Lab", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (isMando) "Mandarin Sandhi & Tones" else "HK checked stops, changed tones & lazy sounds", color = colors.muted, fontSize = 12.sp)
             }
             SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
         }
@@ -148,7 +148,7 @@ fun SoundLabScreen(
                         .heightIn(min = 50.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("Back to Line 1", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Back to Home", color = colors.inkOnAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             return@Column
@@ -261,7 +261,7 @@ fun SoundLabScreen(
                                     pickedId = opt.id
                                     if (opt.isCorrect) score += 1
                                 }
-                                onPlayAudio("sl_opt_${opt.id}", opt.hanzi, drill.langTag)
+                                onPlayAudio("sl_opt_${opt.id}", opt.ttsText ?: opt.hanzi, drill.langTag)
                             }
                             .padding(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

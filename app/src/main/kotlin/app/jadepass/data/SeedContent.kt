@@ -610,8 +610,8 @@ object SeedContent {
             promptTts = "八",
             tip = "Checked tones (-p/-t/-k) are SHORT (~100 ms) with an unreleased stop closure — like English \"sick\" cut short vs. smooth \"see\"!",
             options = listOf(
-                SoundDrillOption("baat3", "八", "baat3", "Mid checked (-t)", "eight", true),
-                SoundDrillOption("baa3", "霸", "baa3", "Mid level (open)", "dominate", false)
+                SoundDrillOption("baat3", "八", "baat3", "Mid checked (-t)", "eight", true, ttsText = "八"),
+                SoundDrillOption("baa3", "霸", "baa3", "Mid level (open)", "dominate", false, ttsText = "霸")
             )
         ),
         SoundDrill(
@@ -622,32 +622,32 @@ object SeedContent {
             promptTts = "食",
             tip = "食 (sik6) cuts off crisply at -k; 事 (si6) glides smoothly longer.",
             options = listOf(
-                SoundDrillOption("sik6", "食", "sik6", "Low checked (-k)", "to eat", true),
-                SoundDrillOption("si6", "事", "si6", "Low level (open)", "matter / thing", false)
+                SoundDrillOption("sik6", "食", "sik6", "Low checked (-k)", "to eat", true, ttsText = "食"),
+                SoundDrillOption("si6", "事", "si6", "Low level (open)", "matter / thing", false, ttsText = "事")
             )
         ),
         SoundDrill(
             drillId = "c_pinjam",
-            category = "Changed Tone (變調)",
+            category = "Changed Tone · 變調 (bin3 diu3)",
             langTag = "zh-HK",
             promptText = "Colloquial plate/dish shifts UP:",
             promptTts = "一碟",
             tip = "Everyday Cantonese raises 碟 from citation dip6 → colloquial high-rising dip2!",
             options = listOf(
-                SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true),
-                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level", "dictionary tone", false)
+                SoundDrillOption("dip2", "一碟", "jat1 dip6*2", "High rising shift", "one dish (spoken)", true, ttsText = "一碟"),
+                SoundDrillOption("dip6", "碟", "dip6 (citation)", "Low level", "dictionary tone", false, ttsText = "碟")
             )
         ),
         SoundDrill(
             drillId = "c_nl",
-            category = "HK 懶音 Awareness",
+            category = "HK Lazy Sounds · 懶音 (laan5 jam1)",
             langTag = "zh-HK",
             promptText = "Most HK speakers under ~50 say:",
             promptTts = "你",
             tip = "Recognize both! Prescriptive Jyutping writes nei5, everyday HK speech says lei5 (n- → l-).",
             options = listOf(
-                SoundDrillOption("lei5", "lei5", "n → l merger", "Spoken HK", "everyday pronunciation", true),
-                SoundDrillOption("nei1", "nei1", "High level", "Wrong tone", "different meaning", false)
+                SoundDrillOption("lei5", "lei5", "n → l merger", "Spoken HK", "everyday pronunciation", true, ttsText = "你"),
+                SoundDrillOption("nei1", "nei1", "High level", "Wrong tone", "different meaning", false, ttsText = "呢")
             )
         )
     )
@@ -657,48 +657,48 @@ object SeedContent {
             drillId = "m_sandhi_33",
             category = "3+3 Tone Sandhi",
             langTag = "zh-CN",
-            promptText = "How does 你好 actually sound spoken?",
+            promptText = "How does 你好 (nǐ hǎo) actually sound spoken?",
             promptTts = "你好",
             tip = "Two 3rd tones in a row flip the FIRST to rising 2nd tone (ní hǎo), never two full dips!",
             options = listOf(
-                SoundDrillOption("ni2hao3", "ní hǎo", "2 + 3 (surface)", "Spoken sandhi", "natural Mandarin", true),
-                SoundDrillOption("ni3hao3", "nǐ hǎo", "3 + 3 (both dip)", "Citation only", "sounds robotic", false)
+                SoundDrillOption("ni2hao3", "ní hǎo", "2 + 3 (surface)", "Spoken sandhi", "natural Mandarin", true, ttsText = "你好"),
+                SoundDrillOption("ni3hao3", "nǐ hǎo", "3 + 3 (both dip)", "Citation only", "sounds robotic", false, ttsText = "你好")
             )
         ),
         SoundDrill(
             drillId = "m_sandhi_bu",
-            category = "不 Sandhi Rule",
+            category = "不 (bù) Sandhi Rule",
             langTag = "zh-CN",
-            promptText = "Before 4th-tone 是, 不 becomes:",
+            promptText = "Before 4th-tone 是 (shì), 不 (bù) becomes:",
             promptTts = "不是",
             tip = "不 stays bù before tones 1/2/3, and flips to rising bú before 4th tone (bú shì, bú qù)!",
             options = listOf(
-                SoundDrillOption("bushi24", "bú shì", "2 + 4 (sandhi)", "Before T4", "correct spoken form", true),
-                SoundDrillOption("bushi44", "bù shì", "4 + 4 (citation)", "Unchanged", "dictionary form", false)
+                SoundDrillOption("bushi24", "bú shì", "2 + 4 (sandhi)", "Before T4", "correct spoken form", true, ttsText = "不是"),
+                SoundDrillOption("bushi44", "bù shì", "4 + 4 (citation)", "Unchanged", "dictionary form", false, ttsText = "不是")
             )
         ),
         SoundDrill(
             drillId = "m_sandhi_yi",
-            category = "一 Sandhi Rule",
+            category = "一 (yī) Sandhi Rule",
             langTag = "zh-CN",
-            promptText = "In 一杯 (one cup), 一 shifts to:",
+            promptText = "In 一杯 (yì bēi, one cup), 一 (yī) shifts to:",
             promptTts = "一杯",
             tip = "一 becomes 4th tone yì before tones 1/2/3, and 2nd tone yí before tone 4 (yígè)!",
             options = listOf(
-                SoundDrillOption("yibei41", "yì bēi", "4 + 1 (sandhi)", "Before T1", "natural spoken", true),
-                SoundDrillOption("yibei11", "yī bēi", "1 + 1 (counting)", "Unchanged", "counting/ordinals only", false)
+                SoundDrillOption("yibei41", "yì bēi", "4 + 1 (sandhi)", "Before T1", "natural spoken", true, ttsText = "一杯"),
+                SoundDrillOption("yibei11", "yī bēi", "1 + 1 (counting)", "Unchanged", "counting/ordinals only", false, ttsText = "一杯")
             )
         ),
         SoundDrill(
             drillId = "m_half3",
             category = "Half-Third Tone (21)",
             langTag = "zh-CN",
-            promptText = "In 北京 (Běijīng), 北 is really:",
+            promptText = "In 北京 (Běijīng), 北 (běi) is really:",
             promptTts = "北京",
             tip = "Before T1/T2/T4, Tone 3 stays LOW (21) — no bouncy rise at the end!",
             options = listOf(
-                SoundDrillOption("low21", "low 21", "Half-third", "Before T1", "fast & natural", true),
-                SoundDrillOption("full214", "full 214", "Dipping rise", "Pause-final only", "too slow mid-word", false)
+                SoundDrillOption("low21", "low 21", "Half-third", "Before T1", "fast & natural", true, ttsText = "北京"),
+                SoundDrillOption("full214", "full 214", "Dipping rise", "Pause-final only", "too slow mid-word", false, ttsText = "北")
             )
         )
     )
