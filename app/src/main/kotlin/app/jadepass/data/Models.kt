@@ -28,6 +28,12 @@ enum class ThemeMode(val label: String) {
     PAPER_TEA("Paper Tea (Light)")
 }
 
+enum class ReadingTextSize(val label: String, val scale: Float) {
+    STANDARD("Standard", 1.0f),
+    LARGE("Large", 1.2f),
+    EXTRA_LARGE("Extra large", 1.45f)
+}
+
 enum class AcousticTone {
     HIGH,   // 55 (Mando T1, Canto T1 / checked 1)
     RISE,   // 35 / 25 / 23 (Mando T2, Canto T2 / T5)
@@ -45,8 +51,14 @@ data class DisplaySettings(
     val script: ScriptProfile = ScriptProfile.HK_TRAD,
     val slowAudio: Boolean = false,
     val quietMode: Boolean = false,
-    val autoPlayAudio: Boolean = true
-)
+    val autoPlayAudio: Boolean = true,
+    val readingTextSize: ReadingTextSize = ReadingTextSize.STANDARD
+) {
+    /** Romanization text size in sp (14sp minimum, scaled by the Aa "Reading & translation size" choice). */
+    val readingFontSp: Float get() = 14f * readingTextSize.scale
+    /** English translation / gloss text size in sp (14sp minimum, scaled by the same choice). */
+    val translationFontSp: Float get() = 14f * readingTextSize.scale
+}
 
 @Immutable
 data class CityLine(

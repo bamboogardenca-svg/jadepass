@@ -267,7 +267,7 @@ fun OnboardingOrderScreen(
                 Text(
                     if (isMando) "“One iced lemon tea, thank you.”" else "“Iced lemon tea, please.”",
                     color = colors.text,
-                    fontSize = 14.sp,
+                    fontSize = state.display.translationFontSp.sp,
                     fontWeight = FontWeight.Medium
                 )
                 Text(

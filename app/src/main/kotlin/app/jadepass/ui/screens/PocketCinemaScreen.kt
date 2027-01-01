@@ -583,7 +583,7 @@ fun StoryReaderScreen(
                                 display = state.display,
                                 selectedEntryUid = state.selectedWordUid,
                                 hanziFontSize = 15.sp,
-                                readingFontSize = 11.sp,
+                                readingFontSize = state.display.readingFontSp.sp,
                                 onWordTap = onWordTap
                             )
                             Row(
@@ -602,12 +602,17 @@ fun StoryReaderScreen(
                                 Text("Play Mandarin", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                 AudioWaveIcon(isPlaying = state.playingId == "${para.paragraphId}_b", color = colors.amber)
                             }
-                            Text(para.bridgeNote, color = colors.muted, fontSize = 12.sp)
+                            Text(para.bridgeNote, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                         }
                     }
 
                     if (showEnglish) {
-                        Text(para.english, color = colors.muted, fontSize = 13.sp, lineHeight = 18.sp)
+                        Text(
+                            para.english,
+                            color = colors.muted,
+                            fontSize = state.display.translationFontSp.sp,
+                            lineHeight = (state.display.translationFontSp * 1.35f).sp
+                        )
                     }
                 }
             }

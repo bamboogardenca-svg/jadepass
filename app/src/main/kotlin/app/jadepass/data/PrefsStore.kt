@@ -42,6 +42,7 @@ class PrefsStore(private val context: Context) {
         val SLOW_AUDIO = booleanPreferencesKey("slow_audio")
         val QUIET_MODE = booleanPreferencesKey("quiet_mode")
         val AUTO_PLAY_AUDIO = booleanPreferencesKey("auto_play_audio")
+        val READING_TEXT_SIZE = stringPreferencesKey("reading_text_size")
         val HAS_ONBOARDED = booleanPreferencesKey("has_onboarded")
         val COMPANION_NAME = stringPreferencesKey("companion_name")
         val ACCESSORY_ID = stringPreferencesKey("equipped_accessory_id")
@@ -67,7 +68,8 @@ class PrefsStore(private val context: Context) {
                 script = runCatching { ScriptProfile.valueOf(p[Keys.SCRIPT_PROFILE] ?: "") }.getOrDefault(ScriptProfile.HK_TRAD),
                 slowAudio = p[Keys.SLOW_AUDIO] ?: false,
                 quietMode = p[Keys.QUIET_MODE] ?: false,
-                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true
+                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true,
+                readingTextSize = runCatching { ReadingTextSize.valueOf(p[Keys.READING_TEXT_SIZE] ?: "") }.getOrDefault(ReadingTextSize.STANDARD)
             ),
             hasOnboarded = p[Keys.HAS_ONBOARDED] ?: false,
             companionName = p[Keys.COMPANION_NAME] ?: "TRAM_CAT",
@@ -149,7 +151,8 @@ class PrefsStore(private val context: Context) {
                 script = runCatching { ScriptProfile.valueOf(p[Keys.SCRIPT_PROFILE] ?: "") }.getOrDefault(ScriptProfile.HK_TRAD),
                 slowAudio = p[Keys.SLOW_AUDIO] ?: false,
                 quietMode = p[Keys.QUIET_MODE] ?: false,
-                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true
+                autoPlayAudio = p[Keys.AUTO_PLAY_AUDIO] ?: true,
+                readingTextSize = runCatching { ReadingTextSize.valueOf(p[Keys.READING_TEXT_SIZE] ?: "") }.getOrDefault(ReadingTextSize.STANDARD)
             )
             val next = transform(current)
             p[Keys.THEME_MODE] = next.themeMode.name
@@ -159,6 +162,7 @@ class PrefsStore(private val context: Context) {
             p[Keys.SLOW_AUDIO] = next.slowAudio
             p[Keys.QUIET_MODE] = next.quietMode
             p[Keys.AUTO_PLAY_AUDIO] = next.autoPlayAudio
+            p[Keys.READING_TEXT_SIZE] = next.readingTextSize.name
             if (quietModeSessionDelta(before = current.quietMode, after = next.quietMode) == 1) {
                 p[Keys.QUIET_MODE_SESSIONS] = (p[Keys.QUIET_MODE_SESSIONS] ?: 0) + 1
             }

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.AcousticTone
 import app.jadepass.data.DisplaySettings
+import app.jadepass.data.ReadingTextSize
 import app.jadepass.data.RubyDisplayMode
 import app.jadepass.data.RubySyllable
 import app.jadepass.data.ScriptProfile
@@ -117,7 +118,15 @@ fun AaReadingSettingsSheet(
                     .padding(vertical = 12.dp, horizontal = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
-                RubySentenceFlow(groups = previewGroups, display = display, centered = true)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    RubySentenceFlow(groups = previewGroups, display = display, centered = true)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        "“Tonight I'm free.” · translation preview",
+                        color = colors.muted,
+                        fontSize = display.translationFontSp.sp
+                    )
+                }
             }
 
             SegmentedSettingRow(
@@ -129,6 +138,20 @@ fun AaReadingSettingsSheet(
             )
             Text(
                 "Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing).",
+                color = colors.muted,
+                fontSize = 12.sp,
+                lineHeight = 17.sp
+            )
+
+            SegmentedSettingRow(
+                title = "Reading & translation size",
+                options = ReadingTextSize.entries,
+                selected = display.readingTextSize,
+                label = { it.label },
+                onSelect = { size -> onUpdate { it.copy(readingTextSize = size) } }
+            )
+            Text(
+                "Controls the Jyutping/Pinyin line above characters and English translations (Standard starts at 14sp — choose Large or Extra large for small screens or low vision).",
                 color = colors.muted,
                 fontSize = 12.sp,
                 lineHeight = 17.sp
@@ -291,7 +314,7 @@ fun WordGlossSheet(
                         Text(
                             readingLine,
                             color = colors.muted,
-                            fontSize = 12.sp,
+                            fontSize = display.readingFontSp.sp,
                             fontFamily = FontFamily.Monospace
                         )
                     }
@@ -299,7 +322,7 @@ fun WordGlossSheet(
                         Text(
                             "Mandarin equivalent: $equiv",
                             color = colors.amber,
-                            fontSize = 12.sp,
+                            fontSize = display.translationFontSp.sp,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -331,7 +354,7 @@ fun WordGlossSheet(
                 Text(
                     "${word.english} · ${word.pos}",
                     color = colors.text,
-                    fontSize = 14.sp,
+                    fontSize = display.translationFontSp.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )

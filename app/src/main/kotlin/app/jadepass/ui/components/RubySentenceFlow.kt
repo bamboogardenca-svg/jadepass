@@ -68,7 +68,8 @@ fun RubySentenceFlow(
     display: DisplaySettings,
     modifier: Modifier = Modifier,
     hanziFontSize: TextUnit = 22.sp,
-    readingFontSize: TextUnit = 12.sp,
+    /** Override only for special contexts; default follows the Aa "Reading & translation size" setting (14sp min). */
+    readingFontSize: TextUnit? = null,
     selectedEntryUid: String? = null,
     centered: Boolean = false,
     wordClickLabel: String = "Show gloss",
@@ -78,6 +79,7 @@ fun RubySentenceFlow(
     val colors = LocalJadePassColors.current
     val localeList = LocaleList(display.script.localeTag)
     val haptics = LocalHapticFeedback.current
+    val effectiveReadingFontSize = readingFontSize ?: display.readingFontSp.sp
 
     FlowRow(
         modifier = modifier,
@@ -138,7 +140,7 @@ fun RubySentenceFlow(
                             display = display,
                             localeList = localeList,
                             hanziFontSize = hanziFontSize,
-                            readingFontSize = readingFontSize,
+                            readingFontSize = effectiveReadingFontSize,
                             showTappableHint = interactive
                         )
                     }
@@ -212,7 +214,7 @@ private fun SyllableStack(
                 text = syllable.surfaceReading,
                 color = toneColor,
                 fontSize = readingFontSize,
-                lineHeight = 15.sp,
+                lineHeight = readingFontSize * 1.25f,
                 maxLines = 1,
                 overflow = TextOverflow.Clip,
                 style = TextStyle(fontFeatureSettings = "tnum"),

@@ -58,6 +58,7 @@ object BackupManager {
                     put("slowAudio", prefs.display.slowAudio)
                     put("quietMode", prefs.display.quietMode)
                     put("autoPlayAudio", prefs.display.autoPlayAudio)
+                    put("readingTextSize", prefs.display.readingTextSize.name)
                 })
                 put("fsrsCards", JSONArray().apply {
                     cards.forEach { c ->
@@ -240,7 +241,8 @@ object BackupManager {
                         script = runCatching { ScriptProfile.valueOf(displayObj.optString("script", "")) }.getOrDefault(current.script),
                         slowAudio = displayObj.optBoolean("slowAudio", current.slowAudio),
                         quietMode = displayObj.optBoolean("quietMode", current.quietMode),
-                        autoPlayAudio = displayObj.optBoolean("autoPlayAudio", current.autoPlayAudio)
+                        autoPlayAudio = displayObj.optBoolean("autoPlayAudio", current.autoPlayAudio),
+                        readingTextSize = runCatching { ReadingTextSize.valueOf(displayObj.optString("readingTextSize", "")) }.getOrDefault(current.readingTextSize)
                     )
                 }
             }

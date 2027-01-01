@@ -333,12 +333,13 @@ fun LessonChatScreen(
                                 Text(
                                     item.reading,
                                     color = colors.muted,
-                                    fontSize = 12.sp,
+                                    fontSize = state.display.readingFontSp.sp,
+                                    lineHeight = (state.display.readingFontSp * 1.25f).sp,
                                     fontFamily = FontFamily.Monospace
                                 )
                             }
                             if (showEnglish && item.english.isNotBlank()) {
-                                Text(item.english, color = colors.muted, fontSize = 12.sp)
+                                Text(item.english, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                             }
                             if (item.note.isNotBlank()) {
                                 Text(item.note, color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
@@ -539,10 +540,16 @@ fun LessonChatScreen(
                                     verticalArrangement = Arrangement.spacedBy(2.dp)
                                 ) {
                                     Text(opt.resolveText(state.display.script), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                    Text(opt.reading, color = colors.muted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                                    Text(
+                                        opt.reading,
+                                        color = colors.muted,
+                                        fontSize = state.display.readingFontSp.sp,
+                                        lineHeight = (state.display.readingFontSp * 1.25f).sp,
+                                        fontFamily = FontFamily.Monospace
+                                    )
                                 }
                                 if (showEnglish) {
-                                    Text(opt.english, color = colors.muted, fontSize = 12.sp)
+                                    Text(opt.english, color = colors.muted, fontSize = state.display.translationFontSp.sp)
                                 }
                             }
                             Box(
@@ -733,8 +740,8 @@ private fun IncomingMessageBubble(
             Text(
                 english,
                 color = colors.muted,
-                fontSize = 13.sp,
-                lineHeight = 18.sp
+                fontSize = display.translationFontSp.sp,
+                lineHeight = (display.translationFontSp * 1.35f).sp
             )
         }
 

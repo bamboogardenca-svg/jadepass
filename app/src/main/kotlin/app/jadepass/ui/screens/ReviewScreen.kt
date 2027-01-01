@@ -465,8 +465,18 @@ fun ReviewScreen(
                     if (state.reviewFlipped) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             HorizontalDivider(color = colors.border)
-                            Text(card.english, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                            Text(nuance, color = colors.muted, fontSize = 12.sp, lineHeight = 18.sp)
+                            Text(
+                                card.english,
+                                color = colors.text,
+                                fontSize = (15f * state.display.readingTextSize.scale).sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                nuance,
+                                color = colors.muted,
+                                fontSize = state.display.translationFontSp.sp,
+                                lineHeight = (state.display.translationFontSp * 1.4f).sp
+                            )
                             Text(
                                 if (state.reviewBridgePeek) "Hide bridge −" else if (useMando) "Peek Cantonese +" else "Peek Mandarin +",
                                 color = colors.jade,
