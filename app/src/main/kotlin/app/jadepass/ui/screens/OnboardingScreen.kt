@@ -48,8 +48,8 @@ fun OnboardingTrackScreen(
 ) {
     val colors = LocalJadePassColors.current
     val tracks = listOf(
-        Triple(StudyTrack.CANTO, "Cantonese", "廣東話 · Spoken Guangzhou & Hong Kong"),
-        Triple(StudyTrack.MANDO, "Mandarin", "普通话 · Mainland & Taiwan themes"),
+        Triple(StudyTrack.CANTO, "Cantonese", "Spoken Guangzhou & Hong Kong"),
+        Triple(StudyTrack.MANDO, "Mandarin", "Mainland & Taiwan themes"),
         Triple(StudyTrack.BRIDGE, "Both (Bridge)", "Shared roots side by side")
     )
 
@@ -89,7 +89,7 @@ fun OnboardingTrackScreen(
                 Column {
                     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("JadePass", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                        Text("玉通", color = colors.muted, fontSize = 14.sp)
+                        Text("玉通 · Yuk6 Tung1", color = colors.muted, fontSize = 14.sp)
                     }
                     Text("Cantonese & Mandarin", color = colors.muted, fontSize = 12.sp)
                 }
@@ -149,7 +149,7 @@ fun OnboardingTrackScreen(
         }
 
         Text(
-            if (state.hasOnboarded) "Tap a track to return to Line 1" else "Tap a track to try your first 15-sec order",
+            if (state.hasOnboarded) "Tap a track to return to Home" else "Tap a track to try your first 15-second order",
             color = colors.muted,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -168,6 +168,7 @@ fun OnboardingOrderScreen(
     onOrder: () -> Unit,
     onPlayWaiter: (String, String) -> Unit,
     onToggleBridge: () -> Unit,
+    onOpenAa: (() -> Unit)? = null,
     onContinueToHome: () -> Unit
 ) {
     val colors = LocalJadePassColors.current
@@ -206,12 +207,28 @@ fun OnboardingOrderScreen(
                 ) {
                     Text(if (state.hasOnboarded) "← Home" else "← Tracks", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
-                SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (onOpenAa != null) {
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.surface)
+                                .border(1.dp, colors.border, RoundedCornerShape(10.dp))
+                                .clickable(onClickLabel = "Reading display settings", onClick = onOpenAa)
+                                .padding(horizontal = 12.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    SpeedChip(slow = state.display.slowAudio, onClick = onToggleSlow)
+                }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    if (isMando) "Stop 01 · Mandarin Café" else "Stop 01 · HK Cha Chaan Teng",
+                    if (isMando) "Stop 01 · Mandarin Café" else "Stop 01 · HK Tea Café (Cha Chaan Teng)",
                     color = colors.amber,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
@@ -248,8 +265,14 @@ fun OnboardingOrderScreen(
                 }
                 RubySentenceFlow(groups = orderGroups, display = state.display)
                 Text(
-                    if (isMando) "Mandarin uses 一杯 (“one cup”). Sandhi: yī → yì before 杯."
-                    else "HK omits 一杯. Speech tip: 檸 is standard ning4, widely pronounced ling4 (n→l).",
+                    if (isMando) "“One iced lemon tea, thank you.”" else "“Iced lemon tea, please.”",
+                    color = colors.text,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    if (isMando) "Mandarin says yì bēi (“one cup”): yī → yì before bēi."
+                    else "HK omits yì bēi (“one cup”). Speech tip: the lemon word ning4 is widely pronounced ling4 (n→l).",
                     color = colors.muted,
                     fontSize = 12.sp,
                     lineHeight = 17.sp
@@ -302,9 +325,9 @@ fun OnboardingOrderScreen(
                         }
                         if (state.onboardBridged) {
                             HorizontalDivider(color = colors.border)
-                            Text("Cantonese: 凍檸茶，唔該  dung3 ling4 caa4, m4 goi1", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("Mandarin: 一杯冰柠檬茶，谢谢  yì bēi bīng níngméngchá, xièxie", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
-                            Text("False friend: 凍 means “cold / iced” in general in HK, vs. “frozen” in Mandarin!", color = colors.muted, fontSize = 12.sp)
+                            Text("Cantonese: 凍檸茶，唔該 · dung3 ling4 caa4 m4 goi1 — “Iced lemon tea, please”", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("Mandarin: 一杯冰柠檬茶，谢谢 · yì bēi bīng níngméngchá, xièxie — “One iced lemon tea, thank you”", color = colors.text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                            Text("False friend: 凍 (dung3) means “cold / iced” in HK, vs. “frozen” in Mandarin!", color = colors.muted, fontSize = 12.sp)
                         } else {
                             Text("Compare both languages in 1 tap.", color = colors.muted, fontSize = 12.sp)
                         }
@@ -330,9 +353,9 @@ fun OnboardingOrderScreen(
         ) {
             Text(
                 when {
-                    state.onboardOrdered -> "Continue to Line 1 →"
-                    state.hasOnboarded -> "Back to Line 1 →"
-                    else -> "Skip to Line 1 →"
+                    state.onboardOrdered -> "Continue to Home →"
+                    state.hasOnboarded -> "Back to Home →"
+                    else -> "Skip to Home →"
                 },
                 color = if (state.onboardOrdered) colors.inkOnAccent else colors.text,
                 fontSize = 14.sp,
@@ -356,7 +379,7 @@ fun SpeedChip(slow: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            if (slow) "0.75×" else "1.0×",
+            if (slow) "Slow 0.75×" else "Speed 1.0×",
             color = if (slow) colors.jade else colors.muted,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium

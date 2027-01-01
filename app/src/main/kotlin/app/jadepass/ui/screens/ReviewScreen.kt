@@ -87,7 +87,7 @@ fun ReviewScreen(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                ReviewFilterChip("Due (all)", state.reviewLineFilter == null) { onSetLineFilter(null) }
+                ReviewFilterChip("All due", state.reviewLineFilter == null) { onSetLineFilter(null) }
                 activeLines.forEach { line ->
                     ReviewFilterChip(line.cityShort, state.reviewLineFilter == line.lineId) {
                         onSetLineFilter(line.lineId)
@@ -223,7 +223,7 @@ fun ReviewScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice unlocked (${state.unlockedReviewCount})"
+                            if (caughtUpOnly || state.dueCardKeys.isEmpty()) "Practice ahead (${state.unlockedReviewCount} cards)"
                             else "Review ${state.dueCardKeys.size} due card${if (state.dueCardKeys.size == 1) "" else "s"}",
                             color = colors.text,
                             fontSize = 13.sp,
@@ -283,7 +283,7 @@ fun ReviewScreen(
                         Text(
                             when (state.primaryTrack) {
                                 StudyTrack.MANDO -> "Mandarin Deck"
-                                StudyTrack.BRIDGE -> "Bridge Deck (HK base)"
+                                StudyTrack.BRIDGE -> "Bridge Deck (Cantonese base)"
                                 StudyTrack.CANTO -> "Cantonese Deck"
                             },
                             color = colors.text,
@@ -516,7 +516,7 @@ fun ReviewScreen(
                                 Text("Tap to reveal", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                             Text(
-                                "Tap word = replay · Hold = 0.75×",
+                                "Tap sentence = hear · Tap button to reveal · Hold = slow",
                                 color = colors.muted.copy(alpha = 0.85f),
                                 fontSize = 11.sp,
                                 textAlign = TextAlign.Center,

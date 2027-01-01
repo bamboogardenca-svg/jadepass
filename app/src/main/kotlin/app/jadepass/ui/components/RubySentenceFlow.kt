@@ -95,6 +95,9 @@ fun RubySentenceFlow(
                         !(display.rubyMode == RubyDisplayMode.FSRS_FADE && syl.isMasteredDemo)
                 }
                 .joinToString(" ") { it.surfaceReading }
+            val semanticText = if (display.rubyMode == RubyDisplayMode.ROMANIZATION_ONLY) {
+                visibleReading
+            } else if (visibleReading.isBlank()) wordText else "$wordText, $visibleReading"
             val punctBottomPad = if (display.toneMode != ToneDisplayMode.OFF) 12.dp else 6.dp
 
             Row(verticalAlignment = Alignment.Bottom) {
@@ -123,7 +126,7 @@ fun RubySentenceFlow(
                             } else Modifier
                         )
                         .semantics(mergeDescendants = true) {
-                            contentDescription = if (visibleReading.isBlank()) wordText else "$wordText, $visibleReading"
+                            contentDescription = semanticText
                             if (interactive) role = Role.Button
                         }
                         .padding(horizontal = 2.dp, vertical = 2.dp),
@@ -166,6 +169,7 @@ private fun SyllableStack(
     showTappableHint: Boolean
 ) {
     val colors = LocalJadePassColors.current
+    val romanizationOnly = display.rubyMode == RubyDisplayMode.ROMANIZATION_ONLY
     val isFaded = display.rubyMode == RubyDisplayMode.HIDDEN ||
         (display.rubyMode == RubyDisplayMode.FSRS_FADE && syllable.isMasteredDemo)
     val toneColor = if (display.toneMode != ToneDisplayMode.OFF) {
@@ -173,45 +177,60 @@ private fun SyllableStack(
     } else {
         colors.muted
     }
+    val tappableHintModifier = if (showTappableHint) {
+        val hintColor = colors.muted.copy(alpha = 0.65f)
+        Modifier.drawBehind {
+            val y = size.height - 0.5.dp.toPx()
+            drawLine(
+                color = hintColor,
+                start = Offset(0f, y),
+                end = Offset(size.width, y),
+                strokeWidth = 1.2.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 4f), 0f)
+            )
+        }
+    } else Modifier
 
     Column(
         modifier = Modifier.padding(horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = syllable.surfaceReading,
-            color = toneColor,
-            fontSize = readingFontSize,
-            lineHeight = 15.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
-            style = TextStyle(fontFeatureSettings = "tnum"),
-            modifier = Modifier
-                .graphicsLayer { alpha = if (isFaded) 0f else 1f }
-                .semantics { if (isFaded) invisibleToUser() }
-        )
-        Spacer(modifier = Modifier.height(1.dp))
-        Text(
-            text = syllable.resolveHanzi(display.script),
-            color = colors.text,
-            fontSize = hanziFontSize,
-            fontWeight = FontWeight.Medium,
-            lineHeight = hanziFontSize * 1.28f,
-            style = TextStyle(localeList = localeList),
-            modifier = if (showTappableHint) {
-                val hintColor = colors.muted.copy(alpha = 0.65f)
-                Modifier.drawBehind {
-                    val y = size.height - 0.5.dp.toPx()
-                    drawLine(
-                        color = hintColor,
-                        start = Offset(0f, y),
-                        end = Offset(size.width, y),
-                        strokeWidth = 1.2.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 4f), 0f)
-                    )
-                }
-            } else Modifier
-        )
+        if (romanizationOnly) {
+            Text(
+                text = syllable.surfaceReading,
+                color = if (display.toneMode != ToneDisplayMode.OFF) toneColor else colors.text,
+                fontSize = hanziFontSize,
+                fontWeight = FontWeight.Medium,
+                lineHeight = hanziFontSize * 1.28f,
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+                style = TextStyle(fontFeatureSettings = "tnum"),
+                modifier = tappableHintModifier
+            )
+        } else {
+            Text(
+                text = syllable.surfaceReading,
+                color = toneColor,
+                fontSize = readingFontSize,
+                lineHeight = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+                style = TextStyle(fontFeatureSettings = "tnum"),
+                modifier = Modifier
+                    .graphicsLayer { alpha = if (isFaded) 0f else 1f }
+                    .semantics { if (isFaded) invisibleToUser() }
+            )
+            Spacer(modifier = Modifier.height(1.dp))
+            Text(
+                text = syllable.resolveHanzi(display.script),
+                color = colors.text,
+                fontSize = hanziFontSize,
+                fontWeight = FontWeight.Medium,
+                lineHeight = hanziFontSize * 1.28f,
+                style = TextStyle(localeList = localeList),
+                modifier = tappableHintModifier
+            )
+        }
         if (display.toneMode != ToneDisplayMode.OFF) {
             PitchContourMicroGlyph(
                 tone = syllable.tone,

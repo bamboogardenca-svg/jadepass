@@ -34,7 +34,7 @@ object StoryContent {
                     ),
                     mandoTts = "今晚下雨，电车很慢。",
                     english = "It's raining tonight, and the tram is moving slowly.",
-                    bridgeNote = "落雨 (lok6 jyu5) ↔ 下雨 (xiàyǔ) · 好慢 ↔ 很慢"
+                    bridgeNote = "Cantonese 落雨 (lok6 jyu5) = “to rain” ↔ Mandarin 下雨 (xiàyǔ) = “to rain”; 好慢 (hou2 maan6) = “very slow” ↔ 很慢 (hěn màn) = “very slow”"
                 ),
                 StoryParagraph(
                     paragraphId = "rt_2",
@@ -54,7 +54,7 @@ object StoryContent {
                     ),
                     mandoTts = "你没带伞吗？一起打吧？",
                     english = "You didn't bring an umbrella? Want to share?",
-                    bridgeNote = "冇 (mou5) ↔ 没 · 遮 (ze1, HK umbrella) ↔ 伞 (sǎn)"
+                    bridgeNote = "Cantonese 冇 (mou5) = “not have” ↔ Mandarin 没 (méi) = “not have”; 遮 (ze1) = “umbrella” ↔ 伞 (sǎn) = “umbrella”"
                 ),
                 StoryParagraph(
                     paragraphId = "rt_3",
@@ -72,7 +72,7 @@ object StoryContent {
                     ),
                     mandoTts = "谢谢，我回家很近！",
                     english = "Thanks — my place is really close!",
-                    bridgeNote = "返屋企 (faan1 uk1 kei2) ↔ 回家 (huí jiā)"
+                    bridgeNote = "Cantonese 返屋企 (faan1 uk1 kei2) = “go home” ↔ Mandarin 回家 (huí jiā) = “go home”"
                 )
             )
         ),
@@ -105,7 +105,7 @@ object StoryContent {
                     ),
                     mandoTts = "他在庙街找到一张旧照片。",
                     english = "They found an old photo on Temple Street.",
-                    bridgeNote = "搵到 (wan2 dou2) ↔ 找到 · 張相 (soeng2 變調!) ↔ 一张照片 · 佢 is gender-neutral"
+                    bridgeNote = "Cantonese 搵到 (wan2 dou2) = “found” ↔ Mandarin 找到 (zhǎo dào) = “found”; 張相 (zoeng1 soeng2) = “the photo” ↔ 一张照片 (yì zhāng zhàopiàn) = “a photo”; 佢 (keoi5) = “he/she/they” ↔ 他/她/它 (tā) = “he/she/it”"
                 ),
                 StoryParagraph(
                     paragraphId = "np_2",
@@ -127,7 +127,7 @@ object StoryContent {
                     ),
                     mandoTts = "这张很便宜，看后面！",
                     english = "This one's cheap — look at the back!",
-                    bridgeNote = "呢張 ↔ 这张 · 睇 (tai2) ↔ 看 · 平 (peng4) ↔ 便宜"
+                    bridgeNote = "Cantonese 呢張 (ni1 zoeng1) = “this one” ↔ Mandarin 这张 (zhè zhāng) = “this one”; 睇 (tai2) = “look” ↔ 看 (kàn) = “look”; 平 (peng4) = “cheap” ↔ 便宜 (piányi) = “cheap”"
                 ),
                 StoryParagraph(
                     paragraphId = "np_3",
@@ -146,7 +146,7 @@ object StoryContent {
                     ),
                     mandoTts = "背面写着：今晚见。",
                     english = "Written on the back: \"See you tonight.\"",
-                    bridgeNote = "寫住 (se2 zyu6) ↔ 写着 (xiězhe) — continuous state aspect!"
+                    bridgeNote = "Cantonese 寫住 (se2 zyu6) = “is written” ↔ Mandarin 写着 (xiězhe) = “is written” — ongoing state!"
                 )
             )
         ),
@@ -178,7 +178,7 @@ object StoryContent {
                     ),
                     mandoTts = "这班船过海时，收到两条消息。",
                     english = "As the ferry crossed the harbour, two messages arrived.",
-                    bridgeNote = "嗰陣 (go2 zan6) ↔ ...时 · 條船 ↔ 这班船 · 訊息 ↔ 消息"
+                    bridgeNote = "Cantonese 嗰陣 (go2 zan6) = “when” ↔ Mandarin …时 (… shí) = “when”; 條船 (tiu4 syun4) = “the ferry” ↔ 这班船 (zhè bān chuán) = “this ferry”; 訊息 (seon3 sik1) = “message” ↔ 消息 (xiāoxi) = “message”"
                 ),
                 StoryParagraph(
                     paragraphId = "lf_2",
@@ -198,7 +198,7 @@ object StoryContent {
                     ),
                     mandoTts = "记得谢谢明天的你。",
                     english = "Remember to thank tomorrow's version of yourself.",
-                    bridgeNote = "聽日 (ting1 jat6) ↔ 明天 (míngtiān) · 嘅 ↔ 的"
+                    bridgeNote = "Cantonese 聽日 (ting1 jat6) = “tomorrow” ↔ Mandarin 明天 (míngtiān) = “tomorrow”; 嘅 (ge3) = “of / ’s” ↔ 的 (de) = “of / ’s”"
                 )
             )
         )

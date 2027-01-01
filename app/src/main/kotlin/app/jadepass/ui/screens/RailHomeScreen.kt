@@ -161,7 +161,7 @@ fun RailHomeScreen(
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("玉 $stampCount/$totalStamps", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Pass $stampCount/$totalStamps", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Box(
                     modifier = Modifier

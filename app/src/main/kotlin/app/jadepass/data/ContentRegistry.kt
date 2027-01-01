@@ -10,7 +10,7 @@ package app.jadepass.data
  * `verify_kotlin_sync.py` + `check_audio_pack.py --strict`.
  */
 object ContentRegistry {
-    /** All 5 city lines active: 306/306 clipIds (280 unique Opus .ogg files) bundled offline across 25 episodes, 11 stories, 39 review cards (77/78 sides; rev_mgoi Mandarin uses TTS), and 25/28 share cards (3 Line-1 cards use TTS). */
+    /** All 5 city lines active: 310/310 clipIds (284 unique Opus .ogg files) bundled offline across 25 episodes, 11 stories, 39 review cards (78/78 sides), and 26/28 share cards fully offline (2 Line-1 Cantonese sides still use TTS). */
     val activeLineIds: Set<String> = setOf("line_hk", "line_gz", "line_bj", "line_tw", "line_slang")
 
     val line1DidYouKnowEp01 = DidYouKnowPill(
@@ -25,7 +25,7 @@ object ContentRegistry {
             lineId = "line_hk",
             lineNumber = 1,
             cityEn = "Hong Kong",
-            cityShort = "HK",
+            cityShort = "Hong Kong",
             cityZh = "香港",
             subtitle = "Cha Chaan Teng & Temple St.",
             primaryLangTag = "zh-HK",
@@ -41,7 +41,7 @@ object ContentRegistry {
             lineId = "line_gz",
             lineNumber = 2,
             cityEn = "Guangzhou",
-            cityShort = "GZ",
+            cityShort = "Guangzhou",
             cityZh = "廣州",
             subtitle = "Yum Cha & Old Arcades",
             primaryLangTag = "zh-HK",
@@ -57,7 +57,7 @@ object ContentRegistry {
             lineId = "line_bj",
             lineNumber = 3,
             cityEn = "Beijing",
-            cityShort = "BJ",
+            cityShort = "Beijing",
             cityZh = "北京",
             subtitle = "Hutongs & Subway Life",
             primaryLangTag = "zh-CN",
@@ -73,7 +73,7 @@ object ContentRegistry {
             lineId = "line_tw",
             lineNumber = 4,
             cityEn = "Taipei",
-            cityShort = "TW",
+            cityShort = "Taipei",
             cityZh = "台北",
             subtitle = "Night Market & 7-ELEVEN",
             primaryLangTag = "zh-TW",
@@ -89,7 +89,7 @@ object ContentRegistry {
             lineId = "line_slang",
             lineNumber = 5,
             cityEn = "Cross-Border",
-            cityShort = "Slang",
+            cityShort = "Cross-Border",
             cityZh = "深港",
             subtitle = "Slang, Particles & KTV",
             primaryLangTag = "zh-HK",
@@ -150,7 +150,7 @@ object ContentRegistry {
         get() = allReviewCards.filter { it.lineId in activeLineIds }
 
     val allXRayItems: List<XRayLabItem> by lazy {
-        StoryContent.xrayLabItems + Line2Content.xrayItems + Line5Content.xrayItems
+        StoryContent.xrayLabItems + Line2Content.xrayItems + Line5Content.xrayItems + XRayMoreContent.items
     }
 
     val activeXRayItems: List<XRayLabItem>

@@ -5,26 +5,27 @@ import androidx.compose.runtime.Immutable
 enum class StudyTrack { CANTO, MANDO, BRIDGE }
 
 enum class ScriptProfile(val localeTag: String, val label: String) {
-    HK_TRAD("zh-Hant-HK", "HK Trad"),
-    CN_SIMP("zh-Hans-CN", "CN Simp"),
-    TW_TRAD("zh-Hant-TW", "TW Trad")
+    HK_TRAD("zh-Hant-HK", "Hong Kong Trad"),
+    CN_SIMP("zh-Hans-CN", "Mainland Simp"),
+    TW_TRAD("zh-Hant-TW", "Taiwan Trad")
 }
 
 enum class RubyDisplayMode(val label: String) {
-    ALWAYS("Always"),
-    FSRS_FADE("FSRS Fade"),
-    HIDDEN("Hidden")
+    ALWAYS("Both"),
+    FSRS_FADE("Fade mastered"),
+    ROMANIZATION_ONLY("Reading only"),
+    HIDDEN("No reading")
 }
 
 enum class ToneDisplayMode(val label: String) {
     OFF("Off"),
-    COLOR("Color"),
-    CVD_SAFE("CVD-Safe")
+    COLOR("Colored"),
+    CVD_SAFE("Colorblind safe")
 }
 
 enum class ThemeMode(val label: String) {
-    NIGHT_MARKET("Night Market"),
-    PAPER_TEA("Paper Tea")
+    NIGHT_MARKET("Night Market (Dark)"),
+    PAPER_TEA("Paper Tea (Light)")
 }
 
 enum class AcousticTone {

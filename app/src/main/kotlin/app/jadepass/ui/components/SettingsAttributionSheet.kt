@@ -57,7 +57,7 @@ fun PassSettingsSheet(
     stamps: List<PassportStamp>,
     savedCount: Int,
     dictMeta: DictionaryMeta = DictionaryMeta(),
-    clipCount: Int = 306,
+    clipCount: Int = 312,
     completedEpisodeIds: Set<String> = emptySet(),
     onOpenCompanion: () -> Unit = {},
     onExportBackup: () -> Unit,
@@ -96,7 +96,7 @@ fun PassSettingsSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("JadePass · 玉通", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text("JadePass · 玉通 (Yuk6 Tung1)", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     Text("Passport, Backup & Credits", color = colors.muted, fontSize = 12.sp)
                 }
                 Box(
@@ -127,9 +127,29 @@ fun PassSettingsSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Jade Companion & Badges", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Evolution · Style Locker · Pace Board", color = colors.muted, fontSize = 11.sp)
+                    Text("Badges, cosmetics & progress", color = colors.muted, fontSize = 11.sp)
                 }
                 Text("Open →", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            }
+
+            // Top-level language track switch (reachable without opening Backup)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colors.surface2)
+                    .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                    .clickable(onClick = onOpenTracks)
+                    .heightIn(min = 52.dp)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Language track", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Switch between Cantonese, Mandarin or Bridge", color = colors.muted, fontSize = 11.sp)
+                }
+                Text("Change →", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
 
             // City-grouped Passport Stamps (tap unlocked stamp for Did You Know? lore!)
@@ -224,7 +244,7 @@ fun PassSettingsSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Offline Backup & Track", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text("Offline Backup", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     Text(if (showBackup) "Hide −" else "Show +", color = colors.muted, fontSize = 12.sp)
                 }
                 if (showBackup) {
@@ -304,7 +324,7 @@ fun PassSettingsSheet(
                         lineHeight = 16.sp
                     )
                     Text("• Source & build script (CC BY-SA 4.0): github.com/bamboogardenca-svg/jadepass", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
-                    Text("• Audio Pack ($clipCount clips): AI-generated offline speech synthesized with openbmb/VoxCPM2 (Apache 2.0) using synthetic Voice Design anchors (no third-party voice cloning).", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
+                    Text("• Audio Pack ($clipCount clips): AI-generated offline speech synthesized with koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview (Apache 2.0) for Cantonese takes and openbmb/VoxCPM2 (Apache 2.0) for Mandarin, Taiwanese and retained takes — voice-cloned from our own anchor voices (no third-party voice cloning).", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                     Text("• Licenses: creativecommons.org/licenses/by-sa/4.0/ · by-sa/3.0/ · by/4.0/", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                     Text("• Privacy: 100% offline. No accounts, no tracking, zero bundled words.hk data (Non-Commercial excluded). Policy: bamboogardenca-svg.github.io/jadepass/privacy-policy.html", color = colors.muted, fontSize = 12.sp, lineHeight = 16.sp)
                 }

@@ -223,6 +223,7 @@ private fun JadePassApp(vm: JadePassViewModel) {
                     onOrder = { vm.markOnboardOrdered() },
                     onPlayWaiter = { text, lang -> vm.playSpeech("waiter", text, lang) },
                     onToggleBridge = { vm.toggleOnboardBridge() },
+                    onOpenAa = { vm.setAaSheetOpen(true) },
                     onContinueToHome = {
                         vm.stopAudio()
                         vm.completeOnboarding()
@@ -520,7 +521,7 @@ private fun MainBottomNav(
                 .fillMaxWidth()
                 .padding(horizontal = 4.dp, vertical = 4.dp)
         ) {
-            NavTabItem("Line", active == Route.HOME, null, Modifier.weight(1f), {
+            NavTabItem("Home", active == Route.HOME, null, Modifier.weight(1f), {
                 Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
             }) { onNavigate(Route.HOME) }
             NavTabItem("Read", active == Route.CINEMA, null, Modifier.weight(1f), {
@@ -532,7 +533,7 @@ private fun MainBottomNav(
             NavTabItem("Review", active == Route.REVIEW, pendingReviewCount.takeIf { it > 0 }, Modifier.weight(1f), {
                 Icon(Icons.Rounded.Layers, contentDescription = null)
             }) { onNavigate(Route.REVIEW) }
-            NavTabItem("Cards", active == Route.SHARE, null, Modifier.weight(1f), {
+            NavTabItem("Share", active == Route.SHARE, null, Modifier.weight(1f), {
                 Icon(Icons.Rounded.Style, contentDescription = null)
             }) { onNavigate(Route.SHARE) }
         }

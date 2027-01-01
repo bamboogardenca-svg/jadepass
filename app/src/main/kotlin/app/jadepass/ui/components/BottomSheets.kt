@@ -121,11 +121,17 @@ fun AaReadingSettingsSheet(
             }
 
             SegmentedSettingRow(
-                title = "Romanization",
+                title = "Romanization (Jyutping & Pinyin)",
                 options = RubyDisplayMode.entries,
                 selected = display.rubyMode,
                 label = { it.label },
                 onSelect = { mode -> onUpdate { it.copy(rubyMode = mode) } }
+            )
+            Text(
+                "Shown above each character. “Reading only” hides Chinese characters; “No reading” shows characters only (for self-testing).",
+                color = colors.muted,
+                fontSize = 12.sp,
+                lineHeight = 17.sp
             )
 
             SegmentedSettingRow(
@@ -135,18 +141,30 @@ fun AaReadingSettingsSheet(
                 label = { it.label },
                 onSelect = { mode -> onUpdate { it.copy(toneMode = mode) } }
             )
+            Text(
+                "Colored syllables + contour shapes help you see tones; Colorblind safe adds shape patterns.",
+                color = colors.muted,
+                fontSize = 12.sp,
+                lineHeight = 17.sp
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 SegmentedSettingRow(
-                    title = "Script Profile",
+                    title = "Characters (script)",
                     options = ScriptProfile.entries,
                     selected = display.script,
                     label = { it.label },
                     onSelect = { script -> onUpdate { it.copy(script = script) } }
                 )
+                Text(
+                    "Hong Kong & Taiwan use Traditional characters; Mainland China uses Simplified.",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp
+                )
                 if (display.script == ScriptProfile.CN_SIMP && peekLens != StudyTrack.MANDO) {
                     Text(
-                        "Colloquial HK glyphs (佢/咗/啲/嘢) stay Traditional.",
+                        "Colloquial HK characters (keoi5 佢, zo2 咗, di1 啲, je5 嘢) stay Traditional.",
                         color = colors.amber,
                         fontSize = 12.sp
                     )
@@ -268,7 +286,7 @@ fun WordGlossSheet(
                     }
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "Canto ${word.jyutping} · Mando ${word.pinyin}",
+                        "Cantonese ${word.jyutping} · Mandarin ${word.pinyin}",
                         color = colors.muted,
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Monospace
@@ -306,8 +324,8 @@ fun WordGlossSheet(
                     modifier = Modifier.weight(1f)
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SmallAudioChip("HK", colors.jade, colors.jadeSoft, playingId == "w_hk", onPlayHk)
-                    SmallAudioChip("Mando", colors.amber, colors.amberSoft, playingId == "w_cn", onPlayMando)
+                    SmallAudioChip("Cantonese", colors.jade, colors.jadeSoft, playingId == "w_hk", onPlayHk)
+                    SmallAudioChip("Mandarin", colors.amber, colors.amberSoft, playingId == "w_cn", onPlayMando)
                 }
             }
 

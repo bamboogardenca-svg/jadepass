@@ -470,7 +470,7 @@ fun ToneDuelScreen(
                 )
                 PackRow(
                     title = "Cantonese & Mandarin Voice Pack",
-                    subtitle = "${state.totalClipCount} AI-synthesized clips (VoxCPM2) · 0.75× slow playback",
+                    subtitle = "${state.totalClipCount} AI-synthesized clips (Pica + VoxCPM2) · 0.75× slow playback",
                     sizeLabel = "Bundled",
                     actionLabel = "Active",
                     isInstalled = true,

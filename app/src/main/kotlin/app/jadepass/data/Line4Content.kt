@@ -35,8 +35,8 @@ object Line4Content {
                     ChatReplyOption("no", "唔使喇，唔該晒！", "唔使喇，唔该晒！", "m4 sai2 laa3, m4 goi1 saai3!", "唔使喇，唔該晒！", "No need, thanks!", true, "唔使 = no need."),
                     ChatReplyOption("cup", "我自備咗環保杯！", "我自备咗环保杯！", "ngo5 zi6 bei6 zo2 waan4 bou2 bui1!", "我自備咗環保杯！", "I brought my own cup!", true, "Eco move!")
                 ),
-                bridgeTurn1 = BridgePreview("歡迎光臨！請問甜度冰塊怎麼調整？", "huānyíng guānglín! qǐngwèn tiándù bīngkuài zěnme tiáozhěng?", "少甜走冰 ↔ 微糖去冰", "zh-TW"),
-                bridgeTurn2 = BridgePreview("好喔！請問需要袋子嗎？", "hǎo o! qǐngwèn xūyào dàizi ma?", "TW softener 喔 (o) · 膠袋 ↔ 袋子", "zh-TW"),
+                bridgeTurn1 = BridgePreview("歡迎光臨！請問甜度冰塊怎麼調整？", "huānyíng guānglín! qǐngwèn tiándù bīngkuài zěnme tiáozhěng?", "Cantonese 少甜走冰 (siu2 tim4 zau2 bing1) = “less sweet, no ice” ↔ Mandarin 微糖去冰 (wéitáng qùbīng) = “30% sugar, no ice”", "zh-TW"),
+                bridgeTurn2 = BridgePreview("好喔！請問需要袋子嗎？", "hǎo o! qǐngwèn xūyào dàizi ma?", "Cantonese 呀 (aa3) = “soft particle” ↔ Mandarin 喔 (o) = “soft particle”; 膠袋 (gaau1 doi2) = “plastic bag” ↔ 袋子 (dàizi) = “bag”", "zh-TW"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep16_t1_yue", turn2ClipId = "ep16_t2_yue",
                 bridgeTurn1ClipId = "ep16_t1_tw", bridgeTurn2ClipId = "ep16_t2_tw"
@@ -58,8 +58,8 @@ object Line4Content {
                     ChatReplyOption("no", "不用，謝謝你喔！", "不用，谢谢你喔！", "búyòng, xièxie nǐ o!", "不用，谢谢你喔！", "No thanks!", true, "Warm Taiwan 喔!"),
                     ChatReplyOption("cup", "我有自備環保杯！", "我有自备环保杯！", "wǒ yǒu zìbèi huánbǎobēi!", "我有自备环保杯！", "I brought a reusable cup!", true, "Saves 5 TWD at most shops!")
                 ),
-                bridgeTurn1 = BridgePreview("歡迎光臨！請問要幾甜幾凍呀？", "fun1 jing4 gwong1 lam4! cing2 man6 jiu3 gei2 tim4 gei2 dung3 aa3?", "微糖去冰 ↔ 少甜走冰", "zh-HK"),
-                bridgeTurn2 = BridgePreview("好呀！請問要唔要膠袋呀？", "hou2 aa3! cing2 man6 jiu3 m4 jiu3 gaau1 doi2 aa3?", "袋子 ↔ 膠袋", "zh-HK"),
+                bridgeTurn1 = BridgePreview("歡迎光臨！請問要幾甜幾凍呀？", "fun1 jing4 gwong1 lam4! cing2 man6 jiu3 gei2 tim4 gei2 dung3 aa3?", "Mandarin 微糖去冰 (wéitáng qùbīng) = “30% sugar, no ice” ↔ Cantonese 少甜走冰 (siu2 tim4 zau2 bing1) = “less sweet, no ice”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("好呀！請問要唔要膠袋呀？", "hou2 aa3! cing2 man6 jiu3 m4 jiu3 gaau1 doi2 aa3?", "Mandarin 袋子 (dàizi) = “bag” ↔ Cantonese 膠袋 (gaau1 doi2) = “plastic bag”", "zh-HK"),
                 turn1SpeakerId = "T1_xiao_lin", turn2SpeakerId = "T1_xiao_lin",
                 turn1ClipId = "ep16_t1_tw", turn2ClipId = "ep16_t2_tw",
                 bridgeTurn1ClipId = "ep16_t1_yue", bridgeTurn2ClipId = "ep16_t2_yue"
@@ -87,8 +87,8 @@ object Line4Content {
                     ChatReplyOption("luck", "哈哈，承你貴言！", "哈哈，承你贵言！", "haa1 haa1, sing4 nei5 gwai3 jin4!", "哈哈，承你貴言！", "From your lips to luck's ears!", true, "Elegant idiom."),
                     ChatReplyOption("boba", "中咗請你飲珍奶！", "中咗请你饮珍奶！", "zung3 zo2 ceng2 nei5 jam2 zan1 naai5!", "中咗請你飲珍奶！", "If I win, boba's on me!", true, "中 = zung3 (win)!")
                 ),
-                bridgeTurn1 = BridgePreview("不好意思，發票要存載具嗎？", "bù hǎoyìsi, fāpiào yào cún zàijù ma?", "載具 = e-receipt barcode · 悠遊卡 ↔ 八達通", "zh-TW"),
-                bridgeTurn2 = BridgePreview("沒問題！祝你對獎中大獎喔！", "méi wèntí! zhù nǐ duìjiǎng zhòng dàjiǎng o!", "中 = zhòng (win!)", "zh-TW"),
+                bridgeTurn1 = BridgePreview("不好意思，發票要存載具嗎？", "bù hǎoyìsi, fāpiào yào cún zàijù ma?", "Cantonese 八達通 (baat3 daat6 tung1) = “Octopus card” ↔ Mandarin (TW) 悠遊卡 (Yōuyóukǎ) = “EasyCard”; 電子收據 (din6 zi2 sau1 geoi3) = “e-receipt” ↔ 載具 (zàijù) = “e-receipt code”", "zh-TW"),
+                bridgeTurn2 = BridgePreview("沒問題！祝你對獎中大獎喔！", "méi wèntí! zhù nǐ duìjiǎng zhòng dàjiǎng o!", "Cantonese 中 (zung3) = “win!” ↔ Mandarin 中 (zhòng) = “win!”", "zh-TW"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep17_t1_yue", turn2ClipId = "ep17_t2_yue",
                 bridgeTurn1ClipId = "ep17_t1_tw", bridgeTurn2ClipId = "ep17_t2_tw"
@@ -110,8 +110,8 @@ object Line4Content {
                     ChatReplyOption("luck", "哈哈，借你吉言！", "哈哈，借你吉言！", "hāha, jiè nǐ jíyán!", "哈哈，借你吉言！", "From your lips to luck's ears!", true, "Warm & natural."),
                     ChatReplyOption("boba", "中了請你喝珍奶！", "中了请你喝珍奶！", "zhòng le qǐng nǐ hē zhēnnǎi!", "中了請你喝珍奶！", "If I win, boba's on me!", true, "中 = zhòng (win)!")
                 ),
-                bridgeTurn1 = BridgePreview("唔好意思，要唔要留電子收據？", "m4 hou2 ji3 si1, jiu3 m4 jiu3 lau4 din6 zi2 sau1 geoi3?", "載具 ↔ 電子收據 (NOT 電子飛!)", "zh-HK"),
-                bridgeTurn2 = BridgePreview("冇問題！祝你對發票中大獎呀！", "mou5 man6 tai4! zuk1 nei5 deoi3 faat3 piu3 zung3 daai6 zoeng2 aa3?", "對獎 ↔ 對發票", "zh-HK"),
+                bridgeTurn1 = BridgePreview("唔好意思，要唔要留電子收據？", "m4 hou2 ji3 si1, jiu3 m4 jiu3 lau4 din6 zi2 sau1 geoi3?", "Mandarin (TW) 載具 (zàijù) = “e-receipt code” ↔ Cantonese 電子收據 (din6 zi2 sau1 geoi3) = “e-receipt”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("冇問題！祝你對發票中大獎呀！", "mou5 man6 tai4! zuk1 nei5 deoi3 faat3 piu3 zung3 daai6 zoeng2 aa3?", "Mandarin (TW) 對獎 (duìjiǎng) = “check the lottery” ↔ Cantonese 對發票 (deoi3 faat3 piu3) = “check the lottery”", "zh-HK"),
                 turn1SpeakerId = "T1_xiao_lin", turn2SpeakerId = "T1_xiao_lin",
                 turn1ClipId = "ep17_t1_tw", turn2ClipId = "ep17_t2_tw",
                 bridgeTurn1ClipId = "ep17_t1_yue", bridgeTurn2ClipId = "ep17_t2_yue"
@@ -139,8 +139,8 @@ object Line4Content {
                     ChatReplyOption("yw", "唔使客氣，玩得開心啲！", "唔使客气，玩得开心啲！", "m4 sai2 haak3 hei3, waan2 dak1 hoi1 sam1 di1!", "唔使客氣，玩得開心啲！", "No problem, have fun!", true, "Warm close."),
                     ChatReplyOption("ok", "唔使多謝啦！", "唔使多谢啦！", "m4 sai2 do1 ze6 laa1!", "唔使多謝啦！", "Don't mention it!", true, "Natural reply.")
                 ),
-                bridgeTurn1 = BridgePreview("請問一下，捷運站怎麼走？", "qǐngwèn yíxià, jiéyùn zhàn zěnme zǒu?", "捷運 (TW) ↔ 地鐵 (HK/CN)", "zh-TW"),
-                bridgeTurn2 = BridgePreview("真的嗎？謝謝提醒，差點被罰錢！", "zhēn de ma? xièxie tíxǐng, chàdiǎn bèi fáqián!", "爭啲 ↔ 差點 · 罰錢 (cin4*2)", "zh-TW"),
+                bridgeTurn1 = BridgePreview("請問一下，捷運站怎麼走？", "qǐngwèn yíxià, jiéyùn zhàn zěnme zǒu?", "Cantonese 地鐵 (dei6 tit3) = “metro” ↔ Mandarin (TW) 捷運 (jiéyùn) = “MRT”", "zh-TW"),
+                bridgeTurn2 = BridgePreview("真的嗎？謝謝提醒，差點被罰錢！", "zhēn de ma? xièxie tíxǐng, chàdiǎn bèi fáqián!", "Cantonese 爭啲 (zaang1 di1) = “almost” ↔ Mandarin 差點 (chàdiǎn) = “almost”; 罰錢 (fat6 cin2) = “get fined” ↔ 罚钱 (fáqián) = “get fined”", "zh-TW"),
                 turn1SpeakerId = "A1_male_clear", turn2SpeakerId = "A1_male_clear",
                 turn1ClipId = "ep18_t1_yue", turn2ClipId = "ep18_t2_yue",
                 bridgeTurn1ClipId = "ep18_t1_tw", bridgeTurn2ClipId = "ep18_t2_tw"
@@ -162,8 +162,8 @@ object Line4Content {
                     ChatReplyOption("yw", "不會啦，祝你玩得開心！", "不会啦，祝你玩得开心！", "búhuì la, zhù nǐ wán de kāixīn!", "不會啦，祝你玩得開心！", "No problem at all — have fun!", true, "Signature TW 不會!"),
                     ChatReplyOption("ok", "不用客氣喔！", "不用客气喔！", "búyòng kèqì o!", "不用客氣喔！", "Don't mention it!", true, "TW standard: kèqì (CN: kèqi)!")
                 ),
-                bridgeTurn1 = BridgePreview("請問地鐵站點行呀？", "cing2 man6 dei6 tit3 zaam6 dim2 haang4 aa3?", "捷運 ↔ 地鐵", "zh-HK"),
-                bridgeTurn2 = BridgePreview("真㗎？唔該提我，爭啲畀人罰錢！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin2!", "差點 ↔ 爭啲", "zh-HK"),
+                bridgeTurn1 = BridgePreview("請問地鐵站點行呀？", "cing2 man6 dei6 tit3 zaam6 dim2 haang4 aa3?", "Mandarin (TW) 捷運 (jiéyùn) = “MRT” ↔ Cantonese 地鐵 (dei6 tit3) = “metro”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("真㗎？唔該提我，爭啲畀人罰錢！", "zan1 gaa3? m4 goi1 tai4 ngo5, zaang1 di1 bei2 jan4 fat6 cin2!", "Mandarin 差點 (chàdiǎn) = “almost” ↔ Cantonese 爭啲 (zaang1 di1) = “almost”", "zh-HK"),
                 turn1SpeakerId = "M2_male_clear", turn2SpeakerId = "M2_male_clear",
                 turn1ClipId = "ep18_t1_tw", turn2ClipId = "ep18_t2_tw",
                 bridgeTurn1ClipId = "ep18_t1_yue", bridgeTurn2ClipId = "ep18_t2_yue"
@@ -191,8 +191,8 @@ object Line4Content {
                     ChatReplyOption("phew", "好彩冇叫錯，好好笑！", "好彩冇叫错，好好笑！", "hou2 coi2 mou5 giu3 co3, hou2 hou2 siu3!", "好彩冇叫錯，好好笑！", "Glad I didn't mix it up!", true, "好彩 = luckily in Cantonese."),
                     ChatReplyOption("aha", "原來係咁，學到嘢喇！", "原来系咁，学到嘢喇！", "jyun4 loi4 hai6 gam2, hok6 dou2 je5 laa3!", "原來係咁，學到嘢喇！", "Oh that explains it — learned something!", true, "學到嘢 = learned something cool!")
                 ),
-                bridgeTurn1 = BridgePreview("要不要吃這家滷土豆，再買個胡椒餅？", "yào bú yào chī zhè jiā lǔ tǔdòu, zài mǎi ge hújiāobǐng?", "TW 土豆 = 花生 (peanut)!", "zh-TW"),
-                bridgeTurn2 = BridgePreview("對啊！在大陸馬鈴薯才叫土豆喔！", "duì a! zài dàlù mǎlíngshǔ cái jiào tǔdòu o!", "TW 馬鈴薯 ↔ HK 薯仔 ↔ CN 土豆", "zh-TW"),
+                bridgeTurn1 = BridgePreview("要不要吃這家滷土豆，再買個胡椒餅？", "yào bú yào chī zhè jiā lǔ tǔdòu, zài mǎi ge hújiāobǐng?", "Mandarin (TW) 土豆 (tǔdòu) = “peanut” ↔ Cantonese 花生 (faa1 sang1) = “peanut” — CN = “potato”!", "zh-TW"),
+                bridgeTurn2 = BridgePreview("對啊！在大陸馬鈴薯才叫土豆喔！", "duì a! zài dàlù mǎlíngshǔ cái jiào tǔdòu o!", "Cantonese (HK) 薯仔 (syu4 zai2) = “potato” ↔ Mandarin (TW) 馬鈴薯 (mǎlíngshǔ) = “potato” ↔ Mandarin (CN) 土豆 (tǔdòu) = “potato”", "zh-TW"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep19_t1_yue", turn2ClipId = "ep19_t2_yue",
                 bridgeTurn1ClipId = "ep19_t1_tw", bridgeTurn2ClipId = "ep19_t2_tw"
@@ -214,8 +214,8 @@ object Line4Content {
                     ChatReplyOption("phew", "好險沒點錯，好好笑！", "好险没点错，好好笑！", "hǎoxiǎn méi diǎn cuò, hǎo hǎoxiào!", "好險沒點錯，好好笑！", "Good thing I didn't order wrong!", true, "好險 = whew/luckily in TW."),
                     ChatReplyOption("aha", "原來如此，學到了！", "原来如此，学到了！", "yuánlái rúcǐ, xuédào le!", "原來如此，學到了！", "Learned something new!", true, "Great curiosity payoff.")
                 ),
-                bridgeTurn1 = BridgePreview("食唔食呢間滷花生，再買個胡椒餅？", "sik6 m4 sik6 ni1 gaan1 lou5 faa1 sang1, zoi3 maai5 go3 wu4 ziu1 beng2?", "TW 土豆 ↔ 花生", "zh-HK"),
-                bridgeTurn2 = BridgePreview("係呀！喺內地薯仔先叫土豆！", "hai6 aa3! hai2 noi6 dei6 syu4 zai2 sin1 giu3 tou2 dau2!", "馬鈴薯 ↔ 薯仔", "zh-HK"),
+                bridgeTurn1 = BridgePreview("食唔食呢間滷花生，再買個胡椒餅？", "sik6 m4 sik6 ni1 gaan1 lou5 faa1 sang1, zoi3 maai5 go3 wu4 ziu1 beng2?", "Mandarin (TW) 土豆 (tǔdòu) = “peanut” ↔ Cantonese 花生 (faa1 sang1) = “peanut”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("係呀！喺內地薯仔先叫土豆！", "hai6 aa3! hai2 noi6 dei6 syu4 zai2 sin1 giu3 tou2 dau2!", "Mandarin (TW) 馬鈴薯 (mǎlíngshǔ) = “potato” ↔ Cantonese 薯仔 (syu4 zai2) = “potato”", "zh-HK"),
                 turn1SpeakerId = "T1_xiao_lin", turn2SpeakerId = "T1_xiao_lin",
                 turn1ClipId = "ep19_t1_tw", turn2ClipId = "ep19_t2_tw",
                 bridgeTurn1ClipId = "ep19_t1_yue", bridgeTurn2ClipId = "ep19_t2_yue"
@@ -243,8 +243,8 @@ object Line4Content {
                     ChatReplyOption("deal", "一言為定！", "一言为定！", "jat1 jin4 wai4 ding6!", "一言為定！", "It's a deal!", true, "Line 4 complete!"),
                     ChatReplyOption("bye", "下次見，拜拜！", "下次见，拜拜！", "haa6 ci3 gin3, baai1 baai3!", "下次見，拜拜！", "See you next time!", true, "On to Line 5 finale!")
                 ),
-                bridgeTurn1 = BridgePreview("這個夜景超讚，要不要拍個影片？", "zhège yèjǐng chāo zàn, yào bú yào pāi ge yǐngpiàn?", "條片 (HK) ↔ 影片 (TW) ↔ 视频 (CN)", "zh-TW"),
-                bridgeTurn2 = BridgePreview("不會！下次一起去深圳跟香港跨城玩！", "búhuì! xiàcì yìqǐ qù Shēnzhèn gēn Xiānggǎng kuàchéng wán!", "Teases Line 5 Cross-Border!", "zh-TW"),
+                bridgeTurn1 = BridgePreview("這個夜景超讚，要不要拍個影片？", "zhège yèjǐng chāo zàn, yào bú yào pāi ge yǐngpiàn?", "Cantonese (HK) 條片 (tiu4 pin2) = “video clip” ↔ Mandarin (TW) 影片 (yǐngpiàn) = “video clip” ↔ Mandarin (CN) 视频 (shìpín) = “video clip”", "zh-TW"),
+                bridgeTurn2 = BridgePreview("不會！下次一起去深圳跟香港跨城玩！", "búhuì! xiàcì yìqǐ qù Shēnzhèn gēn Xiānggǎng kuàchéng wán!", "Next stop: Line 5 — the Shenzhen–HK border hop!", "zh-TW"),
                 turn1SpeakerId = "A2_female_news", turn2SpeakerId = "A2_female_news",
                 turn1ClipId = "ep20_t1_yue", turn2ClipId = "ep20_t2_yue",
                 bridgeTurn1ClipId = "ep20_t1_tw", bridgeTurn2ClipId = "ep20_t2_tw"
@@ -266,8 +266,8 @@ object Line4Content {
                     ChatReplyOption("deal", "一言為定！", "一言为定！", "yìyán wéidìng!", "一言為定！", "It's a deal!", true, "Line 4 complete!"),
                     ChatReplyOption("bye", "下次見，拜拜！", "下次见，拜拜！", "xiàcì jiàn, bāibāi!", "下次見，拜拜！", "See you next time!", true, "On to Line 5 finale!")
                 ),
-                bridgeTurn1 = BridgePreview("呢個夜景超正，拍唔拍條片？", "ni1 go3 je6 ging2 ciu1 zeng3, paak3 m4 paak3 tiu4 pin2?", "影片 ↔ 條片", "zh-HK"),
-                bridgeTurn2 = BridgePreview("唔使！下次一齊去深圳同香港玩！", "m4 sai2! haa6 ci3 jat1 cai4 heoi3 sam1 zan3 tung4 hoeng1 gong2 waan2!", "Teases Line 5!", "zh-HK"),
+                bridgeTurn1 = BridgePreview("呢個夜景超正，拍唔拍條片？", "ni1 go3 je6 ging2 ciu1 zeng3, paak3 m4 paak3 tiu4 pin2?", "Mandarin (TW) 影片 (yǐngpiàn) = “video clip” ↔ Cantonese 條片 (tiu4 pin2) = “video clip”", "zh-HK"),
+                bridgeTurn2 = BridgePreview("唔使！下次一齊去深圳同香港玩！", "m4 sai2! haa6 ci3 jat1 cai4 heoi3 sam1 zan3 tung4 hoeng1 gong2 waan2!", "Next stop: Line 5 — the Shenzhen–HK border hop!", "zh-HK"),
                 turn1SpeakerId = "T1_xiao_lin", turn2SpeakerId = "T1_xiao_lin",
                 turn1ClipId = "ep20_t1_tw", turn2ClipId = "ep20_t2_tw",
                 bridgeTurn1ClipId = "ep20_t1_yue", bridgeTurn2ClipId = "ep20_t2_yue"
@@ -282,9 +282,9 @@ object Line4Content {
             setting = "Raohe · Taipei", readTimeMin = 2, lineId = "line_tw", cityTag = "TW",
             hook = "A warm summer drizzle brings everyone closer under the glowing night-market awnings.",
             paragraphs = listOf(
-                StoryParagraph("nm_1", null, simpleLine("突然落微雨，夜市入面大家都開遮。", "突然落微雨，夜市入面大家都开遮。", "dak6 jin4 lok6 mei4 jyu5, je6 si5 jap6 min6 daai6 gaa1 dou1 hoi1 ze1."), "突然落微雨，夜市入面大家都開遮。", simpleLine("突然飄小雨，夜市裡大家都撐起傘。", "突然飘小雨，夜市里大家都撑起伞。", "tūrán piāo xiǎoyǔ, yèshì lǐ dàjiā dōu chēng qǐ sǎn."), "突然飄小雨，夜市裡大家都撐起傘。", "A light drizzle starts, and umbrellas open across the night market.", "開遮 ↔ 撐起傘", "nm_1_yue", "nm_1_cmn", "zh-TW"),
-                StoryParagraph("nm_2", "Xiao Lin", simpleLine("唔好意思，借個位避一避雨，呢檔飯盒超好食！", "唔好意思，借个位避一避雨，呢档饭盒超好食！", "m4 hou2 ji3 si1, ze3 go3 wai2 bei6 jat1 bei6 jyu5, ni1 dong3 faan6 hap6 ciu1 hou2 sik6!"), "唔好意思，借個位避一避雨，呢檔飯盒超好食！", simpleLine("不好意思，借我躲一下雨，這攤便當超好吃！", "不好意思，借我躲一下雨，这摊便当超好吃！", "bù hǎoyìsi, jiè wǒ duǒ yíxià yǔ, zhè tān biàndāng chāo hǎochī!"), "不好意思，借我躲一下雨，這攤便當超好吃！", "Excuse me, let me duck out of the rain — this bento stall is amazing!", "飯盒 ↔ 便當", "nm_2_yue", "nm_2_cmn", "zh-TW"),
-                StoryParagraph("nm_3", "A-Mei", simpleLine("停雨前食啖先，旅行就係要咁！", "停雨前食啖先，旅行就系要咁！", "ting4 jyu5 cin4 sik6 daam6 sin1, leoi5 hang4 zau6 hai6 jiu3 gam2!"), "停雨前食啖先，旅行就係要咁！", simpleLine("雨停前先吃一口，旅行就是要這樣！", "雨停前先吃一口，旅行就是要这样！", "yǔ tíng qián xiān chī yì kǒu, lǚxíng jiù shì yào zhèyàng!"), "雨停前先吃一口，旅行就是要這樣！", "A bite before the rain stops — that's what travel is all about!", "食啖先 ↔ 先吃一口", "nm_3_yue", "nm_3_cmn", "zh-TW")
+                StoryParagraph("nm_1", null, simpleLine("突然落微雨，夜市入面大家都開遮。", "突然落微雨，夜市入面大家都开遮。", "dak6 jin4 lok6 mei4 jyu5, je6 si5 jap6 min6 daai6 gaa1 dou1 hoi1 ze1."), "突然落微雨，夜市入面大家都開遮。", simpleLine("突然飄小雨，夜市裡大家都撐起傘。", "突然飘小雨，夜市里大家都撑起伞。", "tūrán piāo xiǎoyǔ, yèshì lǐ dàjiā dōu chēng qǐ sǎn."), "突然飄小雨，夜市裡大家都撐起傘。", "A light drizzle starts, and umbrellas open across the night market.", "Cantonese 開遮 (hoi1 ze1) = “open an umbrella” ↔ Mandarin 撐起傘 (chēng qǐ sǎn) = “open an umbrella”", "nm_1_yue", "nm_1_cmn", "zh-TW"),
+                StoryParagraph("nm_2", "Xiao Lin", simpleLine("唔好意思，借個位避一避雨，呢檔飯盒超好食！", "唔好意思，借个位避一避雨，呢档饭盒超好食！", "m4 hou2 ji3 si1, ze3 go3 wai2 bei6 jat1 bei6 jyu5, ni1 dong3 faan6 hap6 ciu1 hou2 sik6!"), "唔好意思，借個位避一避雨，呢檔飯盒超好食！", simpleLine("不好意思，借我躲一下雨，這攤便當超好吃！", "不好意思，借我躲一下雨，这摊便当超好吃！", "bù hǎoyìsi, jiè wǒ duǒ yíxià yǔ, zhè tān biàndāng chāo hǎochī!"), "不好意思，借我躲一下雨，這攤便當超好吃！", "Excuse me, let me duck out of the rain — this bento stall is amazing!", "Cantonese 飯盒 (faan6 hap6) = “lunch box” ↔ Mandarin 便當 (biàndāng) = “bento box”", "nm_2_yue", "nm_2_cmn", "zh-TW"),
+                StoryParagraph("nm_3", "A-Mei", simpleLine("停雨前食啖先，旅行就係要咁！", "停雨前食啖先，旅行就系要咁！", "ting4 jyu5 cin4 sik6 daam6 sin1, leoi5 hang4 zau6 hai6 jiu3 gam2!"), "停雨前食啖先，旅行就係要咁！", simpleLine("雨停前先吃一口，旅行就是要這樣！", "雨停前先吃一口，旅行就是要这样！", "yǔ tíng qián xiān chī yì kǒu, lǚxíng jiù shì yào zhèyàng!"), "雨停前先吃一口，旅行就是要這樣！", "A bite before the rain stops — that's what travel is all about!", "Cantonese 食啖先 (sik6 daam6 sin1) = “take a bite first” ↔ Mandarin 先吃一口 (xiān chī yì kǒu) = “take a bite first”", "nm_3_yue", "nm_3_cmn", "zh-TW")
             )
         ),
         PocketStory(
@@ -293,9 +293,9 @@ object Line4Content {
             setting = "Taipei · TW", readTimeMin = 2, lineId = "line_tw", cityTag = "TW",
             hook = "At midnight in Taipei, one glowing corner store can basically run your whole life.",
             paragraphs = listOf(
-                StoryParagraph("m7_1", null, simpleLine("半夜十二點，台北嘅便利店仲著住燈。", "半夜十二点，台北嘅便利店仲著住灯。", "bun3 je6 sap6 ji6 dim2, toi4 bak1 ge3 bin6 lei6 dim3 zung6 zoek6 zyu6 dang1."), "半夜十二點，台北嘅便利店仲著住燈。", simpleLine("半夜十二點，台北的便利商店還亮著燈。", "半夜十二点，台北的便利商店还亮着灯。", "bànyè shí'èr diǎn, Táiběi de biànlì shāngdiàn hái liàng zhe dēng."), "半夜十二點，台北的便利商店還亮著燈。", "At midnight, Taipei's convenience store still glows brightly.", "著住燈 (zoek6) ↔ 亮著燈", "m7_1_yue", "m7_1_cmn", "zh-TW"),
-                StoryParagraph("m7_2", "Xiao Lin", simpleLine("可以寄件、印嘢、交電費，仲有得買宵夜！", "可以寄件、印嘢、交电费，仲有得买宵夜！", "ho2 ji5 gei3 gin6, jan3 je5, gaau1 din6 fai3, zung6 jau5 dak1 maai5 siu1 je6!"), "可以寄件、印嘢、交電費，仲有得買宵夜！", simpleLine("可以寄包裹、印文件、繳電費，還能買宵夜！", "可以寄包裹、印文件、缴电费，还能买宵夜！", "kěyǐ jì bāoguǒ, yìn wénjiàn, jiǎo diànfèi, hái néng mǎi xiāoyè!"), "可以寄包裹、印文件、繳電費，還能買宵夜！", "Ship parcels, print docs, pay bills — and grab midnight snacks!", "印嘢 ↔ 印文件", "m7_2_yue", "m7_2_cmn", "zh-TW"),
-                StoryParagraph("m7_3", "A-Mei", simpleLine("簡直係萬能基地呀！", "简直系万能基地呀！", "gaan2 zik6 hai6 maan6 nang4 gei1 dei6 aa3!"), "簡直係萬能基地呀！", simpleLine("簡直是萬能基地啊！", "简直是万能基地啊！", "jiǎnzhí shì wànnéng jīdì a!"), "簡直是萬能基地啊！", "It's basically an all-purpose headquarters!", "Cognate joy!", "m7_3_yue", "m7_3_cmn", "zh-TW")
+                StoryParagraph("m7_1", null, simpleLine("半夜十二點，台北嘅便利店仲著住燈。", "半夜十二点，台北嘅便利店仲著住灯。", "bun3 je6 sap6 ji6 dim2, toi4 bak1 ge3 bin6 lei6 dim3 zung6 zoek6 zyu6 dang1."), "半夜十二點，台北嘅便利店仲著住燈。", simpleLine("半夜十二點，台北的便利商店還亮著燈。", "半夜十二点，台北的便利商店还亮着灯。", "bànyè shí'èr diǎn, Táiběi de biànlì shāngdiàn hái liàng zhe dēng."), "半夜十二點，台北的便利商店還亮著燈。", "At midnight, Taipei's convenience store still glows brightly.", "Cantonese 著住燈 (zoek6 zyu6 dang1) = “light is on” ↔ Mandarin 亮著燈 (liàng zhe dēng) = “light is on”", "m7_1_yue", "m7_1_cmn", "zh-TW"),
+                StoryParagraph("m7_2", "Xiao Lin", simpleLine("可以寄件、印嘢、交電費，仲有得買宵夜！", "可以寄件、印嘢、交电费，仲有得买宵夜！", "ho2 ji5 gei3 gin6, jan3 je5, gaau1 din6 fai3, zung6 jau5 dak1 maai5 siu1 je6!"), "可以寄件、印嘢、交電費，仲有得買宵夜！", simpleLine("可以寄包裹、印文件、繳電費，還能買宵夜！", "可以寄包裹、印文件、缴电费，还能买宵夜！", "kěyǐ jì bāoguǒ, yìn wénjiàn, jiǎo diànfèi, hái néng mǎi xiāoyè!"), "可以寄包裹、印文件、繳電費，還能買宵夜！", "Ship parcels, print docs, pay bills — and grab midnight snacks!", "Cantonese 印嘢 (jan3 je5) = “print stuff” ↔ Mandarin 印文件 (yìn wénjiàn) = “print documents”", "m7_2_yue", "m7_2_cmn", "zh-TW"),
+                StoryParagraph("m7_3", "A-Mei", simpleLine("簡直係萬能基地呀！", "简直系万能基地呀！", "gaan2 zik6 hai6 maan6 nang4 gei1 dei6 aa3!"), "簡直係萬能基地呀！", simpleLine("簡直是萬能基地啊！", "简直是万能基地啊！", "jiǎnzhí shì wànnéng jīdì a!"), "簡直是萬能基地啊！", "It's basically an all-purpose headquarters!", "Cantonese 簡直係 (gaan2 zik6 hai6) = “is simply” ↔ Mandarin 簡直是 (jiǎnzhí shì) = “is simply” — cognate!", "m7_3_yue", "m7_3_cmn", "zh-TW")
             )
         )
     )
@@ -308,15 +308,15 @@ object Line4Content {
             mandoTextSc = "土豆 (potato)",
             mandoTextHant = "土豆 (potato)",
             mandoReading = "tǔdòu",
-            shifts = listOf("TW = peanut!", "CN = potato!", "HK = 薯仔"),
-            gloss = "“Don't mix up 土豆 in Taipei!”",
+            shifts = listOf("TW 土豆 (tǔdòu) = peanut", "CN 土豆 (tǔdòu) = potato", "HK 薯仔 (syu4 zai2) = potato"),
+            gloss = "“TW 土豆 = peanut; CN 土豆 = potato; HK/GZ 薯仔 = potato; 花生 = peanut”",
             lineId = "line_tw",
             category = "False Friend",
             cantoClipId = "sc_tw_tudou_yue",
             mandoClipId = "sc_cn_tudou_cmn",
             mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu",
-            thirdText = "土豆 (花生)",
+            thirdLabel = "Taiwan Mandarin",
+            thirdText = "土豆 (TW = peanut; 花生 = peanut)",
             thirdReading = "tǔdòu",
             thirdLangTag = "zh-TW",
             thirdClipId = "sc_tw_tudou_tw"
@@ -324,10 +324,10 @@ object Line4Content {
         BridgeSharePayload(
             lineLabel = "TRANSIT NAME", cantoText = "地鐵", cantoReading = "dei6 tit3",
             mandoTextSc = "地铁", mandoTextHant = "地铁", mandoReading = "dìtiě",
-            shifts = listOf("TW 捷運", "HK/CN 地鐵"), gloss = "“City rail, two names.”",
+            shifts = listOf("TW 捷運 (jiéyùn) = MRT", "HK/CN 地鐵 (dei6 tit3 / dìtiě) = metro"), gloss = "“City rail, two names.”",
             lineId = "line_tw", category = "TW vs CN",
             cantoClipId = "sc_tw_mrt_yue", mandoClipId = "sc_cn_mrt_cmn", mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu", thirdText = "捷運", thirdReading = "jiéyùn",
+            thirdLabel = "Taiwan Mandarin", thirdText = "捷運", thirdReading = "jiéyùn",
             thirdLangTag = "zh-TW", thirdClipId = "sc_tw_mrt_tw"
         ),
         BridgeSharePayload(
@@ -336,16 +336,16 @@ object Line4Content {
             shifts = listOf("no trouble!", "warm TW reply"), gloss = "“You're welcome — 3 styles.”",
             lineId = "line_tw", category = "Culture",
             cantoClipId = "sc_tw_yw_yue", mandoClipId = "sc_cn_yw_cmn", mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu", thirdText = "不會！", thirdReading = "búhuì!",
+            thirdLabel = "Taiwan Mandarin", thirdText = "不會！", thirdReading = "búhuì!",
             thirdLangTag = "zh-TW", thirdClipId = "sc_tw_yw_tw"
         ),
         BridgeSharePayload(
             lineLabel = "VIDEO SWAP", cantoText = "條片", cantoReading = "tiu4 pin2",
             mandoTextSc = "视频", mandoTextHant = "視頻", mandoReading = "shìpín",
-            shifts = listOf("TW 影片", "CN 视频", "HK 條片"), gloss = "“Watch this clip!”",
+            shifts = listOf("TW 影片 (yǐngpiàn) = video clip", "CN 视频 (shìpín) = video clip", "HK 條片 (tiu4 pin2) = video clip"), gloss = "“Watch this clip!”",
             lineId = "line_tw", category = "TW vs CN",
             cantoClipId = "sc_tw_vid_yue", mandoClipId = "sc_cn_vid_cmn", mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu", thirdText = "影片", thirdReading = "yǐngpiàn",
+            thirdLabel = "Taiwan Mandarin", thirdText = "影片", thirdReading = "yǐngpiàn",
             thirdLangTag = "zh-TW", thirdClipId = "sc_tw_vid_tw"
         ),
         BridgeSharePayload(
@@ -354,16 +354,16 @@ object Line4Content {
             shifts = listOf("1-tap pass", "3 cities"), gloss = "“City transit card.”",
             lineId = "line_tw", category = "TW vs CN",
             cantoClipId = "sc_tw_card_yue", mandoClipId = "sc_cn_card_cmn", mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu", thirdText = "悠遊卡", thirdReading = "Yōuyóukǎ",
+            thirdLabel = "Taiwan Mandarin", thirdText = "悠遊卡", thirdReading = "Yōuyóukǎ",
             thirdLangTag = "zh-TW", thirdClipId = "sc_tw_card_tw"
         ),
         BridgeSharePayload(
             lineLabel = "MEAL BOX", cantoText = "飯盒", cantoReading = "faan6 hap6",
             mandoTextSc = "盒饭", mandoTextHant = "盒飯", mandoReading = "héfàn",
-            shifts = listOf("TW bento", "HK 飯盒"), gloss = "“Lunchbox meal.”",
+            shifts = listOf("TW 便當 (biàndāng) = bento", "HK 飯盒 (faan6 hap6) = lunchbox"), gloss = "“Lunchbox meal.”",
             lineId = "line_tw", category = "TW vs CN",
             cantoClipId = "sc_tw_box_yue", mandoClipId = "sc_cn_box_cmn", mandoLangTag = "zh-CN",
-            thirdLabel = "Taiwan Guoyu", thirdText = "便當", thirdReading = "biàndāng",
+            thirdLabel = "Taiwan Mandarin", thirdText = "便當", thirdReading = "biàndāng",
             thirdLangTag = "zh-TW", thirdClipId = "sc_tw_box_tw"
         )
     )

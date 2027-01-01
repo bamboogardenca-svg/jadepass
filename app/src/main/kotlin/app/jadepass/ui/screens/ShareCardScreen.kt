@@ -132,7 +132,7 @@ fun ShareCardScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Bridge Cards", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("Share Cards", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "Card ${pagerState.currentPage + 1} of ${cards.size}",
                     color = colors.muted,
@@ -291,7 +291,7 @@ fun ShareCardScreen(
                         }
 
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(payload.gloss, color = cardMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                            Text("Meaning: ${payload.gloss}", color = cardMuted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             Text("jadepass.app", color = cardMuted, fontSize = 12.sp)
                         }
                     }

@@ -534,7 +534,7 @@ fun LessonChatScreen(
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                listOf(StudyTrack.CANTO to "Canto", StudyTrack.MANDO to "Mando", StudyTrack.BRIDGE to "Bridge").forEach { (lens, label) ->
+                listOf(StudyTrack.CANTO to "Cantonese", StudyTrack.MANDO to "Mandarin", StudyTrack.BRIDGE to "Bridge").forEach { (lens, label) ->
                     val active = state.peekLens == lens
                     val activeColor = if (lens == StudyTrack.BRIDGE) colors.amber else colors.jade
                     Box(
@@ -698,7 +698,7 @@ private fun IncomingMessageBubble(
 
         if (showGestureHint) {
             Text(
-                "Tap = hear · Hold word = dict · Hold bubble = 0.75×",
+                "Tap = hear · Hold word = dictionary · Hold bubble = slow",
                 color = colors.muted.copy(alpha = 0.85f),
                 fontSize = 11.sp
             )

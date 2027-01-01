@@ -20,7 +20,7 @@ object SeedContent {
             mandarinEquivHk = "有空", mandarinEquivSc = "有空",
             jyutping = "dak1 haan4", pinyin = "yǒukòng", english = "free / have leisure time", pos = "Stative verb",
             note = "A-not-A question: 得唔得閒 (dak1 m4 dak1 haan4, lit. \"get-not-get leisure\"). 得 is a short high checked tone (-k).",
-            bridgeShift = "Canto 得閒 ↔ Mandarin 有空"
+            bridgeShift = "Cantonese 得閒 (dak1 haan4) = “free / have time” ↔ Mandarin 有空 (yǒukòng) = “free / have time”"
         ),
         "yue_aa3" to WordEntry(
             entryUid = "yue_aa3", hk = "呀", tw = "呀", sc = "呀",
@@ -44,7 +44,7 @@ object SeedContent {
             mandarinEquivHk = "去冰", mandarinEquivSc = "去冰",
             jyutping = "zau2 bing1", pinyin = "qùbīng", english = "no ice", pos = "Café phrase",
             note = "In HK eateries, 走 means \"leave out / hold\" (走甜 no sugar, 走青 no scallions) — NOT \"walk\"!",
-            bridgeShift = "Canto 走冰 ↔ Mandarin 去冰 / 少冰"
+            bridgeShift = "Cantonese 走冰 (zau2 bing1) = “no ice” ↔ Mandarin 去冰 (qùbīng) = “no ice” / 少冰 (shǎo bīng) ≈ “less ice”"
         ),
         "yue_siu1maai2" to WordEntry(
             entryUid = "yue_siu1maai2", hk = "燒賣", tw = "燒賣", sc = "烧卖",
@@ -57,21 +57,21 @@ object SeedContent {
             mandarinEquivHk = "盤子", mandarinEquivSc = "盘子",
             jyutping = "dip6*2", pinyin = "dié", english = "plate / dish", pos = "Noun / CL",
             note = "Classic changed tone (變調): citation dip6 → colloquial dip2 (一碟燒賣 jat1 dip2 siu1 maai2).",
-            bridgeShift = "Canto 一碟 (plate) ↔ Mandarin 一笼 (dim sum steamer basket)"
+            bridgeShift = "Cantonese 一碟 (jat1 dip2) = “one plate” ≈ Mandarin 一笼 (yì lóng) = “one steamer basket”"
         ),
         "yue_peng4" to WordEntry(
             entryUid = "yue_peng4", hk = "平", tw = "平", sc = "平",
             mandarinEquivHk = "便宜", mandarinEquivSc = "便宜",
             jyutping = "peng4", pinyin = "piányi", english = "cheap / affordable", pos = "Adjective",
             note = "Reading split! 白讀 peng4 = \"cheap\"; 文讀 ping4 = \"flat / peaceful\" (平安 ping4 on1).",
-            bridgeShift = "Canto 平 (peng4) ↔ Mandarin 便宜 (piányi)"
+            bridgeShift = "Cantonese 平 (peng4) = “cheap / affordable” ↔ Mandarin 便宜 (piányi) = “cheap / affordable”"
         ),
         "yue_sai3" to WordEntry(
             entryUid = "yue_sai3", hk = "細", tw = "細", sc = "细",
             mandarinEquivHk = "小", mandarinEquivSc = "小",
             jyutping = "sai3", pinyin = "xiǎo", english = "small", pos = "Adjective",
             note = "False friend! 細 means \"small\" in Cantonese (細份 small portion), vs. \"thin/fine\" in Mandarin.",
-            bridgeShift = "Canto 細 ↔ Mandarin 小"
+            bridgeShift = "Cantonese 細 (sai3) = “small” ↔ Mandarin 小 (xiǎo) = “small”"
         ),
         "yue_maai4daan1" to WordEntry(
             entryUid = "yue_maai4daan1", hk = "埋單", tw = "結帳", sc = "买单",
@@ -84,7 +84,7 @@ object SeedContent {
             mandarinEquivHk = "謝謝", mandarinEquivSc = "谢谢",
             jyutping = "do1 ze6", pinyin = "xièxie", english = "thank you (gifts, money, big favors)", pos = "Social phrase",
             note = "Use 多謝 for gifts/treats/big favors; use 唔該 (m4 goi1) for everyday service & waiters.",
-            bridgeShift = "Canto splits 唔該 vs 多謝 ↔ Mandarin 谢谢"
+            bridgeShift = "Cantonese 多謝 (do1 ze6) = “thanks (gift / favor)” / 唔該 (m4 goi1) = “thanks (service)” ≈ Mandarin 谢谢 (xièxie) = “thanks”"
         ),
         "yue_wu4" to WordEntry(
             entryUid = "yue_wu4", hk = "湖", tw = "湖", sc = "湖",
@@ -97,6 +97,53 @@ object SeedContent {
                 soundFamily = listOf("湖 lake (hú/wu4)", "糊 paste (hú/hù · wu4/wu2, e.g. 芝麻糊 wu4*2)", "蝴 butterfly", "葫 gourd"),
                 deepNote = "Historical note: inside 胡, the right side is ⺼ (flesh/meat radical — ox dewlap), NOT 月 (moon)."
             )
+        ),
+        "yue_keoi5" to WordEntry(
+            entryUid = "yue_keoi5", hk = "佢", tw = "佢", sc = "佢",
+            mandarinEquivHk = "他 / 她 / 它", mandarinEquivSc = "他 / 她 / 它",
+            jyutping = "keoi5", pinyin = "tā", english = "he / she / it (gender-neutral)", pos = "Pronoun",
+            note = "Cantonese 佢 is gender-neutral (he / she / it) — unlike Mandarin 他 / 她 / 它. Spoken; formal writing uses 他 / 她.",
+            bridgeShift = "Cantonese 佢 (keoi5) = “he / she / it” ≈ Mandarin 他 / 她 / 它 (tā) = “he / she / it”"
+        ),
+        "yue_mou5" to WordEntry(
+            entryUid = "yue_mou5", hk = "冇", tw = "冇", sc = "冇",
+            mandarinEquivHk = "沒有", mandarinEquivSc = "没有",
+            jyutping = "mou5", pinyin = "méiyǒu", english = "not have / there is not", pos = "Verb",
+            note = "Cantonese negator: 冇 (mou5) = “not have” (opposite of 有 jau5). Mandarin uses 沒有 (méiyǒu) / 没 (méi).",
+            bridgeShift = "Cantonese 冇 (mou5) = “not have” ↔ Mandarin 沒有 (méiyǒu) = “not have”"
+        ),
+        "yue_tai2" to WordEntry(
+            entryUid = "yue_tai2", hk = "睇", tw = "睇", sc = "睇",
+            mandarinEquivHk = "看", mandarinEquivSc = "看",
+            jyutping = "tai2", pinyin = "kàn", english = "to look / watch / read", pos = "Verb",
+            note = "One Cantonese verb 睇 covers look, watch and read; Mandarin splits 看 (look/watch) and 讀 (read).",
+            bridgeShift = "Cantonese 睇 (tai2) = “look / watch / read” ≈ Mandarin 看 (kàn) = “look / watch”"
+        ),
+        "yue_hai2" to WordEntry(
+            entryUid = "yue_hai2", hk = "喺", tw = "喺", sc = "喺",
+            mandarinEquivHk = "在", mandarinEquivSc = "在",
+            jyutping = "hai2", pinyin = "zài", english = "to be at / in / on (location)", pos = "Verb / Coverb",
+            note = "Cantonese 喺 (hai2) = at / in (location); Mandarin 在 (zài). Don’t confuse with 係 (hai6) = “is / am / are”.",
+            bridgeShift = "Cantonese 喺 (hai2) = “at / in / on” ↔ Mandarin 在 (zài) = “at / in / on”"
+        ),
+        "yue_jat1dip2" to WordEntry(
+            entryUid = "yue_jat1dip2", hk = "一碟", tw = "一碟", sc = "一碟",
+            mandarinEquivHk = "一盤 / 一籠", mandarinEquivSc = "一盘 / 一笼",
+            jyutping = "jat1 dip2", pinyin = "yì dié", english = "one plate / a dish (of dim sum)", pos = "Phrase / CL phrase",
+            note = "Changed tone (變調): 碟 is citation dip6 → colloquial dip2 in 一碟 (jat1 dip2). HK dim sum portions are plates (一碟); Mandarin often says 一盤 / 一籠.",
+            bridgeShift = "Cantonese 一碟 (jat1 dip2) = “one plate” ≈ Mandarin 一盤 (yì pán) = “one plate” / 一籠 (yì lóng) = “one steamer basket”"
+        ),
+        "cmn_ma5" to WordEntry(
+            entryUid = "cmn_ma5", hk = "嗎", tw = "嗎", sc = "吗",
+            jyutping = "maa3", pinyin = "ma", english = "yes/no question particle", pos = "Particle",
+            note = "Mandarin yes/no question particle (是嗎？ shì ma? = “Really?”). Everyday Cantonese usually asks with 呀 (aa3), 咩 (me1) or A-not-A instead.",
+            bridgeShift = "Cantonese 呀 (aa3) / 咩 (me1) = “yes/no question particle” ≈ Mandarin 嗎 (ma) = “yes/no question particle”"
+        ),
+        "cmn_xie4xie5" to WordEntry(
+            entryUid = "cmn_xie4xie5", hk = "謝謝", tw = "謝謝", sc = "谢谢",
+            jyutping = "ze6 ze6", pinyin = "xièxie", english = "thank you", pos = "Social phrase",
+            note = "Mandarin general “thank you” (gifts and service). Cantonese splits it: 多謝 (do1 ze6) for gifts / favours, 唔該 (m4 goi1) for service.",
+            bridgeShift = "Cantonese 多謝 (do1 ze6) / 唔該 (m4 goi1) = “thank you” ≈ Mandarin 谢谢 (xièxie) = “thank you”"
         )
     )
 
@@ -189,8 +236,8 @@ object SeedContent {
                 ChatReplyOption("yat", "一陣見！", "一阵见！", "jat1 zan6 gin3", "一陣見！", "See you in a bit!", true, "The classic Hong Kong friend sign-off."),
                 ChatReplyOption("hou", "好呀，陣間見！", "好呀，阵间见！", "hou2 aa3, zan6 gaan1 gin3", "好呀，陣間見！", "Sounds good, see you soon!", true, "Natural & warm with close friends!")
             ),
-            bridgeTurn1 = BridgePreview("你今晚有空吗？", "nǐ jīnwǎn yǒukòng ma?", "得唔得閒 ↔ 有空 · 呀 (aa3) ↔ 啊 (a)", "zh-CN"),
-            bridgeTurn2 = BridgePreview("太好了！九点庙街见？", "tài hǎo le! jiú diǎn miàojiē jiàn?", "正 (zeng3) ↔ 太好了 · 點 ↔ 点", "zh-CN")
+            bridgeTurn1 = BridgePreview("你今晚有空吗？", "nǐ jīnwǎn yǒukòng ma?", "Cantonese 得唔得閒 (dak1 m4 dak1 haan4) = “are you free?” ↔ Mandarin 有空 (yǒukòng) = “have free time”; 呀 (aa3) = “soft question” ↔ 啊 (a) = “soft question”", "zh-CN"),
+            bridgeTurn2 = BridgePreview("太好了！九点庙街见？", "tài hǎo le! jiú diǎn miàojiē jiàn?", "Cantonese 正 (zeng3) = “awesome!” ↔ Mandarin 太好了 (tài hǎo le) = “great!”; 點 (dim2) = “o'clock” ↔ 点 (diǎn) = “o'clock”", "zh-CN")
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -235,8 +282,8 @@ object SeedContent {
                 ChatReplyOption("yat", "一會兒見！", "一会儿见！", "yíhuìr jiàn!", "一会儿见！", "See you in a bit!", true, "一 sandhi (yī → yí) before 4th-tone 会."),
                 ChatReplyOption("hou", "好，不見不散！", "好，不见不散！", "hǎo, bú jiàn bú sàn!", "好，不见不散！", "It's a date!", true, "不 turns bú before 4th-tone 见 & 散!")
             ),
-            bridgeTurn1 = BridgePreview("你今晚得唔得閒呀？", "nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?", "有空 ↔ 得唔得閒", "zh-HK"),
-            bridgeTurn2 = BridgePreview("正！九點廟街見？", "zeng3! gau2 dim2 miu6 gaai1 gin3?", "太好了 ↔ 正 (zeng3)", "zh-HK")
+            bridgeTurn1 = BridgePreview("你今晚得唔得閒呀？", "nei5 gam1 maan5 dak1 m4 dak1 haan4 aa3?", "Mandarin 有空 (yǒukòng) = “have free time” ↔ Cantonese 得唔得閒 (dak1 m4 dak1 haan4) = “are you free?”", "zh-HK"),
+            bridgeTurn2 = BridgePreview("正！九點廟街見？", "zeng3! gau2 dim2 miu6 gaai1 gin3?", "Mandarin 太好了 (tài hǎo le) = “great!” ↔ Cantonese 正 (zeng3) = “awesome!”", "zh-HK")
         )
     )
 
@@ -294,8 +341,8 @@ object SeedContent {
                 ChatReplyOption("zb", "好呀！加一碟，凍檸茶走冰！", "好呀！加一碟，冻柠茶走冰！", "hou2 aa3! gaa1 jat1 dip2, dung3 ling4 caa4 zau2 bing1!", "好呀！加一碟，凍檸茶走冰！", "Yes, add a plate — and iced tea, no ice!", true, "Bonus: 走冰 (zau2 bing1) = “hold the ice” — and notice 變調 on 碟 dip2 & 賣 maai2!"),
                 ChatReplyOption("ok", "唔該晒，加一碟！", "唔该晒，加一碟！", "m4 goi1 saai3, gaa1 jat1 dip2!", "唔該晒，加一碟！", "Thanks a lot, add a plate!", true, "晒 (saai3) intensifies thanks — super idiomatic HK.")
             ),
-            bridgeTurn1 = BridgePreview("热柠檬茶，对吗？", "rè níngméngchá, duì ma?", "係唔係 / 係咪 ↔ 是不是 / 对吗", "zh-CN"),
-            bridgeTurn2 = BridgePreview("不好意思！加一笼烧卖吗？", "bù hǎoyìsi! jiā yì lóng shāomài ma?", "一碟 (HK plate, dip2) ↔ 一笼 (CN basket)", "zh-CN"),
+            bridgeTurn1 = BridgePreview("热柠檬茶，对吗？", "rè níngméngchá, duì ma?", "Cantonese 係唔係 (hai6 m4 hai6) = “is it?” ↔ Mandarin 是不是 (shì bú shì) = “is it?”; 係咪 (hai6 mai6) = “is it?” ↔ 对吗 (duì ma) = “right?”", "zh-CN"),
+            bridgeTurn2 = BridgePreview("不好意思！加一笼烧卖吗？", "bù hǎoyìsi! jiā yì lóng shāomài ma?", "Cantonese 一碟 (jat1 dip2) = “one plate” ↔ Mandarin 一笼 (yì lóng) = “one steamer basket”", "zh-CN"),
             turn1ClipId = "ep03_t1_yue",
             turn2ClipId = "ep03_t2_yue",
             bridgeTurn1ClipId = "ep03_t1_cmn",
@@ -345,8 +392,8 @@ object SeedContent {
                 ChatReplyOption("zb", "好，檸檬茶去冰！", "好，柠檬茶去冰！", "hǎo, níngméngchá qùbīng!", "好，柠檬茶去冰！", "Sure — and no ice in the tea!", true, "去冰 (qùbīng) = Cantonese 走冰 (zau2 bing1)."),
                 ChatReplyOption("sb", "好呀，少冰就好！", "好呀，少冰就好！", "hǎo ya, shǎobīng jiù hǎo!", "好呀，少冰就好！", "Yes, less ice is fine!", true, "Natural cafe phrasing across CN & TW.")
             ),
-            bridgeTurn1 = BridgePreview("熱檸茶，係唔係？", "jit6 ling4 caa4, hai6 m4 hai6?", "对吗 ↔ 係唔係 / 係咪呀？", "zh-HK"),
-            bridgeTurn2 = BridgePreview("唔好意思！加一碟燒賣？", "m4 hou2 ji3 si1! gaa1 jat1 dip2 siu1 maai2?", "一笼 (CN basket) ↔ 一碟 (HK plate, dip2)", "zh-HK"),
+            bridgeTurn1 = BridgePreview("熱檸茶，係唔係？", "jit6 ling4 caa4, hai6 m4 hai6?", "Mandarin 对吗 (duì ma) = “right?” ↔ Cantonese 係唔係 (hai6 m4 hai6) = “is it?”; 係咪 (hai6 mai6) = “is it?”", "zh-HK"),
+            bridgeTurn2 = BridgePreview("唔好意思！加一碟燒賣？", "m4 hou2 ji3 si1! gaa1 jat1 dip2 siu1 maai2?", "Mandarin 一笼 (yì lóng) = “one steamer basket” ↔ Cantonese 一碟 (jat1 dip2) = “one plate”", "zh-HK"),
             turn1ClipId = "ep03_t1_cmn",
             turn2ClipId = "ep03_t2_cmn_bridge",
             bridgeTurn1ClipId = "ep03_t1_yue",
@@ -408,8 +455,8 @@ object SeedContent {
                 ChatReplyOption("small", "細份夠喇！", "细份够喇！", "sai3 fan6 gau3 laa3!", "細份夠喇！", "Small portion is enough!", true, "False friend nailed: 細 (sai3) = small! 喇 (laa3) marks sufficiency/update."),
                 ChatReplyOption("big", "大份啦！", "大份啦！", "daai6 fan6 laa1!", "大份啦！", "Let's get large!", true, "Go big! 啦 (laa1) makes suggestions fun & casual.")
             ),
-            bridgeTurn1 = BridgePreview("这家好便宜啊！", "zhè jiā hǎo piányi a!", "平 (peng4) ↔ 便宜 · 呢間 ↔ 这家", "zh-CN"),
-            bridgeTurn2 = BridgePreview("点小份还是大份？", "dián xiǎofèn háishi dàfèn?", "細 ↔ 小 · 定 ↔ 还是", "zh-CN")
+            bridgeTurn1 = BridgePreview("这家好便宜啊！", "zhè jiā hǎo piányi a!", "Cantonese 平 (peng4) = “cheap” ↔ Mandarin 便宜 (piányi) = “cheap”; 呢間 (ni1 gaan1) = “this place” ↔ 这家 (zhè jiā) = “this place”", "zh-CN"),
+            bridgeTurn2 = BridgePreview("点小份还是大份？", "dián xiǎofèn háishi dàfèn?", "Cantonese 細 (sai3) = “small” ↔ Mandarin 小 (xiǎo) = “small”; 定 (ding6) = “or” ↔ 还是 (háishi) = “or”", "zh-CN")
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -452,8 +499,8 @@ object SeedContent {
                 ChatReplyOption("small", "小份就夠了！", "小份就够了！", "xiǎofèn jiù gòu le!", "小份就够了！", "Small is enough!", true, "Cantonese calls 小份 → 細份 (sai3 fan6)."),
                 ChatReplyOption("big", "大份吧！", "大份吧！", "dàfèn ba!", "大份吧！", "Large then!", true, "吧 (ba) mirrors Cantonese suggestion 啦 (laa1)!")
             ),
-            bridgeTurn1 = BridgePreview("呢間好平呀！", "ni1 gaan1 hou2 peng4 aa3!", "便宜 ↔ 平 (peng4)", "zh-HK"),
-            bridgeTurn2 = BridgePreview("叫細份定大份？", "giu3 sai3 fan6 ding6 daai6 fan6?", "小份 ↔ 細份 · 还是 ↔ 定", "zh-HK")
+            bridgeTurn1 = BridgePreview("呢間好平呀！", "ni1 gaan1 hou2 peng4 aa3!", "Mandarin 便宜 (piányi) = “cheap” ↔ Cantonese 平 (peng4) = “cheap”", "zh-HK"),
+            bridgeTurn2 = BridgePreview("叫細份定大份？", "giu3 sai3 fan6 ding6 daai6 fan6?", "Mandarin 小份 (xiǎo fèn) = “small portion” ↔ Cantonese 細份 (sai3 fan6) = “small portion”; 还是 (háishi) = “or” ↔ 定 (ding6) = “or”", "zh-HK")
         )
     )
 
@@ -505,8 +552,8 @@ object SeedContent {
                 ChatReplyOption("aa", "好，下次我請，或者 AA 制！", "好，下次我请，或者 AA 制！", "hou2, haa6 ci3 ngo5 ceng2, waak6 ze2 AA zai3!", "好，下次我請，或者 AA 制！", "Next time my treat or we split!", true, "Line 1 complete! AA 制 = splitting the bill evenly in HK & CN."),
                 ChatReplyOption("next", "得啦，返屋企小心！", "得啦，返屋企小心！", "dak1 laa1, faan1 uk1 kei2 siu2 sam1!", "得啦，返屋企小心！", "Sure, get home safe!", true, "Line 1 complete! 返屋企 = go home in Cantonese.")
             ),
-            bridgeTurn1 = BridgePreview("买单，我请你！", "mǎidān, wǒ qíng nǐ!", "埋單 ↔ 买单 · 多謝 ↔ 谢谢", "zh-CN"),
-            bridgeTurn2 = BridgePreview("下次你请！", "xià cì ní qǐng!", "下次你請 ↔ 下次你请 (cognate!)", "zh-CN")
+            bridgeTurn1 = BridgePreview("买单，我请你！", "mǎidān, wǒ qíng nǐ!", "Cantonese 埋單 (maai4 daan1) = “pay the bill” ↔ Mandarin 买单 (mǎidān) = “pay the bill”; 多謝 (do1 ze6) = “thank you” ↔ 谢谢 (xièxie) = “thank you”", "zh-CN"),
+            bridgeTurn2 = BridgePreview("下次你请！", "xià cì ní qǐng!", "Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” ↔ Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” — same words!", "zh-CN")
         ),
         mando = ChatLessonData(
             langTag = "zh-CN",
@@ -541,8 +588,8 @@ object SeedContent {
                 ChatReplyOption("deal", "沒問題，路上小心！", "没问题，路上小心！", "méi wèntí, lùshang xiǎoxīn!", "没问题，路上小心！", "Deal, get home safe!", true, "Line 1 complete! 路上小心 = take care on the way home."),
                 ChatReplyOption("aa2", "行，或者我們 AA 吧！", "行，或者我们 AA 吧！", "xíng, huòzhě wǒmen AA ba!", "行，或者我们 AA 吧！", "Or let's split the bill evenly!", true, "AA 制 works across Hong Kong, Guangzhou, and Beijing.")
             ),
-            bridgeTurn1 = BridgePreview("埋單，我請你！", "maai4 daan1, ngo5 ceng2 nei5!", "买单 ↔ 埋單 · 谢谢 ↔ 多謝", "zh-HK"),
-            bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Cognate across both languages!", "zh-HK")
+            bridgeTurn1 = BridgePreview("埋單，我請你！", "maai4 daan1, ngo5 ceng2 nei5!", "Mandarin 买单 (mǎidān) = “pay the bill” ↔ Cantonese 埋單 (maai4 daan1) = “pay the bill”; 谢谢 (xièxie) = “thank you” ↔ 多謝 (do1 ze6) = “thank you”", "zh-HK"),
+            bridgeTurn2 = BridgePreview("下次你請！拜拜！", "haa6 ci3 nei5 ceng2! baai1 baai3!", "Mandarin 下次你请 (xià cì ní qǐng) = “next time you treat” ↔ Cantonese 下次你請 (haa6 ci3 nei5 ceng2) = “next time you treat” — same words!", "zh-HK")
         )
     )
 
@@ -668,7 +715,7 @@ object SeedContent {
                 RubySyllable("麻", citationReading = "má", tone = AcousticTone.RISE),
                 RubySyllable("煩", "煩", "烦", "fán", "fan", AcousticTone.NEUTRAL),
                 RubySyllable("你", citationReading = "nǐ", tone = AcousticTone.LOW)
-            )))),
+            ))), clipId = "rev_mgoi_mafanni_cmn"),
             english = "Excuse me / Thanks for a service (HK); Trouble you / Excuse me (CN)",
             nuanceCanto = "Use 唔該 (m4 goi1) for waiters & favors. Use 多謝 (do1 ze6) for gifts, money, or big favors.",
             nuanceMando = "Use 麻烦你 / 不好意思 for requests and 谢谢 for thanks (劳驾 is northern/regional).",
@@ -789,22 +836,29 @@ object SeedContent {
         BridgeSharePayload(
             lineLabel = "LINE 01 · MK", cantoText = "佢食緊嘢", cantoReading = "keoi5 · sik6 · gan2 · je5",
             mandoTextSc = "他在吃东西", mandoTextHant = "他在吃東西", mandoReading = "tā · zài · chī · dōngxi",
-            shifts = listOf("他/她/它 → 佢", "在 V → V 緊", "东西 → 嘢"), gloss = "“He / she is eating.”"
+            shifts = listOf("他/她/它 (tā) → 佢 (keoi5) = he / she / it", "在 V (zài) → V 緊 (gan2) = doing", "东西 (dōngxi) → 嘢 (je5) = thing / stuff"), gloss = "“He / she is eating.”",
+            // Both sides bundled: Cantonese side re-voiced with Pica (sc_hk_eat_yue); Mandarin side sc_hk_eat_cmn.
+            cantoClipId = "sc_hk_eat_yue", mandoClipId = "sc_hk_eat_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · HK", cantoText = "畀本書你", cantoReading = "bei2 · bun2 · syu1 · nei5",
             mandoTextSc = "给你一本书", mandoTextHant = "給你一本書", mandoReading = "géi · nǐ · yì · běn · shū",
-            shifts = listOf("给 → 畀", "Double-object flip", "gěi → géi sandhi"), gloss = "“Give you a book.”"
+            shifts = listOf("給 (gěi) → 畀 (bei2) = give", "Double-object flip", "gěi → géi (tone sandhi)"), gloss = "“Give you a book.”",
+            // Cantonese side bundled (sc_hk_beibun_yue); Mandarin side reuses the bundled review-card clip
+            // (identical lang/text/speaker: rev_beibunsyu_cmn).
+            cantoClipId = "sc_hk_beibun_yue", mandoClipId = "rev_beibunsyu_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · CAFÉ", cantoText = "凍檸茶，走冰！", cantoReading = "dung3 · ling4 · caa4 · zau2 · bing1",
             mandoTextSc = "冰柠檬茶，去冰！", mandoTextHant = "冰檸檬茶，去冰！", mandoReading = "bīng · níngméngchá · qùbīng",
-            shifts = listOf("冰 → 凍", "去冰 → 走冰", "ning4 → ling4"), gloss = "“Iced lemon tea, no ice!”"
+            shifts = listOf("冰 (bīng) → 凍 (dung3) = cold / iced", "去冰 (qùbīng) → 走冰 (zau2 bing1) = no ice", "檸 (ning4 → ling4) = lemon"), gloss = "“Iced lemon tea, no ice!”",
+            // Both sides bundled: Cantonese side re-voiced with Pica (sc_hk_tea_yue); Mandarin side sc_hk_tea_cmn.
+            cantoClipId = "sc_hk_tea_yue", mandoClipId = "sc_hk_tea_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · BILL", cantoText = "埋單，唔該晒！", cantoReading = "maai4 · daan1 · m4 · goi1 · saai3",
             mandoTextSc = "买单，谢谢！", mandoTextHant = "買單，謝謝！", mandoReading = "mǎidān · xièxie",
-            shifts = listOf("买单 → 埋單", "唔該 (service)", "晒 (saai3) = intensify"), gloss = "“Check please, thanks a lot!”",
+            shifts = listOf("买单 (mǎidān) → 埋單 (maai4 daan1) = pay the bill", "唔該 (m4 goi1) = thanks (service)", "晒 (saai3) = completely (intensifier)"), gloss = "“Check please, thanks a lot!”",
             cantoClipId = "sc_hk_bill", mandoClipId = "sc_cn_bill"
         )
     )
