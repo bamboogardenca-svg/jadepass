@@ -1,0 +1,28 @@
+rc11 Play Console publication + store listing update — observed 2027-01-02
+
+Closed Testing – Alpha (track 4699768191180887701):
+- Track summary: Active; "Latest release: 1.0.0-rc11 (11)"; 178 countries / regions.
+- Release heading: "Release 1.0.0-rc11 (11)".
+- Status line: "Available to selected testers · 1 version code · Released on Jan 2 12:23 AM".
+- rc10 (1.0.0-rc10) is superseded on Closed Testing.
+- Publish time note: Play Console displays "Released on Jan 2 12:23 AM" (local console time).
+
+Play Console Default store listing update (2027-01-02):
+- Opened Grow users → Store listings → Default listing → Edit default listing.
+- Full description replaced from old 2023-character copy (16 X-Ray characters, 130 Opus clips) with current docs/PLAY_STORE_LISTING.md §1 copy (2305 characters; 26 X-Ray Character Lab characters; 312 offline Opus clip IDs across 286 files; Pica + VoxCPM2 attribution; 28/28 share cards + 78/78 review sides offline).
+- App name, short description, icon, feature graphic left unchanged.
+- AI asset declaration on Review step: "Don't label assets" selected (consistent with COMPLIANCE_AND_QA.md).
+- Phone screenshots: old 8 removed from the draft; 8 new rc11 assets uploaded from docs/play_store/screenshots in order:
+  01_line_home_dark.png
+  02_dictionary_fts5.png
+  03_bridge_chat_light.png
+  04_pocket_cinema.png
+  05_xray_lab.png
+  06_tone_duel.png
+  07_companion_pass.png
+  08_bridge_cards.png
+- All 8 show "Uploaded on Jan 2, 2027", 9:16, 1080x1920 in the editor; order verified 01..08 after drag reorder.
+- Save → "Change saved. Send for review in Publishing overview."
+- Publishing overview observed changes: "Store listings", "English (United States) – en-US Default store listing — Change full description", "English (United States) – en-US Default store listing — Change Phone screenshots".
+- Submitted: "2 changes sent for review"; Publishing overview now shows "Changes in review" (quick checks running at observation; live listing remains old until review completes).
+- Local store assets + status docs commit: afe6e94 (pushed to origin/main).
