@@ -1,0 +1,49 @@
+C1.3 backup error copy — code excerpt (JadePassViewModel.kt lines 774-812):
+774:         viewModelScope.launch {
+775:             val freshPrefs = prefsStore.prefsFlow.first()
+776:             val result = BackupManager.exportToUri(getApplication(), uri, dao, freshPrefs)
+777:             result.onSuccess { count -> showToast("Exported $count items to JSON") }
+778:                 .onFailure { showToast("Couldn't export backup. Check storage space or choose another location.") }
+779:         }
+780:     }
+781: 
+782:     fun importBackup(uri: Uri) {
+783:         viewModelScope.launch {
+784:             val result = BackupManager.importFromUri(getApplication(), uri, userDb, prefsStore)
+785:             result.onSuccess { count ->
+786:                 cachedCardEntities = dao.getAllCards().associateBy { it.cardKey }
+787:                 recomputeDueQueue(resetSession = true)
+788:                 refreshCurrentReviewPreview()
+789:                 showToast("Imported $count items from backup")
+790:             }.onFailure { error ->
+791:                 showToast(friendlyImportFailureMessage(error))
+792:             }
+793:         }
+794:     }
+795: 
+796:     /**
+797:      * Maps backup import failures to friendly copy by exception type only.
+798:      * Never inspects or interpolates raw exception messages/paths.
+799:      */
+800:     private fun friendlyImportFailureMessage(error: Throwable): String = when (error) {
+801:         is IllegalArgumentException, is JSONException ->
+802:             "That file doesn't look like a valid JadePass backup."
+803:         else ->
+804:             "Couldn't import backup. Please check the file and try again."
+805:     }
+806: 
+807:     fun flipReviewCard() {
+808:         _uiState.update { it.copy(reviewFlipped = true) }
+809:     }
+810: 
+811:     fun toggleReviewBridgePeek() {
+812:         _uiState.update { it.copy(reviewBridgePeek = !it.reviewBridgePeek) }
+
+Raw message interpolation check (expect no matches in backup export/import handlers):
+
+C1.3 widget theme awareness — code excerpt (WordOfTheDayWidget.kt):
+13: import app.jadepass.data.readThemeHint
+59:         val layoutRes = if (readThemeHint(context) == ThemeMode.PAPER_TEA) {
+60:             R.layout.widget_word_of_day_light
+62:             R.layout.widget_word_of_day
+88:         fun refreshAll(context: Context) {

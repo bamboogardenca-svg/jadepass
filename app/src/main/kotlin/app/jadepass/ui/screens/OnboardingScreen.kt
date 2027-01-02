@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -62,9 +62,49 @@ fun OnboardingTrackScreen(
             .background(colors.bg)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
+        // Fixed top bar: back + Aa stay visible while the track list scrolls (P1-5).
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (onBack != null) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClick = onBack)
+                        .padding(end = 12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text("← Home", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                }
+            } else {
+                Spacer(Modifier.height(10.dp))
+            }
+            if (onOpenAa != null) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .widthIn(min = 48.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surface)
+                        .border(1.dp, colors.border, RoundedCornerShape(10.dp))
+                        .clickable(onClickLabel = "Reading display settings", onClick = onOpenAa)
+                        .padding(horizontal = 12.dp)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = "Reading display settings"
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(22.dp))
+
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -72,52 +112,34 @@ fun OnboardingTrackScreen(
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (onBack != null) {
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clickable(onClick = onBack)
-                            .padding(end = 12.dp),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        Text("← Home", color = colors.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                    }
-                } else {
-                    Spacer(Modifier.height(10.dp))
-                }
-                if (onOpenAa != null) {
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.surface)
-                            .border(1.dp, colors.border, RoundedCornerShape(10.dp))
-                            .clickable(onClickLabel = "Reading display settings", onClick = onOpenAa)
-                            .padding(horizontal = 12.dp)
-                            .semantics(mergeDescendants = true) {
-                                contentDescription = "Reading display settings"
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-            Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 JadePassLogoBadge(backgroundColor = colors.jade)
-                Column {
-                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("JadePass", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                        Text("玉通 · Yuk6 Tung1", color = colors.muted, fontSize = 14.sp)
-                    }
-                    Text("Cantonese & Mandarin", color = colors.muted, fontSize = 12.sp)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        "JadePass",
+                        color = colors.text,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
+                    // Keep 玉通 and Yuk6 Tung1 together on one line at 360dp + 1.5.
+                    Text(
+                        "玉通 · Yuk6 Tung1",
+                        color = colors.muted,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                    Text(
+                        "Cantonese & Mandarin",
+                        color = colors.muted,
+                        fontSize = 12.sp
+                    )
                 }
             }
 
@@ -172,17 +194,18 @@ fun OnboardingTrackScreen(
                     }
                 }
             }
-        }
 
-        Text(
-            if (state.hasOnboarded) "Tap a track to return to Home" else "Tap a track to try your first 15-second order",
-            color = colors.muted,
-            fontSize = 12.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 12.dp)
-        )
+            // Hint moved inside the scroll column so the first track card is not pre-clipped at the fold (P1-5).
+            Text(
+                if (state.hasOnboarded) "Tap a track to return to Home" else "Tap a track to try your first 15-second order",
+                color = colors.muted,
+                fontSize = 12.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 4.dp)
+            )
+        }
     }
 }
 
@@ -238,6 +261,7 @@ fun OnboardingOrderScreen(
                         Box(
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
+                                .widthIn(min = 48.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(colors.surface)
                                 .border(1.dp, colors.border, RoundedCornerShape(10.dp))

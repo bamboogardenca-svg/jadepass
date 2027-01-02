@@ -2,13 +2,13 @@
 """Verify the signed JadePass release AAB (read-only, Python stdlib only).
 
 Checks (A3.3 + B1.0 rc9 + B4.1):
-  1. app/build.gradle.kts reports versionCode 10 / versionName 1.0.0-rc10 (reported in summary).
+  1. app/build.gradle.kts reports versionCode 11 / versionName 1.0.0-rc11 (reported in summary).
   2. Merged release manifest (app/build/intermediates/merged_manifest*/release/**/AndroidManifest.xml):
      must exist; must declare NO ACCESS_NETWORK_STATE and NO INTERNET; no runtime/dangerous
      permission at all -- the ONLY <uses-permission> allowed is the signature-protected
      self-permission app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION added by androidx.core
      (expected to remain; printed in the check detail). Its versionCode/versionName must equal
-     9 / 1.0.0-rc9. Any other permission, or a missing manifest, fails.
+     11 / 1.0.0-rc11. Any other permission, or a missing manifest, fails.
   3. app/build/outputs/bundle/release/app-release.aab exists.
   4. base/assets/audio/*.ogg count == 286 and total uncompressed bytes == 3,528,372.
   5. SHA-256 of base/assets/audio/cmn_ep11_t2_cmn.ogg matches docs/provenance/audio_build_manifest.json.
@@ -45,8 +45,8 @@ EXPECTED_OGG_BYTES = 3528372
 SAMPLE_CLIP = "cmn_ep11_t2_cmn.ogg"
 SAMPLE_CLIP_ZIP_PATH = "base/assets/audio/" + SAMPLE_CLIP
 AUDIO_MANIFEST_ZIP_PATH = "base/assets/audio/audio_manifest.json"
-EXPECTED_VERSION_CODE = 10
-EXPECTED_VERSION_NAME = "1.0.0-rc10"
+EXPECTED_VERSION_CODE = 11
+EXPECTED_VERSION_NAME = "1.0.0-rc11"
 EXPECTED_SIGNER = "JADEPASS"
 DEBUG_SIGNER_MARKERS = ("androidd", "android debug", "androiddebugkey", "cn=android debug")
 
@@ -195,7 +195,7 @@ def main() -> int:
     report = Report()
     print("=== JadePass release AAB verification ===")
 
-    # 0. Gradle version metadata (reported in summary; checked against rc9 expectation).
+    # 0. Gradle version metadata (reported in summary; checked against rc11 expectation).
     gradle_code, gradle_name = read_gradle_version()
     version_detail = f"versionCode={gradle_code} versionName={gradle_name}"
     report.check(

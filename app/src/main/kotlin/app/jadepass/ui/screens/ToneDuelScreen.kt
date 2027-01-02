@@ -5,10 +5,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,13 +46,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.StudyTrack
@@ -83,6 +84,7 @@ private data class ToneTarget(
  *   mapping & real uptimeMillis duration (live microphone capture deferred to optional RECORD_AUDIO pack).
  * - Zero SenseVoice GOP misrepresentation; transparent downloadable pack manager.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ToneDuelScreen(
     state: JadePassUiState,
@@ -140,6 +142,8 @@ fun ToneDuelScreen(
             .navigationBarsPadding()
     ) {
         // Header
+        val compactHeader = LocalDensity.current.fontScale >= 1.3f
+        val subtitleText = if (isMando) "Mandarin · 4 Tones" else "Cantonese · 6 Tones + Checked"
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -157,32 +161,44 @@ fun ToneDuelScreen(
             ) {
                 Text("←", color = colors.muted, fontSize = 18.sp)
             }
-            Column(modifier = Modifier.weight(1f)) {
-                Text("Tone Duel", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text(
-                    if (isMando) "Mandarin · 4 Tones" else "Cantonese · 6 Tones + Checked",
-                    color = colors.muted,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (state.display.quietMode) colors.amberSoft else colors.surface)
-                    .border(1.dp, if (state.display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
-                    .clickable(onClick = onQuietBypass)
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 10.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    if (state.display.quietMode) "Quiet On" else "Quiet Mode",
-                    color = if (state.display.quietMode) colors.amber else colors.muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+            if (compactHeader) {
+                // At large font scales the quiet toggle shares the title row so the
+                // subtitle gets the full width and wraps without ellipsis.
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            "Tone Duel",
+                            color = colors.text,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        QuietModeChip(quietMode = state.display.quietMode, onClick = onQuietBypass)
+                    }
+                    Text(
+                        subtitleText,
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        softWrap = true
+                    )
+                }
+            } else {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Tone Duel", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        subtitleText,
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        softWrap = true
+                    )
+                }
+                QuietModeChip(quietMode = state.display.quietMode, onClick = onQuietBypass)
             }
         }
 
@@ -246,11 +262,11 @@ fun ToneDuelScreen(
             }
 
             // Target selector strip (all 6 Cantonese tones + checked, or 4 Mandarin tones)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // Wrapping FlowRow keeps every tone tab reachable without horizontal clipping.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 targets.forEachIndexed { idx, t ->
                     val active = idx == targetIdx
@@ -269,7 +285,8 @@ fun ToneDuelScreen(
                             if (passed) "${t.label} ✓" else t.label,
                             color = if (active) colors.inkOnAccent else if (passed) colors.jade else colors.muted,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            softWrap = true
                         )
                     }
                 }
@@ -544,6 +561,33 @@ fun ToneDuelScreen(
 }
 
 @Composable
+private fun QuietModeChip(
+    quietMode: Boolean,
+    onClick: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (quietMode) colors.amberSoft else colors.surface)
+            .border(1.dp, if (quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            if (quietMode) "Quiet On" else "Quiet Mode",
+            color = if (quietMode) colors.amber else colors.muted,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
+}
+
+@Composable
 private fun PackRow(
     title: String,
     subtitle: String,
@@ -560,6 +604,7 @@ private fun PackRow(
             .background(colors.surface)
             .border(1.dp, if (isInstalled) colors.jade else colors.border, RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
             .padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically

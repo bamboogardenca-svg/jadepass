@@ -5,11 +5,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -39,20 +40,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.ContentRegistry
+import app.jadepass.data.XRayLabItem
 import app.jadepass.ui.components.AudioWaveIcon
 import app.jadepass.ui.theme.LocalJadePassColors
 import app.jadepass.vm.JadePassUiState
@@ -69,6 +72,7 @@ private fun pickerGloss(meaning: String): String {
  * - Explicit REAL ETYMOLOGY vs MEMORY HOOK badges (linguistics audit guardrail)
  * - Offline Mi-Zi-Ge (米字格 · mai5 zi6 gaak3) finger-trace practice pad with HK EDB vs GB stroke notes
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun XRayLabScreen(
     state: JadePassUiState,
@@ -111,8 +115,20 @@ fun XRayLabScreen(
                 Text("←", color = colors.muted, fontSize = 18.sp)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text("X-Ray Character Lab", color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text("Sound families · origin · trace pad", color = colors.muted, fontSize = 12.sp)
+                Text(
+                    "X-Ray Character Lab",
+                    color = colors.text,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    softWrap = true
+                )
+                Text(
+                    "Sound families · origin · trace pad",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    softWrap = true
+                )
             }
         }
 
@@ -124,11 +140,11 @@ fun XRayLabScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Character selector strip: glyph + reading + short English gloss per chip
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // Wrapping FlowRow keeps every picker chip reachable without horizontal clipping.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items.forEachIndexed { idx, entry ->
                     val active = idx == selectedIdx
@@ -165,8 +181,7 @@ fun XRayLabScreen(
                                     fontSize = state.display.readingFontSp.sp,
                                     lineHeight = (state.display.readingFontSp * 1.25f).sp,
                                     fontFamily = FontFamily.Monospace,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    softWrap = true
                                 )
                             }
                             Text(
@@ -174,8 +189,7 @@ fun XRayLabScreen(
                                 color = if (active) colors.inkOnAccent else colors.muted,
                                 fontSize = state.display.translationFontSp.sp,
                                 lineHeight = (state.display.translationFontSp * 1.25f).sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                softWrap = true
                             )
                         }
                     }
@@ -183,100 +197,100 @@ fun XRayLabScreen(
             }
 
             // Character summary + badge
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(20.dp))
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                // At XL / narrow widths stack the audio buttons and component cards so the
+                // glyph, readings, classification and roles read across the full card width.
+                val compact = LocalDensity.current.fontScale >= 1.3f || maxWidth < 360.dp
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(colors.surface)
+                        .border(1.dp, colors.border, RoundedCornerShape(20.dp))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
-                        Text(
-                            if (item.isRealEtymology) "REAL ETYMOLOGY" else "MEMORY HOOK",
-                            color = if (item.isRealEtymology) colors.jade else colors.amber,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(if (item.isRealEtymology) colors.jadeSoft else colors.amberSoft)
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Text("$glyph · ${item.meaning}", color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            "Cantonese ${item.jyutping}  ·  Mandarin ${item.pinyin}",
-                            color = colors.muted,
-                            fontSize = state.display.readingFontSp.sp,
-                            lineHeight = (state.display.readingFontSp * 1.3f).sp,
-                            fontFamily = FontFamily.Monospace
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(colors.jadeSoft)
-                                .clickable { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
-                                .heightIn(min = 48.dp)
-                                .padding(horizontal = 10.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                AudioWaveIcon(isPlaying = state.playingId == "xr_hk", color = colors.jade)
-                                Text("HK", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                            }
+                    if (compact) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            XRayIdentityBlock(
+                                item = item,
+                                glyph = glyph,
+                                readingFontSp = state.display.readingFontSp,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            XRayAudioButtons(
+                                item = item,
+                                playingId = state.playingId,
+                                onPlayAudio = onPlayAudio
+                            )
                         }
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(colors.amberSoft)
-                                .clickable { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
-                                .heightIn(min = 48.dp)
-                                .padding(horizontal = 10.dp),
-                            contentAlignment = Alignment.Center
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                AudioWaveIcon(isPlaying = state.playingId == "xr_cn", color = colors.amber)
-                                Text("CN", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                            }
+                            XRayIdentityBlock(
+                                item = item,
+                                glyph = glyph,
+                                readingFontSp = state.display.readingFontSp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            XRayAudioButtons(
+                                item = item,
+                                playingId = state.playingId,
+                                onPlayAudio = onPlayAudio
+                            )
                         }
                     }
-                }
 
-                // Component decomposition
-                Text(item.classification, color = colors.muted, fontSize = state.display.translationFontSp.sp, fontWeight = FontWeight.Medium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(colors.jadeSoft)
-                            .padding(12.dp)
-                    ) {
-                        Text(item.leftComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                        Text(item.leftRole, color = colors.muted, fontSize = state.display.translationFontSp.sp)
+                    // Component decomposition
+                    Text(
+                        item.classification,
+                        color = colors.muted,
+                        fontSize = state.display.translationFontSp.sp,
+                        fontWeight = FontWeight.Medium,
+                        softWrap = true
+                    )
+                    if (compact) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            XRayComponentCard(
+                                glyph = item.leftComponent,
+                                role = item.leftRole,
+                                background = colors.jadeSoft,
+                                roleFontSp = state.display.translationFontSp,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            XRayComponentCard(
+                                glyph = item.rightComponent,
+                                role = item.rightRole,
+                                background = colors.amberSoft,
+                                roleFontSp = state.display.translationFontSp,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    } else {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            XRayComponentCard(
+                                glyph = item.leftComponent,
+                                role = item.leftRole,
+                                background = colors.jadeSoft,
+                                roleFontSp = state.display.translationFontSp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            XRayComponentCard(
+                                glyph = item.rightComponent,
+                                role = item.rightRole,
+                                background = colors.amberSoft,
+                                roleFontSp = state.display.translationFontSp,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(colors.amberSoft)
-                            .padding(12.dp)
-                    ) {
-                        Text(item.rightComponent, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-                        Text(item.rightRole, color = colors.muted, fontSize = state.display.translationFontSp.sp)
-                    }
-                }
 
-                Text("Sound family: ${item.soundFamily.joinToString(" · ")}", color = colors.text, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.35f).sp)
-                Text(item.deepNote, color = colors.muted, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.4f).sp)
+                    Text("Sound family: ${item.soundFamily.joinToString(" · ")}", color = colors.text, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.35f).sp)
+                    Text(item.deepNote, color = colors.muted, fontSize = state.display.translationFontSp.sp, lineHeight = (state.display.translationFontSp * 1.4f).sp)
+                }
             }
 
             // Interactive Mi-Zi-Ge (米字格) Trace Pad
@@ -296,15 +310,16 @@ fun XRayLabScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Trace Pad · ${item.strokeCountLabel}", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        Text(item.strokeOrderCue, color = colors.muted, fontSize = 11.sp)
+                        Text("Trace Pad · ${item.strokeCountLabel}", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, softWrap = true)
+                        Text(item.strokeOrderCue, color = colors.muted, fontSize = 11.sp, softWrap = true)
                     }
                     Box(
                         modifier = Modifier
+                            .widthIn(min = 48.dp)
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.jadeSoft)
                             .clickable { showGuide = !showGuide }
-                            .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -312,7 +327,9 @@ fun XRayLabScreen(
                             if (showGuide) "Hide guide" else "Show guide",
                             color = colors.jade,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -419,5 +436,104 @@ fun XRayLabScreen(
             }
             Spacer(Modifier.height(6.dp))
         }
+    }
+}
+
+@Composable
+private fun XRayIdentityBlock(
+    item: XRayLabItem,
+    glyph: String,
+    readingFontSp: Float,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalJadePassColors.current
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            if (item.isRealEtymology) "REAL ETYMOLOGY" else "MEMORY HOOK",
+            color = if (item.isRealEtymology) colors.jade else colors.amber,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(if (item.isRealEtymology) colors.jadeSoft else colors.amberSoft)
+                .padding(horizontal = 8.dp, vertical = 3.dp)
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            "$glyph · ${item.meaning}",
+            color = colors.text,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            softWrap = true
+        )
+        Text(
+            "Cantonese ${item.jyutping}  ·  Mandarin ${item.pinyin}",
+            color = colors.muted,
+            fontSize = readingFontSp.sp,
+            lineHeight = (readingFontSp * 1.3f).sp,
+            fontFamily = FontFamily.Monospace,
+            softWrap = true
+        )
+    }
+}
+
+@Composable
+private fun XRayAudioButtons(
+    item: XRayLabItem,
+    playingId: String?,
+    onPlayAudio: (id: String, text: String, langTag: String) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Box(
+            modifier = Modifier
+                .widthIn(min = 48.dp)
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(colors.jadeSoft)
+                .clickable { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
+                .padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                AudioWaveIcon(isPlaying = playingId == "xr_hk", color = colors.jade)
+                Text("HK", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Box(
+            modifier = Modifier
+                .widthIn(min = 48.dp)
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(colors.amberSoft)
+                .clickable { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
+                .padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                AudioWaveIcon(isPlaying = playingId == "xr_cn", color = colors.amber)
+                Text("CN", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun XRayComponentCard(
+    glyph: String,
+    role: String,
+    background: Color,
+    roleFontSp: Float,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(background)
+            .padding(12.dp)
+    ) {
+        Text(glyph, color = colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, softWrap = true)
+        Text(role, color = colors.muted, fontSize = roleFontSp.sp, softWrap = true)
     }
 }

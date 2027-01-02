@@ -1,0 +1,318 @@
+--------- beginning of kernel
+01-01 20:06:29.665     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+--------- beginning of main
+01-01 20:06:30.433   644   644 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+01-01 20:06:35.125 11001 11001 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 20:06:35.128 11001 11001 I AndroidRuntime: Using default boot image
+01-01 20:06:35.128 11001 11001 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:06:35.130 11001 11001 I app_process: Core platform API reporting enabled, enforcing=false
+01-01 20:06:35.196 11001 11001 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+01-01 20:06:35.196 11001 11001 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+01-01 20:06:35.201 11001 11001 W app_process: Unexpected CPU variant for X86 using defaults: x86
+01-01 20:06:35.219 11001 11001 I app_process: The ClassLoaderContext is a special shared library.
+01-01 20:06:35.239 11001 11001 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+01-01 20:06:35.247 11001 11001 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 20:06:35.302   510   524 I MediaFocusControl: requestAudioFocus() from uid/pid 10172/6572 clientId=android.media.AudioManager@60f4fe7B1.c@2879794 callingPack=app.jadepass req=1 flags=0x2 sdk=36
+01-01 20:06:35.302 11001 11001 D AndroidRuntime: Shutting down VM
+01-01 20:06:35.318  6572 11018 D CCodec  : allocate(c2.android.opus.decoder)
+01-01 20:06:35.318   430  1022 V C2Store : in init
+01-01 20:06:35.318   430  1022 V C2Store : loading dll
+01-01 20:06:35.319  6572 11018 I CCodec  : Created component [c2.android.opus.decoder]
+01-01 20:06:35.320  6572 11018 D CCodecConfig: read media type: audio/opus
+01-01 20:06:35.324  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-01 20:06:35.324  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-01 20:06:35.325  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-01 20:06:35.325  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-01 20:06:35.325  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-01 20:06:35.325  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-01 20:06:35.326  6572 11018 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-01 20:06:35.326  6572 11018 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-01 20:06:35.327  6572 11018 D CCodecConfig: c2 config diff is Dict {
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   string input.media-type.value = "audio/opus"
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-01 20:06:35.327  6572 11018 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-01 20:06:35.327  6572 11018 D CCodecConfig: }
+01-01 20:06:35.328  6572 11018 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+01-01 20:06:35.328  6572 11018 D CCodecConfig: no c2 equivalents for csd-1
+01-01 20:06:35.328  6572 11018 D CCodecConfig: no c2 equivalents for csd-2
+01-01 20:06:35.328  6572 11018 D CCodecConfig: no c2 equivalents for flags
+01-01 20:06:35.328  6572 11018 W Codec2Client: query -- param skipped: index = 1107298332.
+01-01 20:06:35.328  6572 11018 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-01 20:06:35.328  6572 11018 D CCodec  :   int32_t channel-count = 1
+01-01 20:06:35.328  6572 11018 D CCodec  :   int32_t max-input-size = 5760
+01-01 20:06:35.328  6572 11018 D CCodec  :   string mime = "audio/opus"
+01-01 20:06:35.328  6572 11018 D CCodec  :   int32_t sample-rate = 48000
+01-01 20:06:35.328  6572 11018 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+01-01 20:06:35.328  6572 11018 D CCodec  :   int32_t channel-count = 1
+01-01 20:06:35.328  6572 11018 D CCodec  :   string mime = "audio/raw"
+01-01 20:06:35.328  6572 11018 D CCodec  :   int32_t sample-rate = 48000
+01-01 20:06:35.328  6572 11018 D CCodec  : }
+01-01 20:06:35.329  6572 11018 W Codec2Client: query -- param skipped: index = 1342179345.
+01-01 20:06:35.329  6572 11018 W Codec2Client: query -- param skipped: index = 2415921170.
+01-01 20:06:35.330  6572 11018 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.330  6572 11018 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.331   430   430 D BufferPoolAccessor2.0: bufferpool2 0xeca00ac8 : 0(0 size) total buffers - 0(0 size) used buffers - 56/62 (recycle/alloc) - 6/62 (fetch/transfer)
+01-01 20:06:35.331   430   430 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xeca00ac8 cached: 0/0M, 0/0% in use; allocs: 62, 90% recycled; transfers: 62, 90% unfetched
+01-01 20:06:35.331  6572 11018 D CCodecBufferChannel: [c2.android.opus.decoder#330] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+01-01 20:06:35.332   430  7395 D BufferPoolAccessor2.0: bufferpool2 0xeca01018 : 0(0 size) total buffers - 0(0 size) used buffers - 56/62 (recycle/alloc) - 6/62 (fetch/transfer)
+01-01 20:06:35.332   430  7395 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xeca01018 cached: 0/0M, 0/0% in use; allocs: 62, 90% recycled; transfers: 62, 90% unfetched
+01-01 20:06:35.333   430   481 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.333   430   481 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.334  6572  7191 D BufferPoolAccessor2.0: bufferpool2 0xed34a918 : 0(0 size) total buffers - 0(0 size) used buffers - 1/10 (recycle/alloc) - 9/130 (fetch/transfer)
+01-01 20:06:35.334  6572  7191 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xed34a918 cached: 0/0M, 0/0% in use; allocs: 10, 10% recycled; transfers: 130, 93% unfetched
+01-01 20:06:35.334  6572  7191 D BufferPoolAccessor2.0: bufferpool2 0xed34ed18 : 0(0 size) total buffers - 0(0 size) used buffers - 1/11 (recycle/alloc) - 10/130 (fetch/transfer)
+01-01 20:06:35.334  6572  7191 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xed34ed18 cached: 0/0M, 0/0% in use; allocs: 11, 9% recycled; transfers: 130, 92% unfetched
+01-01 20:06:35.335  6572 11018 I CCodecBufferChannel: [c2.android.opus.decoder#330] Created output block pool with allocatorID 16 => poolID 30 - OK
+01-01 20:06:35.335  6572 11018 D CCodecBufferChannel: [c2.android.opus.decoder#330] Configured output block pool ids 30 => OK
+01-01 20:06:35.337   430 11019 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
+01-01 20:06:35.339  6572 11018 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.340   430   430 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.364     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c357000-0x4c357fff], got write-back
+01-01 20:06:35.373     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e6000-0x4c1e6fff], got write-back
+01-01 20:06:35.455     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c35b000-0x4c35bfff], got write-back
+01-01 20:06:35.480   430 11019 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 1 channels
+01-01 20:06:35.468     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:35.494   430 11019 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.495  6572  7191 E FMQ     : grantorIdx must be less than 3
+01-01 20:06:35.474     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:35.524     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.524     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:35.531     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:35.534     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:35.540     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:35.551     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:35.556     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.560     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:35.598   445   473 D AudioFlinger: Client defaulted notificationFrames to 6000 for frameCount 12000
+01-01 20:06:35.618   445   473 D AF::TrackHandle: OpPlayAudio: track:60 usage:1 not muted
+01-01 20:06:35.649   510   524 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:35.649   510   524 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:35.715   445   473 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:06:35.715   445   473 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:06:35.730   510  2158 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:35.708     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:35.729     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:35.730   510  2158 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:35.751   510   524 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:35.779     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:35.792     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:35.792     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.795     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:35.797     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:35.808     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:35.814     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.842     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:35.870     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:35.875     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:35.876     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.888     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:35.891     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:35.891     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:35.907     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:35.913     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.942     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:35.955     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:35.955     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:35.958     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:35.960     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:35.974     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:35.980     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.012   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(2)
+01-01 20:06:35.995     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.000     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.019     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:36.019     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.040     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.043     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:36.047     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.056     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.062     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.068     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.073     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.077     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.085     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.088     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.092     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.095     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.098     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.102     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.106     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.130     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.149     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:36.185     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.189     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.192     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.197     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.199     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.202     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.222     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.226     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.233     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.236     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:36.240     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.255     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:36.263     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.265     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.275     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.312     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:36.356     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.360     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.364     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.372     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.377     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.379     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.380     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.382     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.383     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.395     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.432   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(7)
+01-01 20:06:36.398     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:36.424     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.434     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.437     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.464     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.468     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.468     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.478     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.507     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.507     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.509     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.513     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.525     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.564     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.569     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.633   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(10)
+01-01 20:06:36.622     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:36.678     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.682     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.683     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.687     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.720     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.737     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.738     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.741     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:36.745     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.747     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:36.748     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.751     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:36.704   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(10)
+01-01 20:06:36.835   445   478 D AF::Track: interceptBuffer: took 34622us to intercept 0 tracks
+01-01 20:06:36.757     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.760     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.761     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.813     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.839   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(20)
+01-01 20:06:36.818     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:36.821     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.826     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:36.829     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:36.845     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:36.899   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(31)
+01-01 20:06:36.857     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.878     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:36.904     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:36.974     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:36.979     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:36.993     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.008     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.013     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.060   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(49)
+01-01 20:06:37.042     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.047     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.052     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:37.084   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(8)
+01-01 20:06:37.059     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.063     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.074     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.077     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.077     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.083     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.086     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.089     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.093     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:37.096     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:37.099     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.110     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.113     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.114     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:37.118     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:37.128     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2f2f0000-0x2f2f0fff], got write-back
+01-01 20:06:37.138     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.144     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.148     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.150     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.159     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.161     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.163     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.188   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(5)
+01-01 20:06:37.168     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:37.173     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:37.202     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.205     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.270   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(18)
+01-01 20:06:37.275     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.284     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:37.290     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:37.296     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.311     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.314     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.317     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.321     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.325     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:37.328     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.329     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:37.336     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.339     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.349     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:37.373   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(5)
+01-01 20:06:37.353     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:37.358     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2f2f0000-0x2f2f0fff], got write-back
+01-01 20:06:37.420     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b10000-0x13b10fff], got write-back
+01-01 20:06:37.470   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(10)
+01-01 20:06:37.441     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.452     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.455     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.458     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.468     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.471     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.472     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.476     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.479     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:37.480     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.485     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.503     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.527     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.533     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.559     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.562     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.583     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.586     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.587     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.596     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.645     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.649     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.657     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4e000-0x4ff4efff], got write-back
+01-01 20:06:37.661     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c359000-0x4c359fff], got write-back
+01-01 20:06:37.661     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.666     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c37c000-0x4c37cfff], got write-back
+01-01 20:06:37.694     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.709     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c355000-0x4c355fff], got write-back
+01-01 20:06:37.713     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4c1e4000-0x4c1e4fff], got write-back
+01-01 20:06:37.717     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4b4cb000-0x4b4cbfff], got write-back
+01-01 20:06:37.720     0     0 W x86/PAT : id.opus.decoder:11019 map pfn RAM range req write-combining for [mem 0x4ff4c000-0x4ff4cfff], got write-back
+01-01 20:06:37.752     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x06a30000-0x06a30fff], got write-back
+01-01 20:06:37.757     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x13b20000-0x13b20fff], got write-back
+01-01 20:06:37.761     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x20dc0000-0x20dc0fff], got write-back
+01-01 20:06:37.764     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x2c300000-0x2c300fff], got write-back
+01-01 20:06:37.813   445   478 D AudioFlinger: mixer(0xea322030) throttle end: throttle time(13)
+01-01 20:06:37.797     0     0 W x86/PAT : MediaCodec_loop:11018 map pfn RAM range req write-combining for [mem 0x30ac0000-0x30ac0fff], got write-back
+01-01 20:06:37.931  6572  7183 D AudioTrack: stop(20): called with 100488 frames delivered
+01-01 20:06:38.539   510  2158 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+01-01 20:06:38.539   445   468 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:06:38.539   445   468 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+01-01 20:06:38.624   644   644 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+01-01 20:06:38.657     0     0 D logd    : logdr: UID=0 GID=0 PID=11022 n tail=400 logMask=99 pid=0 start=0ns timeout=0ns

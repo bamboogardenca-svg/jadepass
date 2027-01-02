@@ -1,0 +1,20 @@
+== cold start 1 (411dp/1.0, app data present) ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 1412
+WaitTime: 1427
+Complete
+== cold start 2 ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 989
+WaitTime: 1000
+Complete
+== fatal/anr check ==
+no FATAL/ANR app lines

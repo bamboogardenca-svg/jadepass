@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,10 +37,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.AcousticTone
@@ -87,6 +89,16 @@ fun AaReadingSettingsSheet(
         )))
     }
 
+    // Reading-only preview: each syllable becomes its own FlowRow item so the line wraps
+    // between syllables instead of ellipsizing the last one at 360dp + font scale 1.5 (P1-4).
+    val readingOnlyPreview = display.rubyMode == RubyDisplayMode.ROMANIZATION_ONLY
+    val previewRenderGroups = if (readingOnlyPreview) {
+        previewGroups.flatMap { group -> group.syllables.map { syl -> WordGroup(syllables = listOf(syl)) } }
+    } else {
+        previewGroups
+    }
+    val previewReadingSemantics = previewGroups.flatMap { it.syllables }.joinToString(" ") { it.surfaceReading }
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -114,6 +126,7 @@ fun AaReadingSettingsSheet(
                         .background(colors.surface2)
                         .clickable(onClick = onDismiss)
                         .heightIn(min = 48.dp)
+                        .widthIn(min = 48.dp)
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -132,7 +145,18 @@ fun AaReadingSettingsSheet(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    RubySentenceFlow(groups = previewGroups, display = display, centered = true)
+                    if (readingOnlyPreview) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clearAndSetSemantics { contentDescription = previewReadingSemantics },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            RubySentenceFlow(groups = previewRenderGroups, display = display, centered = true)
+                        }
+                    } else {
+                        RubySentenceFlow(groups = previewGroups, display = display, centered = true)
+                    }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         "“Tonight I'm free.” · translation preview",
@@ -240,6 +264,7 @@ fun AaReadingSettingsSheet(
                         .border(1.dp, if (display.autoPlayAudio && !display.quietMode) colors.jade else colors.border, RoundedCornerShape(10.dp))
                         .clickable { onUpdate { it.copy(autoPlayAudio = !it.autoPlayAudio) } }
                         .heightIn(min = 48.dp)
+                        .widthIn(min = 48.dp)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -268,6 +293,7 @@ fun AaReadingSettingsSheet(
                         .border(1.dp, if (display.quietMode) colors.amber else colors.border, RoundedCornerShape(10.dp))
                         .clickable { onUpdate { it.copy(quietMode = !it.quietMode) } }
                         .heightIn(min = 48.dp)
+                        .widthIn(min = 48.dp)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -383,6 +409,7 @@ fun WordGlossSheet(
                         .border(1.dp, if (isSaved) colors.jade else colors.border, RoundedCornerShape(10.dp))
                         .clickable(onClick = onToggleSave)
                         .heightIn(min = 48.dp)
+                        .widthIn(min = 48.dp)
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -510,6 +537,7 @@ private fun SmallAudioChip(
             .background(bg)
             .clickable(onClick = onClick)
             .heightIn(min = 48.dp)
+            .widthIn(min = 48.dp)
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -575,9 +603,7 @@ private fun <T> SegmentedSettingRow(
                                     fontSize = 12.sp,
                                     lineHeight = 15.sp,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }

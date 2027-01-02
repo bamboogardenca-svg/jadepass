@@ -1,0 +1,12 @@
+<resources>
+    <!-- API 31+: also match the platform starting-window background to the in-app theme variant. -->
+    <style name="Theme.JadePass" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jadepass_window_bg_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/jadepass_window_bg_dark</item>
+    </style>
+
+    <style name="Theme.JadePass.PaperTea" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/jadepass_window_bg_light</item>
+        <item name="android:windowSplashScreenBackground">@color/jadepass_window_bg_light</item>
+    </style>
+</resources>

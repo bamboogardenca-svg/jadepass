@@ -1,0 +1,8 @@
+== final build Review audio smoke (2027-01-02T04:28:10Z) ==
+01-01 23:28:06.916   510  4292 I MediaFocusControl: requestAudioFocus() from uid/pid 10178/21949 clientId=android.media.AudioManager@90cdb48B1.c@6f97de1 callingPack=app.jadepass req=1 flags=0x2 sdk=36
+01-01 23:28:07.051 21949 22269 D CCodecConfig: read media type: audio/opus
+01-01 23:28:07.083 21949 22269 D CCodecConfig:   string input.media-type.value = "audio/opus"
+01-01 23:28:07.097 21949 22269 D CCodec  :   string mime = "audio/opus"
+01-01 23:28:07.150   430 22270 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 1 channels
+-- opus decoder process count --
+89

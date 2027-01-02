@@ -10,6 +10,13 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +24,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.Locale
 import java.util.UUID
@@ -25,6 +34,12 @@ import java.util.concurrent.atomic.AtomicLong
 data class PlaybackEndedEvent(
     val clipId: String,
     val token: Long
+)
+
+/** Asynchronously loaded bundled audio counts (0/0 until the asset manifest finishes loading). */
+data class AudioClipCounts(
+    val files: Int,
+    val ids: Int
 )
 
 internal object AudioLocale {
@@ -167,12 +182,32 @@ class AudioPlayer(context: Context) {
     private val _lastNotice = MutableStateFlow<String?>(null)
     val lastNotice: StateFlow<String?> = _lastNotice.asStateFlow()
 
-    private val clipCatalog: AudioClipCatalog by lazy { loadClipCatalog() }
-    /** Unique bundled audio files present (286). Prefer pairing with [clipIdCount] in user-facing copy. */
-    val clipCount: Int get() = clipCatalog.presentClipCount
+    /** Owned background scope for asset I/O (never performs asset reads on the main thread). */
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    /** Distinct manifest clip IDs (312). */
-    val clipIdCount: Int get() = clipCatalog.clipIdCount
+    private val _clipCounts = MutableStateFlow(AudioClipCounts(files = 0, ids = 0))
+    /** Bundled audio counts; updated once the background manifest load completes. */
+    val clipCounts: StateFlow<AudioClipCounts> = _clipCounts.asStateFlow()
+
+    /**
+     * Loads the bundled audio catalog off the main thread. Any failure resolves to the safe
+     * empty default (resolver returns null -> strict TTS fallback), matching the previous lazy read.
+     */
+    private val catalogDeferred: Deferred<AudioClipCatalog> = ioScope.async {
+        val catalog = runCatching { loadClipCatalog() }
+            .getOrElse { AudioClipCatalog(entries = emptyList(), availableFiles = emptySet()) }
+        _clipCounts.value = AudioClipCounts(
+            files = catalog.presentClipCount,
+            ids = catalog.clipIdCount
+        )
+        catalog
+    }
+
+    /** Unique bundled audio files present (286 once loaded; 0 until the async load completes). */
+    val clipCount: Int get() = _clipCounts.value.files
+
+    /** Distinct manifest clip IDs (312 once loaded; 0 until the async load completes). */
+    val clipIdCount: Int get() = _clipCounts.value.ids
 
     private var exoPlayerInstance: ExoPlayer? = null
     private var tts: TextToSpeech? = null
@@ -284,6 +319,12 @@ class AudioPlayer(context: Context) {
         }
     }
 
+    /**
+     * Starts playback for [id] and returns its token (or 0L if released). Playback state
+     * (`playingId`) updates synchronously; catalog resolution and asset existence checks run
+     * off the main thread, then ExoPlayer/TTS start on the main thread unless the request was
+     * superseded by [stop]/[play]/[release] in the meantime.
+     */
     fun play(
         id: String,
         text: String,
@@ -302,23 +343,47 @@ class AudioPlayer(context: Context) {
         _lastNotice.value = null
 
         val speed = (speedOverride ?: if (slow) 0.75f else 1.0f).coerceIn(0.6f, 1.5f)
-        val resolvedAsset = assetPath?.takeIf { assetExists(it) }
-            ?: clipCatalog.resolveAssetPath(langTag, text, clipId = clipId, speakerId = speakerId)
 
-        if (resolvedAsset != null) {
-            val player = getOrCreateExoPlayer()
-            player.setMediaItem(MediaItem.fromUri("asset:///$resolvedAsset"))
-            player.playbackParameters = PlaybackParameters(speed)
-            player.prepare()
-            player.play()
-            return token
+        ioScope.launch {
+            val resolvedAsset = try {
+                val catalog = catalogDeferred.await()
+                assetPath?.takeIf { assetExists(it) }
+                    ?: catalog.resolveAssetPath(langTag, text, clipId = clipId, speakerId = speakerId)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+            if (isReleased || activePlayback?.token != token) return@launch
+            withContext(Dispatchers.Main.immediate) {
+                if (isReleased || activePlayback?.token != token) return@withContext
+                if (resolvedAsset != null) {
+                    val player = getOrCreateExoPlayer()
+                    player.setMediaItem(MediaItem.fromUri("asset:///$resolvedAsset"))
+                    player.playbackParameters = PlaybackParameters(speed)
+                    player.prepare()
+                    player.play()
+                    return@withContext
+                }
+                startTtsFallback(id = id, token = token, text = text, langTag = langTag, speed = speed)
+            }
         }
+        return token
+    }
 
+    /** Strict locale-verified offline TTS fallback; must run on the main thread. */
+    private fun startTtsFallback(
+        id: String,
+        token: Long,
+        text: String,
+        langTag: String,
+        speed: Float
+    ) {
         val engine = tts
         if (!ttsReady || engine == null) {
             _lastNotice.value = "Voice engine initializing — try again in a moment"
             _playingId.value = null
-            return 0L
+            return
         }
 
         val wantCanto = AudioLocale.isCantonese(langTag)
@@ -347,20 +412,19 @@ class AudioPlayer(context: Context) {
                 "No Mandarin voice installed — install zh-CN / zh-TW voice in Android Settings"
             }
             _playingId.value = null
-            return 0L
+            return
         }
 
         val setRes = runCatching { engine.setVoice(matchedVoice) }.getOrDefault(TextToSpeech.ERROR)
         if (setRes != TextToSpeech.SUCCESS) {
             _lastNotice.value = "Could not switch voice engine to ${matchedVoice.locale.toLanguageTag()}"
             _playingId.value = null
-            return 0L
+            return
         }
         val utteranceId = UUID.randomUUID().toString()
         activePlayback = ActivePlayback(id = id, token = token, utteranceId = utteranceId)
         engine.setSpeechRate((speed * 0.94f).coerceIn(0.6f, 1.45f))
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
-        return token
     }
 
     fun stop() {
@@ -373,6 +437,7 @@ class AudioPlayer(context: Context) {
     fun release() {
         isReleased = true
         stop()
+        ioScope.cancel()
         runCatching { exoPlayerInstance?.release() }
         exoPlayerInstance = null
         runCatching { tts?.shutdown() }

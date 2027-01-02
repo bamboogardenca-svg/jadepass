@@ -4,10 +4,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,8 +41,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.jadepass.data.ChatEpisode
+import app.jadepass.data.CityLine
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.RailStation
 import app.jadepass.data.SeedContent
@@ -119,33 +125,203 @@ fun RailHomeScreen(
         ?: SeedContent.episodes.first()
     val allLineDone = lineChatEpisodes.isNotEmpty() && lineChatEpisodes.all { it.episodeId in doneIds }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        // Header (wraps gracefully at fontScale >= 1.3f)
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        // Content width excludes the 20.dp horizontal screen padding: stack below 360.dp content width
+        // (i.e. 360dp phones) or at 1.3x+ font scale; 411dp / 1.0 keeps the rc10 inline header.
+        val compact = fontScale >= 1.3f || maxWidth - 40.dp < 360.dp
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = if (compact) 6.dp else 12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 14.dp)
+        ) {
+            HomeHeader(
+                compact = compact,
+                lineNumber = activeLine.lineNumber,
+                cityEn = activeLine.cityEn,
+                trackLabel = trackLabel,
+                stampCount = stampCount,
+                totalStamps = totalStamps,
+                onOpenTracks = onOpenTracks,
+                onOpenPass = onOpenPass,
+                onOpenAa = onOpenAa
+            )
+
+            // On compact/XL layouts the primary CTA sits immediately under the header so it stays above the fold.
+            if (compact) {
+                ContinueEpisodeCta(
+                    episode = nextEpisode,
+                    allLineDone = allLineDone,
+                    readingFontSp = state.display.readingFontSp,
+                    onOpenEpisode = onOpenEpisode
+                )
+            }
+
+            // Metro Line Strip (shown when 2+ lines are active; wraps so no city chip is clipped)
+            if (lines.size > 1) {
+                MetroLineStrip(
+                    lines = lines,
+                    activeLineId = activeLine.lineId,
+                    doneIds = doneIds,
+                    hasOnboarded = state.hasOnboarded,
+                    onSelectLine = onSelectLine
+                )
+            }
+
+            // Anti-Guilt Weekly Rhythm Card
+            WeeklyRhythmCard(
+                done = lineDoneCount,
+                goal = activeLine.episodeIds.size,
+                cityEn = activeLine.cityEn,
+                dueCount = state.dueCardKeys.size,
+                savedCount = state.savedWordUids.size
+            )
+
+            if (!compact) {
+                ContinueEpisodeCta(
+                    episode = nextEpisode,
+                    allLineDone = allLineDone,
+                    readingFontSp = state.display.readingFontSp,
+                    onOpenEpisode = onOpenEpisode
+                )
+            }
+
+            // Quick Lab Row (3 columns normally; 2-column wrap at large font scale so no card is clipped)
+            QuickLabSection(
+                soundLabCompleted = state.soundLabCompleted,
+                toneDuelPasses = state.toneDuelPasses,
+                primaryTrack = state.primaryTrack,
+                fontScale = fontScale,
+                onOpenSoundLab = onOpenSoundLab,
+                onOpenToneDuel = onOpenToneDuel,
+                onOpenCompanion = onOpenCompanion
+            )
+
+            // Dynamic Per-Station Transit Rail
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("Route stations", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(bottom = 6.dp))
+                stations.forEachIndexed { idx, station ->
+                    StationRailRow(
+                        station = station,
+                        readingFontSp = state.display.readingFontSp,
+                        isFirst = idx == 0,
+                        isLast = idx == stations.lastIndex,
+                        onClick = {
+                            when {
+                                station.isLocked -> onLockedTap("Complete Ep. ${station.num.toInt() - 1} first to unlock Ep. ${station.num}")
+                                station.episodeId == "ep_01" -> onReplayEp1()
+                                else -> onOpenEpisode(station.episodeId)
+                            }
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Home header. Normal scale (411dp / 1.0): rc10 inline layout (line label + track chip beside brand, Pass + Aa on the right).
+ * Compact (360dp or 1.3x+ font scale): stacked rows so `玉通` stays atomic, the line label wraps cleanly and the
+ * single track chip gets a full-width 48dp row.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HomeHeader(
+    compact: Boolean,
+    lineNumber: Int,
+    cityEn: String,
+    trackLabel: String,
+    stampCount: Int,
+    totalStamps: Int,
+    onOpenTracks: () -> Unit,
+    onOpenPass: () -> Unit,
+    onOpenAa: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    if (compact) {
+        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FlowRow(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        "JadePass",
+                        color = colors.text,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                    Text(
+                        "玉通",
+                        color = colors.muted,
+                        fontSize = 15.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier
+                            .align(Alignment.Bottom)
+                            .padding(bottom = 2.dp)
+                    )
+                }
+                HomeAaButton(onOpenAa = onOpenAa)
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "Line $lineNumber · $cityEn",
+                    color = colors.muted,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 2,
+                    modifier = Modifier.weight(1f)
+                )
+                HomePassChip(stampCount = stampCount, totalStamps = totalStamps, onOpenPass = onOpenPass)
+            }
+            TrackPickerChip(
+                label = trackLabel,
+                onClick = onOpenTracks,
+                fontSize = 12.sp,
+                horizontalPadding = 14.dp,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    } else {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Line ${activeLine.lineNumber} · ${activeLine.cityEn}", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                    if (fontScale < 1.3f) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(colors.surface2)
-                                .clickable(onClickLabel = "Change primary track", onClick = onOpenTracks)
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text(trackLabel, color = colors.text, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                        }
-                    }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        "Line $lineNumber · $cityEn",
+                        color = colors.muted,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    )
+                    TrackPickerChip(
+                        label = trackLabel,
+                        onClick = onOpenTracks,
+                        fontSize = 11.sp,
+                        horizontalPadding = 10.dp,
+                        modifier = Modifier
+                            .align(Alignment.CenterVertically)
+                            .widthIn(min = 96.dp)
+                    )
                 }
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("JadePass", color = colors.text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
@@ -153,203 +329,293 @@ fun RailHomeScreen(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .height(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(colors.surface)
-                        .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                        .semantics { contentDescription = "Passport stamps, $stampCount of $totalStamps, backup and credits" }
-                        .clickable(onClick = onOpenPass)
-                        .padding(horizontal = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Pass $stampCount/$totalStamps", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                }
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(colors.surface)
-                        .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                        .clickable(onClick = onOpenAa)
-                        .semantics { contentDescription = "Reading display settings" },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                }
+                HomePassChip(stampCount = stampCount, totalStamps = totalStamps, onOpenPass = onOpenPass)
+                HomeAaButton(onOpenAa = onOpenAa)
             }
         }
+    }
+}
 
-        if (fontScale >= 1.3f) {
+@Composable
+private fun HomePassChip(stampCount: Int, totalStamps: Int, onOpenPass: () -> Unit) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+            .semantics { contentDescription = "Passport stamps, $stampCount of $totalStamps, backup and credits" }
+            .clickable(onClick = onOpenPass)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text("Pass $stampCount/$totalStamps", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun HomeAaButton(onOpenAa: () -> Unit) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+            .clickable(onClick = onOpenAa)
+            .semantics { contentDescription = "Reading display settings" },
+        contentAlignment = Alignment.Center
+    ) {
+        Text("Aa", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** Track picker pill: single-line label (never split mid-word), >=48dp touch height, intrinsic or full-width. */
+@Composable
+private fun TrackPickerChip(
+    label: String,
+    onClick: () -> Unit,
+    fontSize: TextUnit,
+    horizontalPadding: Dp,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalJadePassColors.current
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(colors.surface2)
+            .clickable(onClickLabel = "Change primary track", onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = horizontalPadding),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label,
+            color = colors.text,
+            fontSize = fontSize,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MetroLineStrip(
+    lines: List<CityLine>,
+    activeLineId: String,
+    doneIds: Set<String>,
+    hasOnboarded: Boolean,
+    onSelectLine: (String) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        lines.forEach { line ->
+            val selected = line.lineId == activeLineId
+            val done = line.episodeIds.count { (it == "ep_01" && hasOnboarded) || it in doneIds }
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(999.dp))
-                    .background(colors.surface2)
-                    .clickable(onClickLabel = "Change primary track", onClick = onOpenTracks)
+                    .background(if (selected) colors.jadeSoft else colors.surface)
+                    .border(1.dp, if (selected) colors.jade else colors.border, RoundedCornerShape(999.dp))
+                    .clickable { onSelectLine(line.lineId) }
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(trackLabel, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-            }
-        }
-
-        // Metro Line Strip (shown when 2+ lines are active)
-        if (lines.size > 1) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                lines.forEach { line ->
-                    val selected = line.lineId == activeLine.lineId
-                    val done = line.episodeIds.count { (it == "ep_01" && state.hasOnboarded) || it in doneIds }
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(if (selected) colors.jadeSoft else colors.surface)
-                            .border(1.dp, if (selected) colors.jade else colors.border, RoundedCornerShape(999.dp))
-                            .clickable { onSelectLine(line.lineId) }
-                            .heightIn(min = 48.dp)
-                            .padding(horizontal = 14.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            "${line.cityShort} $done/${line.episodeIds.size}",
-                            color = if (selected) colors.jade else colors.text,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-            }
-        }
-
-        // Anti-Guilt Weekly Rhythm Card
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
-                .background(colors.surface)
-                .border(1.dp, colors.border, RoundedCornerShape(18.dp))
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            WeeklyRhythmRing(done = lineDoneCount, goal = activeLine.episodeIds.size, lineLabel = activeLine.cityEn)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("$lineDoneCount of ${activeLine.episodeIds.size} stops · ${activeLine.cityEn}", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                val dueSuffix = if (state.dueCardKeys.isNotEmpty()) "${state.dueCardKeys.size} due" else "All reviews caught up"
-                val savedSuffix = if (state.savedWordUids.isNotEmpty()) " · ${state.savedWordUids.size} saved" else ""
-                Text("$dueSuffix$savedSuffix", color = colors.muted, fontSize = 12.sp)
-            }
-        }
-
-        // Primary Continue CTA
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
-                .background(colors.jadeSoft)
-                .border(1.dp, colors.jade, RoundedCornerShape(18.dp))
-                .clickable { onOpenEpisode(nextEpisode.episodeId) }
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    if (allLineDone) "Replay Episode ${nextEpisode.num}" else "Continue Episode ${nextEpisode.num}",
-                    color = colors.jade,
+                    "${line.cityShort} $done/${line.episodeIds.size}",
+                    color = if (selected) colors.jade else colors.text,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium
-                )
-                Text("${nextEpisode.title}  ${nextEpisode.zhLabel}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                nextEpisode.zhLabelReading?.let { reading ->
-                    Text(
-                        reading,
-                        color = colors.muted,
-                        fontSize = state.display.readingFontSp.sp,
-                        lineHeight = (state.display.readingFontSp * 1.25f).sp,
-                        fontFamily = FontFamily.Monospace
-                    )
-                }
-                Text("${nextEpisode.stampLabel} · 2-turn live chat", color = colors.muted, fontSize = 12.sp)
-            }
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(colors.jade),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("→", color = colors.inkOnAccent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // Quick Lab Row (horizontally scrollable at fontScale >= 1.3f so 360dp never clips!)
-        val labScrollMod = if (fontScale >= 1.3f) Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
-        Row(modifier = labScrollMod, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val cardMod = if (fontScale >= 1.3f) Modifier.widthIn(min = 124.dp) else Modifier.weight(1f)
-            Column(
-                modifier = cardMod
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.surface)
-                    .border(1.dp, if (state.soundLabCompleted) colors.amber else colors.border, RoundedCornerShape(16.dp))
-                    .clickable(onClick = onOpenSoundLab)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(if (state.soundLabCompleted) "Sound ✓" else "Sound Lab", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Text("Ear Drills", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            }
-            Column(
-                modifier = cardMod
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.surface)
-                    .border(1.dp, if (state.toneDuelPasses > 0) colors.jade else colors.border, RoundedCornerShape(16.dp))
-                    .clickable(onClick = onOpenToneDuel)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(if (state.primaryTrack == StudyTrack.MANDO) "4 Tones" else "6 Tones", color = colors.jade, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Text("Tone Duel", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            }
-            Column(
-                modifier = cardMod
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                    .clickable(onClick = onOpenCompanion)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text("Pass", color = colors.amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Text("Companion", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // Dynamic Per-Station Transit Rail
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Route stations", color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(bottom = 6.dp))
-            stations.forEachIndexed { idx, station ->
-                StationRailRow(
-                    station = station,
-                    readingFontSp = state.display.readingFontSp,
-                    isFirst = idx == 0,
-                    isLast = idx == stations.lastIndex,
-                    onClick = {
-                        when {
-                            station.isLocked -> onLockedTap("Complete Ep. ${station.num.toInt() - 1} first to unlock Ep. ${station.num}")
-                            station.episodeId == "ep_01" -> onReplayEp1()
-                            else -> onOpenEpisode(station.episodeId)
-                        }
-                    }
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ContinueEpisodeCta(
+    episode: ChatEpisode,
+    allLineDone: Boolean,
+    readingFontSp: Float,
+    onOpenEpisode: (String) -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(colors.jadeSoft)
+            .border(1.dp, colors.jade, RoundedCornerShape(18.dp))
+            .clickable { onOpenEpisode(episode.episodeId) }
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                if (allLineDone) "Replay Episode ${episode.num}" else "Continue Episode ${episode.num}",
+                color = colors.jade,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium
+            )
+            Text("${episode.title}  ${episode.zhLabel}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            episode.zhLabelReading?.let { reading ->
+                Text(
+                    reading,
+                    color = colors.muted,
+                    fontSize = readingFontSp.sp,
+                    lineHeight = (readingFontSp * 1.25f).sp,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+            Text("${episode.stampLabel} · 2-turn live chat", color = colors.muted, fontSize = 12.sp)
+        }
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(colors.jade),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("→", color = colors.inkOnAccent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+@Composable
+private fun WeeklyRhythmCard(
+    done: Int,
+    goal: Int,
+    cityEn: String,
+    dueCount: Int,
+    savedCount: Int
+) {
+    val colors = LocalJadePassColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.border, RoundedCornerShape(18.dp))
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        WeeklyRhythmRing(done = done, goal = goal, lineLabel = cityEn)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("$done of $goal stops · $cityEn", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            val dueSuffix = if (dueCount > 0) "$dueCount due" else "All reviews caught up"
+            val savedSuffix = if (savedCount > 0) " · $savedCount saved" else ""
+            Text("$dueSuffix$savedSuffix", color = colors.muted, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun QuickLabSection(
+    soundLabCompleted: Boolean,
+    toneDuelPasses: Int,
+    primaryTrack: StudyTrack,
+    fontScale: Float,
+    onOpenSoundLab: () -> Unit,
+    onOpenToneDuel: () -> Unit,
+    onOpenCompanion: () -> Unit
+) {
+    val colors = LocalJadePassColors.current
+    val soundLabel = if (soundLabCompleted) "Sound ✓" else "Sound Lab"
+    val soundBorder = if (soundLabCompleted) colors.amber else colors.border
+    val toneLabel = if (primaryTrack == StudyTrack.MANDO) "4 Tones" else "6 Tones"
+    val toneBorder = if (toneDuelPasses > 0) colors.jade else colors.border
+    if (fontScale >= 1.3f) {
+        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                QuickLabCard(
+                    label = soundLabel,
+                    title = "Ear Drills",
+                    labelColor = colors.amber,
+                    borderColor = soundBorder,
+                    onClick = onOpenSoundLab,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickLabCard(
+                    label = toneLabel,
+                    title = "Tone Duel",
+                    labelColor = colors.jade,
+                    borderColor = toneBorder,
+                    onClick = onOpenToneDuel,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth()) {
+                QuickLabCard(
+                    label = "Pass",
+                    title = "Companion",
+                    labelColor = colors.amber,
+                    borderColor = colors.border,
+                    onClick = onOpenCompanion,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    } else {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuickLabCard(
+                label = soundLabel,
+                title = "Ear Drills",
+                labelColor = colors.amber,
+                borderColor = soundBorder,
+                onClick = onOpenSoundLab,
+                modifier = Modifier.weight(1f)
+            )
+            QuickLabCard(
+                label = toneLabel,
+                title = "Tone Duel",
+                labelColor = colors.jade,
+                borderColor = toneBorder,
+                onClick = onOpenToneDuel,
+                modifier = Modifier.weight(1f)
+            )
+            QuickLabCard(
+                label = "Pass",
+                title = "Companion",
+                labelColor = colors.amber,
+                borderColor = colors.border,
+                onClick = onOpenCompanion,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickLabCard(
+    label: String,
+    title: String,
+    labelColor: Color,
+    borderColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalJadePassColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surface)
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Text(label, color = labelColor, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Text(title, color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -392,6 +658,7 @@ private fun StationRailRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .height(IntrinsicSize.Min)
             .clickable(onClick = onClick)
             .semantics { stateDescription = stateDesc },

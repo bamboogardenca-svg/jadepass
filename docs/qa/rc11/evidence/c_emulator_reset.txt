@@ -1,0 +1,5 @@
+== reset (post dc5643 + verifier follow-up re-verification) ==
+== after ==
+Physical size: 1280x800
+Physical density: 240
+1.0

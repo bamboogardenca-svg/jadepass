@@ -1,0 +1,19 @@
+== final rebuild (dc5643) cold starts @411dp/1.0 ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 2998
+WaitTime: 3213
+Complete
+== second ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 1761
+WaitTime: 1769
+Complete
+== crash buffer ==

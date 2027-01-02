@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.jadepass.AaReadingSettingsHiddenWarningTest" tests="13" failures="0" errors="0" skipped="0" time="43.516" timestamp="2027-01-02T04:00:38" hostname="localhost">
+  <properties>
+    <property name="device" value="ubvodx86(AVD) - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="selectingNoReadingShowsWarningAndCancelKeepsPriorMode" classname="app.jadepass.AaReadingSettingsHiddenWarningTest" time="7.888" />
+  <testcase name="confirmingHiddenAppliesHiddenOnceAndDismissesWarning" classname="app.jadepass.AaReadingSettingsHiddenWarningTest" time="3.891" />
+  <testcase name="panChineseRowWithRealPinyinShowsItUnflagged" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="2.535" />
+  <testcase name="rowWithRealMandarinEquivalentShowsBothReadings" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="1.947" />
+  <testcase name="rowWithoutJyutpingLabelsPinyinAsLiteralReading" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="1.714" />
+  <testcase name="cantoneseOnlyRowHidesUnflaggedMandarinPinyin" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="1.449" />
+  <testcase name="trackPickerOmitsAaButtonWhenNoCallbackIsProvided" classname="app.jadepass.OnboardingTrackAaTest" time="2.014" />
+  <testcase name="returningTrackPickerAaButtonInvokesOnOpenAa" classname="app.jadepass.OnboardingTrackAaTest" time="3.205" />
+  <testcase name="freshOnboardingTrackPickerAaButtonInvokesOnOpenAa" classname="app.jadepass.OnboardingTrackAaTest" time="2.119" />
+  <testcase name="aboutLinkClicksStaySafeWhenUriHandlerThrows" classname="app.jadepass.PassSettingsAboutSheetTest" time="4.234" />
+  <testcase name="aboutLinksInvokeUriHandlerAndExposePlainTextUrlFallbacks" classname="app.jadepass.PassSettingsAboutSheetTest" time="3.18" />
+  <testcase name="aboutBlockShowsBuildConfigVersionAndCanonicalAudioCounts" classname="app.jadepass.PassSettingsAboutSheetTest" time="3.259" />
+  <testcase name="aboutAudioCountsFollowParametersInsteadOfHardcodedDefaults" classname="app.jadepass.PassSettingsAboutSheetTest" time="2.73" />
+</testsuite>

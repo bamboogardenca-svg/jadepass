@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window/splash background tokens matching JadePassTheme NightMarketColors.bg / PaperTeaColors.bg. -->
+    <color name="jadepass_window_bg_dark">#14161B</color>
+    <color name="jadepass_window_bg_light">#F6F3EC</color>
+</resources>

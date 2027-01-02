@@ -1,0 +1,4 @@
+C4.1 cleanup result (recorded after rc11 final QA/build):
+_staging exists? NO
+Command: Test-Path '_staging' -> False (workflow cleanup exit 0)
+Docs resynced to final rc11 build hash 5229cb19... and AAB ced03963...; final docs grep in c4_1_docs_grep.txt.

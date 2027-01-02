@@ -1,3 +1,12 @@
 <resources>
-    <style name="Theme.JadePass" parent="android:Theme.Material.NoActionBar" />
+    <!-- Default app theme: Night Market (dark). The app theme is an in-app setting independent of
+         system uiMode, so the default resource theme intentionally stays dark (no values-night). -->
+    <style name="Theme.JadePass" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jadepass_window_bg_dark</item>
+    </style>
+
+    <!-- Paper Tea (light) variant selected at runtime when the in-app theme is light. -->
+    <style name="Theme.JadePass.PaperTea" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/jadepass_window_bg_light</item>
+    </style>
 </resources>

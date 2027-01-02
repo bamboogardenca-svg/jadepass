@@ -3,11 +3,14 @@ package app.jadepass.widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import app.jadepass.MainActivity
 import app.jadepass.R
+import app.jadepass.data.ThemeMode
+import app.jadepass.data.readThemeHint
 import java.util.Calendar
 
 /**
@@ -15,6 +18,8 @@ import java.util.Calendar
  * - Uses RemoteViews (< 1 MB Binder safe, zero Glance/Compose bloat)
  * - API 34–36 safe explicit PendingIntent with FLAG_IMMUTABLE
  * - Daily deterministic rotation across curated dual-track cognates/splits
+ * - Follows the in-app theme (dark Night Market default, Paper Tea light layout);
+ *   the picker preview uses the dark default layout.
  */
 class WordOfTheDayWidget : AppWidgetProvider() {
 
@@ -41,8 +46,21 @@ class WordOfTheDayWidget : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
+        updateWidgets(context, appWidgetManager, appWidgetIds)
+    }
+
+    private fun updateWidgets(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
         val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         val item = words[dayOfYear % words.size]
+        val layoutRes = if (readThemeHint(context) == ThemeMode.PAPER_TEA) {
+            R.layout.widget_word_of_day_light
+        } else {
+            R.layout.widget_word_of_day
+        }
 
         val launchIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -55,13 +73,25 @@ class WordOfTheDayWidget : AppWidgetProvider() {
         )
 
         for (widgetId in appWidgetIds) {
-            val views = RemoteViews(context.packageName, R.layout.widget_word_of_day).apply {
+            val views = RemoteViews(context.packageName, layoutRes).apply {
                 setTextViewText(R.id.widget_canto, "${item.canto}  ${item.jyutping}")
                 setTextViewText(R.id.widget_mando, "${item.mando}  ${item.pinyin}")
                 setTextViewText(R.id.widget_gloss, item.gloss)
                 setOnClickPendingIntent(R.id.widget_root, pendingIntent)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
+        }
+    }
+
+    companion object {
+        /** Re-renders every placed widget (e.g. after an in-app theme change). */
+        fun refreshAll(context: Context) {
+            val appContext = context.applicationContext
+            val manager = AppWidgetManager.getInstance(appContext)
+            val widgetIds = manager.getAppWidgetIds(ComponentName(appContext, WordOfTheDayWidget::class.java))
+            if (widgetIds.isNotEmpty()) {
+                WordOfTheDayWidget().updateWidgets(appContext, manager, widgetIds)
+            }
         }
     }
 }

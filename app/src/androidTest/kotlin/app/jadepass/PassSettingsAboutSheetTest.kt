@@ -84,9 +84,9 @@ class PassSettingsAboutSheetTest {
     fun aboutBlockShowsBuildConfigVersionAndCanonicalAudioCounts() {
         setPassSheet(FakeUriHandler(), fileCount = 286, clipIdCount = 312, savedCount = 4)
 
-        // Current production candidate: 1.0.0-rc10 / 10. Keep in sync on a version bump.
-        assertEquals("1.0.0-rc10", BuildConfig.VERSION_NAME)
-        assertEquals(10, BuildConfig.VERSION_CODE)
+        // Current local candidate: 1.0.0-rc11 / 11 (not uploaded to Play). Keep in sync on a version bump.
+        assertEquals("1.0.0-rc11", BuildConfig.VERSION_NAME)
+        assertEquals(11, BuildConfig.VERSION_CODE)
 
         composeRule.onNodeWithText("About JadePass").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")

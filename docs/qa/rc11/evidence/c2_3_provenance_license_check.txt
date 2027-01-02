@@ -1,0 +1,5 @@
+Command: C:/Python314/python.exe -I -X utf8 -c "import json; p=json.load(open('docs/provenance/audio_build_manifest.json', encoding='utf-8')); print(p['schema_version'], p['total_clips'], p['total_clip_ids'], p['total_files'], p['total_bytes'], len(p['clips']))"
+1 286 312 286 3528372 286
+
+Command: git diff --exit-code -- docs/provenance LICENSE
+exit=0

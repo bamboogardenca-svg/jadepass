@@ -3,6 +3,7 @@ package app.jadepass
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -50,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -70,6 +72,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.SeedContent
 import app.jadepass.data.StoryContent
+import app.jadepass.data.ThemeMode
+import app.jadepass.data.readThemeHint
 import app.jadepass.ui.components.AaReadingSettingsSheet
 import app.jadepass.ui.components.JadePassLogoBadge
 import app.jadepass.ui.components.PassSettingsSheet
@@ -109,7 +113,20 @@ private enum class Route {
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        val initialTheme = readThemeHint(this)
+        setTheme(
+            if (initialTheme == ThemeMode.PAPER_TEA) R.style.Theme_JadePass_PaperTea
+            else R.style.Theme_JadePass
+        )
         super.onCreate(savedInstanceState)
+        window.setBackgroundDrawable(
+            ColorDrawable(
+                getColor(
+                    if (initialTheme == ThemeMode.PAPER_TEA) R.color.jadepass_window_bg_light
+                    else R.color.jadepass_window_bg_dark
+                )
+            )
+        )
         enableEdgeToEdge()
         setContent {
             val vm: JadePassViewModel = viewModel()
@@ -182,6 +199,11 @@ private fun JadePassApp(vm: JadePassViewModel) {
     JadePassTheme(themeMode = state.display.themeMode, toneMode = state.display.toneMode) {
         val colors = LocalJadePassColors.current
         val view = LocalView.current
+        LaunchedEffect(colors.bg) {
+            view.context.findActivity()?.window?.setBackgroundDrawable(
+                ColorDrawable(colors.bg.toArgb())
+            )
+        }
         SideEffect {
             val activity = view.context.findActivity()
             if (activity != null) {

@@ -1,0 +1,12 @@
+== final build cold start (2027-01-02T04:26:31Z) ==
+    versionCode=11 minSdk=26 targetSdk=36
+    versionName=1.0.0-rc11
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 3631
+WaitTime: 3673
+Complete
+--- crash buffer / app FATAL after 2s ---

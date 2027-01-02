@@ -12,6 +12,27 @@ import kotlinx.coroutines.flow.map
 
 private val Context.jadePassPrefs by preferencesDataStore(name = "jadepass_prefs")
 
+// UI-only synchronous theme hint (device-local, not part of DataStore keys/backup JSON).
+private const val UI_HINTS_PREFS = "jadepass_ui_hints"
+private const val UI_HINTS_KEY_THEME_MODE = "theme_mode"
+
+fun readThemeHint(context: Context): ThemeMode = runCatching {
+    val raw = context.applicationContext
+        .getSharedPreferences(UI_HINTS_PREFS, Context.MODE_PRIVATE)
+        .getString(UI_HINTS_KEY_THEME_MODE, null)
+    ThemeMode.valueOf(raw.orEmpty())
+}.getOrDefault(ThemeMode.NIGHT_MARKET)
+
+fun writeThemeHint(context: Context, themeMode: ThemeMode) {
+    runCatching {
+        context.applicationContext
+            .getSharedPreferences(UI_HINTS_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putString(UI_HINTS_KEY_THEME_MODE, themeMode.name)
+            .apply()
+    }
+}
+
 data class StoredPrefs(
     val primaryTrack: StudyTrack = StudyTrack.CANTO,
     val display: DisplaySettings = DisplaySettings(),
@@ -59,10 +80,14 @@ class PrefsStore(private val context: Context) {
     }
 
     val prefsFlow: Flow<StoredPrefs> = context.jadePassPrefs.data.map { p ->
+        val resolvedTheme = runCatching { ThemeMode.valueOf(p[Keys.THEME_MODE] ?: "") }.getOrDefault(ThemeMode.NIGHT_MARKET)
+        if (readThemeHint(context) != resolvedTheme) {
+            writeThemeHint(context, resolvedTheme)
+        }
         StoredPrefs(
             primaryTrack = runCatching { StudyTrack.valueOf(p[Keys.PRIMARY_TRACK] ?: "") }.getOrDefault(StudyTrack.CANTO),
             display = DisplaySettings(
-                themeMode = runCatching { ThemeMode.valueOf(p[Keys.THEME_MODE] ?: "") }.getOrDefault(ThemeMode.NIGHT_MARKET),
+                themeMode = resolvedTheme,
                 rubyMode = runCatching { RubyDisplayMode.valueOf(p[Keys.RUBY_MODE] ?: "") }.getOrDefault(RubyDisplayMode.ALWAYS),
                 toneMode = runCatching { ToneDisplayMode.valueOf(p[Keys.TONE_MODE] ?: "") }.getOrDefault(ToneDisplayMode.OFF),
                 script = runCatching { ScriptProfile.valueOf(p[Keys.SCRIPT_PROFILE] ?: "") }.getOrDefault(ScriptProfile.HK_TRAD),
@@ -143,6 +168,7 @@ class PrefsStore(private val context: Context) {
     }
 
     suspend fun updateDisplay(transform: (DisplaySettings) -> DisplaySettings) {
+        var updatedTheme: ThemeMode? = null
         context.jadePassPrefs.edit { p ->
             val current = DisplaySettings(
                 themeMode = runCatching { ThemeMode.valueOf(p[Keys.THEME_MODE] ?: "") }.getOrDefault(ThemeMode.NIGHT_MARKET),
@@ -166,6 +192,8 @@ class PrefsStore(private val context: Context) {
             if (quietModeSessionDelta(before = current.quietMode, after = next.quietMode) == 1) {
                 p[Keys.QUIET_MODE_SESSIONS] = (p[Keys.QUIET_MODE_SESSIONS] ?: 0) + 1
             }
+            updatedTheme = next.themeMode
         }
+        updatedTheme?.let { writeThemeHint(context, it) }
     }
 }

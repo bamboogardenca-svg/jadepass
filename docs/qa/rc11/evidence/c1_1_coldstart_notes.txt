@@ -1,0 +1,16 @@
+== default Night Market (fresh data, no theme hint yet) ==
+Night mode: no
+-- system dark --
+Night mode: yes
+Night mode: yes
+== Paper Tea selected (hint PAPER_TEA) ==
+Night mode: no
+Night mode: yes
+== observations (emulator-5556, 360dp+1.5 config) ==
+- default Night Market + cmd uimode night no: cold-start frame background corner RGB (20,22,27) = #14161B (Night Market dark), no bright flash.
+- default Night Market + cmd uimode night yes: corner RGB (20,22,27) = #14161B (Night Market dark).
+- Paper Tea toggled in Aa -> Theme (Paper Tea (Light) selected): shared_prefs/jadepass_ui_hints.xml contains theme_mode=PAPER_TEA; UI renders light Paper Tea palette.
+- Paper Tea + cmd uimode night no: cold-start frame background corner RGB (246,243,236) = #F6F3EC (Paper Tea light), no dark flash.
+- Paper Tea + cmd uimode night yes: cold-start frame background corner RGB (246,243,236) = #F6F3EC (Paper Tea light), no dark flash.
+- Evidence: c1_1_coldstart_default_systemlight.png, c1_1_coldstart_default_systemdark.png, c1_1_coldstart_papertea_systemlight.png, c1_1_coldstart_papertea_systemdark.png, c1_1_theme_toggle_papertea_sheet.png
+- Note: screenshots captured ~250-400ms after `am start`; these are early-frame/resumed-frame observations, not frame-exact splash recording; API 31+ system starting-window limitation not tested (API 30 AVD only).

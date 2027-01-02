@@ -1,0 +1,19 @@
+== rebuilt APK cold start (411dp/1.0) ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 1549
+WaitTime: 1551
+Complete
+== second cold start ==
+Stopping: app.jadepass
+Starting: Intent { cmp=app.jadepass/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jadepass/.MainActivity
+TotalTime: 1405
+WaitTime: 1419
+Complete
+== crash buffer ==

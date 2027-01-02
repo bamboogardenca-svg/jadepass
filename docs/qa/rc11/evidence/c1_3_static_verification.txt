@@ -1,0 +1,7 @@
+C1.3 static verification
+========================
+- Backup error copy: type-branched friendly messages (IllegalArgumentException/JSONException vs other), no it.message interpolation; code excerpt in c1_3_backup_error_copy.txt.
+- Widget theme awareness: WordOfTheDayWidget reads shared theme hint and selects dark default or Paper Tea light layout; refreshAll hooked from JadePassViewModel theme changes; previewLayout set in widget_word_of_day_info.xml.
+- Unused imports cleanup performed in SettingsAttributionSheet.kt (TextOverflow, CityLine removed) and DictionarySearchScreen import order normalised.
+- Compile/unit gates: :app:compileDebugKotlin & :app:testDebugUnitTest green in the final rc11 gate (see RP/rc11 RELEASE.md).
+- NOT RUN in emulator QA: adding widget to launcher and triggering a backup error via SAF system picker; those runtime UI checks remain pending manual/device QA.

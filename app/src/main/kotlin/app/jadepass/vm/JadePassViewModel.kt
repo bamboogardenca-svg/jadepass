@@ -30,6 +30,7 @@ import app.jadepass.data.UserDatabase
 import app.jadepass.data.countCrossBridgeStableCards
 import app.jadepass.data.recordActiveStudyDay
 import app.jadepass.data.WordEntry
+import app.jadepass.widget.WordOfTheDayWidget
 import kotlinx.coroutines.flow.SharedFlow
 import java.time.LocalDate
 import app.jadepass.social.CompanionType
@@ -40,6 +41,7 @@ import app.jadepass.srs.FsrsCardState
 import app.jadepass.srs.FsrsPreview
 import app.jadepass.srs.FsrsRating
 import app.jadepass.srs.FsrsScheduler
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,6 +50,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.json.JSONException
 
 data class UndoGradeSnapshot(
     val cardIndex: Int,
@@ -183,6 +186,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
             prefsStore.prefsFlow.collect { stored ->
                 val wasLoaded = _uiState.value.prefsLoaded
                 val trackChanged = wasLoaded && stored.primaryTrack != _uiState.value.primaryTrack
+                val themeChanged = wasLoaded && stored.display.themeMode != _uiState.value.display.themeMode
                 val companion = runCatching { CompanionType.valueOf(stored.companionName) }.getOrDefault(CompanionType.TRAM_CAT)
                 _uiState.update {
                     it.copy(
@@ -204,6 +208,12 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                         activeStudyDates = stored.activeStudyDates,
                         quietModeSessions = stored.quietModeSessions
                     )
+                }
+                if (themeChanged) {
+                    val application = getApplication<Application>()
+                    viewModelScope.launch(Dispatchers.IO) {
+                        WordOfTheDayWidget.refreshAll(application)
+                    }
                 }
                 if (cardsLoaded && (!initialSessionBuilt || trackChanged)) {
                     initialSessionBuilt = true
@@ -259,6 +269,16 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             audioPlayer.playingId.collect { id ->
                 _uiState.update { it.copy(playingId = id) }
+            }
+        }
+        viewModelScope.launch {
+            audioPlayer.clipCounts.collect { counts ->
+                _uiState.update {
+                    it.copy(
+                        totalFileCount = counts.files,
+                        totalClipIdCount = counts.ids
+                    )
+                }
             }
         }
         viewModelScope.launch {
@@ -755,7 +775,7 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
             val freshPrefs = prefsStore.prefsFlow.first()
             val result = BackupManager.exportToUri(getApplication(), uri, dao, freshPrefs)
             result.onSuccess { count -> showToast("Exported $count items to JSON") }
-                .onFailure { showToast("Export failed: ${it.message}") }
+                .onFailure { showToast("Couldn't export backup. Check storage space or choose another location.") }
         }
     }
 
@@ -767,10 +787,21 @@ class JadePassViewModel(app: Application) : AndroidViewModel(app) {
                 recomputeDueQueue(resetSession = true)
                 refreshCurrentReviewPreview()
                 showToast("Imported $count items from backup")
-            }.onFailure {
-                showToast("Import failed: ${it.message}")
+            }.onFailure { error ->
+                showToast(friendlyImportFailureMessage(error))
             }
         }
+    }
+
+    /**
+     * Maps backup import failures to friendly copy by exception type only.
+     * Never inspects or interpolates raw exception messages/paths.
+     */
+    private fun friendlyImportFailureMessage(error: Throwable): String = when (error) {
+        is IllegalArgumentException, is JSONException ->
+            "That file doesn't look like a valid JadePass backup."
+        else ->
+            "Couldn't import backup. Please check the file and try again."
     }
 
     fun flipReviewCard() {

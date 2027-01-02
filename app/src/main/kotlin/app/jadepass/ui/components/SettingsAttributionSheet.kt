@@ -35,11 +35,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.BuildConfig
-import app.jadepass.data.CityLine
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.DictionaryMeta
 import app.jadepass.data.DidYouKnowPill
