@@ -97,7 +97,7 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 
 - Device: `emulator-5556`, AVD `ubvodx86`, Android 11 / API 30; `emulator-5554` untouched. Final QA APK `1.0.0-rc11` (`versionCode=11`, SHA-256 `5229cb19…e01c`). Configs: 360dp+1.5+Extra large (`900×1600 @ 400dpi`), 411dp+1.0 (`1080×1600 @ 420dpi`), 360dp+1.0.
 - **Final results:** P1-1, P1-2, P1-3, P1-4, P1-5, P1-6, XL-TD, XL-XR, C1.2 (bounds/strips), C2.1 (final-build cold start/About/audio smoke), C2.3 (verified/no-op), C4.1 cleanup, VER-11 (13/13 connected) **PASS**. C1.1 four-combination early-frame cold-start matrix PASS on rebuild 3 (C1.1 code unchanged in final build). C1.3 code/static PASS; runtime widget on launcher + backup error picker/toast not exercised.
-- **Honest limits:** physical-device QA, TalkBack, Bluetooth, API 26–36 physical matrix, TTS fallback path remain pending; C1.1 captures are early-frame (~250–400ms), not frame-exact splash; C2.1 has no direct StrictMode capture (code audit + engineering verification); store screenshot recapture remains pending before Play listing update; share-sheet third-party target not tested. See QA report for details.
+- **Honest limits:** physical-device QA, TalkBack, Bluetooth, API 26–36 physical matrix, TTS fallback path remain pending; C1.1 captures are early-frame (~250–400ms), not frame-exact splash; C2.1 has no direct StrictMode capture (code audit + engineering verification); rc11 store screenshots were recaptured separately on 2027-01-02 (see §9) and are ready for Play Console listing upload (owner action); share-sheet third-party target not tested. See QA report for details.
 
 ---
 
@@ -106,7 +106,7 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 - **Stale-docs cleanup:** current-version/current-candidate references in `README.md`, `docs/PLAY_STORE_LISTING.md`, `docs/ROADMAP_AND_DECISIONS.md`, `docs/DEEPSEEK_HANDOFF_2026-12-31.md`, `docs/COMPLIANCE_AND_QA.md`, `docs/PRIVACY_POLICY.md`, `docs/privacy-policy.html`, `docs/qa/rc8/PLAY_ROLLOUT.md`, `docs/qa/DEVICE_QA_2027-01.md`, `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md`, `docs/qa/rc10/RELEASE.md` and plan execution log resynced to final rc11 state, preserving historical rc10 rc9 rc8 records. Final grep `c4_1_docs_grep.txt`.
 - **Live privacy URL:** after rc11 push/Pages deployment, `curl` verified the hosted privacy page shows `1.0.0-rc11` (repo copies match `1.0.0-rc11`).
 - **`_staging/`:** removed (`Test-Path '_staging'` false; `c4_1_cleanup_result.txt`). No tracked evidence is cited from `_staging/`.
-- **C3.1** (per-syllable Lines 2–5 rendering) remains **deferred**, not implemented. **All Wave D** items remain **pending post-launch**. **Store screenshot recapture** for rc11 is **pending owner**; `docs/play_store/` remains rc10-era.
+- **C3.1** (per-syllable Lines 2–5 rendering) remains **deferred**, not implemented. **All Wave D** items remain **pending post-launch**. **Store screenshot recapture** for rc11 is **DONE (2027-01-02)** — 8 captures on isolated AVD `rc11_capture` (1080x1920, API 30), rebuilt/verified 10 assets in `docs/play_store/`; uploading them to Play Console Main store listing remains **pending owner**.
 
 ---
 
@@ -118,7 +118,8 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 | C1.3 widget on launcher / backup error picker runtime exercise | **PENDING manual/device QA** — code/static/compile PASS; no runtime widget/backup picker evidence. |
 | C1.1 frame-exact splash/API 31+ behavior; C2.1 direct StrictMode capture | **Not exercised** — early-frame API30 cold starts and code audit stand in; record honestly. |
 | Physical-device QA, TalkBack, Bluetooth, API 26–36 matrix, TTS fallback | **PENDING owner/device** |
-| Store screenshot recapture and Play listing screenshot update | **PENDING owner** before updating Play listing/screenshots |
+| Store screenshot recapture for rc11 | **DONE (2027-01-02)** — 8 rc11 captures under `docs/qa/rc11/captures/` (isolated AVD `rc11_capture`, 1080x1920 API 30, gesture nav) → `python tools/build_store_assets.py --captures docs/qa/rc11/captures` → 10 verified RGB assets in `docs/play_store/`; output/hashes `store_assets_rc11_build_output.txt`, `store_assets_rc11_sha256.txt` |
+| Upload refreshed rc11 screenshots to Play Console Main store listing | **PENDING owner** — local assets ready; replace listing screenshots in Play Console when updating the store listing |
 | C3.1 per-syllable Lines 2–5; Wave D | **DEFERRED / not implemented** |
 | GitHub Actions CI for rc11 | **PASS** — run `53249614320` on commit `8a9dfe6`, success (3m39s); Pages deployment succeeded. |
 | Docs/evidence commit | **DONE** — rc11 code/docs/evidence committed as `8a9dfe6` and pushed to `origin/main`; this post-submission status update is committed separately. |
@@ -128,6 +129,15 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 ## 8. Evidence Index
 
 - **Emulator QA report:** `docs/qa/rc11/EMULATOR_QA_2027-01-01.md`
-- **Evidence folder:** `docs/qa/rc11/evidence/` (final captures `p1_1_home_360dp_fs15_xl_fixed.*`, rebuild-3 unchanged-screen captures `*_final_rebuild.*`, `xl_td_*_final.*`, C1.1 `c1_1_*`, C1.2 bounds/strips `c1_2_*` + `c1_2_bounds_audit.md`, C1.3 `c1_3_*`, C2.1 `c2_1_*`, C2.3 `c2_3_provenance_license_check.txt`, C4.1 `c4_1_cleanup_result.txt` + `c4_1_docs_grep.txt`, connected `connected_api30_rc11_13of13.xml`)
+- **Evidence folder:** `docs/qa/rc11/evidence/` (final captures `p1_1_home_360dp_fs15_xl_fixed.*`, rebuild-3 unchanged-screen captures `*_final_rebuild.*`, `xl_td_*_final.*`, C1.1 `c1_1_*`, C1.2 bounds/strips `c1_2_*` + `c1_2_bounds_audit.md`, C1.3 `c1_3_*`, C2.1 `c2_1_*`, C2.3 `c2_3_provenance_license_check.txt`, C4.1 `c4_1_cleanup_result.txt` + `c4_1_docs_grep.txt`, connected `connected_api30_rc11_13of13.xml`); rc11 store captures `docs/qa/rc11/captures/`; store asset build/notes `store_assets_rc11_build_output.txt`, `store_assets_rc11_sha256.txt`, `store_assets_rc11_capture_notes.txt`
 - **Plan / status:** `docs/qa/rc11/DEVELOPMENT_PLAN_2027-01-01.md` §11 execution status
 - **Historical:** `docs/qa/rc10/RELEASE.md` (rc10 published Closed Testing / Internal app sharing), `docs/qa/rc10/EMULATOR_QA_2027-01-01.md`, `docs/qa/rc8/PLAY_ROLLOUT.md`
+
+---
+
+## 9. Store Asset Refresh (2027-01-02)
+
+- **Captured on:** isolated AVD `rc11_capture` (Pixel 8 profile, API 30 google_apis x86, headless port 5556; `emulator-5554` untouched), 1080x2400 physical with `wm size 1080x1920` override, density 420, font_scale 1.0, gesture navigation enabled, rc11 release APK `5229cb19…e01c`.
+- **Captures:** 8 PNGs at 1080x1920 RGBA under `docs/qa/rc11/captures/`: Home dark, Search results, Bridge chat light, Read story light, X-Ray detail dark, Tone Duel dark, Companion Pass dark, Share card dark (Taipei card 2/6 TRANSIT NAME scrolled to the new Meaning + `jadepass.app` pill layout).
+- **Build/verify:** `python tools/build_store_assets.py --captures docs/qa/rc11/captures` → 10 assets written and verified into `docs/play_store/` (8 screenshots 1080x1920 RGB no alpha; icon 512x512; feature graphic 1024x500). Output `docs/qa/rc11/evidence/store_assets_rc11_build_output.txt`; hashes `store_assets_rc11_sha256.txt`; capture notes `store_assets_rc11_capture_notes.txt`.
+- **Not done:** assets are local only; uploading/replacing screenshots in Play Console Main store listing and owner visual review remain pending.

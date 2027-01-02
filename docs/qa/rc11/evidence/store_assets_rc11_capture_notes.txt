@@ -1,0 +1,31 @@
+rc11 Play Store screenshot refresh — 2027-01-02
+
+Capture device:
+- Isolated AVD `rc11_capture` (Pixel 8 profile; API 30 google_apis x86), headless on port 5556.
+- `emulator-5554` was NOT touched.
+- Display: physical 1080x2400 / density 420; `wm size 1080x1920` override for 9:16 source captures (verified `Override size: 1080x1920`).
+- Gesture navigation enabled (`cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural`).
+- `font_scale = 1.0`, portrait, locale default en-US.
+- Installed rc11 release APK: 54,899,145 B, SHA-256 5229cb1998e04a5424cb86aad22741b2311b85499f88294b236cb7c0f53ce01c.
+- Fresh app data (`pm clear` via reinstall), onboarding -> Cantonese -> Skip to Home.
+- Captures 03/04 taken in Paper Tea light theme via Aa -> Theme -> Paper Tea; switched back to Night Market dark for captures 05-08.
+- Capture 08 (Share): Taipei filter, card 2 of 6 (TRANSIT NAME), inner card preview scrolled to show Meaning + right-aligned jade jadepass.app pill from the rc11 ShareCardScreen layout.
+
+Output captures (1080x1920 RGBA):
+- docs/qa/rc11/captures/capture_01_home.png
+- docs/qa/rc11/captures/capture_02_search.png
+- docs/qa/rc11/captures/capture_03_bridge_chat.png
+- docs/qa/rc11/captures/capture_04_read.png
+- docs/qa/rc11/captures/capture_05_xray.png
+- docs/qa/rc11/captures/capture_06_toneduel.png
+- docs/qa/rc11/captures/capture_07_companion.png
+- docs/qa/rc11/captures/capture_08_bridge_cards.png
+
+Build/verify command:
+  python tools/build_store_assets.py --captures docs/qa/rc11/captures
+
+Result:
+- 10 assets written and verified into docs/play_store/: 8 screenshots 1080x1920 RGB no alpha; icon 512x512 RGB; feature graphic 1024x500 RGB.
+- Build output: docs/qa/rc11/evidence/store_assets_rc11_build_output.txt
+- SHA-256 list: docs/qa/rc11/evidence/store_assets_rc11_sha256.txt
+- Local store assets are refreshed from rc11 captures; uploading/replacing the screenshots in Play Console Main store listing remains an owner action.
