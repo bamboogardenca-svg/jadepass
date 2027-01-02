@@ -103,8 +103,9 @@ fun RubySentenceFlow(
             val punctBottomPad = if (display.toneMode != ToneDisplayMode.OFF) 12.dp else 6.dp
 
             Row(verticalAlignment = Alignment.Bottom) {
-                Row(
+                FlowRow(
                     modifier = Modifier
+                        .weight(1f, fill = false)
                         .padding(end = 2.dp, bottom = 8.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (isSelected) colors.jadeSoft else Color.Transparent)
@@ -132,7 +133,8 @@ fun RubySentenceFlow(
                             if (interactive) role = Role.Button
                         }
                         .padding(horizontal = 2.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.Bottom
+                    horizontalArrangement = Arrangement.Start,
+                    verticalArrangement = Arrangement.Bottom
                 ) {
                     group.syllables.forEach { syl ->
                         SyllableStack(

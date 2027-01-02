@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -34,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -165,7 +168,9 @@ fun DictionarySearchScreen(
 
         // Filter chips
         FlowRow(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -176,7 +181,7 @@ fun DictionarySearchScreen(
                         .clip(RoundedCornerShape(999.dp))
                         .background(if (active) colors.jade else colors.surface)
                         .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
-                        .clickable { onFilterChange(filter) }
+                        .selectable(selected = active, role = Role.Tab) { onFilterChange(filter) }
                         .heightIn(min = 48.dp)
                         .widthIn(min = 48.dp)
                         .padding(horizontal = 14.dp),
@@ -213,7 +218,7 @@ fun DictionarySearchScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.amberSoft)
-                            .clickable { onQueryChange(chip) }
+                            .clickable(onClickLabel = "Search for $chip", role = Role.Button) { onQueryChange(chip) }
                             .heightIn(min = 48.dp)
                             .widthIn(min = 48.dp)
                             .padding(horizontal = 8.dp),

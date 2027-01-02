@@ -1,0 +1,9 @@
+Command: ANDROID_SERIAL=emulator-5556 ./gradlew.bat :app:connectedDebugAndroidTest --no-daemon
+Result: BUILD FAILED (exit 1) in 2m 5s
+Compiler error:
+87:e: file:///D:/Playground/JadePass/app/src/androidTest/kotlin/app/jadepass/U3AccessibilitySemanticsTest.kt:12:33 Unresolved reference 'onAllNodes'.
+89:> Task :app:compileDebugAndroidTestKotlin FAILED
+106:BUILD FAILED in 2m 5s
+
+Tests executed: 0 (instrumentation APK did not compile; no new connected XML generated).
+Stale XML retained from rc11 run dated 2027-01-02T04:00:38 (13/13) in app/build/outputs/androidTest-results/connected/debug/ was NOT used as rc12 evidence.

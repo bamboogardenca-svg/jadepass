@@ -13,12 +13,13 @@ object Line2Content {
         RubySyllable(hk, hk, sc, r, surf, tone, isCheckedTone = checked)
 
     private fun simpleLine(textHk: String, textSc: String, reading: String, isMando: Boolean): List<WordGroup> =
-        listOf(WordGroup(syllables = listOf(RubySyllable(textHk, textHk, textSc, reading, reading, AcousticTone.MID))))
+        ToneLineParser.parseGroups(textHk, textSc, reading, isMando)
 
     val episodes: List<ChatEpisode> = listOf(
         ChatEpisode(
             episodeId = "ep_06", num = "06", title = "Yum Cha Table Grab", zhLabel = "搵位飲茶",
             zhLabelReading = "wan2 wai2 jam2 caa4",
+            zhLabelSc = "搵位饮茶",
             sceneHeader = "Uncle Bo · Liwan · 9:15 am", senderName = "Uncle Bo", stampLabel = "Yum Cha",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "點",
             didYouKnow = DidYouKnowPill(
@@ -81,6 +82,7 @@ object Line2Content {
         ChatEpisode(
             episodeId = "ep_07", num = "07", title = "The Tea-Tapping Secret", zhLabel = "叩指禮",
             zhLabelReading = "kau3 zi2 lai5",
+            zhLabelSc = "叩指礼",
             sceneHeader = "Uncle Bo · Teahouse · 9:28 am", senderName = "Uncle Bo", stampLabel = "Tea Tap",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "禮",
             didYouKnow = DidYouKnowPill(
@@ -255,6 +257,7 @@ object Line2Content {
         ChatEpisode(
             episodeId = "ep_10", num = "10", title = "Last Pot & See You", zhLabel = "埋單定結賬",
             zhLabelReading = "maai4 daan1 ding6 git3 zoeng3",
+            zhLabelSc = "埋单定结账",
             sceneHeader = "Uncle Bo · Liwan · 1:40 pm", senderName = "Uncle Bo", stampLabel = "GZ Pass",
             lineId = "line_gz", speakerId = "G1_uncle_bo", stampGlyph = "茶",
             didYouKnow = DidYouKnowPill(
@@ -316,6 +319,7 @@ object Line2Content {
         PocketStory(
             storyId = "story_tea_tapping", level = StoryLevel.L1, genre = "Culture",
             titleEn = "The Tea-Tapping Secret", titleZh = "叩指禮嘅秘密",
+            titleZhSc = "叩指礼嘅秘密",
             titleReading = "kau3 zi2 lai5 ge3 bei3 mat6",
             setting = "Liwan · Guangzhou", readTimeMin = 2, lineId = "line_gz", cityTag = "GZ",
             hook = "A-Mei worries about interrupting Uncle Bo — and discovers the coolest silent thank-you in Asia.",
@@ -328,6 +332,7 @@ object Line2Content {
         PocketStory(
             storyId = "story_receipt_fortune", level = StoryLevel.L2, genre = "Mystery",
             titleEn = "The Two-Dollar Receipt Fortune", titleZh = "發票中獎",
+            titleZhSc = "发票中奖",
             titleReading = "faat3 piu3 zung3 zoeng2",
             setting = "Taipei Teaser · TW", readTimeMin = 2, lineId = "line_gz", cityTag = "TW",
             hook = "A-Mei's friend Lin sends a surprising photo from Taipei: every bubble-tea receipt is a lottery ticket!",
@@ -342,10 +347,10 @@ object Line2Content {
     val shareCards: List<BridgeSharePayload> = listOf(
         BridgeSharePayload("GZ · 走 (zau2) = HOLD", "走辣 / 走甜", "zau2 laat6 / zau2 tim4", "不要辣 / 不加糖", "不要辣 / 不加糖", "búyào là / bù jiā táng", listOf("走 (zau2) = leave off / hold", "NOT walk!"), "“No chili / no sugar!”", "line_gz", "False Friend", "sc_gz_zau_yue", "sc_gz_zau_cmn"),
         BridgeSharePayload("GZ · FIND", "搵朋友", "wan2 pang4 jau5", "找朋友", "找朋友", "zhǎo péngyou", listOf("搵 (wan2) ↔ 找 (zhǎo) = look for", "colloquial verb"), "“Looking for a friend.”", "line_gz", "Word Swap", "sc_gz_wan_yue", "sc_gz_wan_cmn"),
-        BridgeSharePayload("GZ · SLEEP", "瞓覺", "fan3 gaau3", "睡觉", "睡覺", "shuìjiào", listOf("瞓 (fan3) ↔ 睡 (shuì) = sleep", "覺 (gaau3) = sleep (in 瞓覺)"), "“Going to sleep.”", "line_gz", "Word Swap", "sc_gz_fan_yue", "sc_gz_fan_cmn"),
-        BridgeSharePayload("GZ · THANKS", "唔該 vs 多謝", "m4 goi1 vs do1 ze6", "谢谢", "謝謝", "xièxie", listOf("service vs gift", "2 words!"), "“Picking the right thank you.”", "line_gz", "Culture", "sc_gz_thanks_yue", "sc_gz_thanks_cmn"),
-        BridgeSharePayload("ORDER FLIP · 先 (sin1)", "叫蝦餃先", "giu3 haa1 gaau2 sin1", "先点虾饺", "先點蝦餃", "xiān diǎn xiājiǎo", listOf("V + 先 (sin1) = do V first (Cantonese)", "先 (xiān) + V = first do V (Mandarin)"), "“Order shrimp dumplings first.”", "line_gz", "Grammar", "sc_gz_sin_yue", "sc_gz_sin_cmn"),
-        BridgeSharePayload("HK ↔ GZ", "雪櫃", "syut3 gwai6", "冰箱", "冰箱", "bīngxiāng", listOf("snow cabinet", "ice box"), "“Refrigerator (HK vs GZ/CN).”", "line_gz", "HK vs GZ", "sc_gz_fridge_yue", "sc_gz_fridge_cmn")
+        BridgeSharePayload("GZ · SLEEP", "瞓覺", "fan3 gaau3", "睡觉", "睡覺", "shuìjiào", listOf("瞓 (fan3) ↔ 睡 (shuì) = sleep", "覺 (gaau3) = sleep (in 瞓覺)"), "“Going to sleep.”", "line_gz", "Word Swap", "sc_gz_fan_yue", "sc_gz_fan_cmn", cantoTextSc = "瞓觉", shiftsSc = listOf("瞓 (fan3) ↔ 睡 (shuì) = sleep", "觉 (gaau3) = sleep (in 瞓觉)")),
+        BridgeSharePayload("GZ · THANKS", "唔該 vs 多謝", "m4 goi1 vs do1 ze6", "谢谢", "謝謝", "xièxie", listOf("service vs gift", "2 words!"), "“Picking the right thank you.”", "line_gz", "Culture", "sc_gz_thanks_yue", "sc_gz_thanks_cmn", cantoTextSc = "唔该 vs 多谢"),
+        BridgeSharePayload("ORDER FLIP · 先 (sin1)", "叫蝦餃先", "giu3 haa1 gaau2 sin1", "先点虾饺", "先點蝦餃", "xiān diǎn xiājiǎo", listOf("V + 先 (sin1) = do V first (Cantonese)", "先 (xiān) + V = first do V (Mandarin)"), "“Order shrimp dumplings first.”", "line_gz", "Grammar", "sc_gz_sin_yue", "sc_gz_sin_cmn", cantoTextSc = "叫虾饺先"),
+        BridgeSharePayload("HK ↔ GZ", "雪櫃", "syut3 gwai6", "冰箱", "冰箱", "bīngxiāng", listOf("snow cabinet", "ice box"), "“Refrigerator (HK vs GZ/CN).”", "line_gz", "HK vs GZ", "sc_gz_fridge_yue", "sc_gz_fridge_cmn", cantoTextSc = "雪柜")
     )
 
     val xrayItems: List<XRayLabItem> = listOf(

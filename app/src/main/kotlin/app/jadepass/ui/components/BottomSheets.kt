@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -39,6 +40,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -535,7 +538,8 @@ private fun SmallAudioChip(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
             .background(bg)
-            .clickable(onClick = onClick)
+            .clickable(onClickLabel = "Play $label audio", onClick = onClick)
+            .semantics { stateDescription = if (isPlaying) "Playing" else "Not playing" }
             .heightIn(min = 48.dp)
             .widthIn(min = 48.dp)
             .padding(horizontal = 12.dp),
@@ -573,6 +577,7 @@ private fun <T> SegmentedSettingRow(
                     .clip(RoundedCornerShape(12.dp))
                     .background(colors.bg)
                     .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                    .selectableGroup()
                     .padding(4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {

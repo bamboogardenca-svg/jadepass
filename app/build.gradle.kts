@@ -48,9 +48,9 @@ android {
         applicationId = "app.jadepass"
         minSdk = 26
         targetSdk = 36
-        // rc9 production candidate (B1.0): bumped from 8 / 1.0.0-rc8 after post-rc8 runtime changes.
-        versionCode = 11
-        versionName = "1.0.0-rc11"
+        // rc12 usability build: bumped from 11 / 1.0.0-rc11 after usability pass changes.
+        versionCode = 12
+        versionName = "1.0.0-rc12"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables {

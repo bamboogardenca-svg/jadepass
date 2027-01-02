@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -46,8 +48,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -161,7 +165,8 @@ fun PocketCinemaShelfScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
+                .horizontalScroll(rememberScrollState())
+                .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -172,7 +177,7 @@ fun PocketCinemaShelfScreen(
                         .clip(RoundedCornerShape(999.dp))
                         .background(if (active) colors.jade else colors.surface)
                         .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
-                        .clickable { levelFilter = lvl }
+                        .selectable(selected = active, role = Role.Tab) { levelFilter = lvl }
                         .heightIn(min = 48.dp)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
@@ -199,7 +204,7 @@ fun PocketCinemaShelfScreen(
                             .clip(RoundedCornerShape(999.dp))
                             .background(if (active) colors.amber else colors.surface)
                             .border(1.dp, if (active) colors.amber else colors.border, RoundedCornerShape(999.dp))
-                            .clickable { cityFilter = if (active) null else line.lineId }
+                            .selectable(selected = active, role = Role.Tab) { cityFilter = if (active) null else line.lineId }
                             .heightIn(min = 48.dp)
                             .padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center
@@ -344,7 +349,7 @@ private fun StoryShelfCard(
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(story.titleEn, color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Text("${story.titleZh}  ·  ${story.setting}", color = colors.muted, fontSize = 12.sp)
+            Text("${story.resolveTitleZh(display.script)}  ·  ${story.setting}", color = colors.muted, fontSize = 12.sp)
             story.titleReading?.let { reading ->
                 Text(
                     reading,
@@ -526,7 +531,7 @@ fun StoryReaderScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(story.titleZh, color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(story.resolveTitleZh(state.display.script), color = colors.jade, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     story.titleReading?.let { reading ->
                         Text(
                             reading,
@@ -636,10 +641,13 @@ fun StoryReaderScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable {
+                                    .clickable(onClickLabel = "Play Mandarin audio") {
                                         playAllActive = false
                                         activeQueueToken = 0L
                                         onPlayAudio("${para.paragraphId}_b", para.mandoTts, mandoLangTag, speed, para.mandoClipId)
+                                    }
+                                    .semantics {
+                                        stateDescription = if (state.playingId == "${para.paragraphId}_b") "Playing" else "Not playing"
                                     }
                                     .heightIn(min = 48.dp)
                                     .padding(vertical = 8.dp),
@@ -741,6 +749,7 @@ fun StoryReaderScreen(
                     .clip(RoundedCornerShape(14.dp))
                     .background(colors.surface)
                     .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                    .selectableGroup()
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -752,7 +761,7 @@ fun StoryReaderScreen(
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (active) activeColor else Color.Transparent)
-                            .clickable {
+                            .selectable(selected = active, role = Role.Tab) {
                                 playAllActive = false
                                 activeQueueToken = 0L
                                 onSetPeekLens(lens)

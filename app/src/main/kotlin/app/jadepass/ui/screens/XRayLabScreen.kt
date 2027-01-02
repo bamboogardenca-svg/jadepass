@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -48,8 +50,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -142,7 +146,9 @@ fun XRayLabScreen(
             // Character selector strip: glyph + reading + short English gloss per chip
             // Wrapping FlowRow keeps every picker chip reachable without horizontal clipping.
             FlowRow(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -157,7 +163,7 @@ fun XRayLabScreen(
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (active) colors.jade else colors.surface)
                             .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(14.dp))
-                            .clickable { selectedIdx = idx }
+                            .selectable(selected = active, role = Role.Tab) { selectedIdx = idx }
                             .semantics { contentDescription = "$entryGlyph ${entry.jyutping}, $gloss" },
                         contentAlignment = Alignment.CenterStart
                     ) {
@@ -484,6 +490,8 @@ private fun XRayAudioButtons(
     onPlayAudio: (id: String, text: String, langTag: String) -> Unit
 ) {
     val colors = LocalJadePassColors.current
+    val hkPlaying = playingId == "xr_hk"
+    val cnPlaying = playingId == "xr_cn"
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(
             modifier = Modifier
@@ -491,12 +499,16 @@ private fun XRayAudioButtons(
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(colors.jadeSoft)
-                .clickable { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
+                .clickable(onClickLabel = "Play Cantonese audio") { onPlayAudio("xr_hk", item.glyphHk, "zh-HK") }
+                .semantics(mergeDescendants = true) {
+                    contentDescription = "Play Cantonese pronunciation: ${item.glyphHk}"
+                    stateDescription = if (hkPlaying) "Playing" else "Not playing"
+                }
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                AudioWaveIcon(isPlaying = playingId == "xr_hk", color = colors.jade)
+                AudioWaveIcon(isPlaying = hkPlaying, color = colors.jade)
                 Text("HK", color = colors.jade, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -506,12 +518,16 @@ private fun XRayAudioButtons(
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(colors.amberSoft)
-                .clickable { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
+                .clickable(onClickLabel = "Play Mandarin audio") { onPlayAudio("xr_cn", item.glyphSc, "zh-CN") }
+                .semantics(mergeDescendants = true) {
+                    contentDescription = "Play Mandarin pronunciation: ${item.glyphSc}"
+                    stateDescription = if (cnPlaying) "Playing" else "Not playing"
+                }
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                AudioWaveIcon(isPlaying = playingId == "xr_cn", color = colors.amber)
+                AudioWaveIcon(isPlaying = cnPlaying, color = colors.amber)
                 Text("CN", color = colors.amber, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }

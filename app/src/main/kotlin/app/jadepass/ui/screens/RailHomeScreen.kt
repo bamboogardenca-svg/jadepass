@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -49,6 +52,7 @@ import app.jadepass.data.ChatEpisode
 import app.jadepass.data.CityLine
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.RailStation
+import app.jadepass.data.ScriptProfile
 import app.jadepass.data.SeedContent
 import app.jadepass.data.StudyTrack
 import app.jadepass.ui.theme.LocalJadePassColors
@@ -77,6 +81,7 @@ fun RailHomeScreen(
     }
 
     val doneIds = state.completedEpisodeIds
+    val script = state.display.script
     val lines = ContentRegistry.activeLines
     val activeLine = lines.firstOrNull { it.lineId == state.activeLineId } ?: lines.first()
     val lineEpisodes = activeLine.episodeIds.map { epId ->
@@ -94,13 +99,15 @@ fun RailHomeScreen(
         val prevDone = if (idx == 0) true else (activeLine.episodeIds[idx - 1] == "ep_01" && state.hasOnboarded) || activeLine.episodeIds[idx - 1] in doneIds
         val isLocked = idx > 1 && !prevDone
         if (epId == "ep_01") {
+            val mandoLens = state.primaryTrack == StudyTrack.MANDO
             RailStation(
                 "01", "ep_01",
-                if (state.primaryTrack == StudyTrack.MANDO) "HK Café (Mandarin lens)" else "Cha Chaan Teng",
-                if (state.primaryTrack == StudyTrack.MANDO) "冰柠檬茶" else "茶餐廳",
-                if (isDone) "Stop 01 · Done ✓ · Replay 15s order" else "Stop 01 · First 15s order",
+                if (mandoLens) "HK Café (Mandarin lens)" else "Cha Chaan Teng",
+                zhLabel = ep01ZhLabel(state.primaryTrack, ScriptProfile.HK_TRAD),
+                meta = if (isDone) "Stop 01 · Done ✓ · Replay 15s order" else "Stop 01 · First 15s order",
                 isDone = isDone, isActive = !isDone,
-                zhLabelReading = if (state.primaryTrack == StudyTrack.MANDO) "bīng níngméngchá" else "caa4 caan1 teng1"
+                zhLabelReading = if (mandoLens) "bīng níngméngchá" else "caa4 caan1 teng1",
+                zhLabelSc = ep01ZhLabel(state.primaryTrack, ScriptProfile.CN_SIMP)
             )
         } else {
             val ep = ContentRegistry.allEpisodesById[epId]
@@ -114,7 +121,9 @@ fun RailHomeScreen(
             RailStation(
                 ep?.num ?: "0${idx + 1}", epId, title, zh, meta,
                 isDone = isDone, isActive = prevDone && !isDone, isLocked = isLocked,
-                zhLabelReading = ep?.zhLabelReading
+                zhLabelReading = ep?.zhLabelReading,
+                zhLabelTw = ep?.zhLabelTw,
+                zhLabelSc = ep?.zhLabelSc
             )
         }
     }
@@ -154,6 +163,7 @@ fun RailHomeScreen(
                     episode = nextEpisode,
                     allLineDone = allLineDone,
                     readingFontSp = state.display.readingFontSp,
+                    script = script,
                     onOpenEpisode = onOpenEpisode
                 )
             }
@@ -183,6 +193,7 @@ fun RailHomeScreen(
                     episode = nextEpisode,
                     allLineDone = allLineDone,
                     readingFontSp = state.display.readingFontSp,
+                    script = script,
                     onOpenEpisode = onOpenEpisode
                 )
             }
@@ -205,11 +216,12 @@ fun RailHomeScreen(
                     StationRailRow(
                         station = station,
                         readingFontSp = state.display.readingFontSp,
+                        script = script,
                         isFirst = idx == 0,
                         isLast = idx == stations.lastIndex,
                         onClick = {
                             when {
-                                station.isLocked -> onLockedTap("Complete Ep. ${station.num.toInt() - 1} first to unlock Ep. ${station.num}")
+                                station.isLocked -> onLockedTap(lockedEpisodeMessage(station.num))
                                 station.episodeId == "ep_01" -> onReplayEp1()
                                 else -> onOpenEpisode(station.episodeId)
                             }
@@ -412,7 +424,9 @@ private fun MetroLineStrip(
 ) {
     val colors = LocalJadePassColors.current
     FlowRow(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -424,7 +438,7 @@ private fun MetroLineStrip(
                     .clip(RoundedCornerShape(999.dp))
                     .background(if (selected) colors.jadeSoft else colors.surface)
                     .border(1.dp, if (selected) colors.jade else colors.border, RoundedCornerShape(999.dp))
-                    .clickable { onSelectLine(line.lineId) }
+                    .selectable(selected = selected, role = Role.Tab) { onSelectLine(line.lineId) }
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center
@@ -445,6 +459,7 @@ private fun ContinueEpisodeCta(
     episode: ChatEpisode,
     allLineDone: Boolean,
     readingFontSp: Float,
+    script: ScriptProfile,
     onOpenEpisode: (String) -> Unit
 ) {
     val colors = LocalJadePassColors.current
@@ -466,7 +481,7 @@ private fun ContinueEpisodeCta(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium
             )
-            Text("${episode.title}  ${episode.zhLabel}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text("${episode.title}  ${episode.resolveZhLabel(script)}", color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             episode.zhLabelReading?.let { reading ->
                 Text(
                     reading,
@@ -642,6 +657,7 @@ private fun WeeklyRhythmRing(done: Int, goal: Int, lineLabel: String = "Line 1")
 private fun StationRailRow(
     station: RailStation,
     readingFontSp: Float,
+    script: ScriptProfile,
     isFirst: Boolean,
     isLast: Boolean,
     onClick: () -> Unit
@@ -746,12 +762,40 @@ private fun StationRailRow(
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    station.zhLabel,
+                    station.resolveZhLabel(script),
                     color = if (station.isLocked) colors.disabled else colors.muted,
                     fontSize = 12.sp
                 )
             }
             if (!isLast) HorizontalDivider(color = colors.border)
         }
+    }
+}
+
+/**
+ * Script-resolved Chinese label for the ep_01 onboarding stop. Kept top-level and pure
+ * so all three script profiles (and both track lenses) can be unit-tested.
+ */
+internal fun ep01ZhLabel(primaryTrack: StudyTrack, script: ScriptProfile): String {
+    val mandoLens = primaryTrack == StudyTrack.MANDO
+    return when (script) {
+        ScriptProfile.HK_TRAD, ScriptProfile.TW_TRAD -> if (mandoLens) "冰檸檬茶" else "茶餐廳"
+        ScriptProfile.CN_SIMP -> if (mandoLens) "冰柠檬茶" else "茶餐厅"
+    }
+}
+
+/**
+ * Locked-station message with zero-padded episode numbers and a safe fallback when
+ * the station number is not numeric. Kept top-level so it can be unit-tested.
+ */
+internal fun lockedEpisodeMessage(stationNum: String): String {
+    val numeric = stationNum.toIntOrNull()
+    return if (numeric != null && numeric > 1) {
+        val current = numeric.toString().padStart(2, '0')
+        val previous = (numeric - 1).toString().padStart(2, '0')
+        "Complete Ep. $previous first to unlock Ep. $current"
+    } else {
+        val displayNum = if (numeric != null) numeric.toString().padStart(2, '0') else stationNum
+        "Complete the previous episode first to unlock Ep. $displayNum"
     }
 }

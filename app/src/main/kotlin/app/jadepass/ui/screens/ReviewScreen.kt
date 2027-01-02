@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -47,8 +49,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -90,7 +94,9 @@ fun ReviewScreen(
         if (activeLines.size > 1) {
             // Wrap all city chips so none is clipped off the right edge at 360dp + 1.5x/XL.
             FlowRow(
-                modifier = modifier.fillMaxWidth(),
+                modifier = modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -248,6 +254,7 @@ fun ReviewScreen(
     val side = if (useMando) card.mando else card.canto
     val nuance = if (useMando) card.nuanceMando else card.nuanceCanto
     val bridgeText = if (useMando) card.bridgeToCanto else card.bridgeToMando
+    val bridgeTtsText = sanitizeTtsFallbackText(bridgeText)
     val bridgeLang = if (useMando) card.canto.langTag else card.mando.langTag
     val progress = safeIndex.toFloat() / cards.size.toFloat()
     val preview = state.currentPreview
@@ -524,6 +531,7 @@ fun ReviewScreen(
                                         },
                                         onClick = { onPlayAudio("rev", side.ttsText, side.langTag, side.clipId) }
                                     )
+                                    .semantics { stateDescription = if (isRevPlaying) "Playing" else "Not playing" }
                                     .heightIn(min = 48.dp)
                                     .padding(horizontal = 8.dp, vertical = if (compact) 4.dp else 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -547,6 +555,7 @@ fun ReviewScreen(
                                     },
                                     onClick = { onPlayAudio("rev", side.ttsText, side.langTag, side.clipId) }
                                 )
+                                .semantics { stateDescription = if (isRevPlaying) "Playing" else "Not playing" }
                                 .padding(vertical = if (compact) 2.dp else 12.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -610,10 +619,11 @@ fun ReviewScreen(
                                                 onLongClickLabel = "Play bridge slowly",
                                                 onLongClick = {
                                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                    onPlaySlow("rev_bridge", bridgeText, bridgeLang, null)
+                                                    onPlaySlow("rev_bridge", bridgeTtsText, bridgeLang, null)
                                                 },
-                                                onClick = { onPlayAudio("rev_bridge", bridgeText, bridgeLang, null) }
+                                                onClick = { onPlayAudio("rev_bridge", bridgeTtsText, bridgeLang, null) }
                                             )
+                                            .semantics { stateDescription = if (isBridgePlaying) "Playing" else "Not playing" }
                                             .padding(10.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
@@ -697,7 +707,7 @@ private fun ReviewFilterChip(label: String, active: Boolean, onClick: () -> Unit
             .clip(RoundedCornerShape(999.dp))
             .background(if (active) colors.jade else colors.surface)
             .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
-            .clickable(onClick = onClick)
+            .selectable(selected = active, role = Role.Tab, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
@@ -749,4 +759,27 @@ private fun StatTile(label: String, count: Int, color: Color, modifier: Modifier
         Text("$count", color = color, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text(label, color = colors.muted, fontSize = 12.sp)
     }
+}
+
+private val TTS_PREFIX_REGEX = Regex(
+    "^(?:(?:TW|CN|HK|Mandarin|Cantonese)\\s*:\\s*)+",
+    RegexOption.IGNORE_CASE
+)
+private val TTS_PAREN_REGEX = Regex("\\s*\\([^()]*\\)")
+private val TTS_FULLWIDTH_PAREN_REGEX = Regex("\\s*（[^（）]*）")
+
+/**
+ * Cleans display-oriented bridge/share fallback text before handing it to TTS:
+ * strips leading language labels ("TW: ", "CN: ", "HK: ", "Mandarin: ", "Cantonese: ")
+ * and parenthetical romanization/English/labels such as "(máfan nǐ)" or "(potato)".
+ * Pure helper so Review and Share fallback paths share identical behavior.
+ */
+internal fun sanitizeTtsFallbackText(raw: String): String {
+    val trimmed = raw.trim()
+    if (trimmed.isEmpty()) return ""
+    var cleaned = TTS_PREFIX_REGEX.replace(trimmed, "")
+    cleaned = TTS_PAREN_REGEX.replace(cleaned, "")
+    cleaned = TTS_FULLWIDTH_PAREN_REGEX.replace(cleaned, "")
+    cleaned = cleaned.trim()
+    return cleaned.ifEmpty { trimmed }
 }

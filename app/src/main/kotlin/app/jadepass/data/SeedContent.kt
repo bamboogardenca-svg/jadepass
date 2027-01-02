@@ -188,6 +188,7 @@ object SeedContent {
     private val ep02 = ChatEpisode(
         episodeId = "ep_02", num = "02", title = "Texting a Friend", zhLabel = "約朋友出街",
         zhLabelReading = "joek3 pang4 jau5 ceot1 gaai1",
+        zhLabelSc = "约朋友出街",
         sceneHeader = "Wing · Mong Kok · 9:41 pm", senderName = "Wing", stampLabel = "Invite Stamp",
         lineId = "line_hk", stampGlyph = "約", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(
@@ -300,6 +301,7 @@ object SeedContent {
     private val ep03 = ChatEpisode(
         episodeId = "ep_03", num = "03", title = "Wrong Drink Order", zhLabel = "落錯單",
         zhLabelReading = "lok6 co3 daan1",
+        zhLabelSc = "落错单",
         sceneHeader = "Waiter · Tea House · 9:55 pm", senderName = "Waiter", stampLabel = "Tea House Fix",
         lineId = "line_hk", stampGlyph = "冰", speakerId = "A2_female_news",
         didYouKnow = DidYouKnowPill(
@@ -415,6 +417,7 @@ object SeedContent {
     private val ep04 = ChatEpisode(
         episodeId = "ep_04", num = "04", title = "Temple St. Night Walk", zhLabel = "廟街夜市",
         zhLabelReading = "miu6 gaai1 je6 si5",
+        zhLabelSc = "庙街夜市",
         sceneHeader = "Wing · Temple St. · 10:15 pm", senderName = "Wing", stampLabel = "Night Walk",
         lineId = "line_hk", stampGlyph = "街", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(
@@ -527,6 +530,7 @@ object SeedContent {
     private val ep05 = ChatEpisode(
         episodeId = "ep_05", num = "05", title = "Splitting the Bill", zhLabel = "埋單 AA 制",
         zhLabelReading = "maai4 daan1 AA zai3",
+        zhLabelSc = "埋单 AA 制",
         sceneHeader = "Wing · Midnight · 11:02 pm", senderName = "Wing", stampLabel = "Line 1 Master",
         lineId = "line_hk", stampGlyph = "玉", speakerId = "A1_male_clear",
         didYouKnow = DidYouKnowPill(
@@ -871,30 +875,38 @@ object SeedContent {
     val shareCards: List<BridgeSharePayload> = listOf(
         BridgeSharePayload(
             lineLabel = "LINE 01 · MK", cantoText = "佢食緊嘢", cantoReading = "keoi5 · sik6 · gan2 · je5",
+            cantoTextSc = "佢食紧嘢",
             mandoTextSc = "他在吃东西", mandoTextHant = "他在吃東西", mandoReading = "tā · zài · chī · dōngxi",
-            shifts = listOf("他/她/它 (tā) → 佢 (keoi5) = he / she / it", "在 V (zài) → V 緊 (gan2) = doing", "东西 (dōngxi) → 嘢 (je5) = thing / stuff"), gloss = "“He / she is eating.”",
+            shifts = listOf("他/她/它 (tā) → 佢 (keoi5) = he / she / it", "在 V (zài) → V 緊 (gan2) = doing", "東西 (dōngxi) → 嘢 (je5) = thing / stuff"), gloss = "“He / she is eating.”",
+            shiftsSc = listOf("他/她/它 (tā) → 佢 (keoi5) = he / she / it", "在 V (zài) → V 紧 (gan2) = doing", "东西 (dōngxi) → 嘢 (je5) = thing / stuff"),
             // Both sides bundled: Cantonese side re-voiced with Pica (sc_hk_eat_yue); Mandarin side sc_hk_eat_cmn.
             cantoClipId = "sc_hk_eat_yue", mandoClipId = "sc_hk_eat_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · HK", cantoText = "畀本書你", cantoReading = "bei2 · bun2 · syu1 · nei5",
+            cantoTextSc = "畀本书你",
             mandoTextSc = "给你一本书", mandoTextHant = "給你一本書", mandoReading = "géi · nǐ · yì · běn · shū",
             shifts = listOf("給 (gěi) → 畀 (bei2) = give", "Double-object flip", "gěi → géi (tone sandhi)"), gloss = "“Give you a book.”",
+            shiftsSc = listOf("给 (gěi) → 畀 (bei2) = give", "Double-object flip", "gěi → géi (tone sandhi)"),
             // Cantonese side bundled (sc_hk_beibun_yue); Mandarin side reuses the bundled review-card clip
             // (identical lang/text/speaker: rev_beibunsyu_cmn).
             cantoClipId = "sc_hk_beibun_yue", mandoClipId = "rev_beibunsyu_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · CAFÉ", cantoText = "凍檸茶，走冰！", cantoReading = "dung3 · ling4 · caa4 · zau2 · bing1",
+            cantoTextSc = "冻柠茶，走冰！",
             mandoTextSc = "冰柠檬茶，去冰！", mandoTextHant = "冰檸檬茶，去冰！", mandoReading = "bīng · níngméngchá · qùbīng",
             shifts = listOf("冰 (bīng) → 凍 (dung3) = cold / iced", "去冰 (qùbīng) → 走冰 (zau2 bing1) = no ice", "檸 (ning4 → ling4) = lemon"), gloss = "“Iced lemon tea, no ice!”",
+            shiftsSc = listOf("冰 (bīng) → 冻 (dung3) = cold / iced", "去冰 (qùbīng) → 走冰 (zau2 bing1) = no ice", "柠 (ning4 → ling4) = lemon"),
             // Both sides bundled: Cantonese side re-voiced with Pica (sc_hk_tea_yue); Mandarin side sc_hk_tea_cmn.
             cantoClipId = "sc_hk_tea_yue", mandoClipId = "sc_hk_tea_cmn"
         ),
         BridgeSharePayload(
             lineLabel = "LINE 01 · BILL", cantoText = "埋單，唔該晒！", cantoReading = "maai4 · daan1 · m4 · goi1 · saai3",
+            cantoTextSc = "埋单，唔该晒！",
             mandoTextSc = "买单，谢谢！", mandoTextHant = "買單，謝謝！", mandoReading = "mǎidān · xièxie",
-            shifts = listOf("买单 (mǎidān) → 埋單 (maai4 daan1) = pay the bill", "唔該 (m4 goi1) = thanks (service)", "晒 (saai3) = completely (intensifier)"), gloss = "“Check please, thanks a lot!”",
+            shifts = listOf("買單 (mǎidān) → 埋單 (maai4 daan1) = pay the bill", "唔該 (m4 goi1) = thanks (service)", "晒 (saai3) = completely (intensifier)"), gloss = "“Check please, thanks a lot!”",
+            shiftsSc = listOf("买单 (mǎidān) → 埋单 (maai4 daan1) = pay the bill", "唔该 (m4 goi1) = thanks (service)", "晒 (saai3) = completely (intensifier)"),
             cantoClipId = "sc_hk_bill", mandoClipId = "sc_cn_bill"
         )
     )

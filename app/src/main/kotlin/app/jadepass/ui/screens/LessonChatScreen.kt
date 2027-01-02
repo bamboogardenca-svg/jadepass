@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -50,12 +52,17 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.jadepass.data.BridgePreview
+import app.jadepass.data.ChatEpisode
+import app.jadepass.data.ChatHistoryItem
+import app.jadepass.data.ChatLessonData
+import app.jadepass.data.ChatReplyOption
 import app.jadepass.data.ContentRegistry
 import app.jadepass.data.DidYouKnowPill
 import app.jadepass.data.StudyTrack
@@ -299,8 +306,31 @@ fun LessonChatScreen(
             )
 
             // Subsequent turns
-            state.chatHistory.forEachIndexed { idx, item ->
-                if (item.isOutgoing) {
+            var outgoingTurnCount = 0
+            state.chatHistory.forEachIndexed { idx, storedItem ->
+                if (storedItem.isOutgoing) {
+                    val turn = if (outgoingTurnCount == 0) 1 else 2
+                    outgoingTurnCount += 1
+                    // Re-resolve the chosen reply against the current lens/script so outgoing
+                    // bubbles stay consistent with incoming turns after a mid-chat lens switch.
+                    val resolvedOption = resolveChatHistoryOption(
+                        item = storedItem,
+                        turn = turn,
+                        episode = episode,
+                        targetData = data
+                    )
+                    val item = if (resolvedOption != null) {
+                        storedItem.copy(
+                            text = resolvedOption.resolveText(state.display.script),
+                            reading = resolvedOption.reading,
+                            ttsText = resolvedOption.ttsText,
+                            langTag = data.langTag,
+                            note = resolvedOption.feedbackOrHint,
+                            english = resolvedOption.english
+                        )
+                    } else {
+                        storedItem
+                    }
                     val outPlaying = state.playingId == "m_$idx"
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                         Column(
@@ -319,6 +349,7 @@ fun LessonChatScreen(
                                     },
                                     onClick = { onPlayAudio("m_$idx", item.ttsText, item.langTag, null, null) }
                                 )
+                                .semantics { stateDescription = if (outPlaying) "Playing" else "Not playing" }
                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
@@ -563,6 +594,7 @@ fun LessonChatScreen(
                                     .semantics {
                                         contentDescription = "Play ${opt.english} audio"
                                         role = Role.Button
+                                        stateDescription = if (state.playingId == "opt_${opt.id}") "Playing" else "Not playing"
                                     },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -580,6 +612,7 @@ fun LessonChatScreen(
                     .clip(RoundedCornerShape(14.dp))
                     .background(colors.surface)
                     .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                    .selectableGroup()
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -591,7 +624,7 @@ fun LessonChatScreen(
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (active) activeColor else Color.Transparent)
-                            .clickable { onSetPeekLens(lens) }
+                            .selectable(selected = active, role = Role.Tab) { onSetPeekLens(lens) }
                             .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -704,6 +737,7 @@ private fun IncomingMessageBubble(
                     )
                 }
                 customActions = actions
+                stateDescription = if (isPlaying) "Playing" else "Not playing"
             }
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -769,6 +803,7 @@ private fun IncomingMessageBubble(
                         },
                         onClick = onPlayBridge
                     )
+                    .semantics { stateDescription = if (isBridgePlaying) "Playing" else "Not playing" }
                     .padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
@@ -796,4 +831,72 @@ private fun IncomingMessageBubble(
             }
         }
     }
+}
+
+/**
+ * Re-resolves a stored outgoing chat-history item against the currently selected lens
+ * (Cantonese / Mandarin data) so mid-chat lens switches keep outgoing bubbles consistent
+ * with incoming turns. Matching is based on the stored TTS text and language tag; when
+ * option ids differ across lenses (e.g. ep_03 / ep_05), a deterministic id-normalized and
+ * remaining-position mapping is used. Returns null when no counterpart can be found.
+ */
+internal fun resolveChatHistoryOption(
+    item: ChatHistoryItem,
+    turn: Int,
+    episode: ChatEpisode,
+    targetData: ChatLessonData
+): ChatReplyOption? {
+    if (!item.isOutgoing) return null
+    val lenses = listOf(episode.canto, episode.mando)
+    val preferredLenses = lenses.filter { it.langTag == item.langTag } + lenses.filter { it.langTag != item.langTag }
+    val sourceData = preferredLenses.firstOrNull { lens ->
+        optionsForTurn(lens, turn).any { option -> optionMatchesHistoryItem(option, item) }
+    } ?: return null
+    val sourceOptions = optionsForTurn(sourceData, turn)
+    val sourceIndex = sourceOptions.indexOfFirst { option -> optionMatchesHistoryItem(option, item) }
+    if (sourceIndex < 0) return null
+    val mappedOptions = mapChatHistoryOptions(sourceOptions, optionsForTurn(targetData, turn))
+    return mappedOptions.getOrNull(sourceIndex)
+}
+
+private fun optionsForTurn(data: ChatLessonData, turn: Int): List<ChatReplyOption> =
+    if (turn == 1) data.turn1Options else data.turn2Options
+
+private fun optionMatchesHistoryItem(option: ChatReplyOption, item: ChatHistoryItem): Boolean =
+    option.ttsText == item.ttsText && option.english == item.english ||
+        (item.ttsText.isBlank() && option.reading == item.reading && option.english == item.english)
+
+private fun mapChatHistoryOptions(
+    source: List<ChatReplyOption>,
+    target: List<ChatReplyOption>
+): List<ChatReplyOption?> {
+    val result = arrayOfNulls<ChatReplyOption>(source.size)
+    val usedTargets = BooleanArray(target.size)
+
+    fun assign(matches: (ChatReplyOption, ChatReplyOption) -> Boolean) {
+        source.forEachIndexed { sourceIndex, sourceOption ->
+            if (result[sourceIndex] != null) return@forEachIndexed
+            val targetIndex = target.indices.firstOrNull { index ->
+                !usedTargets[index] &&
+                    target[index].isCorrect == sourceOption.isCorrect &&
+                    matches(sourceOption, target[index])
+            }
+            if (targetIndex != null) {
+                result[sourceIndex] = target[targetIndex]
+                usedTargets[targetIndex] = true
+            }
+        }
+    }
+
+    // 1) Exact option id match (also covers same-lens re-resolution).
+    assign { sourceOption, targetOption -> sourceOption.id == targetOption.id }
+    // 2) Ids that differ only by trailing digits (e.g. "aa" <-> "aa2").
+    assign { sourceOption, targetOption ->
+        val sourceStem = sourceOption.id.trimEnd { it.isDigit() }
+        val targetStem = targetOption.id.trimEnd { it.isDigit() }
+        sourceStem.isNotEmpty() && sourceStem == targetStem
+    }
+    // 3) Remaining same-correctness options by order (e.g. "ok" <-> "sb", "next" <-> "deal").
+    assign { _, _ -> true }
+    return result.toList()
 }

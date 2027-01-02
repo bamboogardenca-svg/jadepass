@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -48,8 +50,12 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -156,6 +162,7 @@ fun ShareCardScreen(
                     FlowRow(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .selectableGroup()
                             .padding(horizontal = 20.dp),
                         horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp),
                         verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 6.dp)
@@ -185,6 +192,9 @@ fun ShareCardScreen(
                 ) { page ->
                     val payload = cards.getOrNull(page) ?: return@HorizontalPager
                     val mandoText = payload.resolveMando(state.display.script)
+                    val cantoText = payload.resolveCantoText(state.display.script)
+                    val thirdDisplayText = payload.resolveThirdText(state.display.script).orEmpty()
+                    val shifts = payload.resolveShifts(state.display.script)
                     val isCurrentPage = page == pagerState.currentPage
                     val captureModifier = if (isCurrentPage) {
                         Modifier.drawWithContent {
@@ -259,12 +269,12 @@ fun ShareCardScreen(
                                     }
                                 }
 
-                                val hkPlayId = payload.cantoClipId ?: "sc_hk_${payload.lineId}_$page"
-                                val hkTtsText = payload.cantoText.substringBefore(" (").trim()
+                                val hkPlayId = shareCardPlaybackId("hk", payload.cantoClipId, payload.lineId, payload.cantoText)
+                                val hkTtsText = sanitizeTtsFallbackText(payload.cantoText)
                                 val hkPlaying = state.playingId == hkPlayId
                                 CardPhraseRow(
                                     label = "Cantonese",
-                                    text = payload.cantoText,
+                                    text = cantoText,
                                     reading = payload.cantoReading,
                                     accent = jade,
                                     cardText = cardText,
@@ -283,8 +293,8 @@ fun ShareCardScreen(
                                     Box(Modifier.size(8.dp).clip(CircleShape).background(amber))
                                 }
 
-                                val cnPlayId = payload.mandoClipId ?: "sc_cn_${payload.lineId}_$page"
-                                val cnTtsText = mandoText.substringBefore(" (").trim()
+                                val cnPlayId = shareCardPlaybackId("cn", payload.mandoClipId, payload.lineId, payload.mandoTextSc)
+                                val cnTtsText = sanitizeTtsFallbackText(mandoText)
                                 val cnPlaying = state.playingId == cnPlayId
                                 CardPhraseRow(
                                     label = if (payload.isTriBridge) "Mandarin (Mainland)" else "Mandarin",
@@ -307,12 +317,13 @@ fun ShareCardScreen(
                                         Box(Modifier.weight(1f).height(1.dp).background(cardBorder))
                                         Box(Modifier.size(8.dp).clip(CircleShape).background(coral))
                                     }
-                                    val thirdPlayId = payload.thirdClipId ?: "sc_3_${payload.lineId}_$page"
-                                    val thirdTtsText = payload.thirdText.orEmpty().substringBefore(" (").trim()
+                                    val thirdText = payload.thirdText.orEmpty()
+                                    val thirdPlayId = shareCardPlaybackId("third", payload.thirdClipId, payload.lineId, thirdText)
+                                    val thirdTtsText = sanitizeTtsFallbackText(thirdText)
                                     val thirdPlaying = state.playingId == thirdPlayId
                                     CardPhraseRow(
                                         label = payload.thirdLabel.orEmpty(),
-                                        text = payload.thirdText.orEmpty(),
+                                        text = thirdDisplayText,
                                         reading = payload.thirdReading.orEmpty(),
                                         accent = coral,
                                         cardText = cardText,
@@ -329,7 +340,7 @@ fun ShareCardScreen(
                                 }
 
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    payload.shifts.forEachIndexed { idx, shift ->
+                                    shifts.forEachIndexed { idx, shift ->
                                         val chipBg = when (idx) {
                                             0 -> if (dark) Color(0x243CB592) else Color(0x171B6B55)
                                             1 -> if (dark) Color(0x24E5AC58) else Color(0x17875512)
@@ -400,6 +411,10 @@ fun ShareCardScreen(
                             .height(6.dp)
                             .clip(RoundedCornerShape(999.dp))
                             .background(colors.surface2)
+                            .semantics {
+                                contentDescription = "Share card ${pagerState.currentPage + 1} of ${cards.size}"
+                                progressBarRangeInfo = ProgressBarRangeInfo(progressFraction, 0f..1f)
+                            }
                     ) {
                         Box(
                             modifier = Modifier
@@ -430,6 +445,7 @@ fun ShareCardScreen(
                         .clip(RoundedCornerShape(14.dp))
                         .background(colors.surface)
                         .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+                        .selectableGroup()
                         .padding(if (compact) 2.dp else 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -438,7 +454,7 @@ fun ShareCardScreen(
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (dark) colors.surface2 else Color.Transparent)
-                            .clickable { onSetCardDark(true) }
+                            .selectable(selected = dark, role = Role.Tab) { onSetCardDark(true) }
                             .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -449,7 +465,7 @@ fun ShareCardScreen(
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!dark) colors.surface2 else Color.Transparent)
-                            .clickable { onSetCardDark(false) }
+                            .selectable(selected = !dark, role = Role.Tab) { onSetCardDark(false) }
                             .heightIn(min = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -512,6 +528,7 @@ private fun CardPhraseRow(
                 onLongClick = onLongClick,
                 onClick = onClick
             )
+            .semantics { stateDescription = if (isPlaying) "Playing" else "Not playing" }
             .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
@@ -550,7 +567,7 @@ private fun ShareFilterChip(label: String, active: Boolean, compact: Boolean = f
             .clip(RoundedCornerShape(999.dp))
             .background(if (active) colors.jade else colors.surface)
             .border(1.dp, if (active) colors.jade else colors.border, RoundedCornerShape(999.dp))
-            .clickable(onClick = onClick)
+            .selectable(selected = active, role = Role.Tab, onClick = onClick)
             .heightIn(min = 48.dp)
             .widthIn(min = 48.dp)
             .padding(horizontal = if (compact) 8.dp else 12.dp),
@@ -565,4 +582,20 @@ private fun ShareFilterChip(label: String, active: Boolean, compact: Boolean = f
             softWrap = false
         )
     }
+}
+
+/**
+ * Stable playback key for a share-card audio arm. Explicit clipIds are used unchanged;
+ * fallback keys are derived from the card slot + text (never the pager page index), so
+ * filtering or reordering cards cannot alias playback state.
+ */
+internal fun shareCardPlaybackId(
+    slot: String,
+    clipId: String?,
+    lineId: String,
+    text: String
+): String {
+    val explicit = clipId?.trim().orEmpty()
+    if (explicit.isNotEmpty()) return explicit
+    return "sc_${slot}_${lineId}_${text.trim()}"
 }

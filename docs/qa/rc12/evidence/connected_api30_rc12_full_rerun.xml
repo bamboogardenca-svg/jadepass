@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="app.jadepass.AaReadingSettingsHiddenWarningTest" tests="21" failures="0" errors="0" skipped="0" time="94.132" timestamp="2027-01-02T18:31:38" hostname="localhost">
+  <properties>
+    <property name="device" value="ubvodx86(AVD) - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="selectingNoReadingShowsWarningAndCancelKeepsPriorMode" classname="app.jadepass.AaReadingSettingsHiddenWarningTest" time="9.397" />
+  <testcase name="confirmingHiddenAppliesHiddenOnceAndDismissesWarning" classname="app.jadepass.AaReadingSettingsHiddenWarningTest" time="6.141" />
+  <testcase name="panChineseRowWithRealPinyinShowsItUnflagged" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="4.871" />
+  <testcase name="rowWithRealMandarinEquivalentShowsBothReadings" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="1.993" />
+  <testcase name="rowWithoutJyutpingLabelsPinyinAsLiteralReading" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="4.038" />
+  <testcase name="cantoneseOnlyRowHidesUnflaggedMandarinPinyin" classname="app.jadepass.DictionarySearchPinyinGuardTest" time="2.532" />
+  <testcase name="trackPickerOmitsAaButtonWhenNoCallbackIsProvided" classname="app.jadepass.OnboardingTrackAaTest" time="3.147" />
+  <testcase name="returningTrackPickerAaButtonInvokesOnOpenAa" classname="app.jadepass.OnboardingTrackAaTest" time="4.02" />
+  <testcase name="freshOnboardingTrackPickerAaButtonInvokesOnOpenAa" classname="app.jadepass.OnboardingTrackAaTest" time="2.488" />
+  <testcase name="aboutLinkClicksStaySafeWhenUriHandlerThrows" classname="app.jadepass.PassSettingsAboutSheetTest" time="4.706" />
+  <testcase name="aboutLinksInvokeUriHandlerAndExposePlainTextUrlFallbacks" classname="app.jadepass.PassSettingsAboutSheetTest" time="5.704" />
+  <testcase name="aboutBlockShowsBuildConfigVersionAndCanonicalAudioCounts" classname="app.jadepass.PassSettingsAboutSheetTest" time="4.43" />
+  <testcase name="aboutAudioCountsFollowParametersInsteadOfHardcodedDefaults" classname="app.jadepass.PassSettingsAboutSheetTest" time="4.813" />
+  <testcase name="toneDuelVoiceRangeAndToneTabsExposeTabSelection" classname="app.jadepass.U3AccessibilitySemanticsTest" time="4.073" />
+  <testcase name="dictionaryFilterChipsExposeTabSelection" classname="app.jadepass.U3AccessibilitySemanticsTest" time="4.13" />
+  <testcase name="railHomeMetroStripExposesTabRoleAndSelection" classname="app.jadepass.U3AccessibilitySemanticsTest" time="3.427" />
+  <testcase name="pocketCinemaShelfFilterChipsExposeTabSelection" classname="app.jadepass.U3AccessibilitySemanticsTest" time="3.007" />
+  <testcase name="xRayPickerExposesSingleSelectedTab" classname="app.jadepass.U3AccessibilitySemanticsTest" time="4.688" />
+  <testcase name="lessonChatSwitchboardExposesTabSelectionAndPlayingState" classname="app.jadepass.U3AccessibilitySemanticsTest" time="2.945" />
+  <testcase name="reviewCityFilterChipsExposeTabSelection" classname="app.jadepass.U3AccessibilitySemanticsTest" time="2.532" />
+  <testcase name="shareCardFilterThemeToggleAndCapsuleProgressExposeSemantics" classname="app.jadepass.U3AccessibilitySemanticsTest" time="5.093" />
+</testsuite>

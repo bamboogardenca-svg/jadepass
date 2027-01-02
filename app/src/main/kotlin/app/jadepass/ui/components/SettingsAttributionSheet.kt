@@ -54,7 +54,8 @@ import app.jadepass.ui.theme.LocalJadePassColors
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PassSettingsSheet(
-    stamps: List<PassportStamp>,
+    // Kept for caller compatibility (MainActivity passes state.stamps()); grouping derives from completedEpisodeIds.
+    @Suppress("UNUSED_PARAMETER") stamps: List<PassportStamp>,
     savedCount: Int,
     fileCount: Int,
     clipIdCount: Int,

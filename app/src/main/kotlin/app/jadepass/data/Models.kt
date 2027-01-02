@@ -252,10 +252,37 @@ data class BridgeSharePayload(
     val thirdText: String? = null,
     val thirdReading: String? = null,
     val thirdLangTag: String? = null,
-    val thirdClipId: String? = null
+    val thirdClipId: String? = null,
+    val cantoTextTw: String? = null,
+    val cantoTextSc: String? = null,
+    val thirdTextTw: String? = null,
+    val thirdTextSc: String? = null,
+    val shiftsTw: List<String>? = null,
+    val shiftsSc: List<String>? = null
 ) {
     fun resolveMando(script: ScriptProfile): String =
         if (script == ScriptProfile.CN_SIMP) mandoTextSc else mandoTextHant
+
+    /** Display-only Cantonese row glyph variants; regional vocabulary/wording stays intact. */
+    fun resolveCantoText(script: ScriptProfile): String = when (script) {
+        ScriptProfile.HK_TRAD -> cantoText
+        ScriptProfile.TW_TRAD -> cantoTextTw ?: cantoText
+        ScriptProfile.CN_SIMP -> cantoTextSc ?: cantoText
+    }
+
+    /** Display-only Tri-Bridge third-arm glyph variants; regional vocabulary/wording stays intact. */
+    fun resolveThirdText(script: ScriptProfile): String? = when (script) {
+        ScriptProfile.HK_TRAD -> thirdText
+        ScriptProfile.TW_TRAD -> thirdTextTw ?: thirdText
+        ScriptProfile.CN_SIMP -> thirdTextSc ?: thirdText
+    }
+
+    /** Display-only shift-chip glyph variants; terms keep their regional wording. */
+    fun resolveShifts(script: ScriptProfile): List<String> = when (script) {
+        ScriptProfile.HK_TRAD -> shifts
+        ScriptProfile.TW_TRAD -> shiftsTw ?: shifts
+        ScriptProfile.CN_SIMP -> shiftsSc ?: shifts
+    }
 
     val isTriBridge: Boolean
         get() = !thirdLabel.isNullOrBlank() && !thirdText.isNullOrBlank()
@@ -271,8 +298,16 @@ data class RailStation(
     val isDone: Boolean = false,
     val isActive: Boolean = false,
     val isLocked: Boolean = false,
-    val zhLabelReading: String? = null
-)
+    val zhLabelReading: String? = null,
+    val zhLabelTw: String? = null,
+    val zhLabelSc: String? = null
+) {
+    fun resolveZhLabel(script: ScriptProfile): String = when (script) {
+        ScriptProfile.HK_TRAD -> zhLabel
+        ScriptProfile.TW_TRAD -> zhLabelTw ?: zhLabel
+        ScriptProfile.CN_SIMP -> zhLabelSc ?: zhLabel
+    }
+}
 
 @Immutable
 data class ChatEpisode(
@@ -289,8 +324,16 @@ data class ChatEpisode(
     val speakerId: String? = null,
     val stampGlyph: String = "玉",
     val didYouKnow: DidYouKnowPill? = null,
-    val zhLabelReading: String? = null
-)
+    val zhLabelReading: String? = null,
+    val zhLabelTw: String? = null,
+    val zhLabelSc: String? = null
+) {
+    fun resolveZhLabel(script: ScriptProfile): String = when (script) {
+        ScriptProfile.HK_TRAD -> zhLabel
+        ScriptProfile.TW_TRAD -> zhLabelTw ?: zhLabel
+        ScriptProfile.CN_SIMP -> zhLabelSc ?: zhLabel
+    }
+}
 
 @Immutable
 data class SoundDrillOption(
@@ -366,8 +409,16 @@ data class PocketStory(
     val lineId: String = "line_hk",
     val cityTag: String = "HK",
     val didYouKnow: DidYouKnowPill? = null,
-    val titleReading: String? = null
-)
+    val titleReading: String? = null,
+    val titleZhTw: String? = null,
+    val titleZhSc: String? = null
+) {
+    fun resolveTitleZh(script: ScriptProfile): String = when (script) {
+        ScriptProfile.HK_TRAD -> titleZh
+        ScriptProfile.TW_TRAD -> titleZhTw ?: titleZh
+        ScriptProfile.CN_SIMP -> titleZhSc ?: titleZh
+    }
+}
 
 @Immutable
 data class XRayLabItem(

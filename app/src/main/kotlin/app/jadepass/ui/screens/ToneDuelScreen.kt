@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -48,9 +50,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -237,6 +241,7 @@ fun ToneDuelScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.surface)
                         .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                        .selectableGroup()
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -247,7 +252,7 @@ fun ToneDuelScreen(
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (active) colors.jade else colors.surface)
-                                .clickable { voicePresetIdx = idx }
+                                .selectable(selected = active, role = Role.Tab) { voicePresetIdx = idx }
                                 .heightIn(min = 48.dp)
                                 .padding(horizontal = 4.dp),
                             contentAlignment = Alignment.Center
@@ -264,7 +269,9 @@ fun ToneDuelScreen(
             // Target selector strip (all 6 Cantonese tones + checked, or 4 Mandarin tones)
             // Wrapping FlowRow keeps every tone tab reachable without horizontal clipping.
             FlowRow(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -276,7 +283,7 @@ fun ToneDuelScreen(
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (active) colors.amber else if (passed) colors.jadeSoft else colors.surface)
                             .border(1.dp, if (active) colors.amber else if (passed) colors.jade else colors.border, RoundedCornerShape(12.dp))
-                            .clickable { targetIdx = idx }
+                            .selectable(selected = active, role = Role.Tab) { targetIdx = idx }
                             .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center
@@ -321,7 +328,12 @@ fun ToneDuelScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(12.dp))
                             .background(colors.jadeSoft)
-                            .clickable { onPlayAudio("td_${target.id}", target.ttsText, target.langTag) }
+                            .clickable(onClickLabel = "Play target tone audio") {
+                                onPlayAudio("td_${target.id}", target.ttsText, target.langTag)
+                            }
+                            .semantics {
+                                stateDescription = if (state.playingId == "td_${target.id}") "Playing" else "Not playing"
+                            }
                             .heightIn(min = 48.dp)
                             .padding(horizontal = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
