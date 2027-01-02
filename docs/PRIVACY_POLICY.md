@@ -2,7 +2,7 @@
 
 **Effective Date:** December 30, 2026  
 **App Package:** `app.jadepass`  
-**Version:** `1.0.0-rc11` (local candidate; rc10 is the current Play Closed Testing release)
+**Version:** `1.0.0-rc11` (submitted for Play Closed Testing review 2027-01-01; rc10 remains live until rc11 review completes)
 
 JadePass (`玉通`) is designed to be **100% offline** with **zero data collection**.
 

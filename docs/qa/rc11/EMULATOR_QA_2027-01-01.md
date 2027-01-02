@@ -1,7 +1,7 @@
 # JadePass (`玉通`) — rc11 Emulator QA (2027-01-01)
 
 > **Scope:** emulator QA of the rc11 polish fixes on API 30 emulator `emulator-5556` (AVD `ubvodx86`). `emulator-5554` was never touched.
-> **Scope limits:** emulator only. Physical devices, TalkBack, Bluetooth, API 26–36 matrix and TTS fallback path were **NOT RUN**. C1.3 widget/backup runtime UI was not exercised in this QA pass (see C1.3 note); C1.1 cold-start captures are early-frame grabs (~250–400 ms after launch), not frame-exact splash recordings. Store screenshot recapture and Play upload remain pending.
+> **Scope limits:** emulator only. Physical devices, TalkBack, Bluetooth, API 26–36 matrix and TTS fallback path were **NOT RUN**. C1.3 widget/backup runtime UI was not exercised in this QA pass (see C1.3 note); C1.1 cold-start captures are early-frame grabs (~250–400 ms after launch), not frame-exact splash recordings. Store screenshot recapture remains pending; rc11 was uploaded to Play Closed Testing and submitted for review 2027-01-01 (Internal app sharing uploaded 11:57 PM).
 > **Evidence folder:** `docs/qa/rc11/evidence/` (PNG screenshots + `uiautomator` XML dumps + logcat/derived notes). Earlier in the iteration, rebuilds 1–3 (`9cdd0728…`, `e81f7399…`, `dc5643…`) fixed P1-2/P1-3/C1.2 and were independently reviewed; their retained `_final_rebuild` captures remain valid for unchanged screens. The final QA build differs from rebuild 3 only by compact Home padding/spacing in `RailHomeScreen.kt`; Home XL was recaptured on this final build (`p1_1_home_360dp_fs15_xl_fixed.*`).
 
 ## Device / APK / configuration
@@ -51,4 +51,4 @@ None on final build. Earlier first-pass failures (P1-2 clipping, P1-3 411dp/XL c
 - StrictMode capture for C2.1 (code audit + engineering verification; no debug StrictMode log).
 - Store screenshot recapture for rc11 UI changes (pending before Play listing update).
 - Third-party share target delivery from the system share sheet (share-sheet open and exported PNG file verified).
-- Play Console upload/publish of rc11 (owner/main session next; rc10 remains live on Closed Testing/Internal app sharing).
+- Play Console upload/submission of rc11 is DONE (Closed Testing submitted for review 2027-01-01; Internal app sharing uploaded 11:57 PM, expires 2027-03-02 11:57 PM; link not stored); rc11 publication remains pending review (rc10 is live on Closed Testing until then).

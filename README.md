@@ -1,4 +1,4 @@
-# JadePass (`玉通`) — Android App (`1.0.0-rc11` local candidate)
+# JadePass (`玉通`) — Android App (`1.0.0-rc11`)
 
 An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning app built with **Kotlin + Jetpack Compose + Material 3**, designed for English-speaking teens and adults across 5 city lines.
 
@@ -6,7 +6,7 @@ An offline-first **Cantonese (`廣東話`) & Mandarin (`普通话`)** learning a
 - **`:core-srs`** — Pure Kotlin/JVM **FSRS v6** scheduler (21 default parameters, pure UTC epoch millis) + unit tests.
 - **`:core-dsp`** — Pure Kotlin/JVM MPM pitch tracker, log-semitone Chao 1–5 normalization, DTW matcher, and checked-tone evaluation + unit tests.
 - **`:feature-social`** — Vinyl companions (`叮叮貓`, `燈籠狐`, `點心熊貓`, `墨鶴`), Stages 1–5 evolution, anti-grind Mastery Score caps, badges, and local-only Pace Goals + unit tests.
-- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 11` / `1.0.0-rc11` local candidate; rc10 `versionCode 10` is the current Play Closed Testing release, R8 full mode, Room `exportSchema = true`):
+- **`:app`** — Native Android Jetpack Compose app (`minSdk 26`, `compileSdk 36`, `targetSdk 36`, `versionCode 11` / `1.0.0-rc11` submitted for Play Closed Testing review; rc10 `versionCode 10` is the live Play Closed Testing release until rc11 review completes, R8 full mode, Room `exportSchema = true`):
   - **Calm Night Market (Dark) & Paper Tea House (Light)** themes with WCAG AA tokens and Okabe-Ito CVD-safe tone ramp.
   - **5-Tab Navigation:** `Home` (5 city lines: Hong Kong, Guangzhou, Beijing, Taipei & Cross-Border Slang — 25 episodes + L0 Sound Lab + 26-character X-Ray Lab), `Read` (Pocket Cinema 11 `Easy` / `Mid` / `Challenging` stories), `Search` (offline 151,023-entry FTS5 dictionary), `Review` (FSRS-6 swipe cards + Undo quota restore + Practice ahead), and `Share` (28 Bridge Cards + Companion Pass).
   - **Tone Duel:** All 6 Cantonese tones (`T1–T6`) + checked `-t` contour practice.
@@ -30,7 +30,7 @@ gradle --no-daemon :app:assembleDebug :app:assembleRelease :app:bundleRelease
 Release packaging tasks (`assembleRelease`, `bundleRelease`, `signReleaseBundle`, …) require release signing (`keystore.properties` or `JADEPASS_*` env vars — see `tools/SIGNING_SETUP.md`); without it they fail unless a local smoke build explicitly opts in with `-PallowDebugRelease=true`. There is no silent debug fallback.
 AAB verification after a release build: `python tools/verify_release_aab.py` (version, merged release manifest permissions/version, audio file count/bytes, provenance SHA-256, signer alias `JADEPASS` via `jarsigner -verify`).
 Compose instrumentation smoke tests: **PASS 13/13** for rc11 on API 30 (`ubvodx86`, `emulator-5556`) on 2027-01-01 (`docs/qa/rc11/evidence/connected_api30_rc11_13of13.xml`); historical rc10 run passed 13/13 on API 37 (`Pixel_8_Virtual`) + API 30 (`docs/qa/rc9/evidence/40_connected_api37.*`, `41_connected_api30.xml`).
-Current local release candidate: **`1.0.0-rc11`** (`versionCode = 11`) — **not uploaded to Play**; rc10 (`versionCode = 10`) remains the live Closed Testing release. Final emulator QA on API 30: P1-1..P1-6, XL-TD, XL-XR, C1.1 early-frame cold starts, C1.2 bounds/strips, C2.1 cold start/audio smoke, C2.3 verified/no-op, C4.1 cleanup PASS; C1.3 code/static PASS (runtime widget/backup UI not exercised); connected instrumentation 13/13 PASS. See [docs/qa/rc11/RELEASE.md](docs/qa/rc11/RELEASE.md) and [docs/qa/rc11/EMULATOR_QA_2027-01-01.md](docs/qa/rc11/EMULATOR_QA_2027-01-01.md) (historical rc10: [docs/qa/rc10/RELEASE.md](docs/qa/rc10/RELEASE.md)).
+Current release: **`1.0.0-rc11`** (`versionCode = 11`) — committed as `8a9dfe6` and pushed to `origin/main` (GitHub Actions CI run `53249614320` success), uploaded to Play Closed Testing and **submitted for review** 2027-01-01 (Play Console `Changes in review`; 1 debug-symbol warning only), and uploaded to **Internal app sharing** 2027-01-01 11:57 PM (expires 2027-03-02 11:57 PM; share link not stored in repo). **rc10 (`versionCode = 10`) remains the live Closed Testing release until rc11 review completes.** Final emulator QA on API 30: P1-1..P1-6, XL-TD, XL-XR, C1.1 early-frame cold starts, C1.2 bounds/strips, C2.1 cold start/audio smoke, C2.3 verified/no-op, C4.1 cleanup PASS; C1.3 code/static PASS (runtime widget/backup UI not exercised); connected instrumentation 13/13 PASS. See [docs/qa/rc11/RELEASE.md](docs/qa/rc11/RELEASE.md) and [docs/qa/rc11/EMULATOR_QA_2027-01-01.md](docs/qa/rc11/EMULATOR_QA_2027-01-01.md) (historical rc10: [docs/qa/rc10/RELEASE.md](docs/qa/rc10/RELEASE.md)).
 
 ## Key Docs
 - [LOCAL_HANDOFF.md](LOCAL_HANDOFF.md) — checklist for moving the project to your local machine and shipping to Google Play.

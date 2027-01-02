@@ -1,8 +1,8 @@
-# JadePass (`玉通`) — `1.0.0-rc11` Local Release Candidate Record
+# JadePass (`玉通`) — `1.0.0-rc11` Release Record
 
-> **Status (2027-01-01, final rc11 build after P1-1 spacing fix):** **`1.0.0-rc11` (`versionCode 11`) is a LOCAL release candidate — NOT uploaded to Google Play.** Play state is unchanged: **Closed Testing currently has `1.0.0-rc10` (`versionCode 10`) available to selected testers; Internal app sharing also has `rc10`; the 14-day Closed Testing clock has NOT started** (`JadePass Testing` email list has 3 users). `rc11` is the local candidate to upload before the clock starts.
+> **Status (2027-01-01, final rc11 build after P1-1 spacing fix):** **`1.0.0-rc11` (`versionCode 11`) is committed as `8a9dfe6` on `origin/main`** (GitHub Actions CI run `53249614320` success, 3m39s; Pages deployment succeeded), **uploaded to Play Closed Testing and submitted for review 2027-01-01** (`1 change sent for review`; Publishing overview `Changes in review`; release `1.0.0-rc11 (11)`, 100% rollout, en-US release notes entered; 1 debug-symbol warning, 0 errors), and **uploaded to Internal app sharing 2027-01-01 11:57 PM** (version name `1.0.0-rc11`; expires 2027-03-02 11:57 PM; unique share link not stored in repo). **Live Play state:** **Closed Testing has `1.0.0-rc10` (`versionCode 10`) available to selected testers and remains live until rc11 review completes; Internal app sharing has rc11 and rc10; the 14-day Closed Testing clock has NOT started** (`JadePass Testing` email list has 3 users).
 >
-> **Baseline:** `5fb6827` (`test: close rc10 follow-up emulator QA checks and record CI success`); rc11 changes are in the working tree (uncommitted at time of writing). Final rc11 artifacts on disk were rebuilt 2027-01-01 after the compact-Home spacing fix. Historical rc10 record: `docs/qa/rc10/RELEASE.md` (kept intact; superseded as local candidate by rc11, still the live Closed Testing release). Emulator QA: `docs/qa/rc11/EMULATOR_QA_2027-01-01.md`. Development plan/status: `docs/qa/rc11/DEVELOPMENT_PLAN_2027-01-01.md` §11.
+> **Baseline:** `5fb6827` (`test: close rc10 follow-up emulator QA checks and record CI success`); rc11 committed as `8a9dfe6` and pushed to `origin/main`; submission-status docs update follows in a docs commit. Final rc11 artifacts on disk were rebuilt 2027-01-01 after the compact-Home spacing fix. Historical rc10 record: `docs/qa/rc10/RELEASE.md` (kept intact; superseded by rc11 submission, still the live Closed Testing release until rc11 review completes). Emulator QA: `docs/qa/rc11/EMULATOR_QA_2027-01-01.md`. Development plan/status: `docs/qa/rc11/DEVELOPMENT_PLAN_2027-01-01.md` §11.
 
 ---
 
@@ -22,7 +22,7 @@
 | Audio pack (unchanged) | `286` `.ogg` files / `312` clip IDs / **`3,528,372` B**; `audio_manifest.json` `58,297` B | verifier output; `check_audio_pack.py --strict` exit 0 |
 | Room schema | **v1 unchanged** | code audit; no Room files modified |
 | Global `Aa` semantics / excluded sources | unchanged (`words.hk`, `espeak-ng`, `edge-tts` never bundled) | code audit; gates |
-| Candidate control | rc11 **local candidate only — not uploaded**; rc10 remains the last Play-published candidate on Closed Testing/Internal app sharing | `docs/qa/rc8/PLAY_ROLLOUT.md`, `docs/qa/rc10/RELEASE.md` |
+| Candidate control | rc11 committed `8a9dfe6`; uploaded to Closed Testing and submitted for review 2027-01-01; Internal app sharing uploaded 2027-01-01 11:57 PM (expires 2027-03-02 11:57 PM; link not stored); rc10 remains the last Play-published candidate and live Closed Testing release until rc11 review completes | `docs/qa/rc8/PLAY_ROLLOUT.md`, `docs/qa/rc10/RELEASE.md` |
 
 ---
 
@@ -80,7 +80,7 @@ rc11 is a pre-clock polish candidate: P1 layout fixes at 360dp + fontScale 1.5 +
   - signer blocks `['JADEPASS']`; `jarsigner -verify` exit 0 (`jar verified`, `JADEPASS`, not debug);
   - only allowlisted self-permission `app.jadepass.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; no `INTERNET`, `ACCESS_NETWORK_STATE`, `RECORD_AUDIO`, location or contacts.
 - Final APK: `54,899,145` bytes, SHA-256 `5229cb1998e04a5424cb86aad22741b2311b85499f88294b236cb7c0f53ce01c`.
-- **GitHub Actions:** not run for rc11 (worktree not committed/pushed); do not claim rc11 CI passed.
+- **GitHub Actions:** CI run `53249614320` for commit `8a9dfe6` **success** (3m39s; 2027-01-02T04:42:05Z); Pages deployment succeeded.
 
 ---
 
@@ -104,7 +104,7 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 ## 6. C4.1 Cleanup and Stale-Docs Truth Sync
 
 - **Stale-docs cleanup:** current-version/current-candidate references in `README.md`, `docs/PLAY_STORE_LISTING.md`, `docs/ROADMAP_AND_DECISIONS.md`, `docs/DEEPSEEK_HANDOFF_2026-12-31.md`, `docs/COMPLIANCE_AND_QA.md`, `docs/PRIVACY_POLICY.md`, `docs/privacy-policy.html`, `docs/qa/rc8/PLAY_ROLLOUT.md`, `docs/qa/DEVICE_QA_2027-01.md`, `docs/DEVELOPMENT_WAVE_PLAN_2027-01-01.md`, `docs/qa/rc10/RELEASE.md` and plan execution log resynced to final rc11 state, preserving historical rc10 rc9 rc8 records. Final grep `c4_1_docs_grep.txt`.
-- **Live privacy URL:** hosted page remains the pre-existing rc10 deployment until commit/push/deploy; repo copies are `1.0.0-rc11`. Do not claim the live URL shows rc11 yet.
+- **Live privacy URL:** after rc11 push/Pages deployment, `curl` verified the hosted privacy page shows `1.0.0-rc11` (repo copies match `1.0.0-rc11`).
 - **`_staging/`:** removed (`Test-Path '_staging'` false; `c4_1_cleanup_result.txt`). No tracked evidence is cited from `_staging/`.
 - **C3.1** (per-syllable Lines 2–5 rendering) remains **deferred**, not implemented. **All Wave D** items remain **pending post-launch**. **Store screenshot recapture** for rc11 is **pending owner**; `docs/play_store/` remains rc10-era.
 
@@ -114,14 +114,14 @@ Full report: **`docs/qa/rc11/EMULATOR_QA_2027-01-01.md`**; evidence: `docs/qa/rc
 
 | Item | Status / owner |
 | :--- | :--- |
-| Upload rc11 to Play / update Closed Testing | **NOT DONE — owner/main-session next.** rc11 local candidate; rc10 published on Closed Testing (available to selected testers, 3 users in `JadePass Testing`); Internal app sharing has rc10; 14-day clock not started. |
+| Upload rc11 to Play / update Closed Testing | **DONE (uploaded/submitted for review 2027-01-01)** — Closed Testing release `1.0.0-rc11 (11)` submitted for review (`1 change sent for review`; Publishing overview `Changes in review`; 1 debug-symbol warning only, 0 errors); Internal app sharing rc11 uploaded 2027-01-01 11:57 PM (expires 2027-03-02 11:57 PM; share link not stored in repo). **Publication pending review** — rc10 remains live Closed Testing until then; 14-day clock not started (3 users in `JadePass Testing`). |
 | C1.3 widget on launcher / backup error picker runtime exercise | **PENDING manual/device QA** — code/static/compile PASS; no runtime widget/backup picker evidence. |
 | C1.1 frame-exact splash/API 31+ behavior; C2.1 direct StrictMode capture | **Not exercised** — early-frame API30 cold starts and code audit stand in; record honestly. |
 | Physical-device QA, TalkBack, Bluetooth, API 26–36 matrix, TTS fallback | **PENDING owner/device** |
 | Store screenshot recapture and Play listing screenshot update | **PENDING owner** before updating Play listing/screenshots |
 | C3.1 per-syllable Lines 2–5; Wave D | **DEFERRED / not implemented** |
-| GitHub Actions CI for rc11 | **NOT RUN** (no commit/push) |
-| Docs/evidence commit | `docs/qa/rc11/` remains untracked/uncommitted; workflow did not commit/push. |
+| GitHub Actions CI for rc11 | **PASS** — run `53249614320` on commit `8a9dfe6`, success (3m39s); Pages deployment succeeded. |
+| Docs/evidence commit | **DONE** — rc11 code/docs/evidence committed as `8a9dfe6` and pushed to `origin/main`; this post-submission status update is committed separately. |
 
 ---
 
